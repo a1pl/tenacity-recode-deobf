@@ -1,0 +1,702 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<project xmlns="http://maven.apache.org/POM/4.0.0"
+         xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+         xsi:schemaLocation="http://maven.apache.org/POM/4.0.0
+                            http://maven.apache.org/xsd/maven-4.0.0.xsd">
+    <modelVersion>4.0.0</modelVersion>
+
+    <groupId>dev.tenacity</groupId>
+    <artifactId>tenacity</artifactId>
+    <version>${release.version}+${build.version}</version>
+    <packaging>jar</packaging>
+
+    <properties>
+        <release.version>5.12</release.version>
+        <build.version>local</build.version>
+        <maven.compiler.source>1.8</maven.compiler.source>
+        <maven.compiler.target>1.8</maven.compiler.target>
+        <project.build.sourceEncoding>UTF-8</project.build.sourceEncoding>
+        <skidfuscator.version>2.0.11</skidfuscator.version>
+        <skidfuscator.java>java</skidfuscator.java>
+        <skidfuscator.jar>${project.basedir}/tools/skidfuscator-${skidfuscator.version}.jar</skidfuscator.jar>
+        <skidfuscator.config>${project.basedir}/config.hocon</skidfuscator.config>
+        <skidfuscator.runtime>${java.home}/lib/rt.jar</skidfuscator.runtime>
+        <skidfuscator.xmx>10G</skidfuscator.xmx>
+        <skidfuscator.jdk8.lib>${java.home}/lib</skidfuscator.jdk8.lib>
+        <skidfuscator.jdk8.ext>${java.home}/lib/ext</skidfuscator.jdk8.ext>
+        <skipSkidfuscator>false</skipSkidfuscator>
+    </properties>
+
+    <!-- ================================================================ -->
+    <!--  Repositories                                                    -->
+    <!--                                                                  -->
+    <!--  Phase 1 migration: all dependencies are now fetched from Maven  -->
+    <!--  repositories instead of local .idea/libs/*.jar.                 -->
+    <!--    * Minecraft 1.8.9 official libs: libraries.minecraft.net      -->
+    <!--    * ViaVersion / ViaBackwards    : repo.viaversion.com          -->
+    <!--    * Discord Game SDK4j           : jitpack.io                   -->
+    <!--    * Everything else              : Maven Central (default)      -->
+    <!-- ================================================================ -->
+    <repositories>
+        <repository>
+            <id>minecraft-libraries</id>
+            <name>Minecraft Official Libraries</name>
+            <url>https://libraries.minecraft.net/</url>
+        </repository>
+        <repository>
+            <id>viaversion</id>
+            <name>ViaVersion Maven</name>
+            <url>https://repo.viaversion.com/</url>
+        </repository>
+        <repository>
+            <id>jitpack.io</id>
+            <name>JitPack</name>
+            <url>https://jitpack.io</url>
+        </repository>
+    </repositories>
+
+    <!-- ================================================================ -->
+    <!--  Dependencies                                                    -->
+    <!--                                                                  -->
+    <!--  Coordinates aligned with Minecraft 1.8.9 official manifest      -->
+    <!--  (https://piston-meta.mojang.com/.../1.8.9.json) where the       -->
+    <!--  local jar previously shipped a non-standard groupId/version.    -->
+    <!-- ================================================================ -->
+    <dependencies>
+
+        <!-- ===== Mojang / Minecraft Core ===== -->
+        <dependency>
+            <groupId>com.mojang</groupId>
+            <artifactId>authlib</artifactId>
+            <version>1.5.21</version>
+        </dependency>
+
+        <!-- ===== Audio Codecs (Paulscode — MC 1.8.9 manifest coords) ===== -->
+        <dependency>
+            <groupId>com.paulscode</groupId>
+            <artifactId>codecjorbis</artifactId>
+            <version>20101023</version>
+        </dependency>
+        <dependency>
+            <groupId>com.paulscode</groupId>
+            <artifactId>codecwav</artifactId>
+            <version>20101023</version>
+        </dependency>
+        <dependency>
+            <groupId>com.paulscode</groupId>
+            <artifactId>libraryjavasound</artifactId>
+            <version>20101123</version>
+        </dependency>
+        <dependency>
+            <groupId>com.paulscode</groupId>
+            <artifactId>librarylwjglopenal</artifactId>
+            <version>20100824</version>
+        </dependency>
+        <dependency>
+            <groupId>com.paulscode</groupId>
+            <artifactId>soundsystem</artifactId>
+            <version>20120107</version>
+        </dependency>
+
+        <!-- ===== Apache Commons ===== -->
+        <dependency>
+            <groupId>commons-codec</groupId>
+            <artifactId>commons-codec</artifactId>
+            <version>1.15</version>
+        </dependency>
+        <dependency>
+            <groupId>org.apache.commons</groupId>
+            <artifactId>commons-compress</artifactId>
+            <version>1.21</version>
+        </dependency>
+        <dependency>
+            <groupId>commons-io</groupId>
+            <artifactId>commons-io</artifactId>
+            <version>2.11.0</version>
+        </dependency>
+        <dependency>
+            <groupId>org.apache.commons</groupId>
+            <artifactId>commons-lang3</artifactId>
+            <version>3.12.0</version>
+        </dependency>
+        <dependency>
+            <groupId>commons-logging</groupId>
+            <artifactId>commons-logging</artifactId>
+            <version>1.2</version>
+        </dependency>
+
+        <!-- ===== Discord Game SDK4j (JitPack — original is not on Central) ===== -->
+        <dependency>
+            <groupId>com.github.JnCrMx</groupId>
+            <artifactId>discord-game-sdk4j</artifactId>
+            <version>0.5.4</version>
+        </dependency>
+
+        <!-- ===== Google ===== -->
+        <dependency>
+            <groupId>com.google.guava</groupId>
+            <artifactId>failureaccess</artifactId>
+            <version>1.0.1</version>
+        </dependency>
+        <dependency>
+            <groupId>com.google.code.gson</groupId>
+            <artifactId>gson</artifactId>
+            <version>2.9.0</version>
+        </dependency>
+        <dependency>
+            <groupId>com.google.guava</groupId>
+            <artifactId>guava</artifactId>
+            <version>30.1.1-jre</version>
+        </dependency>
+
+        <!-- ===== Fuzzy Matching ===== -->
+        <dependency>
+            <groupId>me.xdrop</groupId>
+            <artifactId>fuzzywuzzy</artifactId>
+            <version>1.4.0</version>
+        </dependency>
+
+        <!-- ===== Apache HTTP (4.x) ===== -->
+        <dependency>
+            <groupId>org.apache.httpcomponents</groupId>
+            <artifactId>httpclient</artifactId>
+            <version>4.5.13</version>
+        </dependency>
+        <dependency>
+            <groupId>org.apache.httpcomponents</groupId>
+            <artifactId>httpcore</artifactId>
+            <version>4.4.14</version>
+        </dependency>
+
+        <!-- ===== Apache HTTP (5.x) ===== -->
+        <dependency>
+            <groupId>org.apache.httpcomponents.client5</groupId>
+            <artifactId>httpclient5</artifactId>
+            <version>5.0.3</version>
+        </dependency>
+        <dependency>
+            <groupId>org.apache.httpcomponents.client5</groupId>
+            <artifactId>httpclient5-cache</artifactId>
+            <version>5.0.3</version>
+        </dependency>
+        <dependency>
+            <groupId>org.apache.httpcomponents.core5</groupId>
+            <artifactId>httpcore5</artifactId>
+            <version>5.0.2</version>
+        </dependency>
+
+        <!-- ===== Jackson ===== -->
+        <dependency>
+            <groupId>com.fasterxml.jackson.core</groupId>
+            <artifactId>jackson-annotations</artifactId>
+            <version>2.11.2</version>
+        </dependency>
+        <dependency>
+            <groupId>com.fasterxml.jackson.core</groupId>
+            <artifactId>jackson-core</artifactId>
+            <version>2.11.2</version>
+        </dependency>
+        <dependency>
+            <groupId>com.fasterxml.jackson.core</groupId>
+            <artifactId>jackson-databind</artifactId>
+            <version>2.11.2</version>
+        </dependency>
+        <dependency>
+            <groupId>com.fasterxml.jackson.dataformat</groupId>
+            <artifactId>jackson-dataformat-xml</artifactId>
+            <version>2.13.3</version>
+        </dependency>
+
+        <!-- ===== WebSocket ===== -->
+        <dependency>
+            <groupId>org.java-websocket</groupId>
+            <artifactId>Java-WebSocket</artifactId>
+            <version>1.5.3</version>
+        </dependency>
+
+        <!-- ===== JInput (MC 1.8.9 manifest coords) ===== -->
+        <dependency>
+            <groupId>net.java.jinput</groupId>
+            <artifactId>jinput</artifactId>
+            <version>2.0.5</version>
+            <!--
+                Exclude jutils transitive dependency: jinput 2.0.5 POM on Central
+                references jutils 1.0.0, but jutils is also declared explicitly
+                below. Excluding here avoids a duplicate-resolution warning.
+            -->
+            <exclusions>
+                <exclusion>
+                    <groupId>net.java.jutils</groupId>
+                    <artifactId>jutils</artifactId>
+                </exclusion>
+            </exclusions>
+        </dependency>
+        <dependency>
+            <groupId>net.java.jinput</groupId>
+            <artifactId>jinput-platform</artifactId>
+            <version>2.0.5</version>
+            <classifier>natives-windows</classifier>
+        </dependency>
+        <dependency>
+            <groupId>net.java.jinput</groupId>
+            <artifactId>jinput-platform</artifactId>
+            <version>2.0.5</version>
+            <classifier>natives-osx</classifier>
+        </dependency>
+        <dependency>
+            <groupId>net.java.jinput</groupId>
+            <artifactId>jinput-platform</artifactId>
+            <version>2.0.5</version>
+            <classifier>natives-linux</classifier>
+        </dependency>
+
+        <!-- ===== CLI / Utils (MC 1.8.9 manifest coords) ===== -->
+        <dependency>
+            <groupId>net.sf.jopt-simple</groupId>
+            <artifactId>jopt-simple</artifactId>
+            <version>5.0.4</version>
+        </dependency>
+        <dependency>
+            <groupId>net.java.jutils</groupId>
+            <artifactId>jutils</artifactId>
+            <version>1.0.0</version>
+        </dependency>
+
+        <!-- ===== Logging ===== -->
+        <dependency>
+            <groupId>org.apache.logging.log4j</groupId>
+            <artifactId>log4j-api</artifactId>
+            <version>2.18.0</version>
+        </dependency>
+        <dependency>
+            <groupId>org.apache.logging.log4j</groupId>
+            <artifactId>log4j-core</artifactId>
+            <version>2.18.0</version>
+        </dependency>
+        <dependency>
+            <groupId>org.slf4j</groupId>
+            <artifactId>slf4j-api</artifactId>
+            <version>1.7.30</version>
+        </dependency>
+        <dependency>
+            <groupId>org.slf4j</groupId>
+            <artifactId>slf4j-nop</artifactId>
+            <version>2.0.1</version>
+        </dependency>
+
+        <!-- ===== Lombok (Annotation Processor — auto-discovered from classpath) ===== -->
+        <dependency>
+            <groupId>org.projectlombok</groupId>
+            <artifactId>lombok</artifactId>
+            <version>1.18.24</version>
+            <scope>provided</scope>
+        </dependency>
+
+        <!--
+            ===== LWJGL 2.9.4 (Windows / Linux) =====
+            The Minecraft 1.8.9 manifest selects lwjgl 2.9.4-nightly-20150209
+            on Windows and Linux (it disallows 2.9.4 on macOS via OS rules).
+            macOS uses the 2.9.2 fallback below (osx-only profile).
+            NOTE: splitting by profile avoids a Maven "duplicate dependency"
+            warning AND, more importantly, prevents a base-jar / native-jar
+            version mismatch (2.9.2 base vs 2.9.4 natives) that would break
+            runtime native loading.
+        -->
+        <dependency>
+            <groupId>org.lwjgl.lwjgl</groupId>
+            <artifactId>lwjgl</artifactId>
+            <version>2.9.4-nightly-20150209</version>
+        </dependency>
+        <dependency>
+            <groupId>org.lwjgl.lwjgl</groupId>
+            <artifactId>lwjgl_util</artifactId>
+            <version>2.9.4-nightly-20150209</version>
+        </dependency>
+        <dependency>
+            <groupId>org.lwjgl.lwjgl</groupId>
+            <artifactId>lwjgl-platform</artifactId>
+            <version>2.9.4-nightly-20150209</version>
+            <classifier>natives-windows</classifier>
+        </dependency>
+        <dependency>
+            <groupId>org.lwjgl.lwjgl</groupId>
+            <artifactId>lwjgl-platform</artifactId>
+            <version>2.9.4-nightly-20150209</version>
+            <classifier>natives-linux</classifier>
+        </dependency>
+
+        <!-- ===== Netty ===== -->
+        <dependency>
+            <groupId>io.netty</groupId>
+            <artifactId>netty-all</artifactId>
+            <version>4.1.67.Final</version>
+        </dependency>
+
+        <!-- ===== Misc ===== -->
+        <dependency>
+            <groupId>com.neovisionaries</groupId>
+            <artifactId>nv-i18n</artifactId>
+            <version>1.27</version>
+        </dependency>
+        <!--
+            oshi-core 1.1 ships under the MC 1.8.9 manifest groupId `oshi-project`
+            (NOT the modern `com.github.oshi`). It is only available from
+            libraries.minecraft.net. Do not "modernize" the coordinate.
+        -->
+        <dependency>
+            <groupId>oshi-project</groupId>
+            <artifactId>oshi-core</artifactId>
+            <version>1.1</version>
+        </dependency>
+        <dependency>
+            <groupId>org.yaml</groupId>
+            <artifactId>snakeyaml</artifactId>
+            <version>1.32</version>
+        </dependency>
+
+        <!-- ===== Spotify ===== -->
+        <dependency>
+            <groupId>se.michaelthelin.spotify</groupId>
+            <artifactId>spotify-web-api-java</artifactId>
+            <version>6.5.4</version>
+        </dependency>
+
+        <!-- ===== Twitch (MC 1.8.9 manifest coords) ===== -->
+        <dependency>
+            <groupId>tv.twitch</groupId>
+            <artifactId>twitch</artifactId>
+            <version>6.5</version>
+        </dependency>
+        <dependency>
+            <groupId>tv.twitch</groupId>
+            <artifactId>twitch-platform</artifactId>
+            <version>6.5</version>
+            <classifier>natives-windows-32</classifier>
+        </dependency>
+        <dependency>
+            <groupId>tv.twitch</groupId>
+            <artifactId>twitch-platform</artifactId>
+            <version>6.5</version>
+            <classifier>natives-windows-64</classifier>
+        </dependency>
+        <dependency>
+            <groupId>tv.twitch</groupId>
+            <artifactId>twitch-platform</artifactId>
+            <version>6.5</version>
+            <classifier>natives-osx</classifier>
+        </dependency>
+        <dependency>
+            <groupId>tv.twitch</groupId>
+            <artifactId>twitch-external-platform</artifactId>
+            <version>4.5</version>
+            <classifier>natives-windows-32</classifier>
+        </dependency>
+        <dependency>
+            <groupId>tv.twitch</groupId>
+            <artifactId>twitch-external-platform</artifactId>
+            <version>4.5</version>
+            <classifier>natives-windows-64</classifier>
+        </dependency>
+
+        <!-- ===== ViaVersion / ViaBackwards (repo.viaversion.com) ===== -->
+        <dependency>
+            <groupId>com.viaversion</groupId>
+            <artifactId>viaversion</artifactId>
+            <version>4.4.2</version>
+        </dependency>
+        <dependency>
+            <groupId>com.viaversion</groupId>
+            <artifactId>viabackwards</artifactId>
+            <version>4.4.2</version>
+        </dependency>
+
+        <!--
+            ===== ViaRewind (LOCAL ONLY — Phase 1 known exception) =====
+            viarewind-core 2.0.3-SNAPSHOT is a ViaMCP-community repackaged build
+            using the legacy `de.gerrygames.viarewind.*` namespace. It is NOT
+            published to any Maven repository (the official ViaRewind starts at
+            3.x and moved to `com.viaversion.viarewind.*`).
+            Options to fully Maven-ize:
+              (a) keep this system scope entry, or
+              (b) deploy the jar to your own GitHub Packages / private repo.
+            Replacing it with a Maven version requires updating all
+            `import de.gerrygames.viarewind.*` references (Phase 3 work).
+        -->
+        <dependency>
+            <groupId>local</groupId>
+            <artifactId>viarewind-core</artifactId>
+            <version>2.0.3-SNAPSHOT</version>
+            <scope>system</scope>
+            <systemPath>${project.basedir}/.idea/libs/viarewind-core-2.0.3-SNAPSHOT.jar</systemPath>
+        </dependency>
+
+    </dependencies>
+
+    <!-- ================================================================ -->
+    <!--  Profiles                                                        -->
+    <!--                                                                  -->
+    <!--  LWJGL 2.9.2 macOS fallback (per MC 1.8.9 manifest OS rules).    -->
+    <!--  On macOS the manifest swaps lwjgl 2.9.4 -> 2.9.2-nightly-       -->
+    <!--  20140822 entirely. This profile overrides the 2.9.4 base/util   -->
+    <!--  jars and supplies the 2.9.2 macOS native. It auto-activates     -->
+    <!--  only on OS X, so Windows/Linux builds are unaffected.           -->
+    <!-- ================================================================ -->
+    <profiles>
+        <profile>
+            <id>lwjgl-osx-fallback</id>
+            <activation>
+                <os>
+                    <family>mac</family>
+                </os>
+            </activation>
+            <dependencies>
+                <dependency>
+                    <groupId>org.lwjgl.lwjgl</groupId>
+                    <artifactId>lwjgl</artifactId>
+                    <version>2.9.2-nightly-20140822</version>
+                </dependency>
+                <dependency>
+                    <groupId>org.lwjgl.lwjgl</groupId>
+                    <artifactId>lwjgl_util</artifactId>
+                    <version>2.9.2-nightly-20140822</version>
+                </dependency>
+                <dependency>
+                    <groupId>org.lwjgl.lwjgl</groupId>
+                    <artifactId>lwjgl-platform</artifactId>
+                    <version>2.9.2-nightly-20140822</version>
+                    <classifier>natives-osx</classifier>
+                </dependency>
+            </dependencies>
+        </profile>
+    </profiles>
+
+    <distributionManagement>
+        <repository>
+            <id>github</id>
+            <name>GitHub Packages</name>
+            <url>https://maven.pkg.github.com/${env.GITHUB_REPOSITORY}</url>
+        </repository>
+    </distributionManagement>
+
+    <!-- ================================================================ -->
+    <!--  Build Plugins                                                   -->
+    <!-- ================================================================ -->
+    <build>
+        <finalName>Tenacity-${project.version}</finalName>
+        <plugins>
+
+            <!-- Toolchains: force compilation with JDK 1.8 (from ~/.m2/toolchains.xml).
+                 Required: on JDK 23+ javac no longer auto-discovers annotation
+                 processors (Lombok) from the classpath, and Nashorn (scripting/)
+                 was removed in JDK 15. -->
+            <plugin>
+                <groupId>org.apache.maven.plugins</groupId>
+                <artifactId>maven-toolchains-plugin</artifactId>
+                <version>3.2.0</version>
+                <executions>
+                    <execution>
+                        <goals>
+                            <goal>toolchain</goal>
+                        </goals>
+                    </execution>
+                </executions>
+                <configuration>
+                    <toolchains>
+                        <jdk>
+                            <version>1.8</version>
+                        </jdk>
+                    </toolchains>
+                </configuration>
+            </plugin>
+
+            <!-- Compiler: Java 8 target, Lombok auto-discovered from classpath -->
+            <plugin>
+                <groupId>org.apache.maven.plugins</groupId>
+                <artifactId>maven-compiler-plugin</artifactId>
+                <version>3.11.0</version>
+                <configuration>
+                    <source>1.8</source>
+                    <target>1.8</target>
+                    <encoding>UTF-8</encoding>
+                    <excludes>
+                        <!--
+                            Docs/ is a documentation-only directory at the project root.
+                            It is outside src/main/java and will never be compiled by Maven.
+                            This entry is intentional and serves as an explicit exclusion record.
+                        -->
+                        <exclude>../../../Docs/**/*</exclude>
+                    </excludes>
+                </configuration>
+            </plugin>
+
+            <!-- JAR: Package project classes only (no libs), set Main-Class -->
+            <plugin>
+                <groupId>org.apache.maven.plugins</groupId>
+                <artifactId>maven-jar-plugin</artifactId>
+                <version>3.3.0</version>
+                <configuration>
+                    <archive>
+                        <manifest>
+                            <mainClass>net.minecraft.client.main.Main</mainClass>
+                        </manifest>
+                    </archive>
+                </configuration>
+            </plugin>
+
+            <!-- Surefire: Skip tests (Start.java is an IDE launcher, not a JUnit test) -->
+            <plugin>
+                <groupId>org.apache.maven.plugins</groupId>
+                <artifactId>maven-surefire-plugin</artifactId>
+                <version>3.2.5</version>
+                <configuration>
+                    <skipTests>true</skipTests>
+                </configuration>
+            </plugin>
+
+            <!-- Skidfuscator: collect Maven dependencies for CLI library resolution -->
+            <plugin>
+                <groupId>org.apache.maven.plugins</groupId>
+                <artifactId>maven-dependency-plugin</artifactId>
+                <version>3.6.1</version>
+                <executions>
+                    <execution>
+                        <id>copy-skidfuscator-dependencies</id>
+                        <phase>prepare-package</phase>
+                        <goals>
+                            <goal>copy-dependencies</goal>
+                        </goals>
+                        <configuration>
+                            <outputDirectory>${project.build.directory}/skid-libs</outputDirectory>
+                            <includeScope>runtime</includeScope>
+                        </configuration>
+                    </execution>
+                </executions>
+            </plugin>
+
+            <!-- Skidfuscator: copy local system-scope jars that Maven will not publish -->
+            <plugin>
+                <groupId>org.apache.maven.plugins</groupId>
+                <artifactId>maven-resources-plugin</artifactId>
+                <version>3.3.1</version>
+                <executions>
+                    <execution>
+                        <id>copy-local-skidfuscator-libs</id>
+                        <phase>prepare-package</phase>
+                        <goals>
+                            <goal>copy-resources</goal>
+                        </goals>
+                        <configuration>
+                            <outputDirectory>${project.build.directory}/skid-libs</outputDirectory>
+                            <resources>
+                                <resource>
+                                    <directory>${project.basedir}/.idea/libs</directory>
+                                    <includes>
+                                        <include>*.jar</include>
+                                    </includes>
+                                </resource>
+                                <resource>
+                                    <directory>${skidfuscator.jdk8.lib}</directory>
+                                    <includes>
+                                        <include>*.jar</include>
+                                    </includes>
+                                </resource>
+                                <resource>
+                                    <directory>${skidfuscator.jdk8.ext}</directory>
+                                    <includes>
+                                        <include>nashorn.jar</include>
+                                    </includes>
+                                </resource>
+                            </resources>
+                        </configuration>
+                    </execution>
+                </executions>
+            </plugin>
+
+            <!-- Skidfuscator: compile the small post-processor used after Skidfuscator 2.0.11 -->
+            <plugin>
+                <groupId>org.apache.maven.plugins</groupId>
+                <artifactId>maven-antrun-plugin</artifactId>
+                <version>3.1.0</version>
+                <executions>
+                    <execution>
+                        <id>compile-skid-name-remapper</id>
+                        <phase>prepare-package</phase>
+                        <goals>
+                            <goal>run</goal>
+                        </goals>
+                        <configuration>
+                            <skip>${skipSkidfuscator}</skip>
+                            <target>
+                                <mkdir dir="${project.build.directory}/skid-remapper-classes"/>
+                                <javac srcdir="${project.basedir}/tools"
+                                       destdir="${project.build.directory}/skid-remapper-classes"
+                                       source="8"
+                                       target="8"
+                                       includeantruntime="false">
+                                    <classpath>
+                                        <pathelement location="${skidfuscator.jar}"/>
+                                    </classpath>
+                                    <compilerarg value="-Xlint:-options"/>
+                                    <include name="SkidNameRemapper.java"/>
+                                </javac>
+                            </target>
+                        </configuration>
+                    </execution>
+                </executions>
+            </plugin>
+
+            <!-- Skidfuscator: obfuscate the packaged jar, then flatten/rename Tenacity code -->
+            <plugin>
+                <groupId>org.codehaus.mojo</groupId>
+                <artifactId>exec-maven-plugin</artifactId>
+                <version>3.1.0</version>
+                <executions>
+                    <execution>
+                        <id>skidfuscator-obfuscate</id>
+                        <phase>package</phase>
+                        <goals>
+                            <goal>exec</goal>
+                        </goals>
+                        <configuration>
+                            <skip>${skipSkidfuscator}</skip>
+                            <executable>${skidfuscator.java}</executable>
+                            <arguments>
+                                <argument>-Xmx${skidfuscator.xmx}</argument>
+                                <argument>-jar</argument>
+                                <argument>${skidfuscator.jar}</argument>
+                                <argument>obfuscate</argument>
+                                <argument>${project.build.directory}/${project.build.finalName}.jar</argument>
+                                <argument>--notrack</argument>
+                                <argument>--libs=${project.build.directory}/skid-libs</argument>
+                                <argument>--runtime=${skidfuscator.runtime}</argument>
+                                <argument>--config=${skidfuscator.config}</argument>
+                                <argument>--output=${project.build.directory}/skid.jar</argument>
+                            </arguments>
+                        </configuration>
+                    </execution>
+                    <execution>
+                        <id>skidfuscator-name-remap</id>
+                        <phase>package</phase>
+                        <goals>
+                            <goal>exec</goal>
+                        </goals>
+                        <configuration>
+                            <skip>${skipSkidfuscator}</skip>
+                            <workingDirectory>${project.basedir}</workingDirectory>
+                            <executable>${skidfuscator.java}</executable>
+                            <arguments>
+                                <argument>-cp</argument>
+                                <argument>${skidfuscator.jar}${path.separator}${project.build.directory}/skid-remapper-classes</argument>
+                                <argument>SkidNameRemapper</argument>
+                                <argument>${project.build.directory}/skid.jar</argument>
+                                <argument>${project.build.directory}/final.jar</argument>
+                            </arguments>
+                        </configuration>
+                    </execution>
+                </executions>
+            </plugin>
+
+        </plugins>
+    </build>
+
+</project>
