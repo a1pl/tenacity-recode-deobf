@@ -1,0 +1,110 @@
+RENDER CATEGORY MODULES
+=======================
+
+1. ArrayList | a\modules\impl\render\C457.java
+   Displays your active modules
+
+2. HUD | a\modules\impl\render\C296.java
+   Customizes the client's appearance
+
+3. TargetHUD | a\modules\impl\render\C0.java
+   Displays info about the KillAura target
+
+4. ClickGUI | a\modules\impl\combat\C451.java
+   Displays modules
+
+5. Streamer | a\core\util\C149.java
+   Features for content creators
+
+6. Ambience | a\core\util\C216.java
+   World time
+
+7. BrightPlayers | a\core\util\C211.java
+   Makes players bright
+
+8. Brightness | a\core\util\C300.java
+   Changes the game brightness
+
+9. MotionGraph | a\core\util\C399.java
+   Shows a graph of your motion
+
+10. NoHurtCam | a\core\util\C420.java
+    Removes shaking after being hit
+
+11. Animations | a\core\util\C392.java
+    Changes animations
+
+12. Motion Blur | a\core\render\shaders\C217.java
+    Blends consecutive frames to make movement appear smoother
+
+13. ItemPhysics | a\core\util\C348.java
+    Makes items have physics
+
+14. KillEffects | a\core\util\C79.java
+    Plays animation on killing another player
+
+15. Entity Culling | a\core\render\geometry\C10.java
+    Culls entities that are out of range
+
+16. Scoreboard | a\core\render\fonts\C158.java
+    Scoreboard preferences
+
+17. Keystrokes | a\core\render\fonts\C151.java
+    Shows keystrokes
+
+18. 2D ESP | a\core\render\fonts\C26.java
+    Draws a box in 2D space around entities
+
+19. JumpCircle | a\core\render\colors\C314.java
+    Draws a circle when you land on the ground
+
+20. DragonWings | a\core\render\colors\C462.java
+    Gives you dragon wings
+
+21. Breadcrumbs | a\core\render\colors\C284.java
+    Shows where you've walked
+
+22. Notifications | a\core\render\fonts\C386.java
+    Allows you to customize the client notifications
+
+23. Hitmarkers | a\core\render\colors\C156.java
+    Entity attack indicators
+
+24. ChinaHat | a\core\render\colors\C133.java
+    Epic hat
+
+25. Statistics | a\core\render\fonts\C370.java
+    Displays statistics about your session
+
+26. PlayerList | a\core\render\fonts\C390.java
+    Displays a list of players in your world
+
+27. Radar | a\core\render\colors\C373.java
+    Shows entities on a GUI
+
+28. Spotify | a\core\render\fonts\C54.java
+    UI for Spotify
+
+29. Chams | a\core\render\colors\C276.java
+    See people through walls
+
+30. Entity Effects | a\core\render\colors\C266.java
+    Very unnecessary blur of entities
+
+31. Glint | a\core\render\colors\C233.java
+    Colors the enchantment glint
+
+32. ColorSaturation | a\core\render\colors\C225.java
+    Adjusts the saturation of the game
+
+33. XRay | a\core\enum\C124.java
+    Shows blocks through the world
+
+34. PostProcessing | a\core\render\colors\C215.java
+    Blurs shit
+
+35. GlowESP | a\core\render\colors\C203.java
+    ESP that glows on players
+
+36. Custom Model | a\core\render\colors\C366.java
+    Renders a custom model on every player

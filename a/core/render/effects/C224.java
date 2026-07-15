@@ -5,143 +5,236 @@ import java.util.List;
 import net.minecraft.client.gui.GuiScreen;
 import net.minecraft.client.gui.ScaledResolution;
 
+/**
+ * Main GUI screen for the particle/effect system.
+ * Handles rendering, animations, and user interactions for the effect overlay.
+ */
 public class C224 extends GuiScreen {
-   private final C179<C148, C148> f1291 = C179.of(new C43(400, 1.0, 2.0F), new C43(400, 0.4F, 2.0F));
-   private List<C458> f1292;
-   public boolean binding;
-   public static boolean gradient;
+    
+    // ============ FIELDS ============
+    
+    /**
+     * Animation controller pair:
+     * - First: controls the main GUI animation (opening/closing)
+     * - Second: controls the scaling/zoom animation
+     */
+    private final C179<C148, C148> animationControllers = C179.of(
+        new C43(400, 1.0, 2.0F),   // Main animation: 400 ticks, starts at 1.0, speed 2.0
+        new C43(400, 0.4F, 2.0F)   // Scale animation: 400 ticks, starts at 0.4, speed 2.0
+    );
+    
+    /** List of particle/effect renderers */
+    private List<C458> effectRenderers;
+    
+    /** Whether a binding operation is currently in progress (e.g., key binding) */
+    public boolean binding;
+    
+    /** Whether gradient rendering is enabled */
+    public static boolean gradient;
 
-   @Override
-   public void onDrag(int var1, int var2) {
-      for (C458 var4 : this.f1292) {
-         var4.onDrag(var1, var2);
-      }
+    // ============ DRAG HANDLING ============
+    
+    @Override
+    public void onDrag(int mouseX, int mouseY) {
+        // Forward drag events to all effect renderers
+        for (C458 renderer : effectRenderers) {
+            renderer.onDrag(mouseX, mouseY);
+        }
+        
+        // Also forward to side GUI
+        C359.INSTANCE.getSideGui().onDrag(mouseX, mouseY);
+    }
 
-      C359.INSTANCE.getSideGui().onDrag(var1, var2);
-   }
+    // ============ INITIALIZATION ============
+    
+    @Override
+    public void initGui() {
+        // Set both animations to play forwards (opening animation)
+        animationControllers.use((mainAnim, scaleAnim) -> {
+            mainAnim.setDirection(C155.FORWARDS);
+            scaleAnim.setDirection(C155.FORWARDS);
+        });
+        
+        // Initialize effect renderers if they don't exist yet
+        if (effectRenderers == null) {
+            effectRenderers = new ArrayList<>();
+            
+            // Create a renderer for each available effect type
+            for (C16 effectType : C16.values()) {
+                effectRenderers.add(new C458(effectType, animationControllers));
+            }
+        }
+        
+        // Initialize child components
+        C359.INSTANCE.getSideGui().initGui();
+        C359.INSTANCE.getSearchBar().initGui();
+        
+        // Initialize each effect renderer
+        for (C458 renderer : effectRenderers) {
+            renderer.initGui();
+        }
+    }
 
-   @Override
-   public void initGui() {
-      this.f1291.use((var0, var1) -> {
-         var0.setDirection(C155.FORWARDS);
-         var1.setDirection(C155.FORWARDS);
-      });
-      if (this.f1292 == null) {
-         this.f1292 = new ArrayList<>();
+    // ============ KEYBOARD INPUT ============
+    
+    @Override
+    protected void keyTyped(char typedChar, int keyCode) {
+        // Handle ESC key (keyCode 1) - close menus/overlays
+        if (keyCode == 1 && !binding) {
+            // If search bar is focused, clear it and unfocus
+            if (C359.INSTANCE.getSearchBar().isFocused()) {
+                C359.INSTANCE.getSearchBar().getSearchField().setText("");
+                C359.INSTANCE.getSearchBar().getSearchField().setFocused(false);
+                return;
+            }
+            
+            // If side GUI is focused, unfocus it
+            if (C359.INSTANCE.getSideGui().isFocused()) {
+                C359.INSTANCE.getSideGui().setFocused(false);
+                return;
+            }
+            
+            // Otherwise, close the entire GUI with animations
+            C359.INSTANCE.getSearchBar().getOpenAnimation().setDirection(C155.BACKWARDS);
+            animationControllers.use((mainAnim, scaleAnim) -> {
+                mainAnim.setDirection(C155.BACKWARDS);
+                scaleAnim.setDirection(C155.BACKWARDS);
+            });
+        }
+        
+        // Forward key events to all child components
+        C359.INSTANCE.getSideGui().keyTyped(typedChar, keyCode);
+        C359.INSTANCE.getSearchBar().keyTyped(typedChar, keyCode);
+        effectRenderers.forEach(renderer -> renderer.keyTyped(typedChar, keyCode));
+    }
 
-         for (C16 var4 : C16.values()) {
-            this.f1292.add(new C458(var4, this.f1291));
-         }
-      }
+    // ============ GUI BEHAVIOR ============
+    
+    @Override
+    public boolean doesGuiPauseGame() {
+        return false; // Don't pause the game when this GUI is open
+    }
 
-      C359.INSTANCE.getSideGui().initGui();
-      C359.INSTANCE.getSearchBar().initGui();
-
-      for (C458 var6 : this.f1292) {
-         var6.initGui();
-      }
-   }
-
-   @Override
-   protected void keyTyped(char var1, int var2) {
-      if (var2 == 1 && !this.binding) {
-         if (C359.INSTANCE.getSearchBar().isFocused()) {
-            C359.INSTANCE.getSearchBar().getSearchField().setText("");
-            C359.INSTANCE.getSearchBar().getSearchField().setFocused(false);
+    // ============ RENDERING ============
+    
+    @Override
+    public void drawScreen(int mouseX, int mouseY, float partialTicks) {
+        // Update binding state - check if any component is actively typing/editing
+        binding = effectRenderers.stream().anyMatch(C458::isTyping)
+            || (C359.INSTANCE.getSideGui().isFocused() && C359.INSTANCE.getSideGui().typing)
+            || C359.INSTANCE.getSearchBar().isTyping();
+        
+        // Update walk state if walk module is enabled and not binding
+        if (C451.walk.isEnabled() && !binding) {
+            C230.updateStates();
+        }
+        
+        // Check if close animation is complete
+        if (animationControllers.getSecond().finished(C155.BACKWARDS)) {
+            mc.displayGuiScreen(null); // Close the GUI completely
             return;
-         }
+        }
+        
+        // Update gradient state from theme or module
+        gradient = C429.getCurrentTheme().isGradient() || C451.gradient.isEnabled();
+        
+        // Determine if we should intercept mouse input (when focused on a text field)
+        boolean isInputFocused = C359.INSTANCE.getSideGui().isFocused() 
+            || C359.INSTANCE.getSearchBar().isTyping();
+        int effectiveMouseX = isInputFocused ? 0 : mouseX;
+        int effectiveMouseY = isInputFocused ? 0 : mouseY;
+        
+        // Set up scaling for the effect rendering
+        ScaledResolution resolution = new ScaledResolution(mc);
+        float scaleAmount = animationControllers.getSecond().getOutput().floatValue() + 0.6F;
+        C333.scaleStart(
+            resolution.getScaledWidth() / 2.0F,
+            resolution.getScaledHeight() / 2.0F,
+            scaleAmount
+        );
+        
+        // Render all effects
+        for (C458 renderer : effectRenderers) {
+            renderer.drawScreen(effectiveMouseX, effectiveMouseY);
+        }
+        
+        C333.scaleEnd();
+        
+        // Draw tooltips for effects (outside the scaling)
+        effectRenderers.forEach(renderer -> renderer.drawToolTips(effectiveMouseX, effectiveMouseY));
+        
+        // Render side GUI
+        C165 sideGui = C359.INSTANCE.getSideGui();
+        sideGui.getOpenAnimation().setDirection(animationControllers.getFirst().getDirection());
+        sideGui.drawScreen(mouseX, mouseY);
+        
+        // Render search bar with alpha animation
+        C4 searchBar = C359.INSTANCE.getSearchBar();
+        float alpha = animationControllers.getFirst().getOutput().floatValue() 
+            * (1.0F - sideGui.getClickAnimation().getOutput().floatValue());
+        searchBar.setAlpha(alpha);
+        searchBar.drawScreen(effectiveMouseX, effectiveMouseY);
+    }
 
-         if (C359.INSTANCE.getSideGui().isFocused()) {
-            C359.INSTANCE.getSideGui().setFocused(false);
-            return;
-         }
+    /**
+     * Renders effects with scaling applied.
+     * Used for overlay/background effects.
+     */
+    public void renderEffects() {
+        ScaledResolution resolution = new ScaledResolution(mc);
+        float scaleAmount = animationControllers.getSecond().getOutput().floatValue() + 0.6F;
+        
+        C333.scaleStart(
+            resolution.getScaledWidth() / 2.0F,
+            resolution.getScaledHeight() / 2.0F,
+            scaleAmount
+        );
+        
+        for (C458 renderer : effectRenderers) {
+            renderer.renderEffects();
+        }
+        
+        C333.scaleEnd();
+    }
 
-         C359.INSTANCE.getSearchBar().getOpenAnimation().setDirection(C155.BACKWARDS);
-         this.f1291.use((var0, var1x) -> {
-            var0.setDirection(C155.BACKWARDS);
-            var1x.setDirection(C155.BACKWARDS);
-         });
-      }
+    // ============ MOUSE INPUT ============
+    
+    @Override
+    protected void mouseClicked(int mouseX, int mouseY, int mouseButton) {
+        boolean wasSideGuiFocused = C359.INSTANCE.getSideGui().isFocused();
+        
+        // Forward click to side GUI and search bar first
+        C359.INSTANCE.getSideGui().mouseClicked(mouseX, mouseY, mouseButton);
+        C359.INSTANCE.getSearchBar().mouseClicked(mouseX, mouseY, mouseButton);
+        
+        // Only forward to effect renderers if side GUI wasn't focused
+        // (prevents double-clicking issues)
+        if (!wasSideGuiFocused) {
+            effectRenderers.forEach(renderer -> renderer.mouseClicked(mouseX, mouseY, mouseButton));
+        }
+    }
 
-      C359.INSTANCE.getSideGui().keyTyped(var1, var2);
-      C359.INSTANCE.getSearchBar().keyTyped(var1, var2);
-      this.f1292.forEach(var2x -> var2x.keyTyped(var1, var2));
-   }
+    @Override
+    protected void mouseReleased(int mouseX, int mouseY, int mouseButton) {
+        boolean wasSideGuiFocused = C359.INSTANCE.getSideGui().isFocused();
+        
+        // Forward release to side GUI and search bar
+        C359.INSTANCE.getSideGui().mouseReleased(mouseX, mouseY, mouseButton);
+        C359.INSTANCE.getSearchBar().mouseReleased(mouseX, mouseY, mouseButton);
+        
+        // Only forward to effect renderers if side GUI wasn't focused
+        if (!wasSideGuiFocused) {
+            effectRenderers.forEach(renderer -> renderer.mouseReleased(mouseX, mouseY, mouseButton));
+        }
+    }
 
-   @Override
-   public boolean doesGuiPauseGame() {
-      return false;
-   }
-
-   @Override
-   public void drawScreen(int var1, int var2, float var3) {
-      this.binding = this.f1292.stream().anyMatch(C458::isTyping)
-         || C359.INSTANCE.getSideGui().isFocused() && C359.INSTANCE.getSideGui().typing
-         || C359.INSTANCE.getSearchBar().isTyping();
-      if (C451.walk.isEnabled() && !this.binding) {
-         C230.updateStates();
-      }
-
-      if (this.f1291.getSecond().finished(C155.BACKWARDS)) {
-         mc.displayGuiScreen(null);
-      } else {
-         gradient = C429.getCurrentTheme().isGradient() || C451.gradient.isEnabled();
-         boolean var4 = C359.INSTANCE.getSideGui().isFocused() || C359.INSTANCE.getSearchBar().isTyping();
-         int var5 = var4 ? 0 : var1;
-         int var6 = var4 ? 0 : var2;
-         ScaledResolution var7 = new ScaledResolution(mc);
-         C333.scaleStart(var7.getScaledWidth() / 2.0F, var7.getScaledHeight() / 2.0F, this.f1291.getSecond().getOutput().floatValue() + 0.6F);
-
-         for (C458 var9 : this.f1292) {
-            var9.drawScreen(var5, var6);
-         }
-
-         C333.scaleEnd();
-         this.f1292.forEach(var2x -> var2x.drawToolTips(var5, var6));
-         C165 var10 = C359.INSTANCE.getSideGui();
-         var10.getOpenAnimation().setDirection(this.f1291.getFirst().getDirection());
-         var10.drawScreen(var1, var2);
-         C4 var11 = C359.INSTANCE.getSearchBar();
-         var11.setAlpha(this.f1291.getFirst().getOutput().floatValue() * (1.0F - var10.getClickAnimation().getOutput().floatValue()));
-         var11.drawScreen(var5, var6);
-      }
-   }
-
-   public void renderEffects() {
-      ScaledResolution var1 = new ScaledResolution(mc);
-      C333.scaleStart(var1.getScaledWidth() / 2.0F, var1.getScaledHeight() / 2.0F, this.f1291.getSecond().getOutput().floatValue() + 0.6F);
-
-      for (C458 var3 : this.f1292) {
-         var3.renderEffects();
-      }
-
-      C333.scaleEnd();
-   }
-
-   @Override
-   protected void mouseClicked(int var1, int var2, int var3) {
-      boolean var4 = C359.INSTANCE.getSideGui().isFocused();
-      C359.INSTANCE.getSideGui().mouseClicked(var1, var2, var3);
-      C359.INSTANCE.getSearchBar().mouseClicked(var1, var2, var3);
-      if (!var4) {
-         this.f1292.forEach(var3x -> var3x.mouseClicked(var1, var2, var3));
-      }
-   }
-
-   @Override
-   protected void mouseReleased(int var1, int var2, int var3) {
-      boolean var4 = C359.INSTANCE.getSideGui().isFocused();
-      C359.INSTANCE.getSideGui().mouseReleased(var1, var2, var3);
-      C359.INSTANCE.getSearchBar().mouseReleased(var1, var2, var3);
-      if (!var4) {
-         this.f1292.forEach(var3x -> var3x.mouseReleased(var1, var2, var3));
-      }
-   }
-
-   @Override
-   public void onGuiClosed() {
-      if (C451.rescale.isEnabled()) {
-         mc.gameSettings.guiScale = C451.prevGuiScale;
-      }
-   }
+    // ============ CLEANUP ============
+    
+    @Override
+    public void onGuiClosed() {
+        // Restore GUI scale if rescale module is enabled
+        if (C451.rescale.isEnabled()) {
+            mc.gameSettings.guiScale = C451.prevGuiScale;
+        }
+    }
 }
