@@ -1,0 +1,1 @@
+deobf with [corpseflower](https://github.com/J3Techs/corpseflower) and [diobfuscator](https://github.com/Diobf/Deobfuscator)
