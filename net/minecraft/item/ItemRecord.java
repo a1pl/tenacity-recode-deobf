@@ -15,47 +15,58 @@ import net.minecraft.util.StatCollector;
 import net.minecraft.world.World;
 
 public class ItemRecord extends Item {
-   private static final Map<String, ItemRecord> RECORDS = Maps.newHashMap();
-   public final String recordName;
+    private static final Map<String, ItemRecord> RECORDS = Maps.newHashMap();
+    public final String recordName;
 
-   protected ItemRecord(String var1) {
-      this.recordName = var1;
-      this.maxStackSize = 1;
-      this.setCreativeTab(CreativeTabs.tabMisc);
-      RECORDS.put("records." + var1, this);
-   }
+    protected ItemRecord(String par0) {
+        this.recordName = par0;
+        this.maxStackSize = 1;
+        this.setCreativeTab(CreativeTabs.tabMisc);
+        RECORDS.put("records." + par0, this);
+    }
 
-   @Override
-   public boolean onItemUse(ItemStack var1, EntityPlayer var2, World var3, BlockPos var4, EnumFacing var5, float var6, float var7, float var8) {
-      IBlockState var9 = var3.getBlockState(var4);
-      if (var9.getBlock() != Blocks.jukebox || var9.getValue(BlockJukebox.HAS_RECORD)) {
-         return false;
-      } else if (var3.isRemote) {
-         return true;
-      } else {
-         ((BlockJukebox)Blocks.jukebox).insertRecord(var3, var4, var9, var1);
-         var3.playAuxSFXAtEntity((EntityPlayer)null, 1005, var4, Item.getIdFromItem(this));
-         var1.stackSize--;
-         var2.triggerAchievement(StatList.field_181740_X);
-         return true;
-      }
-   }
+    @Override
+    public boolean onItemUse(
+        ItemStack par0,
+        EntityPlayer par1,
+        World par2,
+        BlockPos par3,
+        EnumFacing par4,
+        float par5,
+        float par6,
+        float par7
+    ) {
+        IBlockState var9 = par2.getBlockState(par3);
+        if (var9.getBlock() != Blocks.jukebox || var9.getValue(BlockJukebox.HAS_RECORD)) {
+            return false;
+        }
 
-   @Override
-   public void addInformation(ItemStack var1, EntityPlayer var2, List<String> var3, boolean var4) {
-      var3.add(this.getRecordNameLocal());
-   }
+        if (par2.isRemote) {
+            return true;
+        }
 
-   public String getRecordNameLocal() {
-      return StatCollector.translateToLocal("item.record." + this.recordName + ".desc");
-   }
+        ((BlockJukebox)Blocks.jukebox).insertRecord(par2, par3, var9, par0);
+        par2.playAuxSFXAtEntity((EntityPlayer)null, 1005, par3, Item.getIdFromItem(this));
+        par0.stackSize--;
+        par1.triggerAchievement(StatList.field_181740_X);
+        return true;
+    }
 
-   @Override
-   public EnumRarity getRarity(ItemStack var1) {
-      return EnumRarity.RARE;
-   }
+    @Override
+    public void addInformation(ItemStack par0, EntityPlayer par1, List<String> par2, boolean par3) {
+        par2.add(this.getRecordNameLocal());
+    }
 
-   public static ItemRecord getRecord(String var0) {
-      return RECORDS.get(var0);
-   }
+    public String getRecordNameLocal() {
+        return StatCollector.translateToLocal("item.record." + this.recordName + ".desc");
+    }
+
+    @Override
+    public EnumRarity getRarity(ItemStack par0) {
+        return EnumRarity.RARE;
+    }
+
+    public static ItemRecord getRecord(String par0) {
+        return RECORDS.get(par0);
+    }
 }

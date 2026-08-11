@@ -8,42 +8,42 @@ import net.minecraft.network.play.INetHandlerPlayClient;
 import net.minecraft.world.World;
 
 public class S19PacketEntityStatus implements Packet<INetHandlerPlayClient> {
-   private int entityId;
-   private byte logicOpcode;
+    private int entityId;
+    private byte logicOpcode;
 
-   public S19PacketEntityStatus() {
-   }
+    public S19PacketEntityStatus() {
+    }
 
-   public S19PacketEntityStatus(Entity var1, byte var2) {
-      this.entityId = var1.getEntityId();
-      this.logicOpcode = var2;
-   }
+    public S19PacketEntityStatus(Entity par0, byte par1) {
+        this.entityId = par0.getEntityId();
+        this.logicOpcode = par1;
+    }
 
-   @Override
-   public void readPacketData(PacketBuffer var1) throws IOException {
-      this.entityId = var1.readInt();
-      this.logicOpcode = var1.readByte();
-   }
+    @Override
+    public void readPacketData(PacketBuffer par0) throws IOException {
+        this.entityId = par0.readInt();
+        this.logicOpcode = par0.readByte();
+    }
 
-   @Override
-   public void writePacketData(PacketBuffer var1) throws IOException {
-      var1.writeInt(this.entityId);
-      var1.writeByte(this.logicOpcode);
-   }
+    @Override
+    public void writePacketData(PacketBuffer par0) throws IOException {
+        par0.writeInt(this.entityId);
+        par0.writeByte(this.logicOpcode);
+    }
 
-   public void processPacket(INetHandlerPlayClient var1) {
-      var1.handleEntityStatus(this);
-   }
+    public void processPacket(INetHandlerPlayClient par0) {
+        par0.handleEntityStatus(this);
+    }
 
-   public Entity getEntity(World var1) {
-      return var1 == null ? null : var1.getEntityByID(this.entityId);
-   }
+    public Entity getEntity(World par0) {
+        return par0 == null ? null : par0.getEntityByID(this.entityId);
+    }
 
-   public byte getOpCode() {
-      return this.logicOpcode;
-   }
+    public byte getOpCode() {
+        return this.logicOpcode;
+    }
 
-   public int getEntityId() {
-      return this.entityId;
-   }
+    public int getEntityId() {
+        return this.entityId;
+    }
 }

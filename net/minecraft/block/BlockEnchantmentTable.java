@@ -17,89 +17,98 @@ import net.minecraft.util.EnumParticleTypes;
 import net.minecraft.world.World;
 
 public class BlockEnchantmentTable extends BlockContainer {
-   protected BlockEnchantmentTable() {
-      super(Material.rock, MapColor.redColor);
-      this.setBlockBounds(0.0F, 0.0F, 0.0F, 1.0F, 0.75F, 1.0F);
-      this.setLightOpacity(0);
-      this.setCreativeTab(CreativeTabs.tabDecorations);
-   }
+    protected BlockEnchantmentTable() {
+        super(Material.rock, MapColor.redColor);
+        this.setBlockBounds(0.0F, 0.0F, 0.0F, 1.0F, 0.75F, 1.0F);
+        this.setLightOpacity(0);
+        this.setCreativeTab(CreativeTabs.tabDecorations);
+    }
 
-   @Override
-   public boolean isFullCube() {
-      return false;
-   }
+    @Override
+    public boolean isFullCube() {
+        return false;
+    }
 
-   @Override
-   public void randomDisplayTick(World var1, BlockPos var2, IBlockState var3, Random var4) {
-      super.randomDisplayTick(var1, var2, var3, var4);
+    @Override
+    public void randomDisplayTick(World par0, BlockPos par1, IBlockState par2, Random par3) {
+        super.randomDisplayTick(par0, par1, par2, par3);
 
-      for (int var5 = -2; var5 <= 2; var5++) {
-         for (int var6 = -2; var6 <= 2; var6++) {
-            if (var5 > -2 && var5 < 2 && var6 == -1) {
-               var6 = 2;
+        for (int var5 = -2; var5 <= 2; var5++) {
+            for (int var6 = -2; var6 <= 2; var6++) {
+                if (var5 > -2 && var5 < 2 && var6 == -1) {
+                    var6 = 2;
+                }
+
+                if (par3.nextInt(16) == 0) {
+                    for (int var7 = 0; var7 <= 1; var7++) {
+                        BlockPos var8 = par1.add(var5, var7, var6);
+                        if (par0.getBlockState(var8).getBlock() == Blocks.bookshelf) {
+                            if (!par0.isAirBlock(par1.add(var5 / 2, 0, var6 / 2))) {
+                                break;
+                            }
+
+                            par0.spawnParticle(
+                                EnumParticleTypes.ENCHANTMENT_TABLE,
+                                par1.getX() + 0.5,
+                                par1.getY() + 2.0,
+                                par1.getZ() + 0.5,
+                                var5 + par3.nextFloat() - 0.5,
+                                var7 - par3.nextFloat() - 1.0F,
+                                var6 + par3.nextFloat() - 0.5
+                            );
+                        }
+                    }
+                }
             }
+        }
+    }
 
-            if (var4.nextInt(16) == 0) {
-               for (int var7 = 0; var7 <= 1; var7++) {
-                  BlockPos var8 = var2.add(var5, var7, var6);
-                  if (var1.getBlockState(var8).getBlock() == Blocks.bookshelf) {
-                     if (!var1.isAirBlock(var2.add(var5 / 2, 0, var6 / 2))) {
-                        break;
-                     }
+    @Override
+    public boolean isOpaqueCube() {
+        return false;
+    }
 
-                     var1.spawnParticle(
-                        EnumParticleTypes.ENCHANTMENT_TABLE,
-                        var2.getX() + 0.5,
-                        var2.getY() + 2.0,
-                        var2.getZ() + 0.5,
-                        var5 + var4.nextFloat() - 0.5,
-                        var7 - var4.nextFloat() - 1.0F,
-                        var6 + var4.nextFloat() - 0.5
-                     );
-                  }
-               }
+    @Override
+    public int getRenderType() {
+        return 3;
+    }
+
+    @Override
+    public TileEntity createNewTileEntity(World par0, int par1) {
+        return new TileEntityEnchantmentTable();
+    }
+
+    @Override
+    public boolean onBlockActivated(
+        World par0,
+        BlockPos par1,
+        IBlockState par2,
+        EntityPlayer par3,
+        EnumFacing par4,
+        float par5,
+        float par6,
+        float par7
+    ) {
+        if (par0.isRemote) {
+            return true;
+        }
+
+        TileEntity var9 = par0.getTileEntity(par1);
+        if (var9 instanceof TileEntityEnchantmentTable) {
+            par3.displayGui((TileEntityEnchantmentTable)var9);
+        }
+
+        return true;
+    }
+
+    @Override
+    public void onBlockPlacedBy(World par0, BlockPos par1, IBlockState par2, EntityLivingBase par3, ItemStack par4) {
+        super.onBlockPlacedBy(par0, par1, par2, par3, par4);
+        if (par4.hasDisplayName()) {
+            TileEntity var6 = par0.getTileEntity(par1);
+            if (var6 instanceof TileEntityEnchantmentTable) {
+                ((TileEntityEnchantmentTable)var6).setCustomName(par4.getDisplayName());
             }
-         }
-      }
-   }
-
-   @Override
-   public boolean isOpaqueCube() {
-      return false;
-   }
-
-   @Override
-   public int getRenderType() {
-      return 3;
-   }
-
-   @Override
-   public TileEntity createNewTileEntity(World var1, int var2) {
-      return new TileEntityEnchantmentTable();
-   }
-
-   @Override
-   public boolean onBlockActivated(World var1, BlockPos var2, IBlockState var3, EntityPlayer var4, EnumFacing var5, float var6, float var7, float var8) {
-      if (var1.isRemote) {
-         return true;
-      } else {
-         TileEntity var9 = var1.getTileEntity(var2);
-         if (var9 instanceof TileEntityEnchantmentTable) {
-            var4.displayGui((TileEntityEnchantmentTable)var9);
-         }
-
-         return true;
-      }
-   }
-
-   @Override
-   public void onBlockPlacedBy(World var1, BlockPos var2, IBlockState var3, EntityLivingBase var4, ItemStack var5) {
-      super.onBlockPlacedBy(var1, var2, var3, var4, var5);
-      if (var5.hasDisplayName()) {
-         TileEntity var6 = var1.getTileEntity(var2);
-         if (var6 instanceof TileEntityEnchantmentTable) {
-            ((TileEntityEnchantmentTable)var6).setCustomName(var5.getDisplayName());
-         }
-      }
-   }
+        }
+    }
 }

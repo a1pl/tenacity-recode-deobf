@@ -10,100 +10,118 @@ import net.minecraft.server.MinecraftServer;
 import net.minecraft.util.BlockPos;
 
 public class WorldManager implements IWorldAccess {
-   private MinecraftServer mcServer;
-   private WorldServer theWorldServer;
+    private MinecraftServer mcServer;
+    private WorldServer theWorldServer;
 
-   public WorldManager(MinecraftServer var1, WorldServer var2) {
-      this.mcServer = var1;
-      this.theWorldServer = var2;
-   }
+    public WorldManager(MinecraftServer par0, WorldServer par1) {
+        this.mcServer = par0;
+        this.theWorldServer = par1;
+    }
 
-   @Override
-   public void spawnParticle(int var1, boolean var2, double var3, double var5, double var7, double var9, double var11, double var13, int... var15) {
-   }
+    @Override
+    public void spawnParticle(
+        int par0,
+        boolean par1,
+        double par2,
+        double par3,
+        double par4,
+        double par5,
+        double par6,
+        double par7,
+        int... par8
+    ) {
+    }
 
-   @Override
-   public void onEntityAdded(Entity var1) {
-      this.theWorldServer.getEntityTracker().trackEntity(var1);
-   }
+    @Override
+    public void onEntityAdded(Entity par0) {
+        this.theWorldServer.getEntityTracker().trackEntity(par0);
+    }
 
-   @Override
-   public void onEntityRemoved(Entity var1) {
-      this.theWorldServer.getEntityTracker().untrackEntity(var1);
-      this.theWorldServer.getScoreboard().func_181140_a(var1);
-   }
+    @Override
+    public void onEntityRemoved(Entity par0) {
+        this.theWorldServer.getEntityTracker().untrackEntity(par0);
+        this.theWorldServer.getScoreboard().func_181140_a(par0);
+    }
 
-   @Override
-   public void playSound(String var1, double var2, double var4, double var6, float var8, float var9) {
-      this.mcServer
-         .getConfigurationManager()
-         .sendToAllNear(
-            var2,
-            var4,
-            var6,
-            var8 > 1.0F ? 16.0F * var8 : 16.0,
-            this.theWorldServer.provider.getDimensionId(),
-            new S29PacketSoundEffect(var1, var2, var4, var6, var8, var9)
-         );
-   }
+    @Override
+    public void playSound(String par0, double par1, double par2, double par3, float par4, float par5) {
+        this.mcServer
+            .getConfigurationManager()
+            .sendToAllNear(
+                par1,
+                par3,
+                (double)par5,
+                par4 > 1.0F ? 16.0F * par4 : 16.0,
+                this.theWorldServer.provider.getDimensionId(),
+                new S29PacketSoundEffect(par0, par1, par3, (double)par5, par4, par5)
+            );
+    }
 
-   @Override
-   public void playSoundToNearExcept(EntityPlayer var1, String var2, double var3, double var5, double var7, float var9, float var10) {
-      this.mcServer
-         .getConfigurationManager()
-         .sendToAllNearExcept(
-            var1,
-            var3,
-            var5,
-            var7,
-            var9 > 1.0F ? 16.0F * var9 : 16.0,
-            this.theWorldServer.provider.getDimensionId(),
-            new S29PacketSoundEffect(var2, var3, var5, var7, var9, var10)
-         );
-   }
+    @Override
+    public void playSoundToNearExcept(
+        EntityPlayer par0, String par1, double par2, double par3, double par4, float par5, float par6
+    ) {
+        this.mcServer
+            .getConfigurationManager()
+            .sendToAllNearExcept(
+                par0,
+                par2,
+                par4,
+                (double)par6,
+                par5 > 1.0F ? 16.0F * par5 : 16.0,
+                this.theWorldServer.provider.getDimensionId(),
+                new S29PacketSoundEffect(par1, par2, par4, (double)par6, par5, par6)
+            );
+    }
 
-   @Override
-   public void markBlockRangeForRenderUpdate(int var1, int var2, int var3, int var4, int var5, int var6) {
-   }
+    @Override
+    public void markBlockRangeForRenderUpdate(int par0, int par1, int par2, int par3, int par4, int par5) {
+    }
 
-   @Override
-   public void markBlockForUpdate(BlockPos var1) {
-      this.theWorldServer.getPlayerManager().markBlockForUpdate(var1);
-   }
+    @Override
+    public void markBlockForUpdate(BlockPos par0) {
+        this.theWorldServer.getPlayerManager().markBlockForUpdate(par0);
+    }
 
-   @Override
-   public void notifyLightSet(BlockPos var1) {
-   }
+    @Override
+    public void notifyLightSet(BlockPos par0) {
+    }
 
-   @Override
-   public void playRecord(String var1, BlockPos var2) {
-   }
+    @Override
+    public void playRecord(String par0, BlockPos par1) {
+    }
 
-   @Override
-   public void playAuxSFX(EntityPlayer var1, int var2, BlockPos var3, int var4) {
-      this.mcServer
-         .getConfigurationManager()
-         .sendToAllNearExcept(
-            var1, var3.getX(), var3.getY(), var3.getZ(), 64.0, this.theWorldServer.provider.getDimensionId(), new S28PacketEffect(var2, var3, var4, false)
-         );
-   }
+    @Override
+    public void playAuxSFX(EntityPlayer par0, int par1, BlockPos par2, int par3) {
+        this.mcServer
+            .getConfigurationManager()
+            .sendToAllNearExcept(
+                par0,
+                par2.getX(),
+                par2.getY(),
+                par2.getZ(),
+                64.0,
+                this.theWorldServer.provider.getDimensionId(),
+                new S28PacketEffect(par1, par2, par3, false)
+            );
+    }
 
-   @Override
-   public void broadcastSound(int var1, BlockPos var2, int var3) {
-      this.mcServer.getConfigurationManager().sendPacketToAllPlayers(new S28PacketEffect(var1, var2, var3, true));
-   }
+    @Override
+    public void broadcastSound(int par0, BlockPos par1, int par2) {
+        this.mcServer.getConfigurationManager().sendPacketToAllPlayers(new S28PacketEffect(par0, par1, par2, true));
+    }
 
-   @Override
-   public void sendBlockBreakProgress(int var1, BlockPos var2, int var3) {
-      for (EntityPlayerMP var5 : this.mcServer.getConfigurationManager().getPlayerList()) {
-         if (var5 != null && var5.worldObj == this.theWorldServer && var5.getEntityId() != var1) {
-            double var6 = var2.getX() - var5.posX;
-            double var8 = var2.getY() - var5.posY;
-            double var10 = var2.getZ() - var5.posZ;
-            if (var6 * var6 + var8 * var8 + var10 * var10 < 1024.0) {
-               var5.playerNetServerHandler.sendPacket(new S25PacketBlockBreakAnim(var1, var2, var3));
+    @Override
+    public void sendBlockBreakProgress(int par0, BlockPos par1, int par2) {
+        for (EntityPlayerMP var5 : this.mcServer.getConfigurationManager().getPlayerList()) {
+            if (var5 != null && var5.worldObj == this.theWorldServer && var5.getEntityId() != par0) {
+                double var6 = par1.getX() - var5.posX;
+                double var8 = par1.getY() - var5.posY;
+                double var10 = par1.getZ() - var5.posZ;
+                if (var6 * var6 + var8 * var8 + var10 * var10 < 1024.0) {
+                    var5.playerNetServerHandler.sendPacket(new S25PacketBlockBreakAnim(par0, par1, par2));
+                }
             }
-         }
-      }
-   }
+        }
+    }
 }

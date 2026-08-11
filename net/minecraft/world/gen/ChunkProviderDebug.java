@@ -16,129 +16,131 @@ import net.minecraft.world.chunk.ChunkPrimer;
 import net.minecraft.world.chunk.IChunkProvider;
 
 public class ChunkProviderDebug implements IChunkProvider {
-   private static final List<IBlockState> field_177464_a = Lists.newArrayList();
-   private static final int field_177462_b;
-   private static final int field_181039_c;
-   private final World world;
+    private static final List<IBlockState> field_177464_a = Lists.newArrayList();
+    private static final int field_177462_b;
+    private static final int field_181039_c;
+    private final World world;
 
-   public ChunkProviderDebug(World var1) {
-      this.world = var1;
-   }
+    public ChunkProviderDebug(World par0) {
+        this.world = par0;
+    }
 
-   @Override
-   public Chunk provideChunk(int var1, int var2) {
-      ChunkPrimer var3 = new ChunkPrimer();
+    @Override
+    public Chunk provideChunk(int par0, int par1) {
+        ChunkPrimer var3 = new ChunkPrimer();
 
-      for (int var4 = 0; var4 < 16; var4++) {
-         for (int var5 = 0; var5 < 16; var5++) {
-            int var6 = var1 * 16 + var4;
-            int var7 = var2 * 16 + var5;
-            var3.setBlockState(var4, 60, var5, Blocks.barrier.getDefaultState());
-            IBlockState var8 = func_177461_b(var6, var7);
-            if (var8 != null) {
-               var3.setBlockState(var4, 70, var5, var8);
+        for (int var4 = 0; var4 < 16; var4++) {
+            for (int var5 = 0; var5 < 16; var5++) {
+                int var6 = par0 * 16 + var4;
+                int var7 = par1 * 16 + var5;
+                var3.setBlockState(var4, 60, var5, Blocks.barrier.getDefaultState());
+                IBlockState var8 = func_177461_b(var6, var7);
+                if (var8 != null) {
+                    var3.setBlockState(var4, 70, var5, var8);
+                }
             }
-         }
-      }
+        }
 
-      Chunk var9 = new Chunk(this.world, var3, var1, var2);
-      var9.generateSkylightMap();
-      BiomeGenBase[] var10 = this.world.getWorldChunkManager().loadBlockGeneratorData((BiomeGenBase[])null, var1 * 16, var2 * 16, 16, 16);
-      byte[] var11 = var9.getBiomeArray();
+        Chunk var9 = new Chunk(this.world, var3, par0, par1);
+        var9.generateSkylightMap();
+        BiomeGenBase[] var10 = this.world
+            .getWorldChunkManager()
+            .loadBlockGeneratorData((BiomeGenBase[])null, par0 * 16, par1 * 16, 16, 16);
+        byte[] var11 = var9.getBiomeArray();
 
-      for (int var12 = 0; var12 < var11.length; var12++) {
-         var11[var12] = (byte)var10[var12].biomeID;
-      }
+        for (int var12 = 0; var12 < var11.length; var12++) {
+            var11[var12] = (byte)var10[var12].biomeID;
+        }
 
-      var9.generateSkylightMap();
-      return var9;
-   }
+        var9.generateSkylightMap();
+        return var9;
+    }
 
-   public static IBlockState func_177461_b(int var0, int var1) {
-      IBlockState var2 = null;
-      if (var0 > 0 && var1 > 0 && var0 % 2 != 0 && var1 % 2 != 0) {
-         var0 /= 2;
-         var1 /= 2;
-         if (var0 <= field_177462_b && var1 <= field_181039_c) {
-            int var3 = MathHelper.abs_int(var0 * field_177462_b + var1);
-            if (var3 < field_177464_a.size()) {
-               var2 = field_177464_a.get(var3);
+    public static IBlockState func_177461_b(int par0, int par1) {
+        IBlockState var2 = null;
+        if (par0 > 0 && par1 > 0 && par0 % 2 != 0 && par1 % 2 != 0) {
+            par0 /= 2;
+            par1 /= 2;
+            if (par0 <= field_177462_b && par1 <= field_181039_c) {
+                int var3 = MathHelper.abs_int(par0 * field_177462_b + par1);
+                if (var3 < field_177464_dev.tenacity.size()) {
+                    var2 = field_177464_dev.tenacity.get(var3);
+                }
             }
-         }
-      }
+        }
 
-      return var2;
-   }
+        return var2;
+    }
 
-   @Override
-   public boolean chunkExists(int var1, int var2) {
-      return true;
-   }
+    @Override
+    public boolean chunkExists(int par0, int par1) {
+        return true;
+    }
 
-   @Override
-   public void populate(IChunkProvider var1, int var2, int var3) {
-   }
+    @Override
+    public void populate(IChunkProvider par0, int par1, int par2) {
+    }
 
-   @Override
-   public boolean populateChunk(IChunkProvider var1, Chunk var2, int var3, int var4) {
-      return false;
-   }
+    @Override
+    public boolean populateChunk(IChunkProvider par0, Chunk par1, int par2, int par3) {
+        return false;
+    }
 
-   @Override
-   public boolean saveChunks(boolean var1, IProgressUpdate var2) {
-      return true;
-   }
+    @Override
+    public boolean saveChunks(boolean par0, IProgressUpdate par1) {
+        return true;
+    }
 
-   @Override
-   public void saveExtraData() {
-   }
+    @Override
+    public void saveExtraData() {
+    }
 
-   @Override
-   public boolean unloadQueuedChunks() {
-      return false;
-   }
+    @Override
+    public boolean unloadQueuedChunks() {
+        return false;
+    }
 
-   @Override
-   public boolean canSave() {
-      return true;
-   }
+    @Override
+    public boolean canSave() {
+        return true;
+    }
 
-   @Override
-   public String makeString() {
-      return "DebugLevelSource";
-   }
+    @Override
+    public String makeString() {
+        return "DebugLevelSource";
+    }
 
-   @Override
-   public List<BiomeGenBase.SpawnListEntry> getPossibleCreatures(EnumCreatureType var1, BlockPos var2) {
-      BiomeGenBase var3 = this.world.getBiomeGenForCoords(var2);
-      return var3.getSpawnableList(var1);
-   }
+    @Override
+    public List<BiomeGenBase.SpawnListEntry> getPossibleCreatures(EnumCreatureType par0, BlockPos par1) {
+        BiomeGenBase var3 = this.world.getBiomeGenForCoords(par1);
+        return var3.getSpawnableList(par0);
+    }
 
-   @Override
-   public BlockPos getStrongholdGen(World var1, String var2, BlockPos var3) {
-      return null;
-   }
+    @Override
+    public BlockPos getStrongholdGen(World par0, String par1, BlockPos par2) {
+        return null;
+    }
 
-   @Override
-   public int getLoadedChunkCount() {
-      return 0;
-   }
+    @Override
+    public int getLoadedChunkCount() {
+        return 0;
+    }
 
-   @Override
-   public void recreateStructures(Chunk var1, int var2, int var3) {
-   }
+    @Override
+    public void recreateStructures(Chunk par0, int par1, int par2) {
+    }
 
-   @Override
-   public Chunk provideChunk(BlockPos var1) {
-      return this.provideChunk(var1.getX() >> 4, var1.getZ() >> 4);
-   }
+    @Override
+    public Chunk provideChunk(BlockPos par0) {
+        return this.provideChunk(par0.getX() >> 4, par0.getZ() >> 4);
+    }
 
-   static {
-      for (Block var1 : Block.blockRegistry) {
-         field_177464_a.addAll(var1.getBlockState().getValidStates());
-      }
+    static {
+        for (Block var1 : Block.blockRegistry) {
+            field_177464_dev.tenacity.addAll(var1.getBlockState().getValidStates());
+        }
 
-      field_177462_b = MathHelper.ceiling_float_int(MathHelper.sqrt_float(field_177464_a.size()));
-      field_181039_c = MathHelper.ceiling_float_int((float)field_177464_a.size() / field_177462_b);
-   }
+        field_177462_b = MathHelper.ceiling_float_int(MathHelper.sqrt_float(field_177464_dev.tenacity.size()));
+        field_181039_c = MathHelper.ceiling_float_int((float)field_177464_dev.tenacity.size() / field_177462_b);
+    }
 }

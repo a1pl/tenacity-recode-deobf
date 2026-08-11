@@ -7,48 +7,48 @@ import net.minecraft.stats.StatList;
 import net.minecraft.world.World;
 
 public class ItemFishingRod extends Item {
-   public ItemFishingRod() {
-      this.setMaxDamage(64);
-      this.setMaxStackSize(1);
-      this.setCreativeTab(CreativeTabs.tabTools);
-   }
+    public ItemFishingRod() {
+        this.setMaxDamage(64);
+        this.setMaxStackSize(1);
+        this.setCreativeTab(CreativeTabs.tabTools);
+    }
 
-   @Override
-   public boolean isFull3D() {
-      return true;
-   }
+    @Override
+    public boolean isFull3D() {
+        return true;
+    }
 
-   @Override
-   public boolean shouldRotateAroundWhenRendering() {
-      return true;
-   }
+    @Override
+    public boolean shouldRotateAroundWhenRendering() {
+        return true;
+    }
 
-   @Override
-   public ItemStack onItemRightClick(ItemStack var1, World var2, EntityPlayer var3) {
-      if (var3.fishEntity != null) {
-         int var4 = var3.fishEntity.handleHookRetraction();
-         var1.damageItem(var4, var3);
-         var3.swingItem();
-      } else {
-         var2.playSoundAtEntity(var3, "random.bow", 0.5F, 0.4F / (itemRand.nextFloat() * 0.4F + 0.8F));
-         if (!var2.isRemote) {
-            var2.spawnEntityInWorld(new EntityFishHook(var2, var3));
-         }
+    @Override
+    public ItemStack onItemRightClick(ItemStack par0, World par1, EntityPlayer par2) {
+        if (par2.fishEntity != null) {
+            int var4 = par2.fishEntity.handleHookRetraction();
+            par0.damageItem(var4, par2);
+            par2.swingItem();
+        } else {
+            par1.playSoundAtEntity(par2, "random.bow", 0.5F, 0.4F / (itemRand.nextFloat() * 0.4F + 0.8F));
+            if (!par1.isRemote) {
+                par1.spawnEntityInWorld(new EntityFishHook(par1, par2));
+            }
 
-         var3.swingItem();
-         var3.triggerAchievement(StatList.objectUseStats[Item.getIdFromItem(this)]);
-      }
+            par2.swingItem();
+            par2.triggerAchievement(StatList.objectUseStats[Item.getIdFromItem(this)]);
+        }
 
-      return var1;
-   }
+        return par0;
+    }
 
-   @Override
-   public boolean isItemTool(ItemStack var1) {
-      return super.isItemTool(var1);
-   }
+    @Override
+    public boolean isItemTool(ItemStack par0) {
+        return super.isItemTool(par0);
+    }
 
-   @Override
-   public int getItemEnchantability() {
-      return 1;
-   }
+    @Override
+    public int getItemEnchantability() {
+        return 1;
+    }
 }

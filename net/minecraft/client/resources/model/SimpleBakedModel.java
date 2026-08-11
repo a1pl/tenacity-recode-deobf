@@ -10,134 +10,141 @@ import net.minecraft.client.renderer.texture.TextureAtlasSprite;
 import net.minecraft.util.EnumFacing;
 
 public class SimpleBakedModel implements IBakedModel {
-   protected final List<BakedQuad> generalQuads;
-   protected final List<List<BakedQuad>> faceQuads;
-   protected final boolean ambientOcclusion;
-   protected final boolean gui3d;
-   protected final TextureAtlasSprite texture;
-   protected ItemCameraTransforms cameraTransforms;
+    protected final List<BakedQuad> generalQuads;
+    protected final List<List<BakedQuad>> faceQuads;
+    protected final boolean ambientOcclusion;
+    protected final boolean gui3d;
+    protected final TextureAtlasSprite texture;
+    protected ItemCameraTransforms cameraTransforms;
 
-   public SimpleBakedModel(List<BakedQuad> var1, List<List<BakedQuad>> var2, boolean var3, boolean var4, TextureAtlasSprite var5, ItemCameraTransforms var6) {
-      this.generalQuads = var1;
-      this.faceQuads = var2;
-      this.ambientOcclusion = var3;
-      this.gui3d = var4;
-      this.texture = var5;
-      this.cameraTransforms = var6;
-   }
+    public SimpleBakedModel(
+        List<BakedQuad> par0,
+        List<List<BakedQuad>> par1,
+        boolean par2,
+        boolean par3,
+        TextureAtlasSprite par4,
+        ItemCameraTransforms par5
+    ) {
+        this.generalQuads = par0;
+        this.faceQuads = par1;
+        this.ambientOcclusion = par2;
+        this.gui3d = par3;
+        this.texture = par4;
+        this.cameraTransforms = par5;
+    }
 
-   @Override
-   public List<BakedQuad> getFaceQuads(EnumFacing var1) {
-      return this.faceQuads.get(var1.ordinal());
-   }
+    @Override
+    public List<BakedQuad> getFaceQuads(EnumFacing par0) {
+        return this.faceQuads.get(par0.ordinal());
+    }
 
-   @Override
-   public List<BakedQuad> getGeneralQuads() {
-      return this.generalQuads;
-   }
+    @Override
+    public List<BakedQuad> getGeneralQuads() {
+        return this.generalQuads;
+    }
 
-   @Override
-   public boolean isAmbientOcclusion() {
-      return this.ambientOcclusion;
-   }
+    @Override
+    public boolean isAmbientOcclusion() {
+        return this.ambientOcclusion;
+    }
 
-   @Override
-   public boolean isGui3d() {
-      return this.gui3d;
-   }
+    @Override
+    public boolean isGui3d() {
+        return this.gui3d;
+    }
 
-   @Override
-   public boolean isBuiltInRenderer() {
-      return false;
-   }
+    @Override
+    public boolean isBuiltInRenderer() {
+        return false;
+    }
 
-   @Override
-   public TextureAtlasSprite getParticleTexture() {
-      return this.texture;
-   }
+    @Override
+    public TextureAtlasSprite getParticleTexture() {
+        return this.texture;
+    }
 
-   @Override
-   public ItemCameraTransforms getItemCameraTransforms() {
-      return this.cameraTransforms;
-   }
+    @Override
+    public ItemCameraTransforms getItemCameraTransforms() {
+        return this.cameraTransforms;
+    }
 
-   void setCameraTransforms(ItemCameraTransforms var1) {
-      this.cameraTransforms = var1;
-   }
+    void setCameraTransforms(ItemCameraTransforms par0) {
+        this.cameraTransforms = par0;
+    }
 
-   public static class Builder {
-      private final List<BakedQuad> builderGeneralQuads = Lists.newArrayList();
-      private final List<List<BakedQuad>> builderFaceQuads = Lists.newArrayListWithCapacity(6);
-      private final boolean builderAmbientOcclusion;
-      private TextureAtlasSprite builderTexture;
-      private boolean builderGui3d;
-      private ItemCameraTransforms builderCameraTransforms;
+    public static class Builder {
+        private final List<BakedQuad> builderGeneralQuads = Lists.newArrayList();
+        private final List<List<BakedQuad>> builderFaceQuads = Lists.newArrayListWithCapacity(6);
+        private final boolean builderAmbientOcclusion;
+        private TextureAtlasSprite builderTexture;
+        private boolean builderGui3d;
+        private ItemCameraTransforms builderCameraTransforms;
 
-      public Builder(ModelBlock var1) {
-         this(var1.isAmbientOcclusion(), var1.isGui3d(), var1.getAllTransforms());
-      }
+        public Builder(ModelBlock par0) {
+            this(par0.isAmbientOcclusion(), par0.isGui3d(), par0.getAllTransforms());
+        }
 
-      public Builder(IBakedModel var1, TextureAtlasSprite var2) {
-         this(var1.isAmbientOcclusion(), var1.isGui3d(), var1.getItemCameraTransforms());
-         this.builderTexture = var1.getParticleTexture();
+        public Builder(IBakedModel par0, TextureAtlasSprite par1) {
+            this(par0.isAmbientOcclusion(), par0.isGui3d(), par0.getItemCameraTransforms());
+            this.builderTexture = par0.getParticleTexture();
 
-         for (EnumFacing var6 : EnumFacing.values()) {
-            this.addFaceBreakingFours(var1, var2, var6);
-         }
+            for (EnumFacing var6 : EnumFacing.values()) {
+                this.addFaceBreakingFours(par0, par1, var6);
+            }
 
-         this.addGeneralBreakingFours(var1, var2);
-      }
+            this.addGeneralBreakingFours(par0, par1);
+        }
 
-      private void addFaceBreakingFours(IBakedModel var1, TextureAtlasSprite var2, EnumFacing var3) {
-         for (BakedQuad var5 : var1.getFaceQuads(var3)) {
-            this.addFaceQuad(var3, new BreakingFour(var5, var2));
-         }
-      }
+        private void addFaceBreakingFours(IBakedModel par0, TextureAtlasSprite par1, EnumFacing par2) {
+            for (BakedQuad var5 : par0.getFaceQuads(par2)) {
+                this.addFaceQuad(par2, new BreakingFour(var5, par1));
+            }
+        }
 
-      private void addGeneralBreakingFours(IBakedModel var1, TextureAtlasSprite var2) {
-         for (BakedQuad var4 : var1.getGeneralQuads()) {
-            this.addGeneralQuad(new BreakingFour(var4, var2));
-         }
-      }
+        private void addGeneralBreakingFours(IBakedModel par0, TextureAtlasSprite par1) {
+            for (BakedQuad var4 : par0.getGeneralQuads()) {
+                this.addGeneralQuad(new BreakingFour(var4, par1));
+            }
+        }
 
-      private Builder(boolean var1, boolean var2, ItemCameraTransforms var3) {
-         for (EnumFacing var10000 : EnumFacing.values()) {
-            this.builderFaceQuads.add(Lists.newArrayList());
-         }
+        private Builder(boolean par0, boolean par1, ItemCameraTransforms par2) {
+            for (EnumFacing var7 : EnumFacing.values()) {
+                this.builderFaceQuads.add(Lists.newArrayList());
+            }
 
-         this.builderAmbientOcclusion = var1;
-         this.builderGui3d = var2;
-         this.builderCameraTransforms = var3;
-      }
+            this.builderAmbientOcclusion = par0;
+            this.builderGui3d = par1;
+            this.builderCameraTransforms = par2;
+        }
 
-      public SimpleBakedModel.Builder addFaceQuad(EnumFacing var1, BakedQuad var2) {
-         this.builderFaceQuads.get(var1.ordinal()).add(var2);
-         return this;
-      }
+        public SimpleBakedModel.Builder addFaceQuad(EnumFacing par0, BakedQuad par1) {
+            this.builderFaceQuads.get(par0.ordinal()).add(par1);
+            return this;
+        }
 
-      public SimpleBakedModel.Builder addGeneralQuad(BakedQuad var1) {
-         this.builderGeneralQuads.add(var1);
-         return this;
-      }
+        public SimpleBakedModel.Builder addGeneralQuad(BakedQuad par0) {
+            this.builderGeneralQuads.add(par0);
+            return this;
+        }
 
-      public SimpleBakedModel.Builder setTexture(TextureAtlasSprite var1) {
-         this.builderTexture = var1;
-         return this;
-      }
+        public SimpleBakedModel.Builder setTexture(TextureAtlasSprite par0) {
+            this.builderTexture = par0;
+            return this;
+        }
 
-      public IBakedModel makeBakedModel() {
-         if (this.builderTexture == null) {
-            throw new RuntimeException("Missing particle!");
-         } else {
-            return new SimpleBakedModel(
-               this.builderGeneralQuads,
-               this.builderFaceQuads,
-               this.builderAmbientOcclusion,
-               this.builderGui3d,
-               this.builderTexture,
-               this.builderCameraTransforms
-            );
-         }
-      }
-   }
+        public IBakedModel makeBakedModel() {
+            if (this.builderTexture == null) {
+                throw new RuntimeException("Missing particle!");
+            } else {
+                return new SimpleBakedModel(
+                    this.builderGeneralQuads,
+                    this.builderFaceQuads,
+                    this.builderAmbientOcclusion,
+                    this.builderGui3d,
+                    this.builderTexture,
+                    this.builderCameraTransforms
+                );
+            }
+        }
+    }
 }

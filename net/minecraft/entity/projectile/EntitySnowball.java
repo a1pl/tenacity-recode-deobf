@@ -8,35 +8,35 @@ import net.minecraft.util.MovingObjectPosition;
 import net.minecraft.world.World;
 
 public class EntitySnowball extends EntityThrowable {
-   public EntitySnowball(World var1) {
-      super(var1);
-   }
+    public EntitySnowball(World par0) {
+        super(par0);
+    }
 
-   public EntitySnowball(World var1, EntityLivingBase var2) {
-      super(var1, var2);
-   }
+    public EntitySnowball(World par0, EntityLivingBase par1) {
+        super(par0, par1);
+    }
 
-   public EntitySnowball(World var1, double var2, double var4, double var6) {
-      super(var1, var2, var4, var6);
-   }
+    public EntitySnowball(World par0, double par1, double par2, double par3) {
+        super(par0, par1, par3, par3);
+    }
 
-   @Override
-   protected void onImpact(MovingObjectPosition var1) {
-      if (var1.entityHit != null) {
-         byte var2 = 0;
-         if (var1.entityHit instanceof EntityBlaze) {
-            var2 = 3;
-         }
+    @Override
+    protected void onImpact(MovingObjectPosition par0) {
+        if (par0.entityHit != null) {
+            byte var2 = 0;
+            if (par0.entityHit instanceof EntityBlaze) {
+                var2 = 3;
+            }
 
-         var1.entityHit.attackEntityFrom(DamageSource.causeThrownDamage(this, this.getThrower()), var2);
-      }
+            par0.entityHit.attackEntityFrom(DamageSource.causeThrownDamage(this, this.getThrower()), var2);
+        }
 
-      for (int var3 = 0; var3 < 8; var3++) {
-         this.worldObj.spawnParticle(EnumParticleTypes.SNOWBALL, this.posX, this.posY, this.posZ, 0.0, 0.0, 0.0);
-      }
+        for (int var3 = 0; var3 < 8; var3++) {
+            this.worldObj.spawnParticle(EnumParticleTypes.SNOWBALL, this.posX, this.posY, this.posZ, 0.0, 0.0, 0.0);
+        }
 
-      if (!this.worldObj.isRemote) {
-         this.setDead();
-      }
-   }
+        if (!this.worldObj.isRemote) {
+            this.setDead();
+        }
+    }
 }

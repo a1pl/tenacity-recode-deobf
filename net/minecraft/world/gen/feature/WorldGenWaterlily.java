@@ -6,17 +6,18 @@ import net.minecraft.util.BlockPos;
 import net.minecraft.world.World;
 
 public class WorldGenWaterlily extends WorldGenerator {
-   @Override
-   public boolean generate(World var1, Random var2, BlockPos var3) {
-      for (int var4 = 0; var4 < 10; var4++) {
-         int var5 = var3.getX() + var2.nextInt(8) - var2.nextInt(8);
-         int var6 = var3.getY() + var2.nextInt(4) - var2.nextInt(4);
-         int var7 = var3.getZ() + var2.nextInt(8) - var2.nextInt(8);
-         if (var1.isAirBlock(new BlockPos(var5, var6, var7)) && Blocks.waterlily.canPlaceBlockAt(var1, new BlockPos(var5, var6, var7))) {
-            var1.setBlockState(new BlockPos(var5, var6, var7), Blocks.waterlily.getDefaultState(), 2);
-         }
-      }
+    @Override
+    public boolean generate(World par0, Random par1, BlockPos par2) {
+        for (int var4 = 0; var4 < 10; var4++) {
+            int var5 = par2.getX() + par1.nextInt(8) - par1.nextInt(8);
+            int var6 = par2.getY() + par1.nextInt(4) - par1.nextInt(4);
+            int var7 = par2.getZ() + par1.nextInt(8) - par1.nextInt(8);
+            if (par0.isAirBlock(new BlockPos(var5, var6, var7))
+                && Blocks.waterlily.canPlaceBlockAt(par0, new BlockPos(var5, var6, var7))) {
+                par0.setBlockState(new BlockPos(var5, var6, var7), Blocks.waterlily.getDefaultState(), 2);
+            }
+        }
 
-      return true;
-   }
+        return true;
+    }
 }

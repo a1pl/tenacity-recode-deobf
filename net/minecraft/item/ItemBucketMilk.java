@@ -7,38 +7,38 @@ import net.minecraft.stats.StatList;
 import net.minecraft.world.World;
 
 public class ItemBucketMilk extends Item {
-   public ItemBucketMilk() {
-      this.setMaxStackSize(1);
-      this.setCreativeTab(CreativeTabs.tabMisc);
-   }
+    public ItemBucketMilk() {
+        this.setMaxStackSize(1);
+        this.setCreativeTab(CreativeTabs.tabMisc);
+    }
 
-   @Override
-   public ItemStack onItemUseFinish(ItemStack var1, World var2, EntityPlayer var3) {
-      if (!var3.capabilities.isCreativeMode) {
-         var1.stackSize--;
-      }
+    @Override
+    public ItemStack onItemUseFinish(ItemStack par0, World par1, EntityPlayer par2) {
+        if (!par2.capabilities.isCreativeMode) {
+            par0.stackSize--;
+        }
 
-      if (!var2.isRemote) {
-         var3.clearActivePotions();
-      }
+        if (!par1.isRemote) {
+            par2.clearActivePotions();
+        }
 
-      var3.triggerAchievement(StatList.objectUseStats[Item.getIdFromItem(this)]);
-      return var1.stackSize <= 0 ? new ItemStack(Items.bucket) : var1;
-   }
+        par2.triggerAchievement(StatList.objectUseStats[Item.getIdFromItem(this)]);
+        return par0.stackSize <= 0 ? new ItemStack(Items.bucket) : par0;
+    }
 
-   @Override
-   public int getMaxItemUseDuration(ItemStack var1) {
-      return 32;
-   }
+    @Override
+    public int getMaxItemUseDuration(ItemStack par0) {
+        return 32;
+    }
 
-   @Override
-   public EnumAction getItemUseAction(ItemStack var1) {
-      return EnumAction.DRINK;
-   }
+    @Override
+    public EnumAction getItemUseAction(ItemStack par0) {
+        return EnumAction.DRINK;
+    }
 
-   @Override
-   public ItemStack onItemRightClick(ItemStack var1, World var2, EntityPlayer var3) {
-      var3.setItemInUse(var1, this.getMaxItemUseDuration(var1));
-      return var1;
-   }
+    @Override
+    public ItemStack onItemRightClick(ItemStack par0, World par1, EntityPlayer par2) {
+        par2.setItemInUse(par0, this.getMaxItemUseDuration(par0));
+        return par0;
+    }
 }

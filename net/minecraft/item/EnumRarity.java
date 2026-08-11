@@ -3,16 +3,16 @@ package net.minecraft.item;
 import net.minecraft.util.EnumChatFormatting;
 
 public enum EnumRarity {
-   COMMON(EnumChatFormatting.WHITE, "Common"),
-   UNCOMMON(EnumChatFormatting.YELLOW, "Uncommon"),
-   RARE(EnumChatFormatting.AQUA, "Rare"),
-   EPIC(EnumChatFormatting.LIGHT_PURPLE, "Epic");
+    COMMON(EnumChatFormatting.WHITE, "Common"),
+    UNCOMMON(EnumChatFormatting.YELLOW, "Uncommon"),
+    RARE(EnumChatFormatting.AQUA, "Rare"),
+    EPIC(EnumChatFormatting.LIGHT_PURPLE, "Epic");
 
-   public final EnumChatFormatting rarityColor;
-   public final String rarityName;
+    public final EnumChatFormatting rarityColor;
+    public final String rarityName;
 
-   private EnumRarity(EnumChatFormatting var3, String var4) {
-      this.rarityColor = var3;
-      this.rarityName = var4;
-   }
+    EnumRarity(EnumChatFormatting par2, String par3) {
+        this.rarityColor = par2;
+        this.rarityName = par3;
+    }
 }

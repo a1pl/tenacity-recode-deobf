@@ -7,16 +7,16 @@ import net.minecraft.client.renderer.entity.RenderManager;
 import net.minecraft.entity.monster.EntityCaveSpider;
 
 public class ModelAdapterCaveSpider extends ModelAdapterSpider {
-   public ModelAdapterCaveSpider() {
-      super(EntityCaveSpider.class, "cave_spider", 0.7F);
-   }
+    public ModelAdapterCaveSpider() {
+        super(EntityCaveSpider.class, "cave_spider", 0.7F);
+    }
 
-   @Override
-   public IEntityRenderer makeEntityRender(ModelBase var1, float var2) {
-      RenderManager var3 = Minecraft.getMinecraft().getRenderManager();
-      RenderCaveSpider var4 = new RenderCaveSpider(var3);
-      var4.mainModel = var1;
-      var4.shadowSize = var2;
-      return var4;
-   }
+    @Override
+    public IEntityRenderer makeEntityRender(ModelBase par0, float par1) {
+        RenderManager var3 = Minecraft.getMinecraft().getRenderManager();
+        RenderCaveSpider var4 = new RenderCaveSpider(var3);
+        var4.mainModel = par0;
+        var4.shadowSize = par1;
+        return var4;
+    }
 }

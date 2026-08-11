@@ -17,113 +17,140 @@ import net.minecraft.world.IBlockAccess;
 import net.minecraft.world.World;
 
 public class BlockRedstoneRepeater extends BlockRedstoneDiode {
-   public static final PropertyBool LOCKED = PropertyBool.create("locked");
-   public static final PropertyInteger DELAY = PropertyInteger.create("delay", 1, 4);
+    public static final PropertyBool LOCKED = PropertyBool.create("locked");
+    public static final PropertyInteger DELAY = PropertyInteger.create("delay", 1, 4);
 
-   protected BlockRedstoneRepeater(boolean var1) {
-      super(var1);
-      this.setDefaultState(this.blockState.getBaseState().withProperty(FACING, EnumFacing.NORTH).withProperty(DELAY, 1).withProperty(LOCKED, false));
-   }
+    protected BlockRedstoneRepeater(boolean par0) {
+        super(par0);
+        this.setDefaultState(
+            this.blockState
+                .getBaseState()
+                .withProperty(FACING, EnumFacing.NORTH)
+                .withProperty(DELAY, 1)
+                .withProperty(LOCKED, false)
+        );
+    }
 
-   @Override
-   public String getLocalizedName() {
-      return StatCollector.translateToLocal("item.diode.name");
-   }
+    @Override
+    public String getLocalizedName() {
+        return StatCollector.translateToLocal("item.diode.name");
+    }
 
-   @Override
-   public IBlockState getActualState(IBlockState var1, IBlockAccess var2, BlockPos var3) {
-      return var1.withProperty(LOCKED, this.isLocked(var2, var3, var1));
-   }
+    @Override
+    public IBlockState getActualState(IBlockState par0, IBlockAccess par1, BlockPos par2) {
+        return par0.withProperty(LOCKED, this.isLocked(par1, par2, par0));
+    }
 
-   @Override
-   public boolean onBlockActivated(World var1, BlockPos var2, IBlockState var3, EntityPlayer var4, EnumFacing var5, float var6, float var7, float var8) {
-      if (!var4.capabilities.allowEdit) {
-         return false;
-      } else {
-         var1.setBlockState(var2, var3.cycleProperty(DELAY), 3);
-         return true;
-      }
-   }
+    @Override
+    public boolean onBlockActivated(
+        World par0,
+        BlockPos par1,
+        IBlockState par2,
+        EntityPlayer par3,
+        EnumFacing par4,
+        float par5,
+        float par6,
+        float par7
+    ) {
+        if (!par3.capabilities.allowEdit) {
+            return false;
+        }
 
-   @Override
-   protected int getDelay(IBlockState var1) {
-      return var1.getValue(DELAY) * 2;
-   }
+        par0.setBlockState(par1, par2.cycleProperty(DELAY), 3);
+        return true;
+    }
 
-   @Override
-   protected IBlockState getPoweredState(IBlockState var1) {
-      Integer var2 = var1.getValue(DELAY);
-      Boolean var3 = var1.getValue(LOCKED);
-      EnumFacing var4 = var1.getValue(FACING);
-      return Blocks.powered_repeater.getDefaultState().withProperty(FACING, var4).withProperty(DELAY, var2).withProperty(LOCKED, var3);
-   }
+    @Override
+    protected int getDelay(IBlockState par0) {
+        return par0.getValue(DELAY) * 2;
+    }
 
-   @Override
-   protected IBlockState getUnpoweredState(IBlockState var1) {
-      Integer var2 = var1.getValue(DELAY);
-      Boolean var3 = var1.getValue(LOCKED);
-      EnumFacing var4 = var1.getValue(FACING);
-      return Blocks.unpowered_repeater.getDefaultState().withProperty(FACING, var4).withProperty(DELAY, var2).withProperty(LOCKED, var3);
-   }
+    @Override
+    protected IBlockState getPoweredState(IBlockState par0) {
+        Integer var2 = par0.getValue(DELAY);
+        Boolean var3 = par0.getValue(LOCKED);
+        EnumFacing var4 = par0.getValue(FACING);
+        return Blocks.powered_repeater
+            .getDefaultState()
+            .withProperty(FACING, var4)
+            .withProperty(DELAY, var2)
+            .withProperty(LOCKED, var3);
+    }
 
-   @Override
-   public Item getItemDropped(IBlockState var1, Random var2, int var3) {
-      return Items.repeater;
-   }
+    @Override
+    protected IBlockState getUnpoweredState(IBlockState par0) {
+        Integer var2 = par0.getValue(DELAY);
+        Boolean var3 = par0.getValue(LOCKED);
+        EnumFacing var4 = par0.getValue(FACING);
+        return Blocks.unpowered_repeater
+            .getDefaultState()
+            .withProperty(FACING, var4)
+            .withProperty(DELAY, var2)
+            .withProperty(LOCKED, var3);
+    }
 
-   @Override
-   public Item getItem(World var1, BlockPos var2) {
-      return Items.repeater;
-   }
+    @Override
+    public Item getItemDropped(IBlockState par0, Random par1, int par2) {
+        return Items.repeater;
+    }
 
-   @Override
-   public boolean isLocked(IBlockAccess var1, BlockPos var2, IBlockState var3) {
-      return this.getPowerOnSides(var1, var2, var3) > 0;
-   }
+    @Override
+    public Item getItem(World par0, BlockPos par1) {
+        return Items.repeater;
+    }
 
-   @Override
-   protected boolean canPowerSide(Block var1) {
-      return isRedstoneRepeaterBlockID(var1);
-   }
+    @Override
+    public boolean isLocked(IBlockAccess par0, BlockPos par1, IBlockState par2) {
+        return this.getPowerOnSides(par0, par1, par2) > 0;
+    }
 
-   @Override
-   public void randomDisplayTick(World var1, BlockPos var2, IBlockState var3, Random var4) {
-      if (this.isRepeaterPowered) {
-         EnumFacing var5 = var3.getValue(FACING);
-         double var6 = var2.getX() + 0.5F + (var4.nextFloat() - 0.5F) * 0.2;
-         double var8 = var2.getY() + 0.4F + (var4.nextFloat() - 0.5F) * 0.2;
-         double var10 = var2.getZ() + 0.5F + (var4.nextFloat() - 0.5F) * 0.2;
-         float var12 = -5.0F;
-         if (var4.nextBoolean()) {
-            var12 = var3.getValue(DELAY) * 2 - 1;
-         }
+    @Override
+    protected boolean canPowerSide(Block par0) {
+        return isRedstoneRepeaterBlockID(par0);
+    }
 
-         var12 /= 16.0F;
-         double var13 = var12 * var5.getFrontOffsetX();
-         double var15 = var12 * var5.getFrontOffsetZ();
-         var1.spawnParticle(EnumParticleTypes.REDSTONE, var6 + var13, var8, var10 + var15, 0.0, 0.0, 0.0);
-      }
-   }
+    @Override
+    public void randomDisplayTick(World par0, BlockPos par1, IBlockState par2, Random par3) {
+        if (this.isRepeaterPowered) {
+            EnumFacing var5 = par2.getValue(FACING);
+            double var6 = par1.getX() + 0.5F + (par3.nextFloat() - 0.5F) * 0.2;
+            double var8 = par1.getY() + 0.4F + (par3.nextFloat() - 0.5F) * 0.2;
+            double var10 = par1.getZ() + 0.5F + (par3.nextFloat() - 0.5F) * 0.2;
+            float var12 = -5.0F;
+            if (par3.nextBoolean()) {
+                var12 = par2.getValue(DELAY) * 2 - 1;
+            }
 
-   @Override
-   public void breakBlock(World var1, BlockPos var2, IBlockState var3) {
-      super.breakBlock(var1, var2, var3);
-      this.notifyNeighbors(var1, var2, var3);
-   }
+            var12 /= 16.0F;
+            double var13 = var12 * var5.getFrontOffsetX();
+            double var15 = var12 * var5.getFrontOffsetZ();
+            par0.spawnParticle(EnumParticleTypes.REDSTONE, var6 + var13, var8, var10 + var15, 0.0, 0.0, 0.0);
+        }
+    }
 
-   @Override
-   public IBlockState getStateFromMeta(int var1) {
-      return this.getDefaultState().withProperty(FACING, EnumFacing.getHorizontal(var1)).withProperty(LOCKED, false).withProperty(DELAY, 1 + (var1 >> 2));
-   }
+    @Override
+    public void breakBlock(World par0, BlockPos par1, IBlockState par2) {
+        super.breakBlock(par0, par1, par2);
+        this.notifyNeighbors(par0, par1, par2);
+    }
 
-   @Override
-   public int getMetaFromState(IBlockState var1) {
-      int var2 = 0 | var1.getValue(FACING).getHorizontalIndex();
-      return var2 | var1.getValue(DELAY) - 1 << 2;
-   }
+    @Override
+    public IBlockState getStateFromMeta(int par0) {
+        return this.getDefaultState()
+            .withProperty(FACING, EnumFacing.getHorizontal(par0))
+            .withProperty(LOCKED, false)
+            .withProperty(DELAY, 1 + (par0 >> 2));
+    }
 
-   @Override
-   protected BlockState createBlockState() {
-      return new BlockState(this, FACING, DELAY, LOCKED);
-   }
+    @Override
+    public int getMetaFromState(IBlockState par0) {
+        int var2 = 0;
+        var2 |= par0.getValue(FACING).getHorizontalIndex();
+        return var2 | par0.getValue(DELAY) - 1 << 2;
+    }
+
+    @Override
+    protected BlockState createBlockState() {
+        return new BlockState(this, FACING, DELAY, LOCKED);
+    }
 }

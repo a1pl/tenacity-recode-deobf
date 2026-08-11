@@ -8,38 +8,38 @@ import net.minecraft.network.play.INetHandlerPlayClient;
 import net.minecraft.world.World;
 
 public class S19PacketEntityHeadLook implements Packet<INetHandlerPlayClient> {
-   private int entityId;
-   private byte yaw;
+    private int entityId;
+    private byte yaw;
 
-   public S19PacketEntityHeadLook() {
-   }
+    public S19PacketEntityHeadLook() {
+    }
 
-   public S19PacketEntityHeadLook(Entity var1, byte var2) {
-      this.entityId = var1.getEntityId();
-      this.yaw = var2;
-   }
+    public S19PacketEntityHeadLook(Entity par0, byte par1) {
+        this.entityId = par0.getEntityId();
+        this.yaw = par1;
+    }
 
-   @Override
-   public void readPacketData(PacketBuffer var1) throws IOException {
-      this.entityId = var1.readVarIntFromBuffer();
-      this.yaw = var1.readByte();
-   }
+    @Override
+    public void readPacketData(PacketBuffer par0) throws IOException {
+        this.entityId = par0.readVarIntFromBuffer();
+        this.yaw = par0.readByte();
+    }
 
-   @Override
-   public void writePacketData(PacketBuffer var1) throws IOException {
-      var1.writeVarIntToBuffer(this.entityId);
-      var1.writeByte(this.yaw);
-   }
+    @Override
+    public void writePacketData(PacketBuffer par0) throws IOException {
+        par0.writeVarIntToBuffer(this.entityId);
+        par0.writeByte(this.yaw);
+    }
 
-   public void processPacket(INetHandlerPlayClient var1) {
-      var1.handleEntityHeadLook(this);
-   }
+    public void processPacket(INetHandlerPlayClient par0) {
+        par0.handleEntityHeadLook(this);
+    }
 
-   public Entity getEntity(World var1) {
-      return var1 == null ? null : var1.getEntityByID(this.entityId);
-   }
+    public Entity getEntity(World par0) {
+        return par0 == null ? null : par0.getEntityByID(this.entityId);
+    }
 
-   public byte getYaw() {
-      return this.yaw;
-   }
+    public byte getYaw() {
+        return this.yaw;
+    }
 }

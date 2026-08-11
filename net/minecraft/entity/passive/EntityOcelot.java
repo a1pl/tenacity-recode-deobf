@@ -32,256 +32,271 @@ import net.minecraft.world.DifficultyInstance;
 import net.minecraft.world.World;
 
 public class EntityOcelot extends EntityTameable {
-   private EntityAIAvoidEntity<EntityPlayer> avoidEntity;
-   private EntityAITempt aiTempt;
+    private EntityAIAvoidEntity<EntityPlayer> avoidEntity;
+    private EntityAITempt aiTempt;
 
-   public EntityOcelot(World var1) {
-      super(var1);
-      this.setSize(0.6F, 0.7F);
-      ((PathNavigateGround)this.getNavigator()).setAvoidsWater(true);
-      this.tasks.addTask(1, new EntityAISwimming(this));
-      this.tasks.addTask(2, this.aiSit);
-      this.tasks.addTask(3, this.aiTempt = new EntityAITempt(this, 0.6, Items.fish, true));
-      this.tasks.addTask(5, new EntityAIFollowOwner(this, 1.0, 10.0F, 5.0F));
-      this.tasks.addTask(6, new EntityAIOcelotSit(this, 0.8));
-      this.tasks.addTask(7, new EntityAILeapAtTarget(this, 0.3F));
-      this.tasks.addTask(8, new EntityAIOcelotAttack(this));
-      this.tasks.addTask(9, new EntityAIMate(this, 0.8));
-      this.tasks.addTask(10, new EntityAIWander(this, 0.8));
-      this.tasks.addTask(11, new EntityAIWatchClosest(this, EntityPlayer.class, 10.0F));
-      this.targetTasks.addTask(1, new EntityAITargetNonTamed<>(this, EntityChicken.class, false, (Predicate<? super EntityChicken>)null));
-   }
+    public EntityOcelot(World par0) {
+        super(par0);
+        this.setSize(0.6F, 0.7F);
+        ((PathNavigateGround)this.getNavigator()).setAvoidsWater(true);
+        this.tasks.addTask(1, new EntityAISwimming(this));
+        this.tasks.addTask(2, this.aiSit);
+        this.tasks.addTask(3, this.aiTempt = new EntityAITempt(this, 0.6, Items.fish, true));
+        this.tasks.addTask(5, new EntityAIFollowOwner(this, 1.0, 10.0F, 5.0F));
+        this.tasks.addTask(6, new EntityAIOcelotSit(this, 0.8));
+        this.tasks.addTask(7, new EntityAILeapAtTarget(this, 0.3F));
+        this.tasks.addTask(8, new EntityAIOcelotAttack(this));
+        this.tasks.addTask(9, new EntityAIMate(this, 0.8));
+        this.tasks.addTask(10, new EntityAIWander(this, 0.8));
+        this.tasks.addTask(11, new EntityAIWatchClosest(this, EntityPlayer.class, 10.0F));
+        this.targetTasks
+            .addTask(
+                1,
+                new EntityAITargetNonTamed<>(this, EntityChicken.class, false, (Predicate<? super EntityChicken>)null)
+            );
+    }
 
-   @Override
-   protected void entityInit() {
-      super.entityInit();
-      this.dataWatcher.addObject(18, (byte)0);
-   }
+    @Override
+    protected void entityInit() {
+        super.entityInit();
+        this.dataWatcher.addObject(18, (byte)0);
+    }
 
-   @Override
-   public void updateAITasks() {
-      if (this.getMoveHelper().isUpdating()) {
-         double var1 = this.getMoveHelper().getSpeed();
-         if (var1 == 0.6) {
-            this.setSneaking(true);
-            this.setSprinting(false);
-         } else if (var1 == 1.33) {
-            this.setSneaking(false);
-            this.setSprinting(true);
-         } else {
-            this.setSneaking(false);
-            this.setSprinting(false);
-         }
-      } else {
-         this.setSneaking(false);
-         this.setSprinting(false);
-      }
-   }
-
-   @Override
-   protected boolean canDespawn() {
-      return !this.isTamed() && this.ticksExisted > 2400;
-   }
-
-   @Override
-   protected void applyEntityAttributes() {
-      super.applyEntityAttributes();
-      this.getEntityAttribute(SharedMonsterAttributes.maxHealth).setBaseValue(10.0);
-      this.getEntityAttribute(SharedMonsterAttributes.movementSpeed).setBaseValue(0.3F);
-   }
-
-   @Override
-   public void fall(float var1, float var2) {
-   }
-
-   @Override
-   public void writeEntityToNBT(NBTTagCompound var1) {
-      super.writeEntityToNBT(var1);
-      var1.setInteger("CatType", this.getTameSkin());
-   }
-
-   @Override
-   public void readEntityFromNBT(NBTTagCompound var1) {
-      super.readEntityFromNBT(var1);
-      this.setTameSkin(var1.getInteger("CatType"));
-   }
-
-   @Override
-   protected String getLivingSound() {
-      return this.isTamed() ? (this.isInLove() ? "mob.cat.purr" : (this.rand.nextInt(4) == 0 ? "mob.cat.purreow" : "mob.cat.meow")) : "";
-   }
-
-   @Override
-   protected String getHurtSound() {
-      return "mob.cat.hitt";
-   }
-
-   @Override
-   protected String getDeathSound() {
-      return "mob.cat.hitt";
-   }
-
-   @Override
-   protected float getSoundVolume() {
-      return 0.4F;
-   }
-
-   @Override
-   protected Item getDropItem() {
-      return Items.leather;
-   }
-
-   @Override
-   public boolean attackEntityAsMob(Entity var1) {
-      return var1.attackEntityFrom(DamageSource.causeMobDamage(this), 3.0F);
-   }
-
-   @Override
-   public boolean attackEntityFrom(DamageSource var1, float var2) {
-      if (this.isEntityInvulnerable(var1)) {
-         return false;
-      } else {
-         this.aiSit.setSitting(false);
-         return super.attackEntityFrom(var1, var2);
-      }
-   }
-
-   @Override
-   protected void dropFewItems(boolean var1, int var2) {
-   }
-
-   @Override
-   public boolean interact(EntityPlayer var1) {
-      ItemStack var2 = var1.inventory.getCurrentItem();
-      if (this.isTamed()) {
-         if (this.isOwner(var1) && !this.worldObj.isRemote && !this.isBreedingItem(var2)) {
-            this.aiSit.setSitting(!this.isSitting());
-         }
-      } else if (this.aiTempt.isRunning() && var2 != null && var2.getItem() == Items.fish && var1.getDistanceSqToEntity(this) < 9.0) {
-         if (!var1.capabilities.isCreativeMode) {
-            var2.stackSize--;
-         }
-
-         if (var2.stackSize <= 0) {
-            var1.inventory.setInventorySlotContents(var1.inventory.currentItem, (ItemStack)null);
-         }
-
-         if (!this.worldObj.isRemote) {
-            if (this.rand.nextInt(3) == 0) {
-               this.setTamed(true);
-               this.setTameSkin(1 + this.worldObj.rand.nextInt(3));
-               this.setOwnerId(var1.getUniqueID().toString());
-               this.playTameEffect(true);
-               this.aiSit.setSitting(true);
-               this.worldObj.setEntityState(this, (byte)7);
+    @Override
+    public void updateAITasks() {
+        if (this.getMoveHelper().isUpdating()) {
+            double var1 = this.getMoveHelper().getSpeed();
+            if (var1 == 0.6) {
+                this.setSneaking(true);
+                this.setSprinting(false);
+            } else if (var1 == 1.33) {
+                this.setSneaking(false);
+                this.setSprinting(true);
             } else {
-               this.playTameEffect(false);
-               this.worldObj.setEntityState(this, (byte)6);
+                this.setSneaking(false);
+                this.setSprinting(false);
             }
-         }
+        } else {
+            this.setSneaking(false);
+            this.setSprinting(false);
+        }
+    }
 
-         return true;
-      }
+    @Override
+    protected boolean canDespawn() {
+        return !this.isTamed() && this.ticksExisted > 2400;
+    }
 
-      return super.interact(var1);
-   }
+    @Override
+    protected void applyEntityAttributes() {
+        super.applyEntityAttributes();
+        this.getEntityAttribute(SharedMonsterAttributes.maxHealth).setBaseValue(10.0);
+        this.getEntityAttribute(SharedMonsterAttributes.movementSpeed).setBaseValue(0.3F);
+    }
 
-   public EntityOcelot createChild(EntityAgeable var1) {
-      EntityOcelot var2 = new EntityOcelot(this.worldObj);
-      if (this.isTamed()) {
-         var2.setOwnerId(this.getOwnerId());
-         var2.setTamed(true);
-         var2.setTameSkin(this.getTameSkin());
-      }
+    @Override
+    public void fall(float par0, float par1) {
+    }
 
-      return var2;
-   }
+    @Override
+    public void writeEntityToNBT(NBTTagCompound par0) {
+        super.writeEntityToNBT(par0);
+        par0.setInteger("CatType", this.getTameSkin());
+    }
 
-   @Override
-   public boolean isBreedingItem(ItemStack var1) {
-      return var1 != null && var1.getItem() == Items.fish;
-   }
+    @Override
+    public void readEntityFromNBT(NBTTagCompound par0) {
+        super.readEntityFromNBT(par0);
+        this.setTameSkin(par0.getInteger("CatType"));
+    }
 
-   @Override
-   public boolean canMateWith(EntityAnimal var1) {
-      if (var1 == this) {
-         return false;
-      } else if (!this.isTamed()) {
-         return false;
-      } else if (!(var1 instanceof EntityOcelot)) {
-         return false;
-      } else {
-         EntityOcelot var2 = (EntityOcelot)var1;
-         return !var2.isTamed() ? false : this.isInLove() && var2.isInLove();
-      }
-   }
+    @Override
+    protected String getLivingSound() {
+        return this.isTamed()
+            ? (this.isInLove() ? "mob.cat.purr" : (this.rand.nextInt(4) == 0 ? "mob.cat.purreow" : "mob.cat.meow"))
+            : "";
+    }
 
-   public int getTameSkin() {
-      return this.dataWatcher.getWatchableObjectByte(18);
-   }
+    @Override
+    protected String getHurtSound() {
+        return "mob.cat.hitt";
+    }
 
-   public void setTameSkin(int var1) {
-      this.dataWatcher.updateObject(18, (byte)var1);
-   }
+    @Override
+    protected String getDeathSound() {
+        return "mob.cat.hitt";
+    }
 
-   @Override
-   public boolean getCanSpawnHere() {
-      return this.worldObj.rand.nextInt(3) != 0;
-   }
+    @Override
+    protected float getSoundVolume() {
+        return 0.4F;
+    }
 
-   @Override
-   public boolean isNotColliding() {
-      if (this.worldObj.checkNoEntityCollision(this.getEntityBoundingBox(), this)
-         && this.worldObj.getCollidingBoundingBoxes(this, this.getEntityBoundingBox()).isEmpty()
-         && !this.worldObj.isAnyLiquid(this.getEntityBoundingBox())) {
-         BlockPos var1 = new BlockPos(this.posX, this.getEntityBoundingBox().minY, this.posZ);
-         if (var1.getY() < this.worldObj.getSeaLevel()) {
+    @Override
+    protected Item getDropItem() {
+        return Items.leather;
+    }
+
+    @Override
+    public boolean attackEntityAsMob(Entity par0) {
+        return par0.attackEntityFrom(DamageSource.causeMobDamage(this), 3.0F);
+    }
+
+    @Override
+    public boolean attackEntityFrom(DamageSource par0, float par1) {
+        if (this.isEntityInvulnerable(par0)) {
             return false;
-         }
+        }
 
-         Block var2 = this.worldObj.getBlockState(var1.down()).getBlock();
-         if (var2 == Blocks.grass || var2.getMaterial() == Material.leaves) {
+        this.aiSit.setSitting(false);
+        return super.attackEntityFrom(par0, par1);
+    }
+
+    @Override
+    protected void dropFewItems(boolean par0, int par1) {
+    }
+
+    @Override
+    public boolean interact(EntityPlayer par0) {
+        ItemStack var2 = par0.inventory.getCurrentItem();
+        if (this.isTamed()) {
+            if (this.isOwner(par0) && !this.worldObj.isRemote && !this.isBreedingItem(var2)) {
+                this.aiSit.setSitting(!this.isSitting());
+            }
+        } else if (this.aiTempt.isRunning()
+            && var2 != null
+            && var2.getItem() == Items.fish
+            && par0.getDistanceSqToEntity(this) < 9.0) {
+            if (!par0.capabilities.isCreativeMode) {
+                var2.stackSize--;
+            }
+
+            if (var2.stackSize <= 0) {
+                par0.inventory.setInventorySlotContents(par0.inventory.currentItem, (ItemStack)null);
+            }
+
+            if (!this.worldObj.isRemote) {
+                if (this.rand.nextInt(3) == 0) {
+                    this.setTamed(true);
+                    this.setTameSkin(1 + this.worldObj.rand.nextInt(3));
+                    this.setOwnerId(par0.getUniqueID().toString());
+                    this.playTameEffect(true);
+                    this.aiSit.setSitting(true);
+                    this.worldObj.setEntityState(this, (byte)7);
+                } else {
+                    this.playTameEffect(false);
+                    this.worldObj.setEntityState(this, (byte)6);
+                }
+            }
+
             return true;
-         }
-      }
+        }
 
-      return false;
-   }
+        return super.interact(par0);
+    }
 
-   @Override
-   public String getName() {
-      return this.hasCustomName() ? this.getCustomNameTag() : (this.isTamed() ? StatCollector.translateToLocal("entity.Cat.name") : super.getName());
-   }
+    public EntityOcelot createChild(EntityAgeable par0) {
+        EntityOcelot var2 = new EntityOcelot(this.worldObj);
+        if (this.isTamed()) {
+            var2.setOwnerId(this.getOwnerId());
+            var2.setTamed(true);
+            var2.setTameSkin(this.getTameSkin());
+        }
 
-   @Override
-   public void setTamed(boolean var1) {
-      super.setTamed(var1);
-   }
+        return var2;
+    }
 
-   @Override
-   protected void setupTamedAI() {
-      if (this.avoidEntity == null) {
-         this.avoidEntity = new EntityAIAvoidEntity<>(this, EntityPlayer.class, 16.0F, 0.8, 1.33);
-      }
+    @Override
+    public boolean isBreedingItem(ItemStack par0) {
+        return par0 != null && par0.getItem() == Items.fish;
+    }
 
-      this.tasks.removeTask(this.avoidEntity);
-      if (!this.isTamed()) {
-         this.tasks.addTask(4, this.avoidEntity);
-      }
-   }
+    @Override
+    public boolean canMateWith(EntityAnimal par0) {
+        if (par0 == this) {
+            return false;
+        }
 
-   @Override
-   public IEntityLivingData onInitialSpawn(DifficultyInstance var1, IEntityLivingData var2) {
-      var2 = super.onInitialSpawn(var1, var2);
-      if (this.worldObj.rand.nextInt(7) == 0) {
-         for (int var3 = 0; var3 < 2; var3++) {
-            EntityOcelot var4 = new EntityOcelot(this.worldObj);
-            var4.setLocationAndAngles(this.posX, this.posY, this.posZ, this.rotationYaw, 0.0F);
-            var4.setGrowingAge(-24000);
-            this.worldObj.spawnEntityInWorld(var4);
-         }
-      }
+        if (!this.isTamed()) {
+            return false;
+        }
 
-      return var2;
-   }
+        if (!(par0 instanceof EntityOcelot)) {
+            return false;
+        }
+
+        EntityOcelot var2 = (EntityOcelot)par0;
+        return !var2.isTamed() ? false : this.isInLove() && var2.isInLove();
+    }
+
+    public int getTameSkin() {
+        return this.dataWatcher.getWatchableObjectByte(18);
+    }
+
+    public void setTameSkin(int par0) {
+        this.dataWatcher.updateObject(18, (byte)par0);
+    }
+
+    @Override
+    public boolean getCanSpawnHere() {
+        return this.worldObj.rand.nextInt(3) != 0;
+    }
+
+    @Override
+    public boolean isNotColliding() {
+        if (this.worldObj.checkNoEntityCollision(this.getEntityBoundingBox(), this)
+            && this.worldObj.getCollidingBoundingBoxes(this, this.getEntityBoundingBox()).isEmpty()
+            && !this.worldObj.isAnyLiquid(this.getEntityBoundingBox())) {
+            BlockPos var1 = new BlockPos(this.posX, this.getEntityBoundingBox().minY, this.posZ);
+            if (var1.getY() < this.worldObj.getSeaLevel()) {
+                return false;
+            }
+
+            Block var2 = this.worldObj.getBlockState(var1.down()).getBlock();
+            if (var2 == Blocks.grass || var2.getMaterial() == Material.leaves) {
+                return true;
+            }
+        }
+
+        return false;
+    }
+
+    @Override
+    public String getName() {
+        return this.hasCustomName()
+            ? this.getCustomNameTag()
+            : (this.isTamed() ? StatCollector.translateToLocal("entity.Cat.name") : super.getName());
+    }
+
+    @Override
+    public void setTamed(boolean par0) {
+        super.setTamed(par0);
+    }
+
+    @Override
+    protected void setupTamedAI() {
+        if (this.avoidEntity == null) {
+            this.avoidEntity = new EntityAIAvoidEntity<>(this, EntityPlayer.class, 16.0F, 0.8, 1.33);
+        }
+
+        this.tasks.removeTask(this.avoidEntity);
+        if (!this.isTamed()) {
+            this.tasks.addTask(4, this.avoidEntity);
+        }
+    }
+
+    @Override
+    public IEntityLivingData onInitialSpawn(DifficultyInstance par0, IEntityLivingData par1) {
+        par1 = super.onInitialSpawn(par0, par1);
+        if (this.worldObj.rand.nextInt(7) == 0) {
+            for (int var3 = 0; var3 < 2; var3++) {
+                EntityOcelot var4 = new EntityOcelot(this.worldObj);
+                var4.setLocationAndAngles(this.posX, this.posY, this.posZ, this.rotationYaw, 0.0F);
+                var4.setGrowingAge(-24000);
+                this.worldObj.spawnEntityInWorld(var4);
+            }
+        }
+
+        return par1;
+    }
 }

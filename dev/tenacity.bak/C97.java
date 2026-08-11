@@ -1,0 +1,127 @@
+package dev.tenacity;
+
+import com.google.gson.JsonObject;
+import java.awt.Color;
+
+public class C97 extends C41 {
+    private float f2970 = 0.0F;
+    private float f2971 = 1.0F;
+    private float f2972 = 1.0F;
+    private C97.Rainbow f2973 = null;
+
+    public C97(String par0, Color par1) {
+        this.name = par0;
+        this.setColor(par1);
+    }
+
+    public Color getColor() {
+        return this.isRainbow() ? this.getRainbow().getColor() : Color.getHSBColor(this.f2970, this.f2971, this.f2972);
+    }
+
+    public Color getAltColor() {
+        return this.isRainbow() ? this.getRainbow().getColor(40) : C132.darker(this.getColor(), 0.6F);
+    }
+
+    public void setColor(Color par0) {
+        float[] var2 = Color.RGBtoHSB(par0.getRed(), par0.getGreen(), par0.getBlue(), null);
+        this.f2970 = var2[0];
+        this.f2971 = var2[1];
+        this.f2972 = var2[2];
+        C433.notifyChange();
+    }
+
+    public void setColor(float par0, float par1, float par2) {
+        this.f2970 = par0;
+        this.f2971 = par1;
+        this.f2972 = par2;
+        C433.notifyChange();
+    }
+
+    public double getHue() {
+        return this.f2970;
+    }
+
+    public void setHue(float par0) {
+        this.f2970 = par0;
+    }
+
+    public double getSaturation() {
+        return this.f2971;
+    }
+
+    public void setSaturation(float par0) {
+        this.f2971 = par0;
+    }
+
+    public double getBrightness() {
+        return this.f2972;
+    }
+
+    public void setBrightness(float par0) {
+        this.f2972 = par0;
+    }
+
+    public String getHexCode() {
+        Color var1 = this.getColor();
+        return String.format("%02x%02x%02x", var1.getRed(), var1.getGreen(), var1.getBlue());
+    }
+
+    public C97.Rainbow getRainbow() {
+        return this.f2973;
+    }
+
+    public void setRainbow(boolean par0) {
+        if (par0) {
+            this.f2973 = new C97.Rainbow();
+        } else {
+            this.f2973 = null;
+        }
+
+        C433.notifyChange();
+    }
+
+    public boolean isRainbow() {
+        return this.f2973 != null;
+    }
+
+    @Override
+    public Object getConfigValue() {
+        return this.isRainbow() ? this.getRainbow().getJsonObject() : this.getColor().getRGB();
+    }
+
+    public static class Rainbow {
+        private float f594 = 1.0F;
+        private int f595 = 15;
+
+        public Color getColor() {
+            return this.getColor(0);
+        }
+
+        public Color getColor(int par0) {
+            return C132.rainbow(this.f595, par0, this.f594, 1.0F, 1.0F);
+        }
+
+        public JsonObject getJsonObject() {
+            JsonObject var1 = new JsonObject();
+            var1.addProperty("saturation", this.f594);
+            var1.addProperty("speed", this.f595);
+            return var1;
+        }
+
+        public float getSaturation() {
+            return Math.max(0.0F, Math.min(1.0F, this.f594));
+        }
+
+        public void setSaturation(float par0) {
+            this.f594 = par0;
+        }
+
+        public int getSpeed() {
+            return this.f595;
+        }
+
+        public void setSpeed(int par0) {
+            this.f595 = par0;
+        }
+    }
+}

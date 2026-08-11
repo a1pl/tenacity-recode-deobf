@@ -6,35 +6,35 @@ import net.minecraft.network.PacketBuffer;
 import net.minecraft.network.status.INetHandlerStatusServer;
 
 public class C01PacketPing implements Packet<INetHandlerStatusServer> {
-   private long clientTime;
+    private long clientTime;
 
-   public C01PacketPing() {
-   }
+    public C01PacketPing() {
+    }
 
-   public C01PacketPing(long var1) {
-      this.clientTime = var1;
-   }
+    public C01PacketPing(long par0) {
+        this.clientTime = par0;
+    }
 
-   @Override
-   public void readPacketData(PacketBuffer var1) throws IOException {
-      this.clientTime = var1.readLong();
-   }
+    @Override
+    public void readPacketData(PacketBuffer par0) throws IOException {
+        this.clientTime = par0.readLong();
+    }
 
-   @Override
-   public void writePacketData(PacketBuffer var1) throws IOException {
-      var1.writeLong(this.clientTime);
-   }
+    @Override
+    public void writePacketData(PacketBuffer par0) throws IOException {
+        par0.writeLong(this.clientTime);
+    }
 
-   public void processPacket(INetHandlerStatusServer var1) {
-      var1.processPing(this);
-   }
+    public void processPacket(INetHandlerStatusServer par0) {
+        par0.processPing(this);
+    }
 
-   public long getClientTime() {
-      return this.clientTime;
-   }
+    public long getClientTime() {
+        return this.clientTime;
+    }
 
-   @Override
-   public int getID() {
-      return 3;
-   }
+    @Override
+    public int getID() {
+        return 3;
+    }
 }

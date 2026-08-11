@@ -1,19 +1,19 @@
 package net.optifine.shaders;
 
 public enum ProgramStage {
-   NONE(""),
-   SHADOW("shadow"),
-   GBUFFERS("gbuffers"),
-   DEFERRED("deferred"),
-   COMPOSITE("composite");
+    NONE(""),
+    SHADOW("shadow"),
+    GBUFFERS("gbuffers"),
+    DEFERRED("deferred"),
+    COMPOSITE("composite");
 
-   private String name;
+    private String name;
 
-   private ProgramStage(String var3) {
-      this.name = var3;
-   }
+    ProgramStage(String par2) {
+        this.name = par2;
+    }
 
-   public String getName() {
-      return this.name;
-   }
+    public String getName() {
+        return this.name;
+    }
 }

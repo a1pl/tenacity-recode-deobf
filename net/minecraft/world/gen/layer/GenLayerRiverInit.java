@@ -1,23 +1,23 @@
 package net.minecraft.world.gen.layer;
 
 public class GenLayerRiverInit extends GenLayer {
-   public GenLayerRiverInit(long var1, GenLayer var3) {
-      super(var1);
-      this.parent = var3;
-   }
+    public GenLayerRiverInit(long par0, GenLayer par1) {
+        super(par0);
+        this.parent = par1;
+    }
 
-   @Override
-   public int[] getInts(int var1, int var2, int var3, int var4) {
-      int[] var5 = this.parent.getInts(var1, var2, var3, var4);
-      int[] var6 = IntCache.getIntCache(var3 * var4);
+    @Override
+    public int[] getInts(int par0, int par1, int par2, int par3) {
+        int[] var5 = this.parent.getInts(par0, par1, par2, par3);
+        int[] var6 = IntCache.getIntCache(par2 * par3);
 
-      for (int var7 = 0; var7 < var4; var7++) {
-         for (int var8 = 0; var8 < var3; var8++) {
-            this.initChunkSeed(var8 + var1, var7 + var2);
-            var6[var8 + var7 * var3] = var5[var8 + var7 * var3] > 0 ? this.nextInt(299999) + 2 : 0;
-         }
-      }
+        for (int var7 = 0; var7 < par3; var7++) {
+            for (int var8 = 0; var8 < par2; var8++) {
+                this.initChunkSeed(var8 + par0, var7 + par1);
+                var6[var8 + var7 * par2] = var5[var8 + var7 * par2] > 0 ? this.nextInt(299999) + 2 : 0;
+            }
+        }
 
-      return var6;
-   }
+        return var6;
+    }
 }

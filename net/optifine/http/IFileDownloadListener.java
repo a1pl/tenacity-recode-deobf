@@ -1,5 +1,5 @@
 package net.optifine.http;
 
 public interface IFileDownloadListener {
-   void fileDownloadFinished(String var1, byte[] var2, Throwable var3);
+    void fileDownloadFinished(String par0, byte[] par1, Throwable par2);
 }

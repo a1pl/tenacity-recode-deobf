@@ -6,65 +6,79 @@ import net.minecraft.util.MathHelper;
 import net.minecraft.world.World;
 
 public class EntityNoteFX extends EntityFX {
-   float noteParticleScale;
+    float noteParticleScale;
 
-   protected EntityNoteFX(World var1, double var2, double var4, double var6, double var8, double var10, double var12) {
-      this(var1, var2, var4, var6, var8, var10, var12, 2.0F);
-   }
+    protected EntityNoteFX(World par0, double par1, double par2, double par3, double par4, double par5, double par6) {
+        this(par0, par1, par3, par5, par4, par5, par6, 2.0F);
+    }
 
-   protected EntityNoteFX(World var1, double var2, double var4, double var6, double var8, double var10, double var12, float var14) {
-      super(var1, var2, var4, var6, 0.0, 0.0, 0.0);
-      this.motionX *= 0.01F;
-      this.motionY *= 0.01F;
-      this.motionZ *= 0.01F;
-      this.motionY += 0.2;
-      this.particleRed = MathHelper.sin(((float)var8 + 0.0F) * (float) Math.PI * 2.0F) * 0.65F + 0.35F;
-      this.particleGreen = MathHelper.sin(((float)var8 + 0.33333334F) * (float) Math.PI * 2.0F) * 0.65F + 0.35F;
-      this.particleBlue = MathHelper.sin(((float)var8 + 0.6666667F) * (float) Math.PI * 2.0F) * 0.65F + 0.35F;
-      this.particleScale *= 0.75F;
-      this.particleScale *= var14;
-      this.noteParticleScale = this.particleScale;
-      this.particleMaxAge = 6;
-      this.noClip = false;
-      this.setParticleTextureIndex(64);
-   }
+    protected EntityNoteFX(
+        World par0, double par1, double par2, double par3, double par4, double par5, double par6, float par7
+    ) {
+        super(par0, par1, par3, par5, 0.0, 0.0, 0.0);
+        this.motionX *= 0.01F;
+        this.motionY *= 0.01F;
+        this.motionZ *= 0.01F;
+        this.motionY += 0.2;
+        this.particleRed = MathHelper.sin(((float)par7 + 0.0F) * (float) Math.PI * 2.0F) * 0.65F + 0.35F;
+        this.particleGreen = MathHelper.sin(((float)par7 + 0.33333334F) * (float) Math.PI * 2.0F) * 0.65F + 0.35F;
+        this.particleBlue = MathHelper.sin(((float)par7 + 0.6666667F) * (float) Math.PI * 2.0F) * 0.65F + 0.35F;
+        this.particleScale *= 0.75F;
+        this.particleScale *= par7;
+        this.noteParticleScale = this.particleScale;
+        this.particleMaxAge = 6;
+        this.noClip = false;
+        this.setParticleTextureIndex(64);
+    }
 
-   @Override
-   public void renderParticle(WorldRenderer var1, Entity var2, float var3, float var4, float var5, float var6, float var7, float var8) {
-      float var9 = (this.particleAge + var3) / this.particleMaxAge * 32.0F;
-      var9 = MathHelper.clamp_float(var9, 0.0F, 1.0F);
-      this.particleScale = this.noteParticleScale * var9;
-      super.renderParticle(var1, var2, var3, var4, var5, var6, var7, var8);
-   }
+    @Override
+    public void renderParticle(
+        WorldRenderer par0, Entity par1, float par2, float par3, float par4, float par5, float par6, float par7
+    ) {
+        float var9 = (this.particleAge + par2) / this.particleMaxAge * 32.0F;
+        var9 = MathHelper.clamp_float(var9, 0.0F, 1.0F);
+        this.particleScale = this.noteParticleScale * var9;
+        super.renderParticle(par0, par1, par2, par3, par4, par5, par6, par7);
+    }
 
-   @Override
-   public void onUpdate() {
-      this.prevPosX = this.posX;
-      this.prevPosY = this.posY;
-      this.prevPosZ = this.posZ;
-      if (this.particleAge++ >= this.particleMaxAge) {
-         this.setDead();
-      }
+    @Override
+    public void onUpdate() {
+        this.prevPosX = this.posX;
+        this.prevPosY = this.posY;
+        this.prevPosZ = this.posZ;
+        if (this.particleAge++ >= this.particleMaxAge) {
+            this.setDead();
+        }
 
-      this.moveEntity(this.motionX, this.motionY, this.motionZ);
-      if (this.posY == this.prevPosY) {
-         this.motionX *= 1.1;
-         this.motionZ *= 1.1;
-      }
+        this.moveEntity(this.motionX, this.motionY, this.motionZ);
+        if (this.posY == this.prevPosY) {
+            this.motionX *= 1.1;
+            this.motionZ *= 1.1;
+        }
 
-      this.motionX *= 0.66F;
-      this.motionY *= 0.66F;
-      this.motionZ *= 0.66F;
-      if (this.onGround) {
-         this.motionX *= 0.7F;
-         this.motionZ *= 0.7F;
-      }
-   }
+        this.motionX *= 0.66F;
+        this.motionY *= 0.66F;
+        this.motionZ *= 0.66F;
+        if (this.onGround) {
+            this.motionX *= 0.7F;
+            this.motionZ *= 0.7F;
+        }
+    }
 
-   public static class Factory implements IParticleFactory {
-      @Override
-      public EntityFX getEntityFX(int var1, World var2, double var3, double var5, double var7, double var9, double var11, double var13, int... var15) {
-         return new EntityNoteFX(var2, var3, var5, var7, var9, var11, var13);
-      }
-   }
+    public static class Factory implements IParticleFactory {
+        @Override
+        public EntityFX getEntityFX(
+            int par0,
+            World par1,
+            double par2,
+            double par3,
+            double par4,
+            double par5,
+            double par6,
+            double par7,
+            int... par8
+        ) {
+            return new EntityNoteFX(par1, par2, par4, par6, (double)par8, par6, par7);
+        }
+    }
 }

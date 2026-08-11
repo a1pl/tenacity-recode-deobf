@@ -1,16 +1,16 @@
 package net.optifine.util;
 
 public class NumUtils {
-   public static float limit(float var0, float var1, float var2) {
-      return var0 < var1 ? var1 : (var0 > var2 ? var2 : var0);
-   }
+    public static float limit(float par0, float par1, float par2) {
+        return par0 < par1 ? par1 : (par0 > par2 ? par2 : par0);
+    }
 
-   public static int mod(int var0, int var1) {
-      int var2 = var0 % var1;
-      if (var2 < 0) {
-         var2 += var1;
-      }
+    public static int mod(int par0, int par1) {
+        int var2 = par0 % par1;
+        if (var2 < 0) {
+            var2 += par1;
+        }
 
-      return var2;
-   }
+        return var2;
+    }
 }

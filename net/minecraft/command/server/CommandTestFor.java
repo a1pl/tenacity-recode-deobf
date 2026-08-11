@@ -14,55 +14,57 @@ import net.minecraft.server.MinecraftServer;
 import net.minecraft.util.BlockPos;
 
 public class CommandTestFor extends CommandBase {
-   @Override
-   public String getCommandName() {
-      return "testfor";
-   }
+    @Override
+    public String getCommandName() {
+        return "testfor";
+    }
 
-   @Override
-   public int getRequiredPermissionLevel() {
-      return 2;
-   }
+    @Override
+    public int getRequiredPermissionLevel() {
+        return 2;
+    }
 
-   @Override
-   public String getCommandUsage(ICommandSender var1) {
-      return "commands.testfor.usage";
-   }
+    @Override
+    public String getCommandUsage(ICommandSender par0) {
+        return "commands.testfor.usage";
+    }
 
-   @Override
-   public void processCommand(ICommandSender var1, String[] var2) throws CommandException {
-      if (var2.length < 1) {
-         throw new WrongUsageException("commands.testfor.usage");
-      } else {
-         Entity var3 = getEntity(var1, var2[0]);
-         NBTTagCompound var4 = null;
-         if (var2.length >= 2) {
+    @Override
+    public void processCommand(ICommandSender par0, String[] par1) throws CommandException {
+        if (par1.length < 1) {
+            throw new WrongUsageException("commands.testfor.usage");
+        }
+
+        Entity var3 = getEntity(par0, par1[0]);
+        NBTTagCompound var4 = null;
+        if (par1.length >= 2) {
             try {
-               var4 = JsonToNBT.getTagFromJson(buildString(var2, 1));
+                var4 = JsonToNBT.getTagFromJson(buildString(par1, 1));
             } catch (NBTException var6) {
-               throw new CommandException("commands.testfor.tagError", var6.getMessage());
+                throw new CommandException("commands.testfor.tagError", var6.getMessage());
             }
-         }
+        }
 
-         if (var4 != null) {
+        if (var4 != null) {
             NBTTagCompound var5 = new NBTTagCompound();
             var3.writeToNBT(var5);
             if (!NBTUtil.func_181123_a(var4, var5, true)) {
-               throw new CommandException("commands.testfor.failure", var3.getName());
+                throw new CommandException("commands.testfor.failure", var3.getName());
             }
-         }
+        }
 
-         notifyOperators(var1, this, "commands.testfor.success", var3.getName());
-      }
-   }
+        notifyOperators(par0, this, "commands.testfor.success", var3.getName());
+    }
 
-   @Override
-   public boolean isUsernameIndex(String[] var1, int var2) {
-      return var2 == 0;
-   }
+    @Override
+    public boolean isUsernameIndex(String[] par0, int par1) {
+        return par1 == 0;
+    }
 
-   @Override
-   public List<String> addTabCompletionOptions(ICommandSender var1, String[] var2, BlockPos var3) {
-      return var2.length == 1 ? getListOfStringsMatchingLastWord(var2, MinecraftServer.getServer().getAllUsernames()) : null;
-   }
+    @Override
+    public List<String> addTabCompletionOptions(ICommandSender par0, String[] par1, BlockPos par2) {
+        return par1.length == 1
+            ? getListOfStringsMatchingLastWord(par1, MinecraftServer.getServer().getAllUsernames())
+            : null;
+    }
 }

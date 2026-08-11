@@ -18,106 +18,117 @@ import net.minecraft.world.Explosion;
 import net.minecraft.world.World;
 
 public class BlockTNT extends Block {
-   public static final PropertyBool EXPLODE = PropertyBool.create("explode");
+    public static final PropertyBool EXPLODE = PropertyBool.create("explode");
 
-   public BlockTNT() {
-      super(Material.tnt);
-      this.setDefaultState(this.blockState.getBaseState().withProperty(EXPLODE, false));
-      this.setCreativeTab(CreativeTabs.tabRedstone);
-   }
+    public BlockTNT() {
+        super(Material.tnt);
+        this.setDefaultState(this.blockState.getBaseState().withProperty(EXPLODE, false));
+        this.setCreativeTab(CreativeTabs.tabRedstone);
+    }
 
-   @Override
-   public void onBlockAdded(World var1, BlockPos var2, IBlockState var3) {
-      super.onBlockAdded(var1, var2, var3);
-      if (var1.isBlockPowered(var2)) {
-         this.onBlockDestroyedByPlayer(var1, var2, var3.withProperty(EXPLODE, true));
-         var1.setBlockToAir(var2);
-      }
-   }
+    @Override
+    public void onBlockAdded(World par0, BlockPos par1, IBlockState par2) {
+        super.onBlockAdded(par0, par1, par2);
+        if (par0.isBlockPowered(par1)) {
+            this.onBlockDestroyedByPlayer(par0, par1, par2.withProperty(EXPLODE, true));
+            par0.setBlockToAir(par1);
+        }
+    }
 
-   @Override
-   public void onNeighborBlockChange(World var1, BlockPos var2, IBlockState var3, Block var4) {
-      if (var1.isBlockPowered(var2)) {
-         this.onBlockDestroyedByPlayer(var1, var2, var3.withProperty(EXPLODE, true));
-         var1.setBlockToAir(var2);
-      }
-   }
+    @Override
+    public void onNeighborBlockChange(World par0, BlockPos par1, IBlockState par2, Block par3) {
+        if (par0.isBlockPowered(par1)) {
+            this.onBlockDestroyedByPlayer(par0, par1, par2.withProperty(EXPLODE, true));
+            par0.setBlockToAir(par1);
+        }
+    }
 
-   @Override
-   public void onBlockDestroyedByExplosion(World var1, BlockPos var2, Explosion var3) {
-      if (!var1.isRemote) {
-         EntityTNTPrimed var4 = new EntityTNTPrimed(var1, var2.getX() + 0.5F, var2.getY(), var2.getZ() + 0.5F, var3.getExplosivePlacedBy());
-         var4.fuse = var1.rand.nextInt(var4.fuse / 4) + var4.fuse / 8;
-         var1.spawnEntityInWorld(var4);
-      }
-   }
-
-   @Override
-   public void onBlockDestroyedByPlayer(World var1, BlockPos var2, IBlockState var3) {
-      this.explode(var1, var2, var3, (EntityLivingBase)null);
-   }
-
-   public void explode(World var1, BlockPos var2, IBlockState var3, EntityLivingBase var4) {
-      if (!var1.isRemote && var3.getValue(EXPLODE)) {
-         EntityTNTPrimed var5 = new EntityTNTPrimed(var1, var2.getX() + 0.5F, var2.getY(), var2.getZ() + 0.5F, var4);
-         var1.spawnEntityInWorld(var5);
-         var1.playSoundAtEntity(var5, "game.tnt.primed", 1.0F, 1.0F);
-      }
-   }
-
-   @Override
-   public boolean onBlockActivated(World var1, BlockPos var2, IBlockState var3, EntityPlayer var4, EnumFacing var5, float var6, float var7, float var8) {
-      if (var4.getCurrentEquippedItem() != null) {
-         Item var9 = var4.getCurrentEquippedItem().getItem();
-         if (var9 == Items.flint_and_steel || var9 == Items.fire_charge) {
-            this.explode(var1, var2, var3.withProperty(EXPLODE, true), var4);
-            var1.setBlockToAir(var2);
-            if (var9 == Items.flint_and_steel) {
-               var4.getCurrentEquippedItem().damageItem(1, var4);
-            } else if (!var4.capabilities.isCreativeMode) {
-               var4.getCurrentEquippedItem().stackSize--;
-            }
-
-            return true;
-         }
-      }
-
-      return super.onBlockActivated(var1, var2, var3, var4, var5, var6, var7, var8);
-   }
-
-   @Override
-   public void onEntityCollidedWithBlock(World var1, BlockPos var2, IBlockState var3, Entity var4) {
-      if (!var1.isRemote && var4 instanceof EntityArrow) {
-         EntityArrow var5 = (EntityArrow)var4;
-         if (var5.isBurning()) {
-            this.explode(
-               var1,
-               var2,
-               var1.getBlockState(var2).withProperty(EXPLODE, true),
-               var5.shootingEntity instanceof EntityLivingBase ? (EntityLivingBase)var5.shootingEntity : null
+    @Override
+    public void onBlockDestroyedByExplosion(World par0, BlockPos par1, Explosion par2) {
+        if (!par0.isRemote) {
+            EntityTNTPrimed var4 = new EntityTNTPrimed(
+                par0, par1.getX() + 0.5F, par1.getY(), par1.getZ() + 0.5F, par2.getExplosivePlacedBy()
             );
-            var1.setBlockToAir(var2);
-         }
-      }
-   }
+            var4.fuse = par0.rand.nextInt(var4.fuse / 4) + var4.fuse / 8;
+            par0.spawnEntityInWorld(var4);
+        }
+    }
 
-   @Override
-   public boolean canDropFromExplosion(Explosion var1) {
-      return false;
-   }
+    @Override
+    public void onBlockDestroyedByPlayer(World par0, BlockPos par1, IBlockState par2) {
+        this.explode(par0, par1, par2, (EntityLivingBase)null);
+    }
 
-   @Override
-   public IBlockState getStateFromMeta(int var1) {
-      return this.getDefaultState().withProperty(EXPLODE, (var1 & 1) > 0);
-   }
+    public void explode(World par0, BlockPos par1, IBlockState par2, EntityLivingBase par3) {
+        if (!par0.isRemote && par2.getValue(EXPLODE)) {
+            EntityTNTPrimed var5 = new EntityTNTPrimed(par0, par1.getX() + 0.5F, par1.getY(), par1.getZ() + 0.5F, par3);
+            par0.spawnEntityInWorld(var5);
+            par0.playSoundAtEntity(var5, "game.tnt.primed", 1.0F, 1.0F);
+        }
+    }
 
-   @Override
-   public int getMetaFromState(IBlockState var1) {
-      return var1.getValue(EXPLODE) ? 1 : 0;
-   }
+    @Override
+    public boolean onBlockActivated(
+        World par0,
+        BlockPos par1,
+        IBlockState par2,
+        EntityPlayer par3,
+        EnumFacing par4,
+        float par5,
+        float par6,
+        float par7
+    ) {
+        if (par3.getCurrentEquippedItem() != null) {
+            Item var9 = par3.getCurrentEquippedItem().getItem();
+            if (var9 == Items.flint_and_steel || var9 == Items.fire_charge) {
+                this.explode(par0, par1, par2.withProperty(EXPLODE, true), par3);
+                par0.setBlockToAir(par1);
+                if (var9 == Items.flint_and_steel) {
+                    par3.getCurrentEquippedItem().damageItem(1, par3);
+                } else if (!par3.capabilities.isCreativeMode) {
+                    par3.getCurrentEquippedItem().stackSize--;
+                }
 
-   @Override
-   protected BlockState createBlockState() {
-      return new BlockState(this, EXPLODE);
-   }
+                return true;
+            }
+        }
+
+        return super.onBlockActivated(par0, par1, par2, par3, par4, par5, par6, par7);
+    }
+
+    @Override
+    public void onEntityCollidedWithBlock(World par0, BlockPos par1, IBlockState par2, Entity par3) {
+        if (!par0.isRemote && par3 instanceof EntityArrow) {
+            EntityArrow var5 = (EntityArrow)par3;
+            if (var5.isBurning()) {
+                this.explode(
+                    par0,
+                    par1,
+                    par0.getBlockState(par1).withProperty(EXPLODE, true),
+                    var5.shootingEntity instanceof EntityLivingBase ? (EntityLivingBase)var5.shootingEntity : null
+                );
+                par0.setBlockToAir(par1);
+            }
+        }
+    }
+
+    @Override
+    public boolean canDropFromExplosion(Explosion par0) {
+        return false;
+    }
+
+    @Override
+    public IBlockState getStateFromMeta(int par0) {
+        return this.getDefaultState().withProperty(EXPLODE, (par0 & 1) > 0);
+    }
+
+    @Override
+    public int getMetaFromState(IBlockState par0) {
+        return par0.getValue(EXPLODE) ? 1 : 0;
+    }
+
+    @Override
+    protected BlockState createBlockState() {
+        return new BlockState(this, EXPLODE);
+    }
 }

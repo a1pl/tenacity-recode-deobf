@@ -6,41 +6,41 @@ import java.util.Date;
 import java.util.UUID;
 
 public class UserListBansEntry extends BanEntry<GameProfile> {
-   public UserListBansEntry(GameProfile var1) {
-      this(var1, (Date)null, (String)null, (Date)null, (String)null);
-   }
+    public UserListBansEntry(GameProfile par0) {
+        this(par0, (Date)null, (String)null, (Date)null, (String)null);
+    }
 
-   public UserListBansEntry(GameProfile var1, Date var2, String var3, Date var4, String var5) {
-      super(var1, var4, var3, var4, var5);
-   }
+    public UserListBansEntry(GameProfile par0, Date par1, String par2, Date par3, String par4) {
+        super(par0, par3, par2, par3, par4);
+    }
 
-   public UserListBansEntry(JsonObject var1) {
-      super(toGameProfile(var1), var1);
-   }
+    public UserListBansEntry(JsonObject par0) {
+        super(toGameProfile(par0), par0);
+    }
 
-   @Override
-   protected void onSerialization(JsonObject var1) {
-      if (this.getValue() != null) {
-         var1.addProperty("uuid", this.getValue().getId() == null ? "" : this.getValue().getId().toString());
-         var1.addProperty("name", this.getValue().getName());
-         super.onSerialization(var1);
-      }
-   }
+    @Override
+    protected void onSerialization(JsonObject par0) {
+        if (this.getValue() != null) {
+            par0.addProperty("uuid", this.getValue().getId() == null ? "" : this.getValue().getId().toString());
+            par0.addProperty("name", this.getValue().getName());
+            super.onSerialization(par0);
+        }
+    }
 
-   private static GameProfile toGameProfile(JsonObject var0) {
-      if (var0.has("uuid") && var0.has("name")) {
-         String var1 = var0.get("uuid").getAsString();
+    private static GameProfile toGameProfile(JsonObject par0) {
+        if (par0.has("uuid") && par0.has("name")) {
+            String var1 = par0.get("uuid").getAsString();
 
-         UUID var2;
-         try {
-            var2 = UUID.fromString(var1);
-         } catch (Throwable var3) {
+            UUID var2;
+            try {
+                var2 = UUID.fromString(var1);
+            } catch (Throwable var4) {
+                return null;
+            }
+
+            return new GameProfile(var2, par0.get("name").getAsString());
+        } else {
             return null;
-         }
-
-         return new GameProfile(var2, var0.get("name").getAsString());
-      } else {
-         return null;
-      }
-   }
+        }
+    }
 }

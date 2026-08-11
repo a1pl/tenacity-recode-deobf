@@ -11,52 +11,52 @@ import net.minecraft.world.ILockableContainer;
 import net.minecraft.world.LockCode;
 
 public class ContainerLocalMenu extends InventoryBasic implements ILockableContainer {
-   private String guiID;
-   private Map<Integer, Integer> field_174895_b = Maps.newHashMap();
-   public boolean realChest;
+    private String guiID;
+    private Map<Integer, Integer> field_174895_b = Maps.newHashMap();
+    public boolean realChest;
 
-   public ContainerLocalMenu(String var1, IChatComponent var2, int var3) {
-      super(var2, var3);
-      this.realChest = var2.toString().contains("container.chest") || var2.getUnformattedText().trim().isEmpty();
-      this.guiID = var1;
-   }
+    public ContainerLocalMenu(String par0, IChatComponent par1, int par2) {
+        super(par1, par2);
+        this.realChest = par1.toString().contains("container.chest") || par1.getUnformattedText().trim().isEmpty();
+        this.guiID = par0;
+    }
 
-   @Override
-   public int getField(int var1) {
-      return this.field_174895_b.containsKey(var1) ? this.field_174895_b.get(var1) : 0;
-   }
+    @Override
+    public int getField(int par0) {
+        return this.field_174895_b.containsKey(par0) ? this.field_174895_b.get(par0) : 0;
+    }
 
-   @Override
-   public void setField(int var1, int var2) {
-      this.field_174895_b.put(var1, var2);
-   }
+    @Override
+    public void setField(int par0, int par1) {
+        this.field_174895_b.put(par0, par1);
+    }
 
-   @Override
-   public int getFieldCount() {
-      return this.field_174895_b.size();
-   }
+    @Override
+    public int getFieldCount() {
+        return this.field_174895_b.size();
+    }
 
-   @Override
-   public boolean isLocked() {
-      return false;
-   }
+    @Override
+    public boolean isLocked() {
+        return false;
+    }
 
-   @Override
-   public void setLockCode(LockCode var1) {
-   }
+    @Override
+    public void setLockCode(LockCode par0) {
+    }
 
-   @Override
-   public LockCode getLockCode() {
-      return LockCode.EMPTY_CODE;
-   }
+    @Override
+    public LockCode getLockCode() {
+        return LockCode.EMPTY_CODE;
+    }
 
-   @Override
-   public String getGuiID() {
-      return this.guiID;
-   }
+    @Override
+    public String getGuiID() {
+        return this.guiID;
+    }
 
-   @Override
-   public Container createContainer(InventoryPlayer var1, EntityPlayer var2) {
-      throw new UnsupportedOperationException();
-   }
+    @Override
+    public Container createContainer(InventoryPlayer par0, EntityPlayer par1) {
+        throw new UnsupportedOperationException();
+    }
 }

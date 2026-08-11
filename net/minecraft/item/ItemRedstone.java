@@ -10,27 +10,36 @@ import net.minecraft.util.EnumFacing;
 import net.minecraft.world.World;
 
 public class ItemRedstone extends Item {
-   public ItemRedstone() {
-      this.setCreativeTab(CreativeTabs.tabRedstone);
-   }
+    public ItemRedstone() {
+        this.setCreativeTab(CreativeTabs.tabRedstone);
+    }
 
-   @Override
-   public boolean onItemUse(ItemStack var1, EntityPlayer var2, World var3, BlockPos var4, EnumFacing var5, float var6, float var7, float var8) {
-      boolean var9 = var3.getBlockState(var4).getBlock().isReplaceable(var3, var4);
-      BlockPos var10 = var9 ? var4 : var4.offset(var5);
-      if (!var2.canPlayerEdit(var10, var5, var1)) {
-         return false;
-      } else {
-         Block var11 = var3.getBlockState(var10).getBlock();
-         if (!var3.canBlockBePlaced(var11, var10, false, var5, (Entity)null, var1)) {
+    @Override
+    public boolean onItemUse(
+        ItemStack par0,
+        EntityPlayer par1,
+        World par2,
+        BlockPos par3,
+        EnumFacing par4,
+        float par5,
+        float par6,
+        float par7
+    ) {
+        boolean var9 = par2.getBlockState(par3).getBlock().isReplaceable(par2, par3);
+        BlockPos var10 = var9 ? par3 : par3.offset(par4);
+        if (!par1.canPlayerEdit(var10, par4, par0)) {
             return false;
-         } else if (Blocks.redstone_wire.canPlaceBlockAt(var3, var10)) {
-            var1.stackSize--;
-            var3.setBlockState(var10, Blocks.redstone_wire.getDefaultState());
-            return true;
-         } else {
-            return false;
-         }
-      }
-   }
+        } else {
+            Block var11 = par2.getBlockState(var10).getBlock();
+            if (!par2.canBlockBePlaced(var11, var10, false, par4, (Entity)null, par0)) {
+                return false;
+            } else if (Blocks.redstone_wire.canPlaceBlockAt(par2, var10)) {
+                par0.stackSize--;
+                par2.setBlockState(var10, Blocks.redstone_wire.getDefaultState());
+                return true;
+            } else {
+                return false;
+            }
+        }
+    }
 }

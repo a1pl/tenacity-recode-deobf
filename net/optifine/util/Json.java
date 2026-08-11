@@ -6,68 +6,72 @@ import com.google.gson.JsonObject;
 import com.google.gson.JsonParseException;
 
 public class Json {
-   public static float getFloat(JsonObject var0, String var1, float var2) {
-      JsonElement var3 = var0.get(var1);
-      return var3 == null ? var2 : var3.getAsFloat();
-   }
+    public static float getFloat(JsonObject par0, String par1, float par2) {
+        JsonElement var3 = par0.get(par1);
+        return var3 == null ? par2 : var3.getAsFloat();
+    }
 
-   public static boolean getBoolean(JsonObject var0, String var1, boolean var2) {
-      JsonElement var3 = var0.get(var1);
-      return var3 == null ? var2 : var3.getAsBoolean();
-   }
+    public static boolean getBoolean(JsonObject par0, String par1, boolean par2) {
+        JsonElement var3 = par0.get(par1);
+        return var3 == null ? par2 : var3.getAsBoolean();
+    }
 
-   public static String getString(JsonObject var0, String var1) {
-      return getString(var0, var1, (String)null);
-   }
+    public static String getString(JsonObject par0, String par1) {
+        return getString(par0, par1, (String)null);
+    }
 
-   public static String getString(JsonObject var0, String var1, String var2) {
-      JsonElement var3 = var0.get(var1);
-      return var3 == null ? var2 : var3.getAsString();
-   }
+    public static String getString(JsonObject par0, String par1, String par2) {
+        JsonElement var3 = par0.get(par1);
+        return var3 == null ? par2 : var3.getAsString();
+    }
 
-   public static float[] parseFloatArray(JsonElement var0, int var1) {
-      return parseFloatArray(var0, var1, (float[])null);
-   }
+    public static float[] parseFloatArray(JsonElement par0, int par1) {
+        return parseFloatArray(par0, par1, (float[])null);
+    }
 
-   public static float[] parseFloatArray(JsonElement var0, int var1, float[] var2) {
-      if (var0 == null) {
-         return var2;
-      } else {
-         JsonArray var3 = var0.getAsJsonArray();
-         if (var3.size() != var1) {
-            throw new JsonParseException("Wrong array length: " + var3.size() + ", should be: " + var1 + ", array: " + var3);
-         } else {
-            float[] var4 = new float[var3.size()];
+    public static float[] parseFloatArray(JsonElement par0, int par1, float[] par2) {
+        if (par0 == null) {
+            return par2;
+        }
 
-            for (int var5 = 0; var5 < var4.length; var5++) {
-               var4[var5] = var3.get(var5).getAsFloat();
-            }
+        JsonArray var3 = par0.getAsJsonArray();
+        if (var3.size() != par1) {
+            throw new JsonParseException(
+                "Wrong array length: " + var3.size() + ", should be: " + par1 + ", array: " + var3
+            );
+        }
 
-            return var4;
-         }
-      }
-   }
+        float[] var4 = new float[var3.size()];
 
-   public static int[] parseIntArray(JsonElement var0, int var1) {
-      return parseIntArray(var0, var1, (int[])null);
-   }
+        for (int var5 = 0; var5 < var4.length; var5++) {
+            var4[var5] = var3.get(var5).getAsFloat();
+        }
 
-   public static int[] parseIntArray(JsonElement var0, int var1, int[] var2) {
-      if (var0 == null) {
-         return var2;
-      } else {
-         JsonArray var3 = var0.getAsJsonArray();
-         if (var3.size() != var1) {
-            throw new JsonParseException("Wrong array length: " + var3.size() + ", should be: " + var1 + ", array: " + var3);
-         } else {
-            int[] var4 = new int[var3.size()];
+        return var4;
+    }
 
-            for (int var5 = 0; var5 < var4.length; var5++) {
-               var4[var5] = var3.get(var5).getAsInt();
-            }
+    public static int[] parseIntArray(JsonElement par0, int par1) {
+        return parseIntArray(par0, par1, (int[])null);
+    }
 
-            return var4;
-         }
-      }
-   }
+    public static int[] parseIntArray(JsonElement par0, int par1, int[] par2) {
+        if (par0 == null) {
+            return par2;
+        }
+
+        JsonArray var3 = par0.getAsJsonArray();
+        if (var3.size() != par1) {
+            throw new JsonParseException(
+                "Wrong array length: " + var3.size() + ", should be: " + par1 + ", array: " + var3
+            );
+        }
+
+        int[] var4 = new int[var3.size()];
+
+        for (int var5 = 0; var5 < var4.length; var5++) {
+            var4[var5] = var3.get(var5).getAsInt();
+        }
+
+        return var4;
+    }
 }

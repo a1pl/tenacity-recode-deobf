@@ -21,223 +21,249 @@ import net.minecraft.world.IBlockAccess;
 import net.minecraft.world.World;
 
 public class BlockTrapDoor extends Block {
-   public static final PropertyDirection FACING = PropertyDirection.create("facing", EnumFacing.Plane.HORIZONTAL);
-   public static final PropertyBool OPEN = PropertyBool.create("open");
-   public static final PropertyEnum<BlockTrapDoor.DoorHalf> HALF = PropertyEnum.create("half", BlockTrapDoor.DoorHalf.class);
+    public static final PropertyDirection FACING = PropertyDirection.create("facing", EnumFacing.Plane.HORIZONTAL);
+    public static final PropertyBool OPEN = PropertyBool.create("open");
+    public static final PropertyEnum<BlockTrapDoor.DoorHalf> HALF = PropertyEnum.create(
+        "half", BlockTrapDoor.DoorHalf.class
+    );
 
-   protected BlockTrapDoor(Material var1) {
-      super(var1);
-      this.setDefaultState(
-         this.blockState.getBaseState().withProperty(FACING, EnumFacing.NORTH).withProperty(OPEN, false).withProperty(HALF, BlockTrapDoor.DoorHalf.BOTTOM)
-      );
-      this.setBlockBounds(0.0F, 0.0F, 0.0F, 1.0F, 1.0F, 1.0F);
-      this.setCreativeTab(CreativeTabs.tabRedstone);
-   }
+    protected BlockTrapDoor(Material par0) {
+        super(par0);
+        this.setDefaultState(
+            this.blockState
+                .getBaseState()
+                .withProperty(FACING, EnumFacing.NORTH)
+                .withProperty(OPEN, false)
+                .withProperty(HALF, BlockTrapDoor.DoorHalf.BOTTOM)
+        );
+        float var2 = 0.5F;
+        float var3 = 1.0F;
+        this.setBlockBounds(0.0F, 0.0F, 0.0F, 1.0F, 1.0F, 1.0F);
+        this.setCreativeTab(CreativeTabs.tabRedstone);
+    }
 
-   @Override
-   public boolean isOpaqueCube() {
-      return false;
-   }
+    @Override
+    public boolean isOpaqueCube() {
+        return false;
+    }
 
-   @Override
-   public boolean isFullCube() {
-      return false;
-   }
+    @Override
+    public boolean isFullCube() {
+        return false;
+    }
 
-   @Override
-   public boolean isPassable(IBlockAccess var1, BlockPos var2) {
-      return !var1.getBlockState(var2).getValue(OPEN);
-   }
+    @Override
+    public boolean isPassable(IBlockAccess par0, BlockPos par1) {
+        return !par0.getBlockState(par1).getValue(OPEN);
+    }
 
-   @Override
-   public AxisAlignedBB getSelectedBoundingBox(World var1, BlockPos var2) {
-      this.setBlockBoundsBasedOnState(var1, var2);
-      return super.getSelectedBoundingBox(var1, var2);
-   }
+    @Override
+    public AxisAlignedBB getSelectedBoundingBox(World par0, BlockPos par1) {
+        this.setBlockBoundsBasedOnState(par0, par1);
+        return super.getSelectedBoundingBox(par0, par1);
+    }
 
-   @Override
-   public AxisAlignedBB getCollisionBoundingBox(World var1, BlockPos var2, IBlockState var3) {
-      this.setBlockBoundsBasedOnState(var1, var2);
-      return super.getCollisionBoundingBox(var1, var2, var3);
-   }
+    @Override
+    public AxisAlignedBB getCollisionBoundingBox(World par0, BlockPos par1, IBlockState par2) {
+        this.setBlockBoundsBasedOnState(par0, par1);
+        return super.getCollisionBoundingBox(par0, par1, par2);
+    }
 
-   @Override
-   public void setBlockBoundsBasedOnState(IBlockAccess var1, BlockPos var2) {
-      this.setBounds(var1.getBlockState(var2));
-   }
+    @Override
+    public void setBlockBoundsBasedOnState(IBlockAccess par0, BlockPos par1) {
+        this.setBounds(par0.getBlockState(par1));
+    }
 
-   @Override
-   public void setBlockBoundsForItemRender() {
-      this.setBlockBounds(0.0F, 0.40625F, 0.0F, 1.0F, 0.59375F, 1.0F);
-   }
+    @Override
+    public void setBlockBoundsForItemRender() {
+        float var1 = 0.1875F;
+        this.setBlockBounds(0.0F, 0.40625F, 0.0F, 1.0F, 0.59375F, 1.0F);
+    }
 
-   public void setBounds(IBlockState var1) {
-      if (var1.getBlock() == this) {
-         boolean var2 = var1.getValue(HALF) == BlockTrapDoor.DoorHalf.TOP;
-         Boolean var3 = var1.getValue(OPEN);
-         EnumFacing var4 = var1.getValue(FACING);
-         if (var2) {
-            this.setBlockBounds(0.0F, 0.8125F, 0.0F, 1.0F, 1.0F, 1.0F);
-         } else {
-            this.setBlockBounds(0.0F, 0.0F, 0.0F, 1.0F, 0.1875F, 1.0F);
-         }
-
-         if (var3) {
-            if (var4 == EnumFacing.NORTH) {
-               this.setBlockBounds(0.0F, 0.0F, 0.8125F, 1.0F, 1.0F, 1.0F);
+    public void setBounds(IBlockState par0) {
+        if (par0.getBlock() == this) {
+            boolean var2 = par0.getValue(HALF) == BlockTrapDoor.DoorHalf.TOP;
+            Boolean var3 = par0.getValue(OPEN);
+            EnumFacing var4 = par0.getValue(FACING);
+            float var5 = 0.1875F;
+            if (var2) {
+                this.setBlockBounds(0.0F, 0.8125F, 0.0F, 1.0F, 1.0F, 1.0F);
+            } else {
+                this.setBlockBounds(0.0F, 0.0F, 0.0F, 1.0F, 0.1875F, 1.0F);
             }
 
-            if (var4 == EnumFacing.SOUTH) {
-               this.setBlockBounds(0.0F, 0.0F, 0.0F, 1.0F, 1.0F, 0.1875F);
+            if (var3) {
+                if (var4 == EnumFacing.NORTH) {
+                    this.setBlockBounds(0.0F, 0.0F, 0.8125F, 1.0F, 1.0F, 1.0F);
+                }
+
+                if (var4 == EnumFacing.SOUTH) {
+                    this.setBlockBounds(0.0F, 0.0F, 0.0F, 1.0F, 1.0F, 0.1875F);
+                }
+
+                if (var4 == EnumFacing.WEST) {
+                    this.setBlockBounds(0.8125F, 0.0F, 0.0F, 1.0F, 1.0F, 1.0F);
+                }
+
+                if (var4 == EnumFacing.EAST) {
+                    this.setBlockBounds(0.0F, 0.0F, 0.0F, 0.1875F, 1.0F, 1.0F);
+                }
             }
+        }
+    }
 
-            if (var4 == EnumFacing.WEST) {
-               this.setBlockBounds(0.8125F, 0.0F, 0.0F, 1.0F, 1.0F, 1.0F);
+    @Override
+    public boolean onBlockActivated(
+        World par0,
+        BlockPos par1,
+        IBlockState par2,
+        EntityPlayer par3,
+        EnumFacing par4,
+        float par5,
+        float par6,
+        float par7
+    ) {
+        if (this.blockMaterial == Material.iron) {
+            return true;
+        }
+
+        par2 = par2.cycleProperty(OPEN);
+        par0.setBlockState(par1, par2, 2);
+        par0.playAuxSFXAtEntity(par3, par2.getValue(OPEN) ? 1003 : 1006, par1, 0);
+        return true;
+    }
+
+    @Override
+    public void onNeighborBlockChange(World par0, BlockPos par1, IBlockState par2, Block par3) {
+        if (!par0.isRemote) {
+            BlockPos var5 = par1.offset(par2.getValue(FACING).getOpposite());
+            if (!isValidSupportBlock(par0.getBlockState(var5).getBlock())) {
+                par0.setBlockToAir(par1);
+                this.dropBlockAsItem(par0, par1, par2, 0);
+            } else {
+                boolean var6 = par0.isBlockPowered(par1);
+                if (var6 || par3.canProvidePower()) {
+                    boolean var7 = par2.getValue(OPEN);
+                    if (var7 != var6) {
+                        par0.setBlockState(par1, par2.withProperty(OPEN, var6), 2);
+                        par0.playAuxSFXAtEntity((EntityPlayer)null, var6 ? 1003 : 1006, par1, 0);
+                    }
+                }
             }
+        }
+    }
 
-            if (var4 == EnumFacing.EAST) {
-               this.setBlockBounds(0.0F, 0.0F, 0.0F, 0.1875F, 1.0F, 1.0F);
-            }
-         }
-      }
-   }
+    @Override
+    public MovingObjectPosition collisionRayTrace(World par0, BlockPos par1, Vec3 par2, Vec3 par3) {
+        this.setBlockBoundsBasedOnState(par0, par1);
+        return super.collisionRayTrace(par0, par1, par2, par3);
+    }
 
-   @Override
-   public boolean onBlockActivated(World var1, BlockPos var2, IBlockState var3, EntityPlayer var4, EnumFacing var5, float var6, float var7, float var8) {
-      if (this.blockMaterial == Material.iron) {
-         return true;
-      } else {
-         var3 = var3.cycleProperty(OPEN);
-         var1.setBlockState(var2, var3, 2);
-         var1.playAuxSFXAtEntity(var4, var3.getValue(OPEN) ? 1003 : 1006, var2, 0);
-         return true;
-      }
-   }
+    @Override
+    public IBlockState onBlockPlaced(
+        World par0, BlockPos par1, EnumFacing par2, float par3, float par4, float par5, int par6, EntityLivingBase par7
+    ) {
+        IBlockState var9 = this.getDefaultState();
+        if (par2.getAxis().isHorizontal()) {
+            var9 = var9.withProperty(FACING, par2).withProperty(OPEN, false);
+            var9 = var9.withProperty(HALF, par4 > 0.5F ? BlockTrapDoor.DoorHalf.TOP : BlockTrapDoor.DoorHalf.BOTTOM);
+        }
 
-   @Override
-   public void onNeighborBlockChange(World var1, BlockPos var2, IBlockState var3, Block var4) {
-      if (!var1.isRemote) {
-         BlockPos var5 = var2.offset(var3.getValue(FACING).getOpposite());
-         if (!isValidSupportBlock(var1.getBlockState(var5).getBlock())) {
-            var1.setBlockToAir(var2);
-            this.dropBlockAsItem(var1, var2, var3, 0);
-         } else {
-            boolean var6 = var1.isBlockPowered(var2);
-            if (var6 || var4.canProvidePower()) {
-               boolean var7 = var3.getValue(OPEN);
-               if (var7 != var6) {
-                  var1.setBlockState(var2, var3.withProperty(OPEN, var6), 2);
-                  var1.playAuxSFXAtEntity((EntityPlayer)null, var6 ? 1003 : 1006, var2, 0);
-               }
-            }
-         }
-      }
-   }
+        return var9;
+    }
 
-   @Override
-   public MovingObjectPosition collisionRayTrace(World var1, BlockPos var2, Vec3 var3, Vec3 var4) {
-      this.setBlockBoundsBasedOnState(var1, var2);
-      return super.collisionRayTrace(var1, var2, var3, var4);
-   }
+    @Override
+    public boolean canPlaceBlockOnSide(World par0, BlockPos par1, EnumFacing par2) {
+        return !par2.getAxis().isVertical()
+            && isValidSupportBlock(par0.getBlockState(par1.offset(par2.getOpposite())).getBlock());
+    }
 
-   @Override
-   public IBlockState onBlockPlaced(World var1, BlockPos var2, EnumFacing var3, float var4, float var5, float var6, int var7, EntityLivingBase var8) {
-      IBlockState var9 = this.getDefaultState();
-      if (var3.getAxis().isHorizontal()) {
-         var9 = var9.withProperty(FACING, var3).withProperty(OPEN, false);
-         var9 = var9.withProperty(HALF, var5 > 0.5F ? BlockTrapDoor.DoorHalf.TOP : BlockTrapDoor.DoorHalf.BOTTOM);
-      }
+    protected static EnumFacing getFacing(int par0) {
+        switch (par0 & 3) {
+            case 0:
+                return EnumFacing.NORTH;
+            case 1:
+                return EnumFacing.SOUTH;
+            case 2:
+                return EnumFacing.WEST;
+            case 3:
+            default:
+                return EnumFacing.EAST;
+        }
+    }
 
-      return var9;
-   }
+    protected static int getMetaForFacing(EnumFacing par0) {
+        switch (par0) {
+            case NORTH:
+                return 0;
+            case SOUTH:
+                return 1;
+            case WEST:
+                return 2;
+            case EAST:
+            default:
+                return 3;
+        }
+    }
 
-   @Override
-   public boolean canPlaceBlockOnSide(World var1, BlockPos var2, EnumFacing var3) {
-      return !var3.getAxis().isVertical() && isValidSupportBlock(var1.getBlockState(var2.offset(var3.getOpposite())).getBlock());
-   }
+    private static boolean isValidSupportBlock(Block par0) {
+        return par0.blockMaterial.isOpaque() && par0.isFullCube()
+            || par0 == Blocks.glowstone
+            || par0 instanceof BlockSlab
+            || par0 instanceof BlockStairs;
+    }
 
-   protected static EnumFacing getFacing(int var0) {
-      switch (var0 & 3) {
-         case 0:
-            return EnumFacing.NORTH;
-         case 1:
-            return EnumFacing.SOUTH;
-         case 2:
-            return EnumFacing.WEST;
-         case 3:
-         default:
-            return EnumFacing.EAST;
-      }
-   }
+    @Override
+    public EnumWorldBlockLayer getBlockLayer() {
+        return EnumWorldBlockLayer.CUTOUT;
+    }
 
-   protected static int getMetaForFacing(EnumFacing var0) {
-      switch (var0) {
-         case NORTH:
-            return 0;
-         case SOUTH:
-            return 1;
-         case WEST:
-            return 2;
-         case EAST:
-         default:
-            return 3;
-      }
-   }
+    @Override
+    public IBlockState getStateFromMeta(int par0) {
+        return this.getDefaultState()
+            .withProperty(FACING, getFacing(par0))
+            .withProperty(OPEN, (par0 & 4) != 0)
+            .withProperty(HALF, (par0 & 8) == 0 ? BlockTrapDoor.DoorHalf.BOTTOM : BlockTrapDoor.DoorHalf.TOP);
+    }
 
-   private static boolean isValidSupportBlock(Block var0) {
-      return var0.blockMaterial.isOpaque() && var0.isFullCube() || var0 == Blocks.glowstone || var0 instanceof BlockSlab || var0 instanceof BlockStairs;
-   }
+    @Override
+    public int getMetaFromState(IBlockState par0) {
+        int var2 = 0;
+        var2 |= getMetaForFacing(par0.getValue(FACING));
+        if (par0.getValue(OPEN)) {
+            var2 |= 4;
+        }
 
-   @Override
-   public EnumWorldBlockLayer getBlockLayer() {
-      return EnumWorldBlockLayer.CUTOUT;
-   }
+        if (par0.getValue(HALF) == BlockTrapDoor.DoorHalf.TOP) {
+            var2 |= 8;
+        }
 
-   @Override
-   public IBlockState getStateFromMeta(int var1) {
-      return this.getDefaultState()
-         .withProperty(FACING, getFacing(var1))
-         .withProperty(OPEN, (var1 & 4) != 0)
-         .withProperty(HALF, (var1 & 8) == 0 ? BlockTrapDoor.DoorHalf.BOTTOM : BlockTrapDoor.DoorHalf.TOP);
-   }
+        return var2;
+    }
 
-   @Override
-   public int getMetaFromState(IBlockState var1) {
-      int var2 = 0 | getMetaForFacing(var1.getValue(FACING));
-      if (var1.getValue(OPEN)) {
-         var2 |= 4;
-      }
+    @Override
+    protected BlockState createBlockState() {
+        return new BlockState(this, FACING, OPEN, HALF);
+    }
 
-      if (var1.getValue(HALF) == BlockTrapDoor.DoorHalf.TOP) {
-         var2 |= 8;
-      }
+    public enum DoorHalf implements IStringSerializable {
+        TOP("top"),
+        BOTTOM("bottom");
 
-      return var2;
-   }
+        private final String name;
 
-   @Override
-   protected BlockState createBlockState() {
-      return new BlockState(this, FACING, OPEN, HALF);
-   }
+        DoorHalf(String par2) {
+            this.name = par2;
+        }
 
-   public static enum DoorHalf implements IStringSerializable {
-      TOP("top"),
-      BOTTOM("bottom");
+        @Override
+        public String toString() {
+            return this.name;
+        }
 
-      private final String name;
-
-      private DoorHalf(String var3) {
-         this.name = var3;
-      }
-
-      @Override
-      public String toString() {
-         return this.name;
-      }
-
-      @Override
-      public String getName() {
-         return this.name;
-      }
-   }
+        @Override
+        public String getName() {
+            return this.name;
+        }
+    }
 }

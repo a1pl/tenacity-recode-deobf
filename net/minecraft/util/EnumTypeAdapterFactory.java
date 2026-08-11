@@ -13,39 +13,41 @@ import java.util.HashMap;
 import java.util.Locale;
 
 public class EnumTypeAdapterFactory implements TypeAdapterFactory {
-   public <T> TypeAdapter<T> create(Gson var1, TypeToken<T> var2) {
-      Class var3 = var2.getRawType();
-      if (!var3.isEnum()) {
-         return null;
-      } else {
-         final HashMap var4 = Maps.newHashMap();
+    public <T> TypeAdapter<T> create(Gson par0, TypeToken<T> par1) {
+        Class var3 = par1.getRawType();
+        if (!var3.isEnum()) {
+            return null;
+        }
 
-         for (Object var8 : var3.getEnumConstants()) {
+        final HashMap var4 = Maps.newHashMap();
+
+        for (Object var8 : var3.getEnumConstants()) {
             var4.put(this.func_151232_a(var8), var8);
-         }
+        }
 
-         return new TypeAdapter<T>() {
-            public void write(JsonWriter var1, T var2x) throws IOException {
-               if (var2x == null) {
-                  var1.nullValue();
-               } else {
-                  var1.value(EnumTypeAdapterFactory.this.func_151232_a(var2x));
-               }
+        return new TypeAdapter<T>() {
+            public void write(JsonWriter par0, T par1x) throws IOException {
+                if (par1x == null) {
+                    par0.nullValue();
+                } else {
+                    par0.value(EnumTypeAdapterFactory.this.func_151232_a(par1x));
+                }
             }
 
-            public T read(JsonReader var1) throws IOException {
-               if (var1.peek() == JsonToken.NULL) {
-                  var1.nextNull();
-                  return null;
-               } else {
-                  return (T)var4.get(var1.nextString());
-               }
+            public T read(JsonReader par0) throws IOException {
+                if (par0.peek() == JsonToken.NULL) {
+                    par0.nextNull();
+                    return null;
+                } else {
+                    return (T)var4.get(par0.nextString());
+                }
             }
-         };
-      }
-   }
+        };
+    }
 
-   private String func_151232_a(Object var1) {
-      return var1 instanceof Enum ? ((Enum)var1).name().toLowerCase(Locale.US) : var1.toString().toLowerCase(Locale.US);
-   }
+    private String func_151232_a(Object par0) {
+        return par0 instanceof Enum
+            ? ((Enum)par0).name().toLowerCase(Locale.US)
+            : par0.toString().toLowerCase(Locale.US);
+    }
 }

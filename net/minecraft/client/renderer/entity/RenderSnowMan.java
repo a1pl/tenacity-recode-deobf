@@ -6,18 +6,18 @@ import net.minecraft.entity.monster.EntitySnowman;
 import net.minecraft.util.ResourceLocation;
 
 public class RenderSnowMan extends RenderLiving<EntitySnowman> {
-   private static final ResourceLocation snowManTextures = new ResourceLocation("textures/entity/snowman.png");
+    private static final ResourceLocation snowManTextures = new ResourceLocation("textures/entity/snowman.png");
 
-   public RenderSnowMan(RenderManager var1) {
-      super(var1, new ModelSnowMan(), 0.5F);
-      this.addLayer(new LayerSnowmanHead(this));
-   }
+    public RenderSnowMan(RenderManager par0) {
+        super(par0, new ModelSnowMan(), 0.5F);
+        this.addLayer(new LayerSnowmanHead(this));
+    }
 
-   protected ResourceLocation getEntityTexture(EntitySnowman var1) {
-      return snowManTextures;
-   }
+    protected ResourceLocation getEntityTexture(EntitySnowman par0) {
+        return snowManTextures;
+    }
 
-   public ModelSnowMan getMainModel() {
-      return (ModelSnowMan)super.getMainModel();
-   }
+    public ModelSnowMan getMainModel() {
+        return (ModelSnowMan)super.getMainModel();
+    }
 }

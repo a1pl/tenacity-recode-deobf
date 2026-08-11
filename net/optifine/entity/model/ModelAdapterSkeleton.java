@@ -10,22 +10,22 @@ import net.minecraft.client.renderer.entity.RenderSkeleton;
 import net.minecraft.entity.monster.EntitySkeleton;
 
 public class ModelAdapterSkeleton extends ModelAdapterBiped {
-   public ModelAdapterSkeleton() {
-      super(EntitySkeleton.class, "skeleton", 0.7F);
-   }
+    public ModelAdapterSkeleton() {
+        super(EntitySkeleton.class, "skeleton", 0.7F);
+    }
 
-   @Override
-   public ModelBase makeModel() {
-      return new ModelSkeleton();
-   }
+    @Override
+    public ModelBase makeModel() {
+        return new ModelSkeleton();
+    }
 
-   @Override
-   public IEntityRenderer makeEntityRender(ModelBase var1, float var2) {
-      RenderManager var3 = Minecraft.getMinecraft().getRenderManager();
-      RenderSkeleton var4 = new RenderSkeleton(var3);
-      Render.setModelBipedMain(var4, (ModelBiped)var1);
-      var4.mainModel = var1;
-      var4.shadowSize = var2;
-      return var4;
-   }
+    @Override
+    public IEntityRenderer makeEntityRender(ModelBase par0, float par1) {
+        RenderManager var3 = Minecraft.getMinecraft().getRenderManager();
+        RenderSkeleton var4 = new RenderSkeleton(var3);
+        Render.setModelBipedMain(var4, (ModelBiped)par0);
+        var4.mainModel = par0;
+        var4.shadowSize = par1;
+        return var4;
+    }
 }

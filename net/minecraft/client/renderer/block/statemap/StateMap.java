@@ -11,59 +11,59 @@ import net.minecraft.block.state.IBlockState;
 import net.minecraft.client.resources.model.ModelResourceLocation;
 
 public class StateMap extends StateMapperBase {
-   private final IProperty<?> name;
-   private final String suffix;
-   private final List<IProperty<?>> ignored;
+    private final IProperty<?> name;
+    private final String suffix;
+    private final List<IProperty<?>> ignored;
 
-   private StateMap(IProperty<?> var1, String var2, List<IProperty<?>> var3) {
-      this.name = var1;
-      this.suffix = var2;
-      this.ignored = var3;
-   }
+    private StateMap(IProperty<?> par0, String par1, List<IProperty<?>> par2) {
+        this.name = par0;
+        this.suffix = par1;
+        this.ignored = par2;
+    }
 
-   @Override
-   protected ModelResourceLocation getModelResourceLocation(IBlockState var1) {
-      LinkedHashMap var2 = Maps.newLinkedHashMap(var1.getProperties());
-      String var3;
-      if (this.name == null) {
-         var3 = Block.blockRegistry.getNameForObject(var1.getBlock()).toString();
-      } else {
-         var3 = ((IProperty<Object>)this.name).getName((Comparable)var2.remove(this.name));
-      }
+    @Override
+    protected ModelResourceLocation getModelResourceLocation(IBlockState par0) {
+        LinkedHashMap var2 = Maps.newLinkedHashMap(par0.getProperties());
+        String var3;
+        if (this.name == null) {
+            var3 = Block.blockRegistry.getNameForObject(par0.getBlock()).toString();
+        } else {
+            var3 = ((IProperty<Object>)this.name).getName((Comparable)var2.remove(this.name));
+        }
 
-      if (this.suffix != null) {
-         var3 = var3 + this.suffix;
-      }
+        if (this.suffix != null) {
+            var3 = var3 + this.suffix;
+        }
 
-      for (IProperty var5 : this.ignored) {
-         var2.remove(var5);
-      }
+        for (IProperty var5 : this.ignored) {
+            var2.remove(var5);
+        }
 
-      return new ModelResourceLocation(var3, this.getPropertyString(var2));
-   }
+        return new ModelResourceLocation(var3, this.getPropertyString(var2));
+    }
 
-   public static class Builder {
-      private IProperty<?> name;
-      private String suffix;
-      private final List<IProperty<?>> ignored = Lists.newArrayList();
+    public static class Builder {
+        private IProperty<?> name;
+        private String suffix;
+        private final List<IProperty<?>> ignored = Lists.newArrayList();
 
-      public StateMap.Builder withName(IProperty<?> var1) {
-         this.name = var1;
-         return this;
-      }
+        public StateMap.Builder withName(IProperty<?> par0) {
+            this.name = par0;
+            return this;
+        }
 
-      public StateMap.Builder withSuffix(String var1) {
-         this.suffix = var1;
-         return this;
-      }
+        public StateMap.Builder withSuffix(String par0) {
+            this.suffix = par0;
+            return this;
+        }
 
-      public StateMap.Builder ignore(IProperty<?>... var1) {
-         Collections.addAll(this.ignored, var1);
-         return this;
-      }
+        public StateMap.Builder ignore(IProperty<?>... par0) {
+            Collections.addAll(this.ignored, par0);
+            return this;
+        }
 
-      public StateMap build() {
-         return new StateMap(this.name, this.suffix, this.ignored);
-      }
-   }
+        public StateMap build() {
+            return new StateMap(this.name, this.suffix, this.ignored);
+        }
+    }
 }

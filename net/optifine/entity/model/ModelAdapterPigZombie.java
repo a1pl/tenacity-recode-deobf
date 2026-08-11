@@ -10,22 +10,22 @@ import net.minecraft.client.renderer.entity.RenderPigZombie;
 import net.minecraft.entity.monster.EntityPigZombie;
 
 public class ModelAdapterPigZombie extends ModelAdapterBiped {
-   public ModelAdapterPigZombie() {
-      super(EntityPigZombie.class, "zombie_pigman", 0.5F);
-   }
+    public ModelAdapterPigZombie() {
+        super(EntityPigZombie.class, "zombie_pigman", 0.5F);
+    }
 
-   @Override
-   public ModelBase makeModel() {
-      return new ModelZombie();
-   }
+    @Override
+    public ModelBase makeModel() {
+        return new ModelZombie();
+    }
 
-   @Override
-   public IEntityRenderer makeEntityRender(ModelBase var1, float var2) {
-      RenderManager var3 = Minecraft.getMinecraft().getRenderManager();
-      RenderPigZombie var4 = new RenderPigZombie(var3);
-      Render.setModelBipedMain(var4, (ModelBiped)var1);
-      var4.mainModel = var1;
-      var4.shadowSize = var2;
-      return var4;
-   }
+    @Override
+    public IEntityRenderer makeEntityRender(ModelBase par0, float par1) {
+        RenderManager var3 = Minecraft.getMinecraft().getRenderManager();
+        RenderPigZombie var4 = new RenderPigZombie(var3);
+        Render.setModelBipedMain(var4, (ModelBiped)par0);
+        var4.mainModel = par0;
+        var4.shadowSize = par1;
+        return var4;
+    }
 }

@@ -8,37 +8,38 @@ import net.minecraft.util.BlockPos;
 import net.minecraft.world.World;
 
 public class WorldGenClay extends WorldGenerator {
-   private Block field_150546_a = Blocks.clay;
-   private int numberOfBlocks;
+    private Block field_150546_a = Blocks.clay;
+    private int numberOfBlocks;
 
-   public WorldGenClay(int var1) {
-      this.numberOfBlocks = var1;
-   }
+    public WorldGenClay(int par0) {
+        this.numberOfBlocks = par0;
+    }
 
-   @Override
-   public boolean generate(World var1, Random var2, BlockPos var3) {
-      if (var1.getBlockState(var3).getBlock().getMaterial() != Material.water) {
-         return false;
-      } else {
-         int var4 = var2.nextInt(this.numberOfBlocks - 2) + 2;
+    @Override
+    public boolean generate(World par0, Random par1, BlockPos par2) {
+        if (par0.getBlockState(par2).getBlock().getMaterial() != Material.water) {
+            return false;
+        }
 
-         for (int var6 = var3.getX() - var4; var6 <= var3.getX() + var4; var6++) {
-            for (int var7 = var3.getZ() - var4; var7 <= var3.getZ() + var4; var7++) {
-               int var8 = var6 - var3.getX();
-               int var9 = var7 - var3.getZ();
-               if (var8 * var8 + var9 * var9 <= var4 * var4) {
-                  for (int var10 = var3.getY() - 1; var10 <= var3.getY() + 1; var10++) {
-                     BlockPos var11 = new BlockPos(var6, var10, var7);
-                     Block var12 = var1.getBlockState(var11).getBlock();
-                     if (var12 == Blocks.dirt || var12 == Blocks.clay) {
-                        var1.setBlockState(var11, this.field_150546_a.getDefaultState(), 2);
-                     }
-                  }
-               }
+        int var4 = par1.nextInt(this.numberOfBlocks - 2) + 2;
+        byte var5 = 1;
+
+        for (int var6 = par2.getX() - var4; var6 <= par2.getX() + var4; var6++) {
+            for (int var7 = par2.getZ() - var4; var7 <= par2.getZ() + var4; var7++) {
+                int var8 = var6 - par2.getX();
+                int var9 = var7 - par2.getZ();
+                if (var8 * var8 + var9 * var9 <= var4 * var4) {
+                    for (int var10 = par2.getY() - var5; var10 <= par2.getY() + var5; var10++) {
+                        BlockPos var11 = new BlockPos(var6, var10, var7);
+                        Block var12 = par0.getBlockState(var11).getBlock();
+                        if (var12 == Blocks.dirt || var12 == Blocks.clay) {
+                            par0.setBlockState(var11, this.field_150546_dev.tenacity.getDefaultState(), 2);
+                        }
+                    }
+                }
             }
-         }
+        }
 
-         return true;
-      }
-   }
+        return true;
+    }
 }

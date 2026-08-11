@@ -3,23 +3,23 @@ package net.minecraft.enchantment;
 import net.minecraft.util.ResourceLocation;
 
 public class EnchantmentOxygen extends Enchantment {
-   public EnchantmentOxygen(int var1, ResourceLocation var2, int var3) {
-      super(var1, var2, var3, EnumEnchantmentType.ARMOR_HEAD);
-      this.setName("oxygen");
-   }
+    public EnchantmentOxygen(int par0, ResourceLocation par1, int par2) {
+        super(par0, par1, par2, EnumEnchantmentType.ARMOR_HEAD);
+        this.setName("oxygen");
+    }
 
-   @Override
-   public int getMinEnchantability(int var1) {
-      return 10 * var1;
-   }
+    @Override
+    public int getMinEnchantability(int par0) {
+        return 10 * par0;
+    }
 
-   @Override
-   public int getMaxEnchantability(int var1) {
-      return this.getMinEnchantability(var1) + 30;
-   }
+    @Override
+    public int getMaxEnchantability(int par0) {
+        return this.getMinEnchantability(par0) + 30;
+    }
 
-   @Override
-   public int getMaxLevel() {
-      return 3;
-   }
+    @Override
+    public int getMaxLevel() {
+        return 3;
+    }
 }

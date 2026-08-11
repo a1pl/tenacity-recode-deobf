@@ -6,208 +6,208 @@ import net.minecraft.network.PacketBuffer;
 import net.minecraft.network.play.INetHandlerPlayServer;
 
 public class C03PacketPlayer implements Packet<INetHandlerPlayServer> {
-   public double x;
-   public double y;
-   public double z;
-   public float yaw;
-   public float pitch;
-   public boolean onGround;
-   public boolean moving;
-   public boolean rotating;
+    public double x;
+    public double y;
+    public double z;
+    public float yaw;
+    public float pitch;
+    public boolean onGround;
+    public boolean moving;
+    public boolean rotating;
 
-   public C03PacketPlayer() {
-   }
+    public C03PacketPlayer() {
+    }
 
-   public C03PacketPlayer(boolean var1) {
-      this.onGround = var1;
-   }
+    public C03PacketPlayer(boolean par0) {
+        this.onGround = par0;
+    }
 
-   public void processPacket(INetHandlerPlayServer var1) {
-      var1.processPlayer(this);
-   }
+    public void processPacket(INetHandlerPlayServer par0) {
+        par0.processPlayer(this);
+    }
 
-   @Override
-   public void readPacketData(PacketBuffer var1) throws IOException {
-      this.onGround = var1.readUnsignedByte() != 0;
-   }
+    @Override
+    public void readPacketData(PacketBuffer par0) throws IOException {
+        this.onGround = par0.readUnsignedByte() != 0;
+    }
 
-   @Override
-   public void writePacketData(PacketBuffer var1) throws IOException {
-      var1.writeByte(this.onGround ? 1 : 0);
-   }
+    @Override
+    public void writePacketData(PacketBuffer par0) throws IOException {
+        par0.writeByte(this.onGround ? 1 : 0);
+    }
 
-   public void setX(double var1) {
-      this.x = var1;
-   }
+    public void setX(double par0) {
+        this.x = par0;
+    }
 
-   public void setY(double var1) {
-      this.y = var1;
-   }
+    public void setY(double par0) {
+        this.y = par0;
+    }
 
-   public void setZ(double var1) {
-      this.z = var1;
-   }
+    public void setZ(double par0) {
+        this.z = par0;
+    }
 
-   public void setYaw(float var1) {
-      this.yaw = var1;
-   }
+    public void setYaw(float par0) {
+        this.yaw = par0;
+    }
 
-   public void setPitch(float var1) {
-      this.pitch = var1;
-   }
+    public void setPitch(float par0) {
+        this.pitch = par0;
+    }
 
-   public double getPositionX() {
-      return this.x;
-   }
+    public double getPositionX() {
+        return this.x;
+    }
 
-   public double getPositionY() {
-      return this.y;
-   }
+    public double getPositionY() {
+        return this.y;
+    }
 
-   public double getPositionZ() {
-      return this.z;
-   }
+    public double getPositionZ() {
+        return this.z;
+    }
 
-   public float getYaw() {
-      return this.yaw;
-   }
+    public float getYaw() {
+        return this.yaw;
+    }
 
-   public float getPitch() {
-      return this.pitch;
-   }
+    public float getPitch() {
+        return this.pitch;
+    }
 
-   public boolean isOnGround() {
-      return this.onGround;
-   }
+    public boolean isOnGround() {
+        return this.onGround;
+    }
 
-   public boolean isMoving() {
-      return this.moving;
-   }
+    public boolean isMoving() {
+        return this.moving;
+    }
 
-   public boolean getRotating() {
-      return this.rotating;
-   }
+    public boolean getRotating() {
+        return this.rotating;
+    }
 
-   public void setMoving(boolean var1) {
-      this.moving = var1;
-   }
+    public void setMoving(boolean par0) {
+        this.moving = par0;
+    }
 
-   public void setOnGround(boolean var1) {
-      this.onGround = var1;
-   }
+    public void setOnGround(boolean par0) {
+        this.onGround = par0;
+    }
 
-   @Override
-   public int getID() {
-      return 9;
-   }
+    @Override
+    public int getID() {
+        return 9;
+    }
 
-   public static class C04PacketPlayerPosition extends C03PacketPlayer {
-      public C04PacketPlayerPosition() {
-         this.moving = true;
-      }
+    public static class C04PacketPlayerPosition extends C03PacketPlayer {
+        public C04PacketPlayerPosition() {
+            this.moving = true;
+        }
 
-      public C04PacketPlayerPosition(double var1, double var3, double var5, boolean var7) {
-         this.x = var1;
-         this.y = var3;
-         this.z = var5;
-         this.onGround = var7;
-         this.moving = true;
-      }
+        public C04PacketPlayerPosition(double par0, double par1, double par2, boolean par3) {
+            this.x = par0;
+            this.y = par2;
+            this.z = par2;
+            this.onGround = par3;
+            this.moving = true;
+        }
 
-      @Override
-      public void readPacketData(PacketBuffer var1) throws IOException {
-         this.x = var1.readDouble();
-         this.y = var1.readDouble();
-         this.z = var1.readDouble();
-         super.readPacketData(var1);
-      }
+        @Override
+        public void readPacketData(PacketBuffer par0) throws IOException {
+            this.x = par0.readDouble();
+            this.y = par0.readDouble();
+            this.z = par0.readDouble();
+            super.readPacketData(par0);
+        }
 
-      @Override
-      public void writePacketData(PacketBuffer var1) throws IOException {
-         var1.writeDouble(this.x);
-         var1.writeDouble(this.y);
-         var1.writeDouble(this.z);
-         super.writePacketData(var1);
-      }
+        @Override
+        public void writePacketData(PacketBuffer par0) throws IOException {
+            par0.writeDouble(this.x);
+            par0.writeDouble(this.y);
+            par0.writeDouble(this.z);
+            super.writePacketData(par0);
+        }
 
-      @Override
-      public int getID() {
-         return 10;
-      }
-   }
+        @Override
+        public int getID() {
+            return 10;
+        }
+    }
 
-   public static class C05PacketPlayerLook extends C03PacketPlayer {
-      public C05PacketPlayerLook() {
-         this.rotating = true;
-      }
+    public static class C05PacketPlayerLook extends C03PacketPlayer {
+        public C05PacketPlayerLook() {
+            this.rotating = true;
+        }
 
-      public C05PacketPlayerLook(float var1, float var2, boolean var3) {
-         this.yaw = var1;
-         this.pitch = var2;
-         this.onGround = var3;
-         this.rotating = true;
-      }
+        public C05PacketPlayerLook(float par0, float par1, boolean par2) {
+            this.yaw = par0;
+            this.pitch = par1;
+            this.onGround = par2;
+            this.rotating = true;
+        }
 
-      @Override
-      public void readPacketData(PacketBuffer var1) throws IOException {
-         this.yaw = var1.readFloat();
-         this.pitch = var1.readFloat();
-         super.readPacketData(var1);
-      }
+        @Override
+        public void readPacketData(PacketBuffer par0) throws IOException {
+            this.yaw = par0.readFloat();
+            this.pitch = par0.readFloat();
+            super.readPacketData(par0);
+        }
 
-      @Override
-      public void writePacketData(PacketBuffer var1) throws IOException {
-         var1.writeFloat(this.yaw);
-         var1.writeFloat(this.pitch);
-         super.writePacketData(var1);
-      }
+        @Override
+        public void writePacketData(PacketBuffer par0) throws IOException {
+            par0.writeFloat(this.yaw);
+            par0.writeFloat(this.pitch);
+            super.writePacketData(par0);
+        }
 
-      @Override
-      public int getID() {
-         return 11;
-      }
-   }
+        @Override
+        public int getID() {
+            return 11;
+        }
+    }
 
-   public static class C06PacketPlayerPosLook extends C03PacketPlayer {
-      public C06PacketPlayerPosLook() {
-         this.moving = true;
-         this.rotating = true;
-      }
+    public static class C06PacketPlayerPosLook extends C03PacketPlayer {
+        public C06PacketPlayerPosLook() {
+            this.moving = true;
+            this.rotating = true;
+        }
 
-      public C06PacketPlayerPosLook(double var1, double var3, double var5, float var7, float var8, boolean var9) {
-         this.x = var1;
-         this.y = var3;
-         this.z = var5;
-         this.yaw = var7;
-         this.pitch = var8;
-         this.onGround = var9;
-         this.rotating = true;
-         this.moving = true;
-      }
+        public C06PacketPlayerPosLook(double par0, double par1, double par2, float par3, float par4, boolean par5) {
+            this.x = par0;
+            this.y = par2;
+            this.z = (double)par4;
+            this.yaw = par3;
+            this.pitch = par4;
+            this.onGround = par5;
+            this.rotating = true;
+            this.moving = true;
+        }
 
-      @Override
-      public void readPacketData(PacketBuffer var1) throws IOException {
-         this.x = var1.readDouble();
-         this.y = var1.readDouble();
-         this.z = var1.readDouble();
-         this.yaw = var1.readFloat();
-         this.pitch = var1.readFloat();
-         super.readPacketData(var1);
-      }
+        @Override
+        public void readPacketData(PacketBuffer par0) throws IOException {
+            this.x = par0.readDouble();
+            this.y = par0.readDouble();
+            this.z = par0.readDouble();
+            this.yaw = par0.readFloat();
+            this.pitch = par0.readFloat();
+            super.readPacketData(par0);
+        }
 
-      @Override
-      public void writePacketData(PacketBuffer var1) throws IOException {
-         var1.writeDouble(this.x);
-         var1.writeDouble(this.y);
-         var1.writeDouble(this.z);
-         var1.writeFloat(this.yaw);
-         var1.writeFloat(this.pitch);
-         super.writePacketData(var1);
-      }
+        @Override
+        public void writePacketData(PacketBuffer par0) throws IOException {
+            par0.writeDouble(this.x);
+            par0.writeDouble(this.y);
+            par0.writeDouble(this.z);
+            par0.writeFloat(this.yaw);
+            par0.writeFloat(this.pitch);
+            super.writePacketData(par0);
+        }
 
-      @Override
-      public int getID() {
-         return 12;
-      }
-   }
+        @Override
+        public int getID() {
+            return 12;
+        }
+    }
 }

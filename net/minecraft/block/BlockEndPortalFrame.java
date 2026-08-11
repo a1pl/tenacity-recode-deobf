@@ -17,73 +17,84 @@ import net.minecraft.util.EnumFacing;
 import net.minecraft.world.World;
 
 public class BlockEndPortalFrame extends Block {
-   public static final PropertyDirection FACING = PropertyDirection.create("facing", EnumFacing.Plane.HORIZONTAL);
-   public static final PropertyBool EYE = PropertyBool.create("eye");
+    public static final PropertyDirection FACING = PropertyDirection.create("facing", EnumFacing.Plane.HORIZONTAL);
+    public static final PropertyBool EYE = PropertyBool.create("eye");
 
-   public BlockEndPortalFrame() {
-      super(Material.rock, MapColor.greenColor);
-      this.setDefaultState(this.blockState.getBaseState().withProperty(FACING, EnumFacing.NORTH).withProperty(EYE, false));
-   }
+    public BlockEndPortalFrame() {
+        super(Material.rock, MapColor.greenColor);
+        this.setDefaultState(
+            this.blockState.getBaseState().withProperty(FACING, EnumFacing.NORTH).withProperty(EYE, false)
+        );
+    }
 
-   @Override
-   public boolean isOpaqueCube() {
-      return false;
-   }
+    @Override
+    public boolean isOpaqueCube() {
+        return false;
+    }
 
-   @Override
-   public void setBlockBoundsForItemRender() {
-      this.setBlockBounds(0.0F, 0.0F, 0.0F, 1.0F, 0.8125F, 1.0F);
-   }
+    @Override
+    public void setBlockBoundsForItemRender() {
+        this.setBlockBounds(0.0F, 0.0F, 0.0F, 1.0F, 0.8125F, 1.0F);
+    }
 
-   @Override
-   public void addCollisionBoxesToList(World var1, BlockPos var2, IBlockState var3, AxisAlignedBB var4, List<AxisAlignedBB> var5, Entity var6) {
-      this.setBlockBounds(0.0F, 0.0F, 0.0F, 1.0F, 0.8125F, 1.0F);
-      super.addCollisionBoxesToList(var1, var2, var3, var4, var5, var6);
-      if (var1.getBlockState(var2).getValue(EYE)) {
-         this.setBlockBounds(0.3125F, 0.8125F, 0.3125F, 0.6875F, 1.0F, 0.6875F);
-         super.addCollisionBoxesToList(var1, var2, var3, var4, var5, var6);
-      }
+    @Override
+    public void addCollisionBoxesToList(
+        World par0, BlockPos par1, IBlockState par2, AxisAlignedBB par3, List<AxisAlignedBB> par4, Entity par5
+    ) {
+        this.setBlockBounds(0.0F, 0.0F, 0.0F, 1.0F, 0.8125F, 1.0F);
+        super.addCollisionBoxesToList(par0, par1, par2, par3, par4, par5);
+        if (par0.getBlockState(par1).getValue(EYE)) {
+            this.setBlockBounds(0.3125F, 0.8125F, 0.3125F, 0.6875F, 1.0F, 0.6875F);
+            super.addCollisionBoxesToList(par0, par1, par2, par3, par4, par5);
+        }
 
-      this.setBlockBoundsForItemRender();
-   }
+        this.setBlockBoundsForItemRender();
+    }
 
-   @Override
-   public Item getItemDropped(IBlockState var1, Random var2, int var3) {
-      return null;
-   }
+    @Override
+    public Item getItemDropped(IBlockState par0, Random par1, int par2) {
+        return null;
+    }
 
-   @Override
-   public IBlockState onBlockPlaced(World var1, BlockPos var2, EnumFacing var3, float var4, float var5, float var6, int var7, EntityLivingBase var8) {
-      return this.getDefaultState().withProperty(FACING, var8.getHorizontalFacing().getOpposite()).withProperty(EYE, false);
-   }
+    @Override
+    public IBlockState onBlockPlaced(
+        World par0, BlockPos par1, EnumFacing par2, float par3, float par4, float par5, int par6, EntityLivingBase par7
+    ) {
+        return this.getDefaultState()
+            .withProperty(FACING, par7.getHorizontalFacing().getOpposite())
+            .withProperty(EYE, false);
+    }
 
-   @Override
-   public boolean hasComparatorInputOverride() {
-      return true;
-   }
+    @Override
+    public boolean hasComparatorInputOverride() {
+        return true;
+    }
 
-   @Override
-   public int getComparatorInputOverride(World var1, BlockPos var2) {
-      return var1.getBlockState(var2).getValue(EYE) ? 15 : 0;
-   }
+    @Override
+    public int getComparatorInputOverride(World par0, BlockPos par1) {
+        return par0.getBlockState(par1).getValue(EYE) ? 15 : 0;
+    }
 
-   @Override
-   public IBlockState getStateFromMeta(int var1) {
-      return this.getDefaultState().withProperty(EYE, (var1 & 4) != 0).withProperty(FACING, EnumFacing.getHorizontal(var1 & 3));
-   }
+    @Override
+    public IBlockState getStateFromMeta(int par0) {
+        return this.getDefaultState()
+            .withProperty(EYE, (par0 & 4) != 0)
+            .withProperty(FACING, EnumFacing.getHorizontal(par0 & 3));
+    }
 
-   @Override
-   public int getMetaFromState(IBlockState var1) {
-      int var2 = 0 | var1.getValue(FACING).getHorizontalIndex();
-      if (var1.getValue(EYE)) {
-         var2 |= 4;
-      }
+    @Override
+    public int getMetaFromState(IBlockState par0) {
+        int var2 = 0;
+        var2 |= par0.getValue(FACING).getHorizontalIndex();
+        if (par0.getValue(EYE)) {
+            var2 |= 4;
+        }
 
-      return var2;
-   }
+        return var2;
+    }
 
-   @Override
-   protected BlockState createBlockState() {
-      return new BlockState(this, FACING, EYE);
-   }
+    @Override
+    protected BlockState createBlockState() {
+        return new BlockState(this, FACING, EYE);
+    }
 }

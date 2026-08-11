@@ -6,58 +6,58 @@ import net.minecraft.network.PacketBuffer;
 import net.minecraft.network.play.INetHandlerPlayServer;
 
 public class C17PacketCustomPayload implements Packet<INetHandlerPlayServer> {
-   private String channel;
-   private PacketBuffer data;
+    private String channel;
+    private PacketBuffer data;
 
-   public C17PacketCustomPayload() {
-   }
+    public C17PacketCustomPayload() {
+    }
 
-   public C17PacketCustomPayload(String var1, PacketBuffer var2) {
-      this.channel = var1;
-      this.data = var2;
-      if (var2.writerIndex() > 32767) {
-         throw new IllegalArgumentException("Payload may not be larger than 32767 bytes");
-      }
-   }
+    public C17PacketCustomPayload(String par0, PacketBuffer par1) {
+        this.channel = par0;
+        this.data = par1;
+        if (par1.writerIndex() > 32767) {
+            throw new IllegalArgumentException("Payload may not be larger than 32767 bytes");
+        }
+    }
 
-   @Override
-   public void readPacketData(PacketBuffer var1) throws IOException {
-      this.channel = var1.readStringFromBuffer(20);
-      int var2 = var1.readableBytes();
-      if (var2 >= 0 && var2 <= 32767) {
-         this.data = new PacketBuffer(var1.readBytes(var2));
-      } else {
-         throw new IOException("Payload may not be larger than 32767 bytes");
-      }
-   }
+    @Override
+    public void readPacketData(PacketBuffer par0) throws IOException {
+        this.channel = par0.readStringFromBuffer(20);
+        int var2 = par0.readableBytes();
+        if (var2 >= 0 && var2 <= 32767) {
+            this.data = new PacketBuffer(par0.readBytes(var2));
+        } else {
+            throw new IOException("Payload may not be larger than 32767 bytes");
+        }
+    }
 
-   @Override
-   public void writePacketData(PacketBuffer var1) throws IOException {
-      var1.writeString(this.channel);
-      var1.writeBytes(this.data);
-   }
+    @Override
+    public void writePacketData(PacketBuffer par0) throws IOException {
+        par0.writeString(this.channel);
+        par0.writeBytes(this.data);
+    }
 
-   public void processPacket(INetHandlerPlayServer var1) {
-      var1.processVanilla250Packet(this);
-      if (this.data != null) {
-         if (this.data.refCnt() > 0) {
-            this.data.release();
-         }
+    public void processPacket(INetHandlerPlayServer par0) {
+        par0.processVanilla250Packet(this);
+        if (this.data != null) {
+            if (this.data.refCnt() > 0) {
+                this.data.release();
+            }
 
-         this.data = null;
-      }
-   }
+            this.data = null;
+        }
+    }
 
-   public String getChannelName() {
-      return this.channel;
-   }
+    public String getChannelName() {
+        return this.channel;
+    }
 
-   public PacketBuffer getBufferData() {
-      return this.data;
-   }
+    public PacketBuffer getBufferData() {
+        return this.data;
+    }
 
-   @Override
-   public int getID() {
-      return 23;
-   }
+    @Override
+    public int getID() {
+        return 23;
+    }
 }

@@ -13,50 +13,52 @@ import net.minecraft.util.EnumFacing;
 import net.minecraft.world.World;
 
 public class BlockHay extends BlockRotatedPillar {
-   public BlockHay() {
-      super(Material.grass, MapColor.yellowColor);
-      this.setDefaultState(this.blockState.getBaseState().withProperty(AXIS, EnumFacing.Axis.Y));
-      this.setCreativeTab(CreativeTabs.tabBlock);
-   }
+    public BlockHay() {
+        super(Material.grass, MapColor.yellowColor);
+        this.setDefaultState(this.blockState.getBaseState().withProperty(AXIS, EnumFacing.Axis.Y));
+        this.setCreativeTab(CreativeTabs.tabBlock);
+    }
 
-   @Override
-   public IBlockState getStateFromMeta(int var1) {
-      EnumFacing.Axis var2 = EnumFacing.Axis.Y;
-      int var3 = var1 & 12;
-      if (var3 == 4) {
-         var2 = EnumFacing.Axis.X;
-      } else if (var3 == 8) {
-         var2 = EnumFacing.Axis.Z;
-      }
+    @Override
+    public IBlockState getStateFromMeta(int par0) {
+        EnumFacing.Axis var2 = EnumFacing.Axis.Y;
+        int var3 = par0 & 12;
+        if (var3 == 4) {
+            var2 = EnumFacing.Axis.X;
+        } else if (var3 == 8) {
+            var2 = EnumFacing.Axis.Z;
+        }
 
-      return this.getDefaultState().withProperty(AXIS, var2);
-   }
+        return this.getDefaultState().withProperty(AXIS, var2);
+    }
 
-   @Override
-   public int getMetaFromState(IBlockState var1) {
-      byte var2 = 0;
-      EnumFacing.Axis var3 = var1.getValue(AXIS);
-      if (var3 == EnumFacing.Axis.X) {
-         var2 = 4;
-      } else if (var3 == EnumFacing.Axis.Z) {
-         var2 = 8;
-      }
+    @Override
+    public int getMetaFromState(IBlockState par0) {
+        byte var2 = 0;
+        EnumFacing.Axis var3 = par0.getValue(AXIS);
+        if (var3 == EnumFacing.Axis.X) {
+            var2 |= 4;
+        } else if (var3 == EnumFacing.Axis.Z) {
+            var2 |= 8;
+        }
 
-      return var2;
-   }
+        return var2;
+    }
 
-   @Override
-   protected BlockState createBlockState() {
-      return new BlockState(this, AXIS);
-   }
+    @Override
+    protected BlockState createBlockState() {
+        return new BlockState(this, AXIS);
+    }
 
-   @Override
-   protected ItemStack createStackedBlock(IBlockState var1) {
-      return new ItemStack(Item.getItemFromBlock(this), 1, 0);
-   }
+    @Override
+    protected ItemStack createStackedBlock(IBlockState par0) {
+        return new ItemStack(Item.getItemFromBlock(this), 1, 0);
+    }
 
-   @Override
-   public IBlockState onBlockPlaced(World var1, BlockPos var2, EnumFacing var3, float var4, float var5, float var6, int var7, EntityLivingBase var8) {
-      return super.onBlockPlaced(var1, var2, var3, var4, var5, var6, var7, var8).withProperty(AXIS, var3.getAxis());
-   }
+    @Override
+    public IBlockState onBlockPlaced(
+        World par0, BlockPos par1, EnumFacing par2, float par3, float par4, float par5, int par6, EntityLivingBase par7
+    ) {
+        return super.onBlockPlaced(par0, par1, par2, par3, par4, par5, par6, par7).withProperty(AXIS, par2.getAxis());
+    }
 }

@@ -19,160 +19,193 @@ import net.minecraft.world.IBlockAccess;
 import net.minecraft.world.World;
 
 public class BlockCocoa extends BlockDirectional implements IGrowable {
-   public static final PropertyInteger AGE = PropertyInteger.create("age", 0, 2);
+    public static final PropertyInteger AGE = PropertyInteger.create("age", 0, 2);
 
-   public BlockCocoa() {
-      super(Material.plants);
-      this.setDefaultState(this.blockState.getBaseState().withProperty(FACING, EnumFacing.NORTH).withProperty(AGE, 0));
-      this.setTickRandomly(true);
-   }
+    public BlockCocoa() {
+        super(Material.plants);
+        this.setDefaultState(this.blockState.getBaseState().withProperty(FACING, EnumFacing.NORTH).withProperty(AGE, 0));
+        this.setTickRandomly(true);
+    }
 
-   @Override
-   public void updateTick(World var1, BlockPos var2, IBlockState var3, Random var4) {
-      if (!this.canBlockStay(var1, var2, var3)) {
-         this.dropBlock(var1, var2, var3);
-      } else if (var1.rand.nextInt(5) == 0) {
-         int var5 = var3.getValue(AGE);
-         if (var5 < 2) {
-            var1.setBlockState(var2, var3.withProperty(AGE, var5 + 1), 2);
-         }
-      }
-   }
+    @Override
+    public void updateTick(World par0, BlockPos par1, IBlockState par2, Random par3) {
+        if (!this.canBlockStay(par0, par1, par2)) {
+            this.dropBlock(par0, par1, par2);
+        } else if (par0.rand.nextInt(5) == 0) {
+            int var5 = par2.getValue(AGE);
+            if (var5 < 2) {
+                par0.setBlockState(par1, par2.withProperty(AGE, var5 + 1), 2);
+            }
+        }
+    }
 
-   public boolean canBlockStay(World var1, BlockPos var2, IBlockState var3) {
-      var2 = var2.offset(var3.getValue(FACING));
-      IBlockState var4 = var1.getBlockState(var2);
-      return var4.getBlock() == Blocks.log && var4.getValue(BlockPlanks.VARIANT) == BlockPlanks.EnumType.JUNGLE;
-   }
+    public boolean canBlockStay(World par0, BlockPos par1, IBlockState par2) {
+        par1 = par1.offset(par2.getValue(FACING));
+        IBlockState var4 = par0.getBlockState(par1);
+        return var4.getBlock() == Blocks.log && var4.getValue(BlockPlanks.VARIANT) == BlockPlanks.EnumType.JUNGLE;
+    }
 
-   @Override
-   public boolean isFullCube() {
-      return false;
-   }
+    @Override
+    public boolean isFullCube() {
+        return false;
+    }
 
-   @Override
-   public boolean isOpaqueCube() {
-      return false;
-   }
+    @Override
+    public boolean isOpaqueCube() {
+        return false;
+    }
 
-   @Override
-   public AxisAlignedBB getCollisionBoundingBox(World var1, BlockPos var2, IBlockState var3) {
-      this.setBlockBoundsBasedOnState(var1, var2);
-      return super.getCollisionBoundingBox(var1, var2, var3);
-   }
+    @Override
+    public AxisAlignedBB getCollisionBoundingBox(World par0, BlockPos par1, IBlockState par2) {
+        this.setBlockBoundsBasedOnState(par0, par1);
+        return super.getCollisionBoundingBox(par0, par1, par2);
+    }
 
-   @Override
-   public AxisAlignedBB getSelectedBoundingBox(World var1, BlockPos var2) {
-      this.setBlockBoundsBasedOnState(var1, var2);
-      return super.getSelectedBoundingBox(var1, var2);
-   }
+    @Override
+    public AxisAlignedBB getSelectedBoundingBox(World par0, BlockPos par1) {
+        this.setBlockBoundsBasedOnState(par0, par1);
+        return super.getSelectedBoundingBox(par0, par1);
+    }
 
-   @Override
-   public void setBlockBoundsBasedOnState(IBlockAccess var1, BlockPos var2) {
-      IBlockState var3 = var1.getBlockState(var2);
-      EnumFacing var4 = var3.getValue(FACING);
-      int var5 = var3.getValue(AGE);
-      int var6 = 4 + var5 * 2;
-      int var7 = 5 + var5 * 2;
-      float var8 = var6 / 2.0F;
-      switch (var4) {
-         case SOUTH:
-            this.setBlockBounds((8.0F - var8) / 16.0F, (12.0F - var7) / 16.0F, (15.0F - var6) / 16.0F, (8.0F + var8) / 16.0F, 0.75F, 0.9375F);
-            break;
-         case NORTH:
-            this.setBlockBounds((8.0F - var8) / 16.0F, (12.0F - var7) / 16.0F, 0.0625F, (8.0F + var8) / 16.0F, 0.75F, (1.0F + var6) / 16.0F);
-            break;
-         case WEST:
-            this.setBlockBounds(0.0625F, (12.0F - var7) / 16.0F, (8.0F - var8) / 16.0F, (1.0F + var6) / 16.0F, 0.75F, (8.0F + var8) / 16.0F);
-            break;
-         case EAST:
-            this.setBlockBounds((15.0F - var6) / 16.0F, (12.0F - var7) / 16.0F, (8.0F - var8) / 16.0F, 0.9375F, 0.75F, (8.0F + var8) / 16.0F);
-      }
-   }
+    @Override
+    public void setBlockBoundsBasedOnState(IBlockAccess par0, BlockPos par1) {
+        IBlockState var3 = par0.getBlockState(par1);
+        EnumFacing var4 = var3.getValue(FACING);
+        int var5 = var3.getValue(AGE);
+        int var6 = 4 + var5 * 2;
+        int var7 = 5 + var5 * 2;
+        float var8 = var6 / 2.0F;
+        switch (var4) {
+            case SOUTH:
+                this.setBlockBounds(
+                    (8.0F - var8) / 16.0F,
+                    (12.0F - var7) / 16.0F,
+                    (15.0F - var6) / 16.0F,
+                    (8.0F + var8) / 16.0F,
+                    0.75F,
+                    0.9375F
+                );
+                break;
+            case NORTH:
+                this.setBlockBounds(
+                    (8.0F - var8) / 16.0F,
+                    (12.0F - var7) / 16.0F,
+                    0.0625F,
+                    (8.0F + var8) / 16.0F,
+                    0.75F,
+                    (1.0F + var6) / 16.0F
+                );
+                break;
+            case WEST:
+                this.setBlockBounds(
+                    0.0625F,
+                    (12.0F - var7) / 16.0F,
+                    (8.0F - var8) / 16.0F,
+                    (1.0F + var6) / 16.0F,
+                    0.75F,
+                    (8.0F + var8) / 16.0F
+                );
+                break;
+            case EAST:
+                this.setBlockBounds(
+                    (15.0F - var6) / 16.0F,
+                    (12.0F - var7) / 16.0F,
+                    (8.0F - var8) / 16.0F,
+                    0.9375F,
+                    0.75F,
+                    (8.0F + var8) / 16.0F
+                );
+        }
+    }
 
-   @Override
-   public void onBlockPlacedBy(World var1, BlockPos var2, IBlockState var3, EntityLivingBase var4, ItemStack var5) {
-      EnumFacing var6 = EnumFacing.fromAngle(var4.rotationYaw);
-      var1.setBlockState(var2, var3.withProperty(FACING, var6), 2);
-   }
+    @Override
+    public void onBlockPlacedBy(World par0, BlockPos par1, IBlockState par2, EntityLivingBase par3, ItemStack par4) {
+        EnumFacing var6 = EnumFacing.fromAngle(par3.rotationYaw);
+        par0.setBlockState(par1, par2.withProperty(FACING, var6), 2);
+    }
 
-   @Override
-   public IBlockState onBlockPlaced(World var1, BlockPos var2, EnumFacing var3, float var4, float var5, float var6, int var7, EntityLivingBase var8) {
-      if (!var3.getAxis().isHorizontal()) {
-         var3 = EnumFacing.NORTH;
-      }
+    @Override
+    public IBlockState onBlockPlaced(
+        World par0, BlockPos par1, EnumFacing par2, float par3, float par4, float par5, int par6, EntityLivingBase par7
+    ) {
+        if (!par2.getAxis().isHorizontal()) {
+            par2 = EnumFacing.NORTH;
+        }
 
-      return this.getDefaultState().withProperty(FACING, var3.getOpposite()).withProperty(AGE, 0);
-   }
+        return this.getDefaultState().withProperty(FACING, par2.getOpposite()).withProperty(AGE, 0);
+    }
 
-   @Override
-   public void onNeighborBlockChange(World var1, BlockPos var2, IBlockState var3, Block var4) {
-      if (!this.canBlockStay(var1, var2, var3)) {
-         this.dropBlock(var1, var2, var3);
-      }
-   }
+    @Override
+    public void onNeighborBlockChange(World par0, BlockPos par1, IBlockState par2, Block par3) {
+        if (!this.canBlockStay(par0, par1, par2)) {
+            this.dropBlock(par0, par1, par2);
+        }
+    }
 
-   private void dropBlock(World var1, BlockPos var2, IBlockState var3) {
-      var1.setBlockState(var2, Blocks.air.getDefaultState(), 3);
-      this.dropBlockAsItem(var1, var2, var3, 0);
-   }
+    private void dropBlock(World par0, BlockPos par1, IBlockState par2) {
+        par0.setBlockState(par1, Blocks.air.getDefaultState(), 3);
+        this.dropBlockAsItem(par0, par1, par2, 0);
+    }
 
-   @Override
-   public void dropBlockAsItemWithChance(World var1, BlockPos var2, IBlockState var3, float var4, int var5) {
-      int var6 = var3.getValue(AGE);
-      byte var7 = 1;
-      if (var6 >= 2) {
-         var7 = 3;
-      }
+    @Override
+    public void dropBlockAsItemWithChance(World par0, BlockPos par1, IBlockState par2, float par3, int par4) {
+        int var6 = par2.getValue(AGE);
+        byte var7 = 1;
+        if (var6 >= 2) {
+            var7 = 3;
+        }
 
-      for (int var8 = 0; var8 < var7; var8++) {
-         spawnAsEntity(var1, var2, new ItemStack(Items.dye, 1, EnumDyeColor.BROWN.getDyeDamage()));
-      }
-   }
+        for (int var8 = 0; var8 < var7; var8++) {
+            spawnAsEntity(par0, par1, new ItemStack(Items.dye, 1, EnumDyeColor.BROWN.getDyeDamage()));
+        }
+    }
 
-   @Override
-   public Item getItem(World var1, BlockPos var2) {
-      return Items.dye;
-   }
+    @Override
+    public Item getItem(World par0, BlockPos par1) {
+        return Items.dye;
+    }
 
-   @Override
-   public int getDamageValue(World var1, BlockPos var2) {
-      return EnumDyeColor.BROWN.getDyeDamage();
-   }
+    @Override
+    public int getDamageValue(World par0, BlockPos par1) {
+        return EnumDyeColor.BROWN.getDyeDamage();
+    }
 
-   @Override
-   public boolean canGrow(World var1, BlockPos var2, IBlockState var3, boolean var4) {
-      return var3.getValue(AGE) < 2;
-   }
+    @Override
+    public boolean canGrow(World par0, BlockPos par1, IBlockState par2, boolean par3) {
+        return par2.getValue(AGE) < 2;
+    }
 
-   @Override
-   public boolean canUseBonemeal(World var1, Random var2, BlockPos var3, IBlockState var4) {
-      return true;
-   }
+    @Override
+    public boolean canUseBonemeal(World par0, Random par1, BlockPos par2, IBlockState par3) {
+        return true;
+    }
 
-   @Override
-   public void grow(World var1, Random var2, BlockPos var3, IBlockState var4) {
-      var1.setBlockState(var3, var4.withProperty(AGE, var4.getValue(AGE) + 1), 2);
-   }
+    @Override
+    public void grow(World par0, Random par1, BlockPos par2, IBlockState par3) {
+        par0.setBlockState(par2, par3.withProperty(AGE, par3.getValue(AGE) + 1), 2);
+    }
 
-   @Override
-   public EnumWorldBlockLayer getBlockLayer() {
-      return EnumWorldBlockLayer.CUTOUT;
-   }
+    @Override
+    public EnumWorldBlockLayer getBlockLayer() {
+        return EnumWorldBlockLayer.CUTOUT;
+    }
 
-   @Override
-   public IBlockState getStateFromMeta(int var1) {
-      return this.getDefaultState().withProperty(FACING, EnumFacing.getHorizontal(var1)).withProperty(AGE, (var1 & 15) >> 2);
-   }
+    @Override
+    public IBlockState getStateFromMeta(int par0) {
+        return this.getDefaultState()
+            .withProperty(FACING, EnumFacing.getHorizontal(par0))
+            .withProperty(AGE, (par0 & 15) >> 2);
+    }
 
-   @Override
-   public int getMetaFromState(IBlockState var1) {
-      int var2 = 0 | var1.getValue(FACING).getHorizontalIndex();
-      return var2 | var1.getValue(AGE) << 2;
-   }
+    @Override
+    public int getMetaFromState(IBlockState par0) {
+        int var2 = 0;
+        var2 |= par0.getValue(FACING).getHorizontalIndex();
+        return var2 | par0.getValue(AGE) << 2;
+    }
 
-   @Override
-   protected BlockState createBlockState() {
-      return new BlockState(this, FACING, AGE);
-   }
+    @Override
+    protected BlockState createBlockState() {
+        return new BlockState(this, FACING, AGE);
+    }
 }

@@ -3,63 +3,63 @@ package net.optifine.reflect;
 import java.lang.reflect.Field;
 
 public class ReflectorField implements IResolvable {
-   private IFieldLocator fieldLocator = null;
-   private boolean checked = false;
-   private Field targetField = null;
+    private IFieldLocator fieldLocator = null;
+    private boolean checked = false;
+    private Field targetField = null;
 
-   public ReflectorField(ReflectorClass var1, String var2) {
-      this(new FieldLocatorName(var1, var2));
-   }
+    public ReflectorField(ReflectorClass par0, String par1) {
+        this(new FieldLocatorName(par0, par1));
+    }
 
-   public ReflectorField(ReflectorClass var1, Class var2) {
-      this(var1, var2, 0);
-   }
+    public ReflectorField(ReflectorClass par0, Class par1) {
+        this(par0, par1, 0);
+    }
 
-   public ReflectorField(ReflectorClass var1, Class var2, int var3) {
-      this(new FieldLocatorType(var1, var2, var3));
-   }
+    public ReflectorField(ReflectorClass par0, Class par1, int par2) {
+        this(new FieldLocatorType(par0, par1, par2));
+    }
 
-   public ReflectorField(Field var1) {
-      this(new FieldLocatorFixed(var1));
-   }
+    public ReflectorField(Field par0) {
+        this(new FieldLocatorFixed(par0));
+    }
 
-   public ReflectorField(IFieldLocator var1) {
-      this.fieldLocator = var1;
-      ReflectorResolver.register(this);
-   }
+    public ReflectorField(IFieldLocator par0) {
+        this.fieldLocator = par0;
+        ReflectorResolver.register(this);
+    }
 
-   public Field getTargetField() {
-      if (this.checked) {
-         return this.targetField;
-      } else {
-         this.checked = true;
-         this.targetField = this.fieldLocator.getField();
-         if (this.targetField != null) {
+    public Field getTargetField() {
+        if (this.checked) {
+            return this.targetField;
+        }
+
+        this.checked = true;
+        this.targetField = this.fieldLocator.getField();
+        if (this.targetField != null) {
             this.targetField.setAccessible(true);
-         }
+        }
 
-         return this.targetField;
-      }
-   }
+        return this.targetField;
+    }
 
-   public Object getValue() {
-      return Reflector.getFieldValue(null, this);
-   }
+    public Object getValue() {
+        return Reflector.getFieldValue(null, this);
+    }
 
-   public void setValue(Object var1) {
-      Reflector.setFieldValue(null, this, var1);
-   }
+    public void setValue(Object par0) {
+        Reflector.setFieldValue(null, this, par0);
+    }
 
-   public void setValue(Object var1, Object var2) {
-      Reflector.setFieldValue(var1, this, var2);
-   }
+    public void setValue(Object par0, Object par1) {
+        Reflector.setFieldValue(par0, this, par1);
+    }
 
-   public boolean exists() {
-      return this.getTargetField() != null;
-   }
+    public boolean exists() {
+        return this.getTargetField() != null;
+    }
 
-   @Override
-   public void resolve() {
-      this.getTargetField();
-   }
+    @Override
+    public void resolve() {
+        Field var1 = this.getTargetField();
+    }
 }

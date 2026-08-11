@@ -5,11 +5,11 @@ import java.util.Map;
 import net.minecraft.util.BlockPos;
 
 public interface ICommandManager {
-   int executeCommand(ICommandSender var1, String var2);
+    int executeCommand(ICommandSender par0, String par1);
 
-   List<String> getTabCompletionOptions(ICommandSender var1, String var2, BlockPos var3);
+    List<String> getTabCompletionOptions(ICommandSender par0, String par1, BlockPos par2);
 
-   List<ICommand> getPossibleCommands(ICommandSender var1);
+    List<ICommand> getPossibleCommands(ICommandSender par0);
 
-   Map<String, ICommand> getCommands();
+    Map<String, ICommand> getCommands();
 }

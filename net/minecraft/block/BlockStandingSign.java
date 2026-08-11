@@ -7,34 +7,34 @@ import net.minecraft.util.BlockPos;
 import net.minecraft.world.World;
 
 public class BlockStandingSign extends BlockSign {
-   public static final PropertyInteger ROTATION = PropertyInteger.create("rotation", 0, 15);
+    public static final PropertyInteger ROTATION = PropertyInteger.create("rotation", 0, 15);
 
-   public BlockStandingSign() {
-      this.setDefaultState(this.blockState.getBaseState().withProperty(ROTATION, 0));
-   }
+    public BlockStandingSign() {
+        this.setDefaultState(this.blockState.getBaseState().withProperty(ROTATION, 0));
+    }
 
-   @Override
-   public void onNeighborBlockChange(World var1, BlockPos var2, IBlockState var3, Block var4) {
-      if (!var1.getBlockState(var2.down()).getBlock().getMaterial().isSolid()) {
-         this.dropBlockAsItem(var1, var2, var3, 0);
-         var1.setBlockToAir(var2);
-      }
+    @Override
+    public void onNeighborBlockChange(World par0, BlockPos par1, IBlockState par2, Block par3) {
+        if (!par0.getBlockState(par1.down()).getBlock().getMaterial().isSolid()) {
+            this.dropBlockAsItem(par0, par1, par2, 0);
+            par0.setBlockToAir(par1);
+        }
 
-      super.onNeighborBlockChange(var1, var2, var3, var4);
-   }
+        super.onNeighborBlockChange(par0, par1, par2, par3);
+    }
 
-   @Override
-   public IBlockState getStateFromMeta(int var1) {
-      return this.getDefaultState().withProperty(ROTATION, var1);
-   }
+    @Override
+    public IBlockState getStateFromMeta(int par0) {
+        return this.getDefaultState().withProperty(ROTATION, par0);
+    }
 
-   @Override
-   public int getMetaFromState(IBlockState var1) {
-      return var1.getValue(ROTATION);
-   }
+    @Override
+    public int getMetaFromState(IBlockState par0) {
+        return par0.getValue(ROTATION);
+    }
 
-   @Override
-   protected BlockState createBlockState() {
-      return new BlockState(this, ROTATION);
-   }
+    @Override
+    protected BlockState createBlockState() {
+        return new BlockState(this, ROTATION);
+    }
 }

@@ -19,53 +19,57 @@ import net.minecraft.util.IChatComponent;
 import net.minecraft.world.WorldSettings;
 
 public class TeleportToPlayer implements ISpectatorMenuView, ISpectatorMenuObject {
-   private static final Ordering<NetworkPlayerInfo> field_178674_a = Ordering.from(new Comparator<NetworkPlayerInfo>() {
-      public int compare(NetworkPlayerInfo var1, NetworkPlayerInfo var2) {
-         return ComparisonChain.start().compare(var1.getGameProfile().getId(), var2.getGameProfile().getId()).result();
-      }
-   });
-   private final List<ISpectatorMenuObject> field_178673_b = Lists.newArrayList();
+    private static final Ordering<NetworkPlayerInfo> field_178674_a = Ordering.from(
+        new Comparator<NetworkPlayerInfo>() {
+            public int compare(NetworkPlayerInfo par0, NetworkPlayerInfo par1) {
+                return ComparisonChain.start()
+                    .compare(par0.getGameProfile().getId(), par1.getGameProfile().getId())
+                    .result();
+            }
+        }
+    );
+    private final List<ISpectatorMenuObject> field_178673_b = Lists.newArrayList();
 
-   public TeleportToPlayer() {
-      this(field_178674_a.sortedCopy(Minecraft.getMinecraft().getNetHandler().getPlayerInfoMap()));
-   }
+    public TeleportToPlayer() {
+        this(field_178674_dev.tenacity.sortedCopy(Minecraft.getMinecraft().getNetHandler().getPlayerInfoMap()));
+    }
 
-   public TeleportToPlayer(Collection<NetworkPlayerInfo> var1) {
-      for (NetworkPlayerInfo var3 : field_178674_a.sortedCopy(var1)) {
-         if (var3.getGameType() != WorldSettings.GameType.SPECTATOR) {
-            this.field_178673_b.add(new PlayerMenuObject(var3.getGameProfile()));
-         }
-      }
-   }
+    public TeleportToPlayer(Collection<NetworkPlayerInfo> par0) {
+        for (NetworkPlayerInfo var3 : field_178674_dev.tenacity.sortedCopy(par0)) {
+            if (var3.getGameType() != WorldSettings.GameType.SPECTATOR) {
+                this.field_178673_b.add(new PlayerMenuObject(var3.getGameProfile()));
+            }
+        }
+    }
 
-   @Override
-   public List<ISpectatorMenuObject> func_178669_a() {
-      return this.field_178673_b;
-   }
+    @Override
+    public List<ISpectatorMenuObject> func_178669_a() {
+        return this.field_178673_b;
+    }
 
-   @Override
-   public IChatComponent func_178670_b() {
-      return new ChatComponentText("Select a player to teleport to");
-   }
+    @Override
+    public IChatComponent func_178670_b() {
+        return new ChatComponentText("Select a player to teleport to");
+    }
 
-   @Override
-   public void func_178661_a(SpectatorMenu var1) {
-      var1.func_178647_a(this);
-   }
+    @Override
+    public void func_178661_a(SpectatorMenu par0) {
+        par0.func_178647_a(this);
+    }
 
-   @Override
-   public IChatComponent getSpectatorName() {
-      return new ChatComponentText("Teleport to player");
-   }
+    @Override
+    public IChatComponent getSpectatorName() {
+        return new ChatComponentText("Teleport to player");
+    }
 
-   @Override
-   public void func_178663_a(float var1, int var2) {
-      Minecraft.getMinecraft().getTextureManager().bindTexture(GuiSpectator.field_175269_a);
-      Gui.drawModalRectWithCustomSizedTexture(0.0F, 0.0F, 0.0F, 0.0F, 16.0F, 16.0F, 256.0F, 256.0F);
-   }
+    @Override
+    public void func_178663_a(float par0, int par1) {
+        Minecraft.getMinecraft().getTextureManager().bindTexture(GuiSpectator.field_175269_a);
+        Gui.drawModalRectWithCustomSizedTexture(0.0F, 0.0F, 0.0F, 0.0F, 16.0F, 16.0F, 256.0F, 256.0F);
+    }
 
-   @Override
-   public boolean func_178662_A_() {
-      return !this.field_178673_b.isEmpty();
-   }
+    @Override
+    public boolean func_178662_A_() {
+        return !this.field_178673_b.isEmpty();
+    }
 }

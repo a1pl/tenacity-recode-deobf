@@ -6,39 +6,39 @@ import net.minecraft.network.PacketBuffer;
 import net.minecraft.network.play.INetHandlerPlayServer;
 
 public class C01PacketChatMessage implements Packet<INetHandlerPlayServer> {
-   private String message;
+    private String message;
 
-   public C01PacketChatMessage() {
-   }
+    public C01PacketChatMessage() {
+    }
 
-   public C01PacketChatMessage(String var1) {
-      if (var1.length() > 100) {
-         var1 = var1.substring(0, 100);
-      }
+    public C01PacketChatMessage(String par0) {
+        if (par0.length() > 100) {
+            par0 = par0.substring(0, 100);
+        }
 
-      this.message = var1;
-   }
+        this.message = par0;
+    }
 
-   @Override
-   public void readPacketData(PacketBuffer var1) throws IOException {
-      this.message = var1.readStringFromBuffer(100);
-   }
+    @Override
+    public void readPacketData(PacketBuffer par0) throws IOException {
+        this.message = par0.readStringFromBuffer(100);
+    }
 
-   @Override
-   public void writePacketData(PacketBuffer var1) throws IOException {
-      var1.writeString(this.message);
-   }
+    @Override
+    public void writePacketData(PacketBuffer par0) throws IOException {
+        par0.writeString(this.message);
+    }
 
-   public void processPacket(INetHandlerPlayServer var1) {
-      var1.processChatMessage(this);
-   }
+    public void processPacket(INetHandlerPlayServer par0) {
+        par0.processChatMessage(this);
+    }
 
-   public String getMessage() {
-      return this.message;
-   }
+    public String getMessage() {
+        return this.message;
+    }
 
-   @Override
-   public int getID() {
-      return 7;
-   }
+    @Override
+    public int getID() {
+        return 7;
+    }
 }

@@ -3,42 +3,52 @@ package net.minecraft.client.renderer.culling;
 import net.minecraft.util.AxisAlignedBB;
 
 public class Frustum implements ICamera {
-   private ClippingHelper clippingHelper;
-   private double xPosition;
-   private double yPosition;
-   private double zPosition;
+    private ClippingHelper clippingHelper;
+    private double xPosition;
+    private double yPosition;
+    private double zPosition;
 
-   public Frustum() {
-      this(ClippingHelperImpl.getInstance());
-   }
+    public Frustum() {
+        this(ClippingHelperImpl.getInstance());
+    }
 
-   public Frustum(ClippingHelper var1) {
-      this.clippingHelper = var1;
-   }
+    public Frustum(ClippingHelper par0) {
+        this.clippingHelper = par0;
+    }
 
-   @Override
-   public void setPosition(double var1, double var3, double var5) {
-      this.xPosition = var1;
-      this.yPosition = var3;
-      this.zPosition = var5;
-   }
+    @Override
+    public void setPosition(double par0, double par1, double par2) {
+        this.xPosition = par0;
+        this.yPosition = par2;
+        this.zPosition = par2;
+    }
 
-   public boolean isBoxInFrustum(double var1, double var3, double var5, double var7, double var9, double var11) {
-      return this.clippingHelper
-         .isBoxInFrustum(
-            var1 - this.xPosition, var3 - this.yPosition, var5 - this.zPosition, var7 - this.xPosition, var9 - this.yPosition, var11 - this.zPosition
-         );
-   }
+    public boolean isBoxInFrustum(double par0, double par1, double par2, double par3, double par4, double par5) {
+        return this.clippingHelper
+            .isBoxInFrustum(
+                par0 - this.xPosition,
+                par2 - this.yPosition,
+                par4 - this.zPosition,
+                par3 - this.xPosition,
+                par4 - this.yPosition,
+                par5 - this.zPosition
+            );
+    }
 
-   @Override
-   public boolean isBoundingBoxInFrustum(AxisAlignedBB var1) {
-      return this.isBoxInFrustum(var1.minX, var1.minY, var1.minZ, var1.maxX, var1.maxY, var1.maxZ);
-   }
+    @Override
+    public boolean isBoundingBoxInFrustum(AxisAlignedBB par0) {
+        return this.isBoxInFrustum(par0.minX, par0.minY, par0.minZ, par0.maxX, par0.maxY, par0.maxZ);
+    }
 
-   public boolean isBoxInFrustumFully(double var1, double var3, double var5, double var7, double var9, double var11) {
-      return this.clippingHelper
-         .isBoxInFrustumFully(
-            var1 - this.xPosition, var3 - this.yPosition, var5 - this.zPosition, var7 - this.xPosition, var9 - this.yPosition, var11 - this.zPosition
-         );
-   }
+    public boolean isBoxInFrustumFully(double par0, double par1, double par2, double par3, double par4, double par5) {
+        return this.clippingHelper
+            .isBoxInFrustumFully(
+                par0 - this.xPosition,
+                par2 - this.yPosition,
+                par4 - this.zPosition,
+                par3 - this.xPosition,
+                par4 - this.yPosition,
+                par5 - this.zPosition
+            );
+    }
 }

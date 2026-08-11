@@ -9,36 +9,37 @@ import net.optifine.expr.IExpression;
 import net.optifine.expr.IExpressionResolver;
 
 public class MacroExpressionResolver implements IExpressionResolver {
-   private Map<String, String> mapMacroValues = null;
+    private Map<String, String> mapMacroValues = null;
 
-   public MacroExpressionResolver(Map<String, String> var1) {
-      this.mapMacroValues = var1;
-   }
+    public MacroExpressionResolver(Map<String, String> par0) {
+        this.mapMacroValues = par0;
+    }
 
-   @Override
-   public IExpression getExpression(String var1) {
-      if (var1.startsWith("defined_")) {
-         String var5 = var1.substring(8);
-         return this.mapMacroValues.containsKey(var5)
-            ? new FunctionBool(FunctionType.TRUE, (IExpression[])null)
-            : new FunctionBool(FunctionType.FALSE, (IExpression[])null);
-      } else {
-         while (this.mapMacroValues.containsKey(var1)) {
-            String var3 = this.mapMacroValues.get(var1);
-            if (var3 == null || var3.equals(var1)) {
-               break;
+    @Override
+    public IExpression getExpression(String par0) {
+        String var2 = "defined_";
+        if (par0.startsWith(var2)) {
+            String var5 = par0.substring(var2.length());
+            return this.mapMacroValues.containsKey(var5)
+                ? new FunctionBool(FunctionType.TRUE, (IExpression[])null)
+                : new FunctionBool(FunctionType.FALSE, (IExpression[])null);
+        }
+
+        while (this.mapMacroValues.containsKey(par0)) {
+            String var3 = this.mapMacroValues.get(par0);
+            if (var3 == null || var3.equals(par0)) {
+                break;
             }
 
-            var1 = var3;
-         }
+            par0 = var3;
+        }
 
-         int var4 = Config.parseInt(var1, Integer.MIN_VALUE);
-         if (var4 == Integer.MIN_VALUE) {
-            Config.warn("Unknown macro value: " + var1);
+        int var4 = Config.parseInt(par0, Integer.MIN_VALUE);
+        if (var4 == Integer.MIN_VALUE) {
+            Config.warn("Unknown macro value: " + par0);
             return new ConstantFloat(0.0F);
-         } else {
+        } else {
             return new ConstantFloat(var4);
-         }
-      }
-   }
+        }
+    }
 }

@@ -1,19 +1,19 @@
 package net.minecraft.util;
 
 public enum EnumWorldBlockLayer {
-   SOLID("Solid"),
-   CUTOUT_MIPPED("Mipped Cutout"),
-   CUTOUT("Cutout"),
-   TRANSLUCENT("Translucent");
+    SOLID("Solid"),
+    CUTOUT_MIPPED("Mipped Cutout"),
+    CUTOUT("Cutout"),
+    TRANSLUCENT("Translucent");
 
-   private final String layerName;
+    private final String layerName;
 
-   private EnumWorldBlockLayer(String var3) {
-      this.layerName = var3;
-   }
+    EnumWorldBlockLayer(String par2) {
+        this.layerName = par2;
+    }
 
-   @Override
-   public String toString() {
-      return this.layerName;
-   }
+    @Override
+    public String toString() {
+        return this.layerName;
+    }
 }

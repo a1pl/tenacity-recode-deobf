@@ -18,139 +18,160 @@ import net.minecraft.world.IBlockAccess;
 import net.minecraft.world.World;
 
 public abstract class BlockSlab extends Block {
-   public static final PropertyEnum<BlockSlab.EnumBlockHalf> HALF = PropertyEnum.create("half", BlockSlab.EnumBlockHalf.class);
+    public static final PropertyEnum<BlockSlab.EnumBlockHalf> HALF = PropertyEnum.create(
+        "half", BlockSlab.EnumBlockHalf.class
+    );
 
-   public BlockSlab(Material var1) {
-      super(var1);
-      if (this.isDouble()) {
-         this.fullBlock = true;
-      } else {
-         this.setBlockBounds(0.0F, 0.0F, 0.0F, 1.0F, 0.5F, 1.0F);
-      }
+    public BlockSlab(Material par0) {
+        super(par0);
+        if (this.isDouble()) {
+            this.fullBlock = true;
+        } else {
+            this.setBlockBounds(0.0F, 0.0F, 0.0F, 1.0F, 0.5F, 1.0F);
+        }
 
-      this.setLightOpacity(255);
-   }
+        this.setLightOpacity(255);
+    }
 
-   @Override
-   protected boolean canSilkHarvest() {
-      return false;
-   }
+    @Override
+    protected boolean canSilkHarvest() {
+        return false;
+    }
 
-   @Override
-   public void setBlockBoundsBasedOnState(IBlockAccess var1, BlockPos var2) {
-      if (this.isDouble()) {
-         this.setBlockBounds(0.0F, 0.0F, 0.0F, 1.0F, 1.0F, 1.0F);
-      } else {
-         IBlockState var3 = var1.getBlockState(var2);
-         if (var3.getBlock() == this) {
-            if (var3.getValue(HALF) == BlockSlab.EnumBlockHalf.TOP) {
-               this.setBlockBounds(0.0F, 0.5F, 0.0F, 1.0F, 1.0F, 1.0F);
-            } else {
-               this.setBlockBounds(0.0F, 0.0F, 0.0F, 1.0F, 0.5F, 1.0F);
+    @Override
+    public void setBlockBoundsBasedOnState(IBlockAccess par0, BlockPos par1) {
+        if (this.isDouble()) {
+            this.setBlockBounds(0.0F, 0.0F, 0.0F, 1.0F, 1.0F, 1.0F);
+        } else {
+            IBlockState var3 = par0.getBlockState(par1);
+            if (var3.getBlock() == this) {
+                if (var3.getValue(HALF) == BlockSlab.EnumBlockHalf.TOP) {
+                    this.setBlockBounds(0.0F, 0.5F, 0.0F, 1.0F, 1.0F, 1.0F);
+                } else {
+                    this.setBlockBounds(0.0F, 0.0F, 0.0F, 1.0F, 0.5F, 1.0F);
+                }
             }
-         }
-      }
-   }
+        }
+    }
 
-   @Override
-   public void setBlockBoundsForItemRender() {
-      if (this.isDouble()) {
-         this.setBlockBounds(0.0F, 0.0F, 0.0F, 1.0F, 1.0F, 1.0F);
-      } else {
-         this.setBlockBounds(0.0F, 0.0F, 0.0F, 1.0F, 0.5F, 1.0F);
-      }
-   }
+    @Override
+    public void setBlockBoundsForItemRender() {
+        if (this.isDouble()) {
+            this.setBlockBounds(0.0F, 0.0F, 0.0F, 1.0F, 1.0F, 1.0F);
+        } else {
+            this.setBlockBounds(0.0F, 0.0F, 0.0F, 1.0F, 0.5F, 1.0F);
+        }
+    }
 
-   @Override
-   public void addCollisionBoxesToList(World var1, BlockPos var2, IBlockState var3, AxisAlignedBB var4, List<AxisAlignedBB> var5, Entity var6) {
-      this.setBlockBoundsBasedOnState(var1, var2);
-      super.addCollisionBoxesToList(var1, var2, var3, var4, var5, var6);
-   }
+    @Override
+    public void addCollisionBoxesToList(
+        World par0, BlockPos par1, IBlockState par2, AxisAlignedBB par3, List<AxisAlignedBB> par4, Entity par5
+    ) {
+        this.setBlockBoundsBasedOnState(par0, par1);
+        super.addCollisionBoxesToList(par0, par1, par2, par3, par4, par5);
+    }
 
-   @Override
-   public boolean isOpaqueCube() {
-      return this.isDouble();
-   }
+    @Override
+    public boolean isOpaqueCube() {
+        return this.isDouble();
+    }
 
-   @Override
-   public IBlockState onBlockPlaced(World var1, BlockPos var2, EnumFacing var3, float var4, float var5, float var6, int var7, EntityLivingBase var8) {
-      IBlockState var9 = super.onBlockPlaced(var1, var2, var3, var4, var5, var6, var7, var8).withProperty(HALF, BlockSlab.EnumBlockHalf.BOTTOM);
-      return this.isDouble()
-         ? var9
-         : (var3 == EnumFacing.DOWN || var3 != EnumFacing.UP && !(var5 <= 0.5) ? var9.withProperty(HALF, BlockSlab.EnumBlockHalf.TOP) : var9);
-   }
+    @Override
+    public IBlockState onBlockPlaced(
+        World par0, BlockPos par1, EnumFacing par2, float par3, float par4, float par5, int par6, EntityLivingBase par7
+    ) {
+        IBlockState var9 = super.onBlockPlaced(par0, par1, par2, par3, par4, par5, par6, par7)
+            .withProperty(HALF, BlockSlab.EnumBlockHalf.BOTTOM);
+        return this.isDouble()
+            ? var9
+            : (
+                par2 == EnumFacing.DOWN || par2 != EnumFacing.UP && !(par4 <= 0.5)
+                    ? var9.withProperty(HALF, BlockSlab.EnumBlockHalf.TOP)
+                    : var9
+            );
+    }
 
-   @Override
-   public int quantityDropped(Random var1) {
-      return this.isDouble() ? 2 : 1;
-   }
+    @Override
+    public int quantityDropped(Random par0) {
+        return this.isDouble() ? 2 : 1;
+    }
 
-   @Override
-   public boolean isFullCube() {
-      return this.isDouble();
-   }
+    @Override
+    public boolean isFullCube() {
+        return this.isDouble();
+    }
 
-   @Override
-   public boolean shouldSideBeRendered(IBlockAccess var1, BlockPos var2, EnumFacing var3) {
-      if (this.isDouble()) {
-         return super.shouldSideBeRendered(var1, var2, var3);
-      } else if (var3 != EnumFacing.UP && var3 != EnumFacing.DOWN && !super.shouldSideBeRendered(var1, var2, var3)) {
-         return false;
-      } else {
-         BlockPos var4 = var2.offset(var3.getOpposite());
-         IBlockState var5 = var1.getBlockState(var2);
-         IBlockState var6 = var1.getBlockState(var4);
-         boolean var7 = isSlab(var5.getBlock()) && var5.getValue(HALF) == BlockSlab.EnumBlockHalf.TOP;
-         boolean var8 = isSlab(var6.getBlock()) && var6.getValue(HALF) == BlockSlab.EnumBlockHalf.TOP;
-         return var8
+    @Override
+    public boolean shouldSideBeRendered(IBlockAccess par0, BlockPos par1, EnumFacing par2) {
+        if (this.isDouble()) {
+            return super.shouldSideBeRendered(par0, par1, par2);
+        }
+
+        if (par2 != EnumFacing.UP && par2 != EnumFacing.DOWN && !super.shouldSideBeRendered(par0, par1, par2)) {
+            return false;
+        }
+
+        BlockPos var4 = par1.offset(par2.getOpposite());
+        IBlockState var5 = par0.getBlockState(par1);
+        IBlockState var6 = par0.getBlockState(var4);
+        boolean var7 = isSlab(var5.getBlock()) && var5.getValue(HALF) == BlockSlab.EnumBlockHalf.TOP;
+        boolean var8 = isSlab(var6.getBlock()) && var6.getValue(HALF) == BlockSlab.EnumBlockHalf.TOP;
+        return var8
             ? (
-               var3 == EnumFacing.DOWN
-                  ? true
-                  : (var3 == EnumFacing.UP && super.shouldSideBeRendered(var1, var2, var3) ? true : !isSlab(var5.getBlock()) || !var7)
+                par2 == EnumFacing.DOWN
+                    ? true
+                    : (
+                        par2 == EnumFacing.UP && super.shouldSideBeRendered(par0, par1, par2)
+                            ? true
+                            : !isSlab(var5.getBlock()) || !var7
+                    )
             )
             : (
-               var3 == EnumFacing.UP
-                  ? true
-                  : (var3 == EnumFacing.DOWN && super.shouldSideBeRendered(var1, var2, var3) ? true : !isSlab(var5.getBlock()) || var7)
+                par2 == EnumFacing.UP
+                    ? true
+                    : (
+                        par2 == EnumFacing.DOWN && super.shouldSideBeRendered(par0, par1, par2)
+                            ? true
+                            : !isSlab(var5.getBlock()) || var7
+                    )
             );
-      }
-   }
+    }
 
-   protected static boolean isSlab(Block var0) {
-      return var0 == Blocks.stone_slab || var0 == Blocks.wooden_slab || var0 == Blocks.stone_slab2;
-   }
+    protected static boolean isSlab(Block par0) {
+        return par0 == Blocks.stone_slab || par0 == Blocks.wooden_slab || par0 == Blocks.stone_slab2;
+    }
 
-   public abstract String getUnlocalizedName(int var1);
+    public abstract String getUnlocalizedName(int par0);
 
-   @Override
-   public int getDamageValue(World var1, BlockPos var2) {
-      return super.getDamageValue(var1, var2) & 7;
-   }
+    @Override
+    public int getDamageValue(World par0, BlockPos par1) {
+        return super.getDamageValue(par0, par1) & 7;
+    }
 
-   public abstract boolean isDouble();
+    public abstract boolean isDouble();
 
-   public abstract IProperty<?> getVariantProperty();
+    public abstract IProperty<?> getVariantProperty();
 
-   public abstract Object getVariant(ItemStack var1);
+    public abstract Object getVariant(ItemStack par0);
 
-   public static enum EnumBlockHalf implements IStringSerializable {
-      TOP("top"),
-      BOTTOM("bottom");
+    public enum EnumBlockHalf implements IStringSerializable {
+        TOP("top"),
+        BOTTOM("bottom");
 
-      private final String name;
+        private final String name;
 
-      private EnumBlockHalf(String var3) {
-         this.name = var3;
-      }
+        EnumBlockHalf(String par2) {
+            this.name = par2;
+        }
 
-      @Override
-      public String toString() {
-         return this.name;
-      }
+        @Override
+        public String toString() {
+            return this.name;
+        }
 
-      @Override
-      public String getName() {
-         return this.name;
-      }
-   }
+        @Override
+        public String getName() {
+            return this.name;
+        }
+    }
 }

@@ -1,13 +1,13 @@
 package net.minecraft.util;
 
 public interface IProgressUpdate {
-   void displaySavingString(String var1);
+    void displaySavingString(String par0);
 
-   void resetProgressAndMessage(String var1);
+    void resetProgressAndMessage(String par0);
 
-   void displayLoadingString(String var1);
+    void displayLoadingString(String par0);
 
-   void setLoadingProgress(int var1);
+    void setLoadingProgress(int par0);
 
-   void setDoneWorking();
+    void setDoneWorking();
 }

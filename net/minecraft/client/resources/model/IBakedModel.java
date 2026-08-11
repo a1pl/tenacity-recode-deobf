@@ -7,17 +7,17 @@ import net.minecraft.client.renderer.texture.TextureAtlasSprite;
 import net.minecraft.util.EnumFacing;
 
 public interface IBakedModel {
-   List<BakedQuad> getFaceQuads(EnumFacing var1);
+    List<BakedQuad> getFaceQuads(EnumFacing par0);
 
-   List<BakedQuad> getGeneralQuads();
+    List<BakedQuad> getGeneralQuads();
 
-   boolean isAmbientOcclusion();
+    boolean isAmbientOcclusion();
 
-   boolean isGui3d();
+    boolean isGui3d();
 
-   boolean isBuiltInRenderer();
+    boolean isBuiltInRenderer();
 
-   TextureAtlasSprite getParticleTexture();
+    TextureAtlasSprite getParticleTexture();
 
-   ItemCameraTransforms getItemCameraTransforms();
+    ItemCameraTransforms getItemCameraTransforms();
 }

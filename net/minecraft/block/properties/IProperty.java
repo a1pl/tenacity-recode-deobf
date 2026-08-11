@@ -3,11 +3,11 @@ package net.minecraft.block.properties;
 import java.util.Collection;
 
 public interface IProperty<T extends Comparable<T>> {
-   String getName();
+    String getName();
 
-   Collection<T> getAllowedValues();
+    Collection<T> getAllowedValues();
 
-   Class<T> getValueClass();
+    Class<T> getValueClass();
 
-   String getName(T var1);
+    String getName(T par0);
 }

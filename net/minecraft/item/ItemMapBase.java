@@ -5,12 +5,12 @@ import net.minecraft.network.Packet;
 import net.minecraft.world.World;
 
 public class ItemMapBase extends Item {
-   @Override
-   public boolean isMap() {
-      return true;
-   }
+    @Override
+    public boolean isMap() {
+        return true;
+    }
 
-   public Packet createMapDataPacket(ItemStack var1, World var2, EntityPlayer var3) {
-      return null;
-   }
+    public Packet createMapDataPacket(ItemStack par0, World par1, EntityPlayer par2) {
+        return null;
+    }
 }

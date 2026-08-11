@@ -6,44 +6,44 @@ import net.minecraft.network.PacketBuffer;
 import net.minecraft.network.play.INetHandlerPlayClient;
 
 public class S03PacketTimeUpdate implements Packet<INetHandlerPlayClient> {
-   private long totalWorldTime;
-   private long worldTime;
+    private long totalWorldTime;
+    private long worldTime;
 
-   public S03PacketTimeUpdate() {
-   }
+    public S03PacketTimeUpdate() {
+    }
 
-   public S03PacketTimeUpdate(long var1, long var3, boolean var5) {
-      this.totalWorldTime = var1;
-      this.worldTime = var3;
-      if (!var5) {
-         this.worldTime = -this.worldTime;
-         if (this.worldTime == 0L) {
-            this.worldTime = -1L;
-         }
-      }
-   }
+    public S03PacketTimeUpdate(long par0, long par1, boolean par2) {
+        this.totalWorldTime = par0;
+        this.worldTime = (long)par2;
+        if (!par2) {
+            this.worldTime = -this.worldTime;
+            if (this.worldTime == 0L) {
+                this.worldTime = -1L;
+            }
+        }
+    }
 
-   @Override
-   public void readPacketData(PacketBuffer var1) throws IOException {
-      this.totalWorldTime = var1.readLong();
-      this.worldTime = var1.readLong();
-   }
+    @Override
+    public void readPacketData(PacketBuffer par0) throws IOException {
+        this.totalWorldTime = par0.readLong();
+        this.worldTime = par0.readLong();
+    }
 
-   @Override
-   public void writePacketData(PacketBuffer var1) throws IOException {
-      var1.writeLong(this.totalWorldTime);
-      var1.writeLong(this.worldTime);
-   }
+    @Override
+    public void writePacketData(PacketBuffer par0) throws IOException {
+        par0.writeLong(this.totalWorldTime);
+        par0.writeLong(this.worldTime);
+    }
 
-   public void processPacket(INetHandlerPlayClient var1) {
-      var1.handleTimeUpdate(this);
-   }
+    public void processPacket(INetHandlerPlayClient par0) {
+        par0.handleTimeUpdate(this);
+    }
 
-   public long getTotalWorldTime() {
-      return this.totalWorldTime;
-   }
+    public long getTotalWorldTime() {
+        return this.totalWorldTime;
+    }
 
-   public long getWorldTime() {
-      return this.worldTime;
-   }
+    public long getWorldTime() {
+        return this.worldTime;
+    }
 }

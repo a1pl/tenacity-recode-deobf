@@ -17,128 +17,150 @@ import net.minecraft.world.IBlockAccess;
 import net.minecraft.world.World;
 
 public class BlockCake extends Block {
-   public static final PropertyInteger BITES = PropertyInteger.create("bites", 0, 6);
+    public static final PropertyInteger BITES = PropertyInteger.create("bites", 0, 6);
 
-   protected BlockCake() {
-      super(Material.cake);
-      this.setDefaultState(this.blockState.getBaseState().withProperty(BITES, 0));
-      this.setTickRandomly(true);
-   }
+    protected BlockCake() {
+        super(Material.cake);
+        this.setDefaultState(this.blockState.getBaseState().withProperty(BITES, 0));
+        this.setTickRandomly(true);
+    }
 
-   @Override
-   public void setBlockBoundsBasedOnState(IBlockAccess var1, BlockPos var2) {
-      float var4 = (1 + var1.getBlockState(var2).getValue(BITES) * 2) / 16.0F;
-      this.setBlockBounds(var4, 0.0F, 0.0625F, 0.9375F, 0.5F, 0.9375F);
-   }
+    @Override
+    public void setBlockBoundsBasedOnState(IBlockAccess par0, BlockPos par1) {
+        float var3 = 0.0625F;
+        float var4 = (1 + par0.getBlockState(par1).getValue(BITES) * 2) / 16.0F;
+        float var5 = 0.5F;
+        this.setBlockBounds(var4, 0.0F, var3, 1.0F - var3, var5, 1.0F - var3);
+    }
 
-   @Override
-   public void setBlockBoundsForItemRender() {
-      this.setBlockBounds(0.0625F, 0.0F, 0.0625F, 0.9375F, 0.5F, 0.9375F);
-   }
+    @Override
+    public void setBlockBoundsForItemRender() {
+        float var1 = 0.0625F;
+        float var2 = 0.5F;
+        this.setBlockBounds(var1, 0.0F, var1, 1.0F - var1, var2, 1.0F - var1);
+    }
 
-   @Override
-   public AxisAlignedBB getCollisionBoundingBox(World var1, BlockPos var2, IBlockState var3) {
-      float var5 = (1 + var3.getValue(BITES) * 2) / 16.0F;
-      return new AxisAlignedBB(var2.getX() + var5, var2.getY(), var2.getZ() + 0.0625F, var2.getX() + 1 - 0.0625F, var2.getY() + 0.5F, var2.getZ() + 1 - 0.0625F);
-   }
+    @Override
+    public AxisAlignedBB getCollisionBoundingBox(World par0, BlockPos par1, IBlockState par2) {
+        float var4 = 0.0625F;
+        float var5 = (1 + par2.getValue(BITES) * 2) / 16.0F;
+        float var6 = 0.5F;
+        return new AxisAlignedBB(
+            par1.getX() + var5,
+            par1.getY(),
+            par1.getZ() + var4,
+            par1.getX() + 1 - var4,
+            par1.getY() + var6,
+            par1.getZ() + 1 - var4
+        );
+    }
 
-   @Override
-   public AxisAlignedBB getSelectedBoundingBox(World var1, BlockPos var2) {
-      return this.getCollisionBoundingBox(var1, var2, var1.getBlockState(var2));
-   }
+    @Override
+    public AxisAlignedBB getSelectedBoundingBox(World par0, BlockPos par1) {
+        return this.getCollisionBoundingBox(par0, par1, par0.getBlockState(par1));
+    }
 
-   @Override
-   public boolean isFullCube() {
-      return false;
-   }
+    @Override
+    public boolean isFullCube() {
+        return false;
+    }
 
-   @Override
-   public boolean isOpaqueCube() {
-      return false;
-   }
+    @Override
+    public boolean isOpaqueCube() {
+        return false;
+    }
 
-   @Override
-   public boolean onBlockActivated(World var1, BlockPos var2, IBlockState var3, EntityPlayer var4, EnumFacing var5, float var6, float var7, float var8) {
-      this.eatCake(var1, var2, var3, var4);
-      return true;
-   }
+    @Override
+    public boolean onBlockActivated(
+        World par0,
+        BlockPos par1,
+        IBlockState par2,
+        EntityPlayer par3,
+        EnumFacing par4,
+        float par5,
+        float par6,
+        float par7
+    ) {
+        this.eatCake(par0, par1, par2, par3);
+        return true;
+    }
 
-   @Override
-   public void onBlockClicked(World var1, BlockPos var2, EntityPlayer var3) {
-      this.eatCake(var1, var2, var1.getBlockState(var2), var3);
-   }
+    @Override
+    public void onBlockClicked(World par0, BlockPos par1, EntityPlayer par2) {
+        this.eatCake(par0, par1, par0.getBlockState(par1), par2);
+    }
 
-   private void eatCake(World var1, BlockPos var2, IBlockState var3, EntityPlayer var4) {
-      if (var4.canEat(false)) {
-         var4.triggerAchievement(StatList.field_181724_H);
-         var4.getFoodStats().addStats(2, 0.1F);
-         int var5 = var3.getValue(BITES);
-         if (var5 < 6) {
-            var1.setBlockState(var2, var3.withProperty(BITES, var5 + 1), 3);
-         } else {
-            var1.setBlockToAir(var2);
-         }
-      }
-   }
+    private void eatCake(World par0, BlockPos par1, IBlockState par2, EntityPlayer par3) {
+        if (par3.canEat(false)) {
+            par3.triggerAchievement(StatList.field_181724_H);
+            par3.getFoodStats().addStats(2, 0.1F);
+            int var5 = par2.getValue(BITES);
+            if (var5 < 6) {
+                par0.setBlockState(par1, par2.withProperty(BITES, var5 + 1), 3);
+            } else {
+                par0.setBlockToAir(par1);
+            }
+        }
+    }
 
-   @Override
-   public boolean canPlaceBlockAt(World var1, BlockPos var2) {
-      return super.canPlaceBlockAt(var1, var2) ? this.canBlockStay(var1, var2) : false;
-   }
+    @Override
+    public boolean canPlaceBlockAt(World par0, BlockPos par1) {
+        return super.canPlaceBlockAt(par0, par1) ? this.canBlockStay(par0, par1) : false;
+    }
 
-   @Override
-   public void onNeighborBlockChange(World var1, BlockPos var2, IBlockState var3, Block var4) {
-      if (!this.canBlockStay(var1, var2)) {
-         var1.setBlockToAir(var2);
-      }
-   }
+    @Override
+    public void onNeighborBlockChange(World par0, BlockPos par1, IBlockState par2, Block par3) {
+        if (!this.canBlockStay(par0, par1)) {
+            par0.setBlockToAir(par1);
+        }
+    }
 
-   private boolean canBlockStay(World var1, BlockPos var2) {
-      return var1.getBlockState(var2.down()).getBlock().getMaterial().isSolid();
-   }
+    private boolean canBlockStay(World par0, BlockPos par1) {
+        return par0.getBlockState(par1.down()).getBlock().getMaterial().isSolid();
+    }
 
-   @Override
-   public int quantityDropped(Random var1) {
-      return 0;
-   }
+    @Override
+    public int quantityDropped(Random par0) {
+        return 0;
+    }
 
-   @Override
-   public Item getItemDropped(IBlockState var1, Random var2, int var3) {
-      return null;
-   }
+    @Override
+    public Item getItemDropped(IBlockState par0, Random par1, int par2) {
+        return null;
+    }
 
-   @Override
-   public Item getItem(World var1, BlockPos var2) {
-      return Items.cake;
-   }
+    @Override
+    public Item getItem(World par0, BlockPos par1) {
+        return Items.cake;
+    }
 
-   @Override
-   public EnumWorldBlockLayer getBlockLayer() {
-      return EnumWorldBlockLayer.CUTOUT;
-   }
+    @Override
+    public EnumWorldBlockLayer getBlockLayer() {
+        return EnumWorldBlockLayer.CUTOUT;
+    }
 
-   @Override
-   public IBlockState getStateFromMeta(int var1) {
-      return this.getDefaultState().withProperty(BITES, var1);
-   }
+    @Override
+    public IBlockState getStateFromMeta(int par0) {
+        return this.getDefaultState().withProperty(BITES, par0);
+    }
 
-   @Override
-   public int getMetaFromState(IBlockState var1) {
-      return var1.getValue(BITES);
-   }
+    @Override
+    public int getMetaFromState(IBlockState par0) {
+        return par0.getValue(BITES);
+    }
 
-   @Override
-   protected BlockState createBlockState() {
-      return new BlockState(this, BITES);
-   }
+    @Override
+    protected BlockState createBlockState() {
+        return new BlockState(this, BITES);
+    }
 
-   @Override
-   public int getComparatorInputOverride(World var1, BlockPos var2) {
-      return (7 - var1.getBlockState(var2).getValue(BITES)) * 2;
-   }
+    @Override
+    public int getComparatorInputOverride(World par0, BlockPos par1) {
+        return (7 - par0.getBlockState(par1).getValue(BITES)) * 2;
+    }
 
-   @Override
-   public boolean hasComparatorInputOverride() {
-      return true;
-   }
+    @Override
+    public boolean hasComparatorInputOverride() {
+        return true;
+    }
 }

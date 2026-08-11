@@ -20,99 +20,108 @@ import net.minecraft.world.WorldServer;
 import net.minecraft.world.chunk.Chunk;
 
 public class BlockBeacon extends BlockContainer {
-   public BlockBeacon() {
-      super(Material.glass, MapColor.diamondColor);
-      this.setHardness(3.0F);
-      this.setCreativeTab(CreativeTabs.tabMisc);
-   }
+    public BlockBeacon() {
+        super(Material.glass, MapColor.diamondColor);
+        this.setHardness(3.0F);
+        this.setCreativeTab(CreativeTabs.tabMisc);
+    }
 
-   @Override
-   public TileEntity createNewTileEntity(World var1, int var2) {
-      return new TileEntityBeacon();
-   }
+    @Override
+    public TileEntity createNewTileEntity(World par0, int par1) {
+        return new TileEntityBeacon();
+    }
 
-   @Override
-   public boolean onBlockActivated(World var1, BlockPos var2, IBlockState var3, EntityPlayer var4, EnumFacing var5, float var6, float var7, float var8) {
-      if (var1.isRemote) {
-         return true;
-      } else {
-         TileEntity var9 = var1.getTileEntity(var2);
-         if (var9 instanceof TileEntityBeacon) {
-            var4.displayGUIChest((TileEntityBeacon)var9);
-            var4.triggerAchievement(StatList.field_181730_N);
-         }
+    @Override
+    public boolean onBlockActivated(
+        World par0,
+        BlockPos par1,
+        IBlockState par2,
+        EntityPlayer par3,
+        EnumFacing par4,
+        float par5,
+        float par6,
+        float par7
+    ) {
+        if (par0.isRemote) {
+            return true;
+        }
 
-         return true;
-      }
-   }
+        TileEntity var9 = par0.getTileEntity(par1);
+        if (var9 instanceof TileEntityBeacon) {
+            par3.displayGUIChest((TileEntityBeacon)var9);
+            par3.triggerAchievement(StatList.field_181730_N);
+        }
 
-   @Override
-   public boolean isOpaqueCube() {
-      return false;
-   }
+        return true;
+    }
 
-   @Override
-   public boolean isFullCube() {
-      return false;
-   }
+    @Override
+    public boolean isOpaqueCube() {
+        return false;
+    }
 
-   @Override
-   public int getRenderType() {
-      return 3;
-   }
+    @Override
+    public boolean isFullCube() {
+        return false;
+    }
 
-   @Override
-   public void onBlockPlacedBy(World var1, BlockPos var2, IBlockState var3, EntityLivingBase var4, ItemStack var5) {
-      super.onBlockPlacedBy(var1, var2, var3, var4, var5);
-      if (var5.hasDisplayName()) {
-         TileEntity var6 = var1.getTileEntity(var2);
-         if (var6 instanceof TileEntityBeacon) {
-            ((TileEntityBeacon)var6).setName(var5.getDisplayName());
-         }
-      }
-   }
+    @Override
+    public int getRenderType() {
+        return 3;
+    }
 
-   @Override
-   public void onNeighborBlockChange(World var1, BlockPos var2, IBlockState var3, Block var4) {
-      TileEntity var5 = var1.getTileEntity(var2);
-      if (var5 instanceof TileEntityBeacon) {
-         ((TileEntityBeacon)var5).updateBeacon();
-         var1.addBlockEvent(var2, this, 1, 0);
-      }
-   }
-
-   @Override
-   public EnumWorldBlockLayer getBlockLayer() {
-      return EnumWorldBlockLayer.CUTOUT;
-   }
-
-   public static void updateColorAsync(final World var0, final BlockPos var1) {
-      HttpUtil.field_180193_a.submit(new Runnable() {
-         @Override
-         public void run() {
-            Chunk var1x = var0.getChunkFromBlockCoords(var1);
-
-            for (int var2 = var1.getY() - 1; var2 >= 0; var2--) {
-               final BlockPos var3 = new BlockPos(var1.getX(), var2, var1.getZ());
-               if (!var1x.canSeeSky(var3)) {
-                  break;
-               }
-
-               IBlockState var4 = var0.getBlockState(var3);
-               if (var4.getBlock() == Blocks.beacon) {
-                  ((WorldServer)var0).addScheduledTask(new Runnable() {
-                     @Override
-                     public void run() {
-                        TileEntity var1x = var0.getTileEntity(var3);
-                        if (var1x instanceof TileEntityBeacon) {
-                           ((TileEntityBeacon)var1x).updateBeacon();
-                           var0.addBlockEvent(var3, Blocks.beacon, 1, 0);
-                        }
-                     }
-                  });
-               }
+    @Override
+    public void onBlockPlacedBy(World par0, BlockPos par1, IBlockState par2, EntityLivingBase par3, ItemStack par4) {
+        super.onBlockPlacedBy(par0, par1, par2, par3, par4);
+        if (par4.hasDisplayName()) {
+            TileEntity var6 = par0.getTileEntity(par1);
+            if (var6 instanceof TileEntityBeacon) {
+                ((TileEntityBeacon)var6).setName(par4.getDisplayName());
             }
-         }
-      });
-   }
+        }
+    }
+
+    @Override
+    public void onNeighborBlockChange(World par0, BlockPos par1, IBlockState par2, Block par3) {
+        TileEntity var5 = par0.getTileEntity(par1);
+        if (var5 instanceof TileEntityBeacon) {
+            ((TileEntityBeacon)var5).updateBeacon();
+            par0.addBlockEvent(par1, this, 1, 0);
+        }
+    }
+
+    @Override
+    public EnumWorldBlockLayer getBlockLayer() {
+        return EnumWorldBlockLayer.CUTOUT;
+    }
+
+    public static void updateColorAsync(World par0, BlockPos par1) {
+        HttpUtil.field_180193_dev.tenacity.submit(new Runnable() {
+            @Override
+            public void run() {
+                Chunk var1 = par0.getChunkFromBlockCoords(par1);
+
+                for (int var2 = par1.getY() - 1; var2 >= 0; var2--) {
+                    final BlockPos var3 = new BlockPos(par1.getX(), var2, par1.getZ());
+                    if (!var1.canSeeSky(var3)) {
+                        break;
+                    }
+
+                    IBlockState var4 = par0.getBlockState(var3);
+                    if (var4.getBlock() == Blocks.beacon) {
+                        ((WorldServer)par0).addScheduledTask(new Runnable() {
+                            @Override
+                            public void run() {
+                                TileEntity var1 = par0.getTileEntity(var3);
+                                if (var1 instanceof TileEntityBeacon) {
+                                    ((TileEntityBeacon)var1).updateBeacon();
+                                    par0.addBlockEvent(var3, Blocks.beacon, 1, 0);
+                                }
+                            }
+                        });
+                    }
+                }
+            }
+        });
+    }
 }

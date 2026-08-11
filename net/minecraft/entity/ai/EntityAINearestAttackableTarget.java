@@ -12,97 +12,99 @@ import net.minecraft.entity.player.EntityPlayer;
 import net.minecraft.util.EntitySelectors;
 
 public class EntityAINearestAttackableTarget<T extends EntityLivingBase> extends EntityAITarget {
-   protected final Class<T> targetClass;
-   private final int targetChance;
-   protected final EntityAINearestAttackableTarget.Sorter theNearestAttackableTargetSorter;
-   protected Predicate<? super T> targetEntitySelector;
-   protected EntityLivingBase targetEntity;
+    protected final Class<T> targetClass;
+    private final int targetChance;
+    protected final EntityAINearestAttackableTarget.Sorter theNearestAttackableTargetSorter;
+    protected Predicate<? super T> targetEntitySelector;
+    protected EntityLivingBase targetEntity;
 
-   public EntityAINearestAttackableTarget(EntityCreature var1, Class<T> var2, boolean var3) {
-      this(var1, var2, var3, false);
-   }
+    public EntityAINearestAttackableTarget(EntityCreature par0, Class<T> par1, boolean par2) {
+        this(par0, par1, par2, false);
+    }
 
-   public EntityAINearestAttackableTarget(EntityCreature var1, Class<T> var2, boolean var3, boolean var4) {
-      this(var1, var2, 10, var3, var4, (Predicate<? super T>)null);
-   }
+    public EntityAINearestAttackableTarget(EntityCreature par0, Class<T> par1, boolean par2, boolean par3) {
+        this(par0, par1, 10, par2, par3, (Predicate<? super T>)null);
+    }
 
-   public EntityAINearestAttackableTarget(EntityCreature var1, Class<T> var2, int var3, boolean var4, boolean var5, final Predicate<? super T> var6) {
-      super(var1, var4, var5);
-      this.targetClass = var2;
-      this.targetChance = var3;
-      this.theNearestAttackableTargetSorter = new EntityAINearestAttackableTarget.Sorter(var1);
-      this.setMutexBits(1);
-      this.targetEntitySelector = new Predicate<T>() {
-         public boolean apply(T var1) {
-            if (var6 != null && !var6.apply(var1)) {
-               return false;
-            } else {
-               if (var1 instanceof EntityPlayer) {
-                  double var2x = EntityAINearestAttackableTarget.this.getTargetDistance();
-                  if (var1.isSneaking()) {
-                     var2x *= 0.8F;
-                  }
+    public EntityAINearestAttackableTarget(
+        EntityCreature par0, Class<T> par1, int par2, boolean par3, boolean par4, Predicate<? super T> par5
+    ) {
+        super(par0, par3, par4);
+        this.targetClass = par1;
+        this.targetChance = par2;
+        this.theNearestAttackableTargetSorter = new EntityAINearestAttackableTarget.Sorter(par0);
+        this.setMutexBits(1);
+        this.targetEntitySelector = new Predicate<T>() {
+            public boolean apply(T par0) {
+                if (par5 != null && !par5.apply(par0)) {
+                    return false;
+                }
 
-                  if (var1.isInvisible()) {
-                     float var4x = ((EntityPlayer)var1).getArmorVisibility();
-                     if (var4x < 0.1F) {
-                        var4x = 0.1F;
-                     }
+                if (par0 instanceof EntityPlayer) {
+                    double var2 = EntityAINearestAttackableTarget.this.getTargetDistance();
+                    if (par0.isSneaking()) {
+                        var2 *= 0.8F;
+                    }
 
-                     var2x *= 0.7F * var4x;
-                  }
+                    if (par0.isInvisible()) {
+                        float var4 = ((EntityPlayer)par0).getArmorVisibility();
+                        if (var4 < 0.1F) {
+                            var4 = 0.1F;
+                        }
 
-                  if (var1.getDistanceToEntity(EntityAINearestAttackableTarget.this.taskOwner) > var2x) {
-                     return false;
-                  }
-               }
+                        var2 *= 0.7F * var4;
+                    }
 
-               return EntityAINearestAttackableTarget.this.isSuitableTarget(var1, false);
+                    if (par0.getDistanceToEntity(EntityAINearestAttackableTarget.this.taskOwner) > var2) {
+                        return false;
+                    }
+                }
+
+                return EntityAINearestAttackableTarget.this.isSuitableTarget(par0, false);
             }
-         }
-      };
-   }
+        };
+    }
 
-   @Override
-   public boolean shouldExecute() {
-      if (this.targetChance > 0 && this.taskOwner.getRNG().nextInt(this.targetChance) != 0) {
-         return false;
-      } else {
-         double var1 = this.getTargetDistance();
-         List var3 = this.taskOwner
+    @Override
+    public boolean shouldExecute() {
+        if (this.targetChance > 0 && this.taskOwner.getRNG().nextInt(this.targetChance) != 0) {
+            return false;
+        }
+
+        double var1 = this.getTargetDistance();
+        List var3 = this.taskOwner
             .worldObj
             .getEntitiesWithinAABB(
-               this.targetClass,
-               this.taskOwner.getEntityBoundingBox().expand(var1, 4.0, var1),
-               Predicates.and(this.targetEntitySelector, EntitySelectors.NOT_SPECTATING)
+                this.targetClass,
+                this.taskOwner.getEntityBoundingBox().expand(var1, 4.0, var1),
+                Predicates.and(this.targetEntitySelector, EntitySelectors.NOT_SPECTATING)
             );
-         Collections.sort(var3, this.theNearestAttackableTargetSorter);
-         if (var3.isEmpty()) {
+        Collections.sort(var3, this.theNearestAttackableTargetSorter);
+        if (var3.isEmpty()) {
             return false;
-         } else {
-            this.targetEntity = (EntityLivingBase)var3.get(0);
-            return true;
-         }
-      }
-   }
+        }
 
-   @Override
-   public void startExecuting() {
-      this.taskOwner.setAttackTarget(this.targetEntity);
-      super.startExecuting();
-   }
+        this.targetEntity = (EntityLivingBase)var3.get(0);
+        return true;
+    }
 
-   public static class Sorter implements Comparator<Entity> {
-      private final Entity theEntity;
+    @Override
+    public void startExecuting() {
+        this.taskOwner.setAttackTarget(this.targetEntity);
+        super.startExecuting();
+    }
 
-      public Sorter(Entity var1) {
-         this.theEntity = var1;
-      }
+    public static class Sorter implements Comparator<Entity> {
+        private final Entity theEntity;
 
-      public int compare(Entity var1, Entity var2) {
-         double var3 = this.theEntity.getDistanceSqToEntity(var1);
-         double var5 = this.theEntity.getDistanceSqToEntity(var2);
-         return var3 < var5 ? -1 : (var3 > var5 ? 1 : 0);
-      }
-   }
+        public Sorter(Entity par0) {
+            this.theEntity = par0;
+        }
+
+        public int compare(Entity par0, Entity par1) {
+            double var3 = this.theEntity.getDistanceSqToEntity(par0);
+            double var5 = this.theEntity.getDistanceSqToEntity(par1);
+            return var3 < var5 ? -1 : (var3 > var5 ? 1 : 0);
+        }
+    }
 }

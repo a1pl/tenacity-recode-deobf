@@ -8,35 +8,35 @@ import net.minecraft.network.PacketBuffer;
 import net.minecraft.network.login.INetHandlerLoginServer;
 
 public class C00PacketLoginStart implements Packet<INetHandlerLoginServer> {
-   private GameProfile profile;
+    private GameProfile profile;
 
-   public C00PacketLoginStart() {
-   }
+    public C00PacketLoginStart() {
+    }
 
-   public C00PacketLoginStart(GameProfile var1) {
-      this.profile = var1;
-   }
+    public C00PacketLoginStart(GameProfile par0) {
+        this.profile = par0;
+    }
 
-   @Override
-   public void readPacketData(PacketBuffer var1) throws IOException {
-      this.profile = new GameProfile((UUID)null, var1.readStringFromBuffer(16));
-   }
+    @Override
+    public void readPacketData(PacketBuffer par0) throws IOException {
+        this.profile = new GameProfile((UUID)null, par0.readStringFromBuffer(16));
+    }
 
-   @Override
-   public void writePacketData(PacketBuffer var1) throws IOException {
-      var1.writeString(this.profile.getName());
-   }
+    @Override
+    public void writePacketData(PacketBuffer par0) throws IOException {
+        par0.writeString(this.profile.getName());
+    }
 
-   public void processPacket(INetHandlerLoginServer var1) {
-      var1.processLoginStart(this);
-   }
+    public void processPacket(INetHandlerLoginServer par0) {
+        par0.processLoginStart(this);
+    }
 
-   public GameProfile getProfile() {
-      return this.profile;
-   }
+    public GameProfile getProfile() {
+        return this.profile;
+    }
 
-   @Override
-   public int getID() {
-      return 1;
-   }
+    @Override
+    public int getID() {
+        return 1;
+    }
 }

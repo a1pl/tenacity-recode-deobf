@@ -9,43 +9,43 @@ import net.minecraft.util.EnumWorldBlockLayer;
 import net.minecraft.world.World;
 
 public class BlockSlime extends BlockBreakable {
-   public BlockSlime() {
-      super(Material.clay, false, MapColor.grassColor);
-      this.setCreativeTab(CreativeTabs.tabDecorations);
-      this.slipperiness = 0.8F;
-   }
+    public BlockSlime() {
+        super(Material.clay, false, MapColor.grassColor);
+        this.setCreativeTab(CreativeTabs.tabDecorations);
+        this.slipperiness = 0.8F;
+    }
 
-   @Override
-   public EnumWorldBlockLayer getBlockLayer() {
-      return EnumWorldBlockLayer.TRANSLUCENT;
-   }
+    @Override
+    public EnumWorldBlockLayer getBlockLayer() {
+        return EnumWorldBlockLayer.TRANSLUCENT;
+    }
 
-   @Override
-   public void onFallenUpon(World var1, BlockPos var2, Entity var3, float var4) {
-      if (var3.isSneaking()) {
-         super.onFallenUpon(var1, var2, var3, var4);
-      } else {
-         var3.fall(var4, 0.0F);
-      }
-   }
+    @Override
+    public void onFallenUpon(World par0, BlockPos par1, Entity par2, float par3) {
+        if (par2.isSneaking()) {
+            super.onFallenUpon(par0, par1, par2, par3);
+        } else {
+            par2.fall(par3, 0.0F);
+        }
+    }
 
-   @Override
-   public void onLanded(World var1, Entity var2) {
-      if (var2.isSneaking()) {
-         super.onLanded(var1, var2);
-      } else if (var2.motionY < 0.0) {
-         var2.motionY = -var2.motionY;
-      }
-   }
+    @Override
+    public void onLanded(World par0, Entity par1) {
+        if (par1.isSneaking()) {
+            super.onLanded(par0, par1);
+        } else if (par1.motionY < 0.0) {
+            par1.motionY = -par1.motionY;
+        }
+    }
 
-   @Override
-   public void onEntityCollidedWithBlock(World var1, BlockPos var2, Entity var3) {
-      if (Math.abs(var3.motionY) < 0.1 && !var3.isSneaking()) {
-         double var4 = 0.4 + Math.abs(var3.motionY) * 0.2;
-         var3.motionX *= var4;
-         var3.motionZ *= var4;
-      }
+    @Override
+    public void onEntityCollidedWithBlock(World par0, BlockPos par1, Entity par2) {
+        if (Math.abs(par2.motionY) < 0.1 && !par2.isSneaking()) {
+            double var4 = 0.4 + Math.abs(par2.motionY) * 0.2;
+            par2.motionX *= var4;
+            par2.motionZ *= var4;
+        }
 
-      super.onEntityCollidedWithBlock(var1, var2, var3);
-   }
+        super.onEntityCollidedWithBlock(par0, par1, par2);
+    }
 }

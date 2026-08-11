@@ -11,43 +11,48 @@ import net.minecraft.server.MinecraftServer;
 import net.minecraft.util.BlockPos;
 
 public class CommandPardonIp extends CommandBase {
-   @Override
-   public String getCommandName() {
-      return "pardon-ip";
-   }
+    @Override
+    public String getCommandName() {
+        return "pardon-ip";
+    }
 
-   @Override
-   public int getRequiredPermissionLevel() {
-      return 3;
-   }
+    @Override
+    public int getRequiredPermissionLevel() {
+        return 3;
+    }
 
-   @Override
-   public boolean canCommandSenderUseCommand(ICommandSender var1) {
-      return MinecraftServer.getServer().getConfigurationManager().getBannedIPs().isLanServer() && super.canCommandSenderUseCommand(var1);
-   }
+    @Override
+    public boolean canCommandSenderUseCommand(ICommandSender par0) {
+        return MinecraftServer.getServer().getConfigurationManager().getBannedIPs().isLanServer()
+            && super.canCommandSenderUseCommand(par0);
+    }
 
-   @Override
-   public String getCommandUsage(ICommandSender var1) {
-      return "commands.unbanip.usage";
-   }
+    @Override
+    public String getCommandUsage(ICommandSender par0) {
+        return "commands.unbanip.usage";
+    }
 
-   @Override
-   public void processCommand(ICommandSender var1, String[] var2) throws CommandException {
-      if (var2.length == 1 && var2[0].length() > 1) {
-         Matcher var3 = CommandBanIp.field_147211_a.matcher(var2[0]);
-         if (var3.matches()) {
-            MinecraftServer.getServer().getConfigurationManager().getBannedIPs().removeEntry(var2[0]);
-            notifyOperators(var1, this, "commands.unbanip.success", var2[0]);
-         } else {
-            throw new SyntaxErrorException("commands.unbanip.invalid");
-         }
-      } else {
-         throw new WrongUsageException("commands.unbanip.usage");
-      }
-   }
+    @Override
+    public void processCommand(ICommandSender par0, String[] par1) throws CommandException {
+        if (par1.length == 1 && par1[0].length() > 1) {
+            Matcher var3 = CommandBanIp.field_147211_dev.tenacity.matcher(par1[0]);
+            if (var3.matches()) {
+                MinecraftServer.getServer().getConfigurationManager().getBannedIPs().removeEntry(par1[0]);
+                notifyOperators(par0, this, "commands.unbanip.success", par1[0]);
+            } else {
+                throw new SyntaxErrorException("commands.unbanip.invalid");
+            }
+        } else {
+            throw new WrongUsageException("commands.unbanip.usage");
+        }
+    }
 
-   @Override
-   public List<String> addTabCompletionOptions(ICommandSender var1, String[] var2, BlockPos var3) {
-      return var2.length == 1 ? getListOfStringsMatchingLastWord(var2, MinecraftServer.getServer().getConfigurationManager().getBannedIPs().getKeys()) : null;
-   }
+    @Override
+    public List<String> addTabCompletionOptions(ICommandSender par0, String[] par1, BlockPos par2) {
+        return par1.length == 1
+            ? getListOfStringsMatchingLastWord(
+                par1, MinecraftServer.getServer().getConfigurationManager().getBannedIPs().getKeys()
+            )
+            : null;
+    }
 }

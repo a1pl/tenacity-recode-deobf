@@ -8,70 +8,70 @@ import net.minecraft.util.BlockPos;
 import net.minecraft.util.EnumFacing;
 
 public class C07PacketPlayerDigging implements Packet<INetHandlerPlayServer> {
-   private BlockPos position;
-   private EnumFacing facing;
-   private C07PacketPlayerDigging.Action status;
+    private BlockPos position;
+    private EnumFacing facing;
+    private C07PacketPlayerDigging.Action status;
 
-   public C07PacketPlayerDigging() {
-   }
+    public C07PacketPlayerDigging() {
+    }
 
-   public C07PacketPlayerDigging(C07PacketPlayerDigging.Action var1, BlockPos var2, EnumFacing var3) {
-      this.status = var1;
-      this.position = var2;
-      this.facing = var3;
-   }
+    public C07PacketPlayerDigging(C07PacketPlayerDigging.Action par0, BlockPos par1, EnumFacing par2) {
+        this.status = par0;
+        this.position = par1;
+        this.facing = par2;
+    }
 
-   @Override
-   public void readPacketData(PacketBuffer var1) throws IOException {
-      this.status = var1.readEnumValue(C07PacketPlayerDigging.Action.class);
-      this.position = var1.readBlockPos();
-      this.facing = EnumFacing.getFront(var1.readUnsignedByte());
-   }
+    @Override
+    public void readPacketData(PacketBuffer par0) throws IOException {
+        this.status = par0.readEnumValue(C07PacketPlayerDigging.Action.class);
+        this.position = par0.readBlockPos();
+        this.facing = EnumFacing.getFront(par0.readUnsignedByte());
+    }
 
-   @Override
-   public void writePacketData(PacketBuffer var1) throws IOException {
-      var1.writeEnumValue(this.status);
-      var1.writeBlockPos(this.position);
-      var1.writeByte(this.facing.getIndex());
-   }
+    @Override
+    public void writePacketData(PacketBuffer par0) throws IOException {
+        par0.writeEnumValue(this.status);
+        par0.writeBlockPos(this.position);
+        par0.writeByte(this.facing.getIndex());
+    }
 
-   public void processPacket(INetHandlerPlayServer var1) {
-      var1.processPlayerDigging(this);
-   }
+    public void processPacket(INetHandlerPlayServer par0) {
+        par0.processPlayerDigging(this);
+    }
 
-   public BlockPos getPosition() {
-      return this.position;
-   }
+    public BlockPos getPosition() {
+        return this.position;
+    }
 
-   public EnumFacing getFacing() {
-      return this.facing;
-   }
+    public EnumFacing getFacing() {
+        return this.facing;
+    }
 
-   public C07PacketPlayerDigging.Action getStatus() {
-      return this.status;
-   }
+    public C07PacketPlayerDigging.Action getStatus() {
+        return this.status;
+    }
 
-   @Override
-   public int getID() {
-      return 13;
-   }
+    @Override
+    public int getID() {
+        return 13;
+    }
 
-   public static enum Action {
-      START_DESTROY_BLOCK(0),
-      ABORT_DESTROY_BLOCK(1),
-      STOP_DESTROY_BLOCK(2),
-      DROP_ALL_ITEMS(3),
-      DROP_ITEM(4),
-      RELEASE_USE_ITEM(5);
+    public enum Action {
+        START_DESTROY_BLOCK(0),
+        ABORT_DESTROY_BLOCK(1),
+        STOP_DESTROY_BLOCK(2),
+        DROP_ALL_ITEMS(3),
+        DROP_ITEM(4),
+        RELEASE_USE_ITEM(5);
 
-      private final int id;
+        private final int id;
 
-      private Action(int var3) {
-         this.id = var3;
-      }
+        Action(int par2) {
+            this.id = par2;
+        }
 
-      public int getId() {
-         return this.id;
-      }
-   }
+        public int getId() {
+            return this.id;
+        }
+    }
 }

@@ -5,27 +5,27 @@ import net.minecraft.client.AnvilConverterException;
 import net.minecraft.util.IProgressUpdate;
 
 public interface ISaveFormat {
-   String getName();
+    String getName();
 
-   ISaveHandler getSaveLoader(String var1, boolean var2);
+    ISaveHandler getSaveLoader(String par0, boolean par1);
 
-   List<SaveFormatComparator> getSaveList() throws AnvilConverterException;
+    List<SaveFormatComparator> getSaveList() throws AnvilConverterException;
 
-   void flushCache();
+    void flushCache();
 
-   WorldInfo getWorldInfo(String var1);
+    WorldInfo getWorldInfo(String par0);
 
-   boolean isNewLevelIdAcceptable(String var1);
+    boolean isNewLevelIdAcceptable(String par0);
 
-   boolean deleteWorldDirectory(String var1);
+    boolean deleteWorldDirectory(String par0);
 
-   void renameWorld(String var1, String var2);
+    void renameWorld(String par0, String par1);
 
-   boolean isConvertible(String var1);
+    boolean isConvertible(String par0);
 
-   boolean isOldMapFormat(String var1);
+    boolean isOldMapFormat(String par0);
 
-   boolean convertMapFormat(String var1, IProgressUpdate var2);
+    boolean convertMapFormat(String par0, IProgressUpdate par1);
 
-   boolean canLoadWorld(String var1);
+    boolean canLoadWorld(String par0);
 }

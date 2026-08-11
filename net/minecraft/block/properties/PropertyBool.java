@@ -4,22 +4,22 @@ import com.google.common.collect.ImmutableSet;
 import java.util.Collection;
 
 public class PropertyBool extends PropertyHelper<Boolean> {
-   private final ImmutableSet<Boolean> allowedValues = ImmutableSet.of(true, false);
+    private final ImmutableSet<Boolean> allowedValues = ImmutableSet.of(true, false);
 
-   protected PropertyBool(String var1) {
-      super(var1, Boolean.class);
-   }
+    protected PropertyBool(String par0) {
+        super(par0, Boolean.class);
+    }
 
-   @Override
-   public Collection<Boolean> getAllowedValues() {
-      return this.allowedValues;
-   }
+    @Override
+    public Collection<Boolean> getAllowedValues() {
+        return this.allowedValues;
+    }
 
-   public static PropertyBool create(String var0) {
-      return new PropertyBool(var0);
-   }
+    public static PropertyBool create(String par0) {
+        return new PropertyBool(par0);
+    }
 
-   public String getName(Boolean var1) {
-      return var1.toString();
-   }
+    public String getName(Boolean par0) {
+        return par0.toString();
+    }
 }

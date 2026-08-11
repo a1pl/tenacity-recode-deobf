@@ -1,6 +1,6 @@
 package net.minecraft.block;
 
-import a.core.enum.C124;
+import dev.tenacity.module.impl.render.XRay;
 import java.util.Random;
 import net.minecraft.block.material.Material;
 import net.minecraft.block.properties.PropertyBool;
@@ -17,117 +17,124 @@ import net.minecraft.world.World;
 import net.minecraft.world.biome.BiomeColorHelper;
 
 public class BlockGrass extends Block implements IGrowable {
-   public static final PropertyBool SNOWY = PropertyBool.create("snowy");
+    public static final PropertyBool SNOWY = PropertyBool.create("snowy");
 
-   protected BlockGrass() {
-      super(Material.grass);
-      this.setDefaultState(this.blockState.getBaseState().withProperty(SNOWY, false));
-      this.setTickRandomly(true);
-      this.setCreativeTab(CreativeTabs.tabBlock);
-   }
+    protected BlockGrass() {
+        super(Material.grass);
+        this.setDefaultState(this.blockState.getBaseState().withProperty(SNOWY, false));
+        this.setTickRandomly(true);
+        this.setCreativeTab(CreativeTabs.tabBlock);
+    }
 
-   @Override
-   public IBlockState getActualState(IBlockState var1, IBlockAccess var2, BlockPos var3) {
-      Block var4 = var2.getBlockState(var3.up()).getBlock();
-      return var1.withProperty(SNOWY, var4 == Blocks.snow || var4 == Blocks.snow_layer);
-   }
+    @Override
+    public IBlockState getActualState(IBlockState par0, IBlockAccess par1, BlockPos par2) {
+        Block var4 = par1.getBlockState(par2.up()).getBlock();
+        return par0.withProperty(SNOWY, var4 == Blocks.snow || var4 == Blocks.snow_layer);
+    }
 
-   @Override
-   public int getBlockColor() {
-      return ColorizerGrass.getGrassColor(0.5, 1.0);
-   }
+    @Override
+    public int getBlockColor() {
+        return ColorizerGrass.getGrassColor(0.5, 1.0);
+    }
 
-   @Override
-   public int getRenderColor(IBlockState var1) {
-      return this.getBlockColor();
-   }
+    @Override
+    public int getRenderColor(IBlockState par0) {
+        return this.getBlockColor();
+    }
 
-   @Override
-   public int colorMultiplier(IBlockAccess var1, BlockPos var2, int var3) {
-      return BiomeColorHelper.getGrassColorAtPos(var1, var2);
-   }
+    @Override
+    public int colorMultiplier(IBlockAccess par0, BlockPos par1, int par2) {
+        return BiomeColorHelper.getGrassColorAtPos(par0, par1);
+    }
 
-   @Override
-   public void updateTick(World var1, BlockPos var2, IBlockState var3, Random var4) {
-      if (!var1.isRemote) {
-         if (var1.getLightFromNeighbors(var2.up()) < 4 && var1.getBlockState(var2.up()).getBlock().getLightOpacity() > 2) {
-            var1.setBlockState(var2, Blocks.dirt.getDefaultState());
-         } else if (var1.getLightFromNeighbors(var2.up()) >= 9) {
-            for (int var5 = 0; var5 < 4; var5++) {
-               BlockPos var6 = var2.add(var4.nextInt(3) - 1, var4.nextInt(5) - 3, var4.nextInt(3) - 1);
-               Block var7 = var1.getBlockState(var6.up()).getBlock();
-               IBlockState var8 = var1.getBlockState(var6);
-               if (var8.getBlock() == Blocks.dirt
-                  && var8.getValue(BlockDirt.VARIANT) == BlockDirt.DirtType.DIRT
-                  && var1.getLightFromNeighbors(var6.up()) >= 4
-                  && var7.getLightOpacity() <= 2) {
-                  var1.setBlockState(var6, Blocks.grass.getDefaultState());
-               }
+    @Override
+    public void updateTick(World par0, BlockPos par1, IBlockState par2, Random par3) {
+        if (!par0.isRemote) {
+            if (par0.getLightFromNeighbors(par1.up()) < 4
+                && par0.getBlockState(par1.up()).getBlock().getLightOpacity() > 2) {
+                par0.setBlockState(par1, Blocks.dirt.getDefaultState());
+            } else if (par0.getLightFromNeighbors(par1.up()) >= 9) {
+                for (int var5 = 0; var5 < 4; var5++) {
+                    BlockPos var6 = par1.add(par3.nextInt(3) - 1, par3.nextInt(5) - 3, par3.nextInt(3) - 1);
+                    Block var7 = par0.getBlockState(var6.up()).getBlock();
+                    IBlockState var8 = par0.getBlockState(var6);
+                    if (var8.getBlock() == Blocks.dirt
+                        && var8.getValue(BlockDirt.VARIANT) == BlockDirt.DirtType.DIRT
+                        && par0.getLightFromNeighbors(var6.up()) >= 4
+                        && var7.getLightOpacity() <= 2) {
+                        par0.setBlockState(var6, Blocks.grass.getDefaultState());
+                    }
+                }
             }
-         }
-      }
-   }
+        }
+    }
 
-   @Override
-   public Item getItemDropped(IBlockState var1, Random var2, int var3) {
-      return Blocks.dirt.getItemDropped(Blocks.dirt.getDefaultState().withProperty(BlockDirt.VARIANT, BlockDirt.DirtType.DIRT), var2, var3);
-   }
+    @Override
+    public Item getItemDropped(IBlockState par0, Random par1, int par2) {
+        return Blocks.dirt
+            .getItemDropped(
+                Blocks.dirt.getDefaultState().withProperty(BlockDirt.VARIANT, BlockDirt.DirtType.DIRT), par1, par2
+            );
+    }
 
-   @Override
-   public boolean canGrow(World var1, BlockPos var2, IBlockState var3, boolean var4) {
-      return true;
-   }
+    @Override
+    public boolean canGrow(World par0, BlockPos par1, IBlockState par2, boolean par3) {
+        return true;
+    }
 
-   @Override
-   public boolean canUseBonemeal(World var1, Random var2, BlockPos var3, IBlockState var4) {
-      return true;
-   }
+    @Override
+    public boolean canUseBonemeal(World par0, Random par1, BlockPos par2, IBlockState par3) {
+        return true;
+    }
 
-   @Override
-   public void grow(World var1, Random var2, BlockPos var3, IBlockState var4) {
-      BlockPos var5 = var3.up();
+    @Override
+    public void grow(World par0, Random par1, BlockPos par2, IBlockState par3) {
+        BlockPos var5 = par2.up();
 
-      label38:
-      for (int var6 = 0; var6 < 128; var6++) {
-         BlockPos var7 = var5;
+        label38:
+        for (int var6 = 0; var6 < 128; var6++) {
+            BlockPos var7 = var5;
 
-         for (int var8 = 0; var8 < var6 / 16; var8++) {
-            var7 = var7.add(var2.nextInt(3) - 1, (var2.nextInt(3) - 1) * var2.nextInt(3) / 2, var2.nextInt(3) - 1);
-            if (var1.getBlockState(var7.down()).getBlock() != Blocks.grass || var1.getBlockState(var7).getBlock().isNormalCube()) {
-               continue label38;
+            for (int var8 = 0; var8 < var6 / 16; var8++) {
+                var7 = var7.add(par1.nextInt(3) - 1, (par1.nextInt(3) - 1) * par1.nextInt(3) / 2, par1.nextInt(3) - 1);
+                if (par0.getBlockState(var7.down()).getBlock() != Blocks.grass
+                    || par0.getBlockState(var7).getBlock().isNormalCube()) {
+                    continue label38;
+                }
             }
-         }
 
-         if (var1.getBlockState(var7).getBlock().blockMaterial == Material.air) {
-            if (var2.nextInt(8) == 0) {
-               BlockFlower.EnumFlowerType var9 = var1.getBiomeGenForCoords(var7).pickRandomFlower(var2, var7);
-               BlockFlower var10 = var9.getBlockType().getBlock();
-               IBlockState var11 = var10.getDefaultState().withProperty(var10.getTypeProperty(), var9);
-               if (var10.canBlockStay(var1, var7, var11)) {
-                  var1.setBlockState(var7, var11, 3);
-               }
-            } else {
-               IBlockState var12 = Blocks.tallgrass.getDefaultState().withProperty(BlockTallGrass.TYPE, BlockTallGrass.EnumType.GRASS);
-               if (Blocks.tallgrass.canBlockStay(var1, var7, var12)) {
-                  var1.setBlockState(var7, var12, 3);
-               }
+            if (par0.getBlockState(var7).getBlock().blockMaterial == Material.air) {
+                if (par1.nextInt(8) == 0) {
+                    BlockFlower.EnumFlowerType var9 = par0.getBiomeGenForCoords(var7).pickRandomFlower(par1, var7);
+                    BlockFlower var10 = var9.getBlockType().getBlock();
+                    IBlockState var11 = var10.getDefaultState().withProperty(var10.getTypeProperty(), var9);
+                    if (var10.canBlockStay(par0, var7, var11)) {
+                        par0.setBlockState(var7, var11, 3);
+                    }
+                } else {
+                    IBlockState var12 = Blocks.tallgrass
+                        .getDefaultState()
+                        .withProperty(BlockTallGrass.TYPE, BlockTallGrass.EnumType.GRASS);
+                    if (Blocks.tallgrass.canBlockStay(par0, var7, var12)) {
+                        par0.setBlockState(var7, var12, 3);
+                    }
+                }
             }
-         }
-      }
-   }
+        }
+    }
 
-   @Override
-   public EnumWorldBlockLayer getBlockLayer() {
-      return C124.enabled ? EnumWorldBlockLayer.TRANSLUCENT : EnumWorldBlockLayer.CUTOUT_MIPPED;
-   }
+    @Override
+    public EnumWorldBlockLayer getBlockLayer() {
+        return XRay.enabled ? EnumWorldBlockLayer.TRANSLUCENT : EnumWorldBlockLayer.CUTOUT_MIPPED;
+    }
 
-   @Override
-   public int getMetaFromState(IBlockState var1) {
-      return 0;
-   }
+    @Override
+    public int getMetaFromState(IBlockState par0) {
+        return 0;
+    }
 
-   @Override
-   protected BlockState createBlockState() {
-      return new BlockState(this, SNOWY);
-   }
+    @Override
+    protected BlockState createBlockState() {
+        return new BlockState(this, SNOWY);
+    }
 }

@@ -1,28 +1,28 @@
 package net.optifine.http;
 
 public class HttpPipelineRequest {
-   private HttpRequest httpRequest = null;
-   private HttpListener httpListener = null;
-   private boolean closed = false;
+    private HttpRequest httpRequest = null;
+    private HttpListener httpListener = null;
+    private boolean closed = false;
 
-   public HttpPipelineRequest(HttpRequest var1, HttpListener var2) {
-      this.httpRequest = var1;
-      this.httpListener = var2;
-   }
+    public HttpPipelineRequest(HttpRequest par0, HttpListener par1) {
+        this.httpRequest = par0;
+        this.httpListener = par1;
+    }
 
-   public HttpRequest getHttpRequest() {
-      return this.httpRequest;
-   }
+    public HttpRequest getHttpRequest() {
+        return this.httpRequest;
+    }
 
-   public HttpListener getHttpListener() {
-      return this.httpListener;
-   }
+    public HttpListener getHttpListener() {
+        return this.httpListener;
+    }
 
-   public boolean isClosed() {
-      return this.closed;
-   }
+    public boolean isClosed() {
+        return this.closed;
+    }
 
-   public void setClosed(boolean var1) {
-      this.closed = var1;
-   }
+    public void setClosed(boolean par0) {
+        this.closed = par0;
+    }
 }

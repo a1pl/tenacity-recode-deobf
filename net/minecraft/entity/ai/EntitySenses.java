@@ -6,35 +6,37 @@ import net.minecraft.entity.Entity;
 import net.minecraft.entity.EntityLiving;
 
 public class EntitySenses {
-   EntityLiving entityObj;
-   List<Entity> seenEntities = Lists.newArrayList();
-   List<Entity> unseenEntities = Lists.newArrayList();
+    EntityLiving entityObj;
+    List<Entity> seenEntities = Lists.newArrayList();
+    List<Entity> unseenEntities = Lists.newArrayList();
 
-   public EntitySenses(EntityLiving var1) {
-      this.entityObj = var1;
-   }
+    public EntitySenses(EntityLiving par0) {
+        this.entityObj = par0;
+    }
 
-   public void clearSensingCache() {
-      this.seenEntities.clear();
-      this.unseenEntities.clear();
-   }
+    public void clearSensingCache() {
+        this.seenEntities.clear();
+        this.unseenEntities.clear();
+    }
 
-   public boolean canSee(Entity var1) {
-      if (this.seenEntities.contains(var1)) {
-         return true;
-      } else if (this.unseenEntities.contains(var1)) {
-         return false;
-      } else {
-         this.entityObj.worldObj.theProfiler.startSection("canSee");
-         boolean var2 = this.entityObj.canEntityBeSeen(var1);
-         this.entityObj.worldObj.theProfiler.endSection();
-         if (var2) {
-            this.seenEntities.add(var1);
-         } else {
-            this.unseenEntities.add(var1);
-         }
+    public boolean canSee(Entity par0) {
+        if (this.seenEntities.contains(par0)) {
+            return true;
+        }
 
-         return var2;
-      }
-   }
+        if (this.unseenEntities.contains(par0)) {
+            return false;
+        }
+
+        this.entityObj.worldObj.theProfiler.startSection("canSee");
+        boolean var2 = this.entityObj.canEntityBeSeen(par0);
+        this.entityObj.worldObj.theProfiler.endSection();
+        if (var2) {
+            this.seenEntities.add(par0);
+        } else {
+            this.unseenEntities.add(par0);
+        }
+
+        return var2;
+    }
 }

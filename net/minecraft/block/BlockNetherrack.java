@@ -6,13 +6,13 @@ import net.minecraft.block.state.IBlockState;
 import net.minecraft.creativetab.CreativeTabs;
 
 public class BlockNetherrack extends Block {
-   public BlockNetherrack() {
-      super(Material.rock);
-      this.setCreativeTab(CreativeTabs.tabBlock);
-   }
+    public BlockNetherrack() {
+        super(Material.rock);
+        this.setCreativeTab(CreativeTabs.tabBlock);
+    }
 
-   @Override
-   public MapColor getMapColor(IBlockState var1) {
-      return MapColor.netherrackColor;
-   }
+    @Override
+    public MapColor getMapColor(IBlockState par0) {
+        return MapColor.netherrackColor;
+    }
 }

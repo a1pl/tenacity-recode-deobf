@@ -7,43 +7,43 @@ import net.minecraft.world.biome.BiomeGenBase;
 import net.optifine.util.TileEntityUtils;
 
 public class RandomTileEntity implements IRandomEntity {
-   private TileEntity tileEntity;
+    private TileEntity tileEntity;
 
-   @Override
-   public int getId() {
-      return Config.getRandom(this.tileEntity.getPos(), this.tileEntity.getBlockMetadata());
-   }
+    @Override
+    public int getId() {
+        return Config.getRandom(this.tileEntity.getPos(), this.tileEntity.getBlockMetadata());
+    }
 
-   @Override
-   public BlockPos getSpawnPosition() {
-      return this.tileEntity.getPos();
-   }
+    @Override
+    public BlockPos getSpawnPosition() {
+        return this.tileEntity.getPos();
+    }
 
-   @Override
-   public String getName() {
-      return TileEntityUtils.getTileEntityName(this.tileEntity);
-   }
+    @Override
+    public String getName() {
+        return TileEntityUtils.getTileEntityName(this.tileEntity);
+    }
 
-   @Override
-   public BiomeGenBase getSpawnBiome() {
-      return this.tileEntity.getWorld().getBiomeGenForCoords(this.tileEntity.getPos());
-   }
+    @Override
+    public BiomeGenBase getSpawnBiome() {
+        return this.tileEntity.getWorld().getBiomeGenForCoords(this.tileEntity.getPos());
+    }
 
-   @Override
-   public int getHealth() {
-      return -1;
-   }
+    @Override
+    public int getHealth() {
+        return -1;
+    }
 
-   @Override
-   public int getMaxHealth() {
-      return -1;
-   }
+    @Override
+    public int getMaxHealth() {
+        return -1;
+    }
 
-   public TileEntity getTileEntity() {
-      return this.tileEntity;
-   }
+    public TileEntity getTileEntity() {
+        return this.tileEntity;
+    }
 
-   public void setTileEntity(TileEntity var1) {
-      this.tileEntity = var1;
-   }
+    public void setTileEntity(TileEntity par0) {
+        this.tileEntity = par0;
+    }
 }

@@ -1,5 +1,5 @@
 package net.minecraft.entity;
 
 public interface IRangedAttackMob {
-   void attackEntityWithRangedAttack(EntityLivingBase var1, float var2);
+    void attackEntityWithRangedAttack(EntityLivingBase par0, float par1);
 }

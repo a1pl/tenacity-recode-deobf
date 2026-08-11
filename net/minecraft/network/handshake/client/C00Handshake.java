@@ -7,51 +7,51 @@ import net.minecraft.network.PacketBuffer;
 import net.minecraft.network.handshake.INetHandlerHandshakeServer;
 
 public class C00Handshake implements Packet<INetHandlerHandshakeServer> {
-   private int protocolVersion;
-   private String ip;
-   private int port;
-   private EnumConnectionState requestedState;
+    private int protocolVersion;
+    private String ip;
+    private int port;
+    private EnumConnectionState requestedState;
 
-   public C00Handshake() {
-   }
+    public C00Handshake() {
+    }
 
-   public C00Handshake(int var1, String var2, int var3, EnumConnectionState var4) {
-      this.protocolVersion = var1;
-      this.ip = var2;
-      this.port = var3;
-      this.requestedState = var4;
-   }
+    public C00Handshake(int par0, String par1, int par2, EnumConnectionState par3) {
+        this.protocolVersion = par0;
+        this.ip = par1;
+        this.port = par2;
+        this.requestedState = par3;
+    }
 
-   @Override
-   public void readPacketData(PacketBuffer var1) throws IOException {
-      this.protocolVersion = var1.readVarIntFromBuffer();
-      this.ip = var1.readStringFromBuffer(255);
-      this.port = var1.readUnsignedShort();
-      this.requestedState = EnumConnectionState.getById(var1.readVarIntFromBuffer());
-   }
+    @Override
+    public void readPacketData(PacketBuffer par0) throws IOException {
+        this.protocolVersion = par0.readVarIntFromBuffer();
+        this.ip = par0.readStringFromBuffer(255);
+        this.port = par0.readUnsignedShort();
+        this.requestedState = EnumConnectionState.getById(par0.readVarIntFromBuffer());
+    }
 
-   @Override
-   public void writePacketData(PacketBuffer var1) throws IOException {
-      var1.writeVarIntToBuffer(this.protocolVersion);
-      var1.writeString(this.ip);
-      var1.writeShort(this.port);
-      var1.writeVarIntToBuffer(this.requestedState.getId());
-   }
+    @Override
+    public void writePacketData(PacketBuffer par0) throws IOException {
+        par0.writeVarIntToBuffer(this.protocolVersion);
+        par0.writeString(this.ip);
+        par0.writeShort(this.port);
+        par0.writeVarIntToBuffer(this.requestedState.getId());
+    }
 
-   public void processPacket(INetHandlerHandshakeServer var1) {
-      var1.processHandshake(this);
-   }
+    public void processPacket(INetHandlerHandshakeServer par0) {
+        par0.processHandshake(this);
+    }
 
-   public EnumConnectionState getRequestedState() {
-      return this.requestedState;
-   }
+    public EnumConnectionState getRequestedState() {
+        return this.requestedState;
+    }
 
-   public int getProtocolVersion() {
-      return this.protocolVersion;
-   }
+    public int getProtocolVersion() {
+        return this.protocolVersion;
+    }
 
-   @Override
-   public int getID() {
-      return 0;
-   }
+    @Override
+    public int getID() {
+        return 0;
+    }
 }

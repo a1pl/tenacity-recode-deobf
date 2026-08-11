@@ -13,92 +13,99 @@ import net.minecraft.util.BlockPos;
 import net.minecraft.world.World;
 
 public class ItemSword extends Item {
-   private float attackDamage;
-   private final Item.ToolMaterial material;
+    private float attackDamage;
+    private final Item.ToolMaterial material;
 
-   public ItemSword(Item.ToolMaterial var1) {
-      this.material = var1;
-      this.maxStackSize = 1;
-      this.setMaxDamage(var1.getMaxUses());
-      this.setCreativeTab(CreativeTabs.tabCombat);
-      this.attackDamage = 4.0F + var1.getDamageVsEntity();
-   }
+    public ItemSword(Item.ToolMaterial par0) {
+        this.material = par0;
+        this.maxStackSize = 1;
+        this.setMaxDamage(par0.getMaxUses());
+        this.setCreativeTab(CreativeTabs.tabCombat);
+        this.attackDamage = 4.0F + par0.getDamageVsEntity();
+    }
 
-   public float getDamageVsEntity() {
-      return this.material.getDamageVsEntity();
-   }
+    public float getDamageVsEntity() {
+        return this.material.getDamageVsEntity();
+    }
 
-   @Override
-   public float getStrVsBlock(ItemStack var1, Block var2) {
-      if (var2 == Blocks.web) {
-         return 15.0F;
-      } else {
-         Material var3 = var2.getMaterial();
-         return var3 != Material.plants && var3 != Material.vine && var3 != Material.coral && var3 != Material.leaves && var3 != Material.gourd ? 1.0F : 1.5F;
-      }
-   }
+    @Override
+    public float getStrVsBlock(ItemStack par0, Block par1) {
+        if (par1 == Blocks.web) {
+            return 15.0F;
+        }
 
-   @Override
-   public boolean hitEntity(ItemStack var1, EntityLivingBase var2, EntityLivingBase var3) {
-      var1.damageItem(1, var3);
-      return true;
-   }
+        Material var3 = par1.getMaterial();
+        return var3 != Material.plants
+                && var3 != Material.vine
+                && var3 != Material.coral
+                && var3 != Material.leaves
+                && var3 != Material.gourd
+            ? 1.0F
+            : 1.5F;
+    }
 
-   @Override
-   public boolean onBlockDestroyed(ItemStack var1, World var2, Block var3, BlockPos var4, EntityLivingBase var5) {
-      if (var3.getBlockHardness() != 0.0) {
-         var1.damageItem(2, var5);
-      }
+    @Override
+    public boolean hitEntity(ItemStack par0, EntityLivingBase par1, EntityLivingBase par2) {
+        par0.damageItem(1, par2);
+        return true;
+    }
 
-      return true;
-   }
+    @Override
+    public boolean onBlockDestroyed(ItemStack par0, World par1, Block par2, BlockPos par3, EntityLivingBase par4) {
+        if (par2.getBlockHardness() != 0.0) {
+            par0.damageItem(2, par4);
+        }
 
-   @Override
-   public boolean isFull3D() {
-      return true;
-   }
+        return true;
+    }
 
-   @Override
-   public EnumAction getItemUseAction(ItemStack var1) {
-      return EnumAction.BLOCK;
-   }
+    @Override
+    public boolean isFull3D() {
+        return true;
+    }
 
-   @Override
-   public int getMaxItemUseDuration(ItemStack var1) {
-      return 72000;
-   }
+    @Override
+    public EnumAction getItemUseAction(ItemStack par0) {
+        return EnumAction.BLOCK;
+    }
 
-   @Override
-   public ItemStack onItemRightClick(ItemStack var1, World var2, EntityPlayer var3) {
-      var3.setItemInUse(var1, this.getMaxItemUseDuration(var1));
-      return var1;
-   }
+    @Override
+    public int getMaxItemUseDuration(ItemStack par0) {
+        return 72000;
+    }
 
-   @Override
-   public boolean canHarvestBlock(Block var1) {
-      return var1 == Blocks.web;
-   }
+    @Override
+    public ItemStack onItemRightClick(ItemStack par0, World par1, EntityPlayer par2) {
+        par2.setItemInUse(par0, this.getMaxItemUseDuration(par0));
+        return par0;
+    }
 
-   @Override
-   public int getItemEnchantability() {
-      return this.material.getEnchantability();
-   }
+    @Override
+    public boolean canHarvestBlock(Block par0) {
+        return par0 == Blocks.web;
+    }
 
-   public String getToolMaterialName() {
-      return this.material.toString();
-   }
+    @Override
+    public int getItemEnchantability() {
+        return this.material.getEnchantability();
+    }
 
-   @Override
-   public boolean getIsRepairable(ItemStack var1, ItemStack var2) {
-      return this.material.getRepairItem() == var2.getItem() ? true : super.getIsRepairable(var1, var2);
-   }
+    public String getToolMaterialName() {
+        return this.material.toString();
+    }
 
-   @Override
-   public Multimap<String, AttributeModifier> getItemAttributeModifiers() {
-      Multimap var1 = super.getItemAttributeModifiers();
-      var1.put(
-         SharedMonsterAttributes.attackDamage.getAttributeUnlocalizedName(), new AttributeModifier(itemModifierUUID, "Weapon modifier", this.attackDamage, 0)
-      );
-      return var1;
-   }
+    @Override
+    public boolean getIsRepairable(ItemStack par0, ItemStack par1) {
+        return this.material.getRepairItem() == par1.getItem() ? true : super.getIsRepairable(par0, par1);
+    }
+
+    @Override
+    public Multimap<String, AttributeModifier> getItemAttributeModifiers() {
+        Multimap var1 = super.getItemAttributeModifiers();
+        var1.put(
+            SharedMonsterAttributes.attackDamage.getAttributeUnlocalizedName(),
+            new AttributeModifier(itemModifierUUID, "Weapon modifier", this.attackDamage, 0)
+        );
+        return var1;
+    }
 }

@@ -12,33 +12,35 @@ import net.minecraft.util.ChatComponentTranslation;
 import net.minecraft.util.IChatComponent;
 
 public class CommandEmote extends CommandBase {
-   @Override
-   public String getCommandName() {
-      return "me";
-   }
+    @Override
+    public String getCommandName() {
+        return "me";
+    }
 
-   @Override
-   public int getRequiredPermissionLevel() {
-      return 0;
-   }
+    @Override
+    public int getRequiredPermissionLevel() {
+        return 0;
+    }
 
-   @Override
-   public String getCommandUsage(ICommandSender var1) {
-      return "commands.me.usage";
-   }
+    @Override
+    public String getCommandUsage(ICommandSender par0) {
+        return "commands.me.usage";
+    }
 
-   @Override
-   public void processCommand(ICommandSender var1, String[] var2) throws CommandException {
-      if (var2.length <= 0) {
-         throw new WrongUsageException("commands.me.usage");
-      } else {
-         IChatComponent var3 = getChatComponentFromNthArg(var1, var2, 0, !(var1 instanceof EntityPlayer));
-         MinecraftServer.getServer().getConfigurationManager().sendChatMsg(new ChatComponentTranslation("chat.type.emote", var1.getDisplayName(), var3));
-      }
-   }
+    @Override
+    public void processCommand(ICommandSender par0, String[] par1) throws CommandException {
+        if (par1.length <= 0) {
+            throw new WrongUsageException("commands.me.usage");
+        }
 
-   @Override
-   public List<String> addTabCompletionOptions(ICommandSender var1, String[] var2, BlockPos var3) {
-      return getListOfStringsMatchingLastWord(var2, MinecraftServer.getServer().getAllUsernames());
-   }
+        IChatComponent var3 = getChatComponentFromNthArg(par0, par1, 0, !(par0 instanceof EntityPlayer));
+        MinecraftServer.getServer()
+            .getConfigurationManager()
+            .sendChatMsg(new ChatComponentTranslation("chat.type.emote", par0.getDisplayName(), var3));
+    }
+
+    @Override
+    public List<String> addTabCompletionOptions(ICommandSender par0, String[] par1, BlockPos par2) {
+        return getListOfStringsMatchingLastWord(par1, MinecraftServer.getServer().getAllUsernames());
+    }
 }

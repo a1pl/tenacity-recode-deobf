@@ -8,64 +8,64 @@ import net.minecraft.world.WorldServer;
 import net.minecraft.world.storage.WorldInfo;
 
 public class CommandWeather extends CommandBase {
-   @Override
-   public String getCommandName() {
-      return "weather";
-   }
+    @Override
+    public String getCommandName() {
+        return "weather";
+    }
 
-   @Override
-   public int getRequiredPermissionLevel() {
-      return 2;
-   }
+    @Override
+    public int getRequiredPermissionLevel() {
+        return 2;
+    }
 
-   @Override
-   public String getCommandUsage(ICommandSender var1) {
-      return "commands.weather.usage";
-   }
+    @Override
+    public String getCommandUsage(ICommandSender par0) {
+        return "commands.weather.usage";
+    }
 
-   @Override
-   public void processCommand(ICommandSender var1, String[] var2) throws CommandException {
-      if (var2.length >= 1 && var2.length <= 2) {
-         int var3 = (300 + new Random().nextInt(600)) * 20;
-         if (var2.length >= 2) {
-            var3 = parseInt(var2[1], 1, 1000000) * 20;
-         }
-
-         WorldServer var4 = MinecraftServer.getServer().worldServers[0];
-         WorldInfo var5 = var4.getWorldInfo();
-         if ("clear".equalsIgnoreCase(var2[0])) {
-            var5.setCleanWeatherTime(var3);
-            var5.setRainTime(0);
-            var5.setThunderTime(0);
-            var5.setRaining(false);
-            var5.setThundering(false);
-            notifyOperators(var1, this, "commands.weather.clear");
-         } else if ("rain".equalsIgnoreCase(var2[0])) {
-            var5.setCleanWeatherTime(0);
-            var5.setRainTime(var3);
-            var5.setThunderTime(var3);
-            var5.setRaining(true);
-            var5.setThundering(false);
-            notifyOperators(var1, this, "commands.weather.rain");
-         } else {
-            if (!"thunder".equalsIgnoreCase(var2[0])) {
-               throw new WrongUsageException("commands.weather.usage");
+    @Override
+    public void processCommand(ICommandSender par0, String[] par1) throws CommandException {
+        if (par1.length >= 1 && par1.length <= 2) {
+            int var3 = (300 + new Random().nextInt(600)) * 20;
+            if (par1.length >= 2) {
+                var3 = parseInt(par1[1], 1, 1000000) * 20;
             }
 
-            var5.setCleanWeatherTime(0);
-            var5.setRainTime(var3);
-            var5.setThunderTime(var3);
-            var5.setRaining(true);
-            var5.setThundering(true);
-            notifyOperators(var1, this, "commands.weather.thunder");
-         }
-      } else {
-         throw new WrongUsageException("commands.weather.usage");
-      }
-   }
+            WorldServer var4 = MinecraftServer.getServer().worldServers[0];
+            WorldInfo var5 = var4.getWorldInfo();
+            if ("clear".equalsIgnoreCase(par1[0])) {
+                var5.setCleanWeatherTime(var3);
+                var5.setRainTime(0);
+                var5.setThunderTime(0);
+                var5.setRaining(false);
+                var5.setThundering(false);
+                notifyOperators(par0, this, "commands.weather.clear");
+            } else if ("rain".equalsIgnoreCase(par1[0])) {
+                var5.setCleanWeatherTime(0);
+                var5.setRainTime(var3);
+                var5.setThunderTime(var3);
+                var5.setRaining(true);
+                var5.setThundering(false);
+                notifyOperators(par0, this, "commands.weather.rain");
+            } else {
+                if (!"thunder".equalsIgnoreCase(par1[0])) {
+                    throw new WrongUsageException("commands.weather.usage");
+                }
 
-   @Override
-   public List<String> addTabCompletionOptions(ICommandSender var1, String[] var2, BlockPos var3) {
-      return var2.length == 1 ? getListOfStringsMatchingLastWord(var2, "clear", "rain", "thunder") : null;
-   }
+                var5.setCleanWeatherTime(0);
+                var5.setRainTime(var3);
+                var5.setThunderTime(var3);
+                var5.setRaining(true);
+                var5.setThundering(true);
+                notifyOperators(par0, this, "commands.weather.thunder");
+            }
+        } else {
+            throw new WrongUsageException("commands.weather.usage");
+        }
+    }
+
+    @Override
+    public List<String> addTabCompletionOptions(ICommandSender par0, String[] par1, BlockPos par2) {
+        return par1.length == 1 ? getListOfStringsMatchingLastWord(par1, "clear", "rain", "thunder") : null;
+    }
 }

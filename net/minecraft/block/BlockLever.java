@@ -16,275 +16,311 @@ import net.minecraft.world.IBlockAccess;
 import net.minecraft.world.World;
 
 public class BlockLever extends Block {
-   public static final PropertyEnum<BlockLever.EnumOrientation> FACING = PropertyEnum.create("facing", BlockLever.EnumOrientation.class);
-   public static final PropertyBool POWERED = PropertyBool.create("powered");
+    public static final PropertyEnum<BlockLever.EnumOrientation> FACING = PropertyEnum.create(
+        "facing", BlockLever.EnumOrientation.class
+    );
+    public static final PropertyBool POWERED = PropertyBool.create("powered");
 
-   protected BlockLever() {
-      super(Material.circuits);
-      this.setDefaultState(this.blockState.getBaseState().withProperty(FACING, BlockLever.EnumOrientation.NORTH).withProperty(POWERED, false));
-      this.setCreativeTab(CreativeTabs.tabRedstone);
-   }
+    protected BlockLever() {
+        super(Material.circuits);
+        this.setDefaultState(
+            this.blockState
+                .getBaseState()
+                .withProperty(FACING, BlockLever.EnumOrientation.NORTH)
+                .withProperty(POWERED, false)
+        );
+        this.setCreativeTab(CreativeTabs.tabRedstone);
+    }
 
-   @Override
-   public AxisAlignedBB getCollisionBoundingBox(World var1, BlockPos var2, IBlockState var3) {
-      return null;
-   }
+    @Override
+    public AxisAlignedBB getCollisionBoundingBox(World par0, BlockPos par1, IBlockState par2) {
+        return null;
+    }
 
-   @Override
-   public boolean isOpaqueCube() {
-      return false;
-   }
+    @Override
+    public boolean isOpaqueCube() {
+        return false;
+    }
 
-   @Override
-   public boolean isFullCube() {
-      return false;
-   }
+    @Override
+    public boolean isFullCube() {
+        return false;
+    }
 
-   @Override
-   public boolean canPlaceBlockOnSide(World var1, BlockPos var2, EnumFacing var3) {
-      return func_181090_a(var1, var2, var3.getOpposite());
-   }
+    @Override
+    public boolean canPlaceBlockOnSide(World par0, BlockPos par1, EnumFacing par2) {
+        return func_181090_a(par0, par1, par2.getOpposite());
+    }
 
-   @Override
-   public boolean canPlaceBlockAt(World var1, BlockPos var2) {
-      for (EnumFacing var6 : EnumFacing.values()) {
-         if (func_181090_a(var1, var2, var6)) {
-            return true;
-         }
-      }
-
-      return false;
-   }
-
-   protected static boolean func_181090_a(World var0, BlockPos var1, EnumFacing var2) {
-      return BlockButton.func_181088_a(var0, var1, var2);
-   }
-
-   @Override
-   public IBlockState onBlockPlaced(World var1, BlockPos var2, EnumFacing var3, float var4, float var5, float var6, int var7, EntityLivingBase var8) {
-      IBlockState var9 = this.getDefaultState().withProperty(POWERED, false);
-      if (func_181090_a(var1, var2, var3.getOpposite())) {
-         return var9.withProperty(FACING, BlockLever.EnumOrientation.forFacings(var3, var8.getHorizontalFacing()));
-      } else {
-         for (EnumFacing var11 : EnumFacing.Plane.HORIZONTAL) {
-            if (var11 != var3 && func_181090_a(var1, var2, var11.getOpposite())) {
-               return var9.withProperty(FACING, BlockLever.EnumOrientation.forFacings(var11, var8.getHorizontalFacing()));
+    @Override
+    public boolean canPlaceBlockAt(World par0, BlockPos par1) {
+        for (EnumFacing var6 : EnumFacing.values()) {
+            if (func_181090_a(par0, par1, var6)) {
+                return true;
             }
-         }
+        }
 
-         return World.doesBlockHaveSolidTopSurface(var1, var2.down())
-            ? var9.withProperty(FACING, BlockLever.EnumOrientation.forFacings(EnumFacing.UP, var8.getHorizontalFacing()))
+        return false;
+    }
+
+    protected static boolean func_181090_a(World par0, BlockPos par1, EnumFacing par2) {
+        return BlockButton.func_181088_a(par0, par1, par2);
+    }
+
+    @Override
+    public IBlockState onBlockPlaced(
+        World par0, BlockPos par1, EnumFacing par2, float par3, float par4, float par5, int par6, EntityLivingBase par7
+    ) {
+        IBlockState var9 = this.getDefaultState().withProperty(POWERED, false);
+        if (func_181090_a(par0, par1, par2.getOpposite())) {
+            return var9.withProperty(FACING, BlockLever.EnumOrientation.forFacings(par2, par7.getHorizontalFacing()));
+        }
+
+        for (EnumFacing var11 : EnumFacing.Plane.HORIZONTAL) {
+            if (var11 != par2 && func_181090_a(par0, par1, var11.getOpposite())) {
+                return var9.withProperty(
+                    FACING, BlockLever.EnumOrientation.forFacings(var11, par7.getHorizontalFacing())
+                );
+            }
+        }
+
+        return World.doesBlockHaveSolidTopSurface(par0, par1.down())
+            ? var9.withProperty(
+                FACING, BlockLever.EnumOrientation.forFacings(EnumFacing.UP, par7.getHorizontalFacing())
+            )
             : var9;
-      }
-   }
+    }
 
-   public static int getMetadataForFacing(EnumFacing var0) {
-      switch (var0) {
-         case DOWN:
-            return 0;
-         case UP:
-            return 5;
-         case NORTH:
-            return 4;
-         case SOUTH:
-            return 3;
-         case WEST:
-            return 2;
-         case EAST:
-            return 1;
-         default:
-            return -1;
-      }
-   }
-
-   @Override
-   public void onNeighborBlockChange(World var1, BlockPos var2, IBlockState var3, Block var4) {
-      if (this.func_181091_e(var1, var2, var3) && !func_181090_a(var1, var2, var3.getValue(FACING).getFacing().getOpposite())) {
-         this.dropBlockAsItem(var1, var2, var3, 0);
-         var1.setBlockToAir(var2);
-      }
-   }
-
-   private boolean func_181091_e(World var1, BlockPos var2, IBlockState var3) {
-      if (this.canPlaceBlockAt(var1, var2)) {
-         return true;
-      } else {
-         this.dropBlockAsItem(var1, var2, var3, 0);
-         var1.setBlockToAir(var2);
-         return false;
-      }
-   }
-
-   @Override
-   public void setBlockBoundsBasedOnState(IBlockAccess var1, BlockPos var2) {
-      switch ((BlockLever.EnumOrientation)var1.getBlockState(var2).getValue(FACING)) {
-         case EAST:
-            this.setBlockBounds(0.0F, 0.2F, 0.3125F, 0.375F, 0.8F, 0.6875F);
-            break;
-         case WEST:
-            this.setBlockBounds(0.625F, 0.2F, 0.3125F, 1.0F, 0.8F, 0.6875F);
-            break;
-         case SOUTH:
-            this.setBlockBounds(0.3125F, 0.2F, 0.0F, 0.6875F, 0.8F, 0.375F);
-            break;
-         case NORTH:
-            this.setBlockBounds(0.3125F, 0.2F, 0.625F, 0.6875F, 0.8F, 1.0F);
-            break;
-         case UP_Z:
-         case UP_X:
-            this.setBlockBounds(0.25F, 0.0F, 0.25F, 0.75F, 0.6F, 0.75F);
-            break;
-         case DOWN_X:
-         case DOWN_Z:
-            this.setBlockBounds(0.25F, 0.4F, 0.25F, 0.75F, 1.0F, 0.75F);
-      }
-   }
-
-   @Override
-   public boolean onBlockActivated(World var1, BlockPos var2, IBlockState var3, EntityPlayer var4, EnumFacing var5, float var6, float var7, float var8) {
-      if (var1.isRemote) {
-         return true;
-      } else {
-         var3 = var3.cycleProperty(POWERED);
-         var1.setBlockState(var2, var3, 3);
-         var1.playSoundEffect(var2.getX() + 0.5, var2.getY() + 0.5, var2.getZ() + 0.5, "random.click", 0.3F, var3.getValue(POWERED) ? 0.6F : 0.5F);
-         var1.notifyNeighborsOfStateChange(var2, this);
-         EnumFacing var9 = var3.getValue(FACING).getFacing();
-         var1.notifyNeighborsOfStateChange(var2.offset(var9.getOpposite()), this);
-         return true;
-      }
-   }
-
-   @Override
-   public void breakBlock(World var1, BlockPos var2, IBlockState var3) {
-      if (var3.getValue(POWERED)) {
-         var1.notifyNeighborsOfStateChange(var2, this);
-         EnumFacing var4 = var3.getValue(FACING).getFacing();
-         var1.notifyNeighborsOfStateChange(var2.offset(var4.getOpposite()), this);
-      }
-
-      super.breakBlock(var1, var2, var3);
-   }
-
-   @Override
-   public int getWeakPower(IBlockAccess var1, BlockPos var2, IBlockState var3, EnumFacing var4) {
-      return var3.getValue(POWERED) ? 15 : 0;
-   }
-
-   @Override
-   public int getStrongPower(IBlockAccess var1, BlockPos var2, IBlockState var3, EnumFacing var4) {
-      return !var3.getValue(POWERED) ? 0 : (var3.getValue(FACING).getFacing() == var4 ? 15 : 0);
-   }
-
-   @Override
-   public boolean canProvidePower() {
-      return true;
-   }
-
-   @Override
-   public IBlockState getStateFromMeta(int var1) {
-      return this.getDefaultState().withProperty(FACING, BlockLever.EnumOrientation.byMetadata(var1 & 7)).withProperty(POWERED, (var1 & 8) > 0);
-   }
-
-   @Override
-   public int getMetaFromState(IBlockState var1) {
-      int var2 = 0 | var1.getValue(FACING).getMetadata();
-      if (var1.getValue(POWERED)) {
-         var2 |= 8;
-      }
-
-      return var2;
-   }
-
-   @Override
-   protected BlockState createBlockState() {
-      return new BlockState(this, FACING, POWERED);
-   }
-
-   public static enum EnumOrientation implements IStringSerializable {
-      DOWN_X(0, "down_x", EnumFacing.DOWN),
-      EAST(1, "east", EnumFacing.EAST),
-      WEST(2, "west", EnumFacing.WEST),
-      SOUTH(3, "south", EnumFacing.SOUTH),
-      NORTH(4, "north", EnumFacing.NORTH),
-      UP_Z(5, "up_z", EnumFacing.UP),
-      UP_X(6, "up_x", EnumFacing.UP),
-      DOWN_Z(7, "down_z", EnumFacing.DOWN);
-
-      private static final BlockLever.EnumOrientation[] META_LOOKUP = new BlockLever.EnumOrientation[values().length];
-      private final int meta;
-      private final String name;
-      private final EnumFacing facing;
-
-      private EnumOrientation(int var3, String var4, EnumFacing var5) {
-         this.meta = var3;
-         this.name = var4;
-         this.facing = var5;
-      }
-
-      public int getMetadata() {
-         return this.meta;
-      }
-
-      public EnumFacing getFacing() {
-         return this.facing;
-      }
-
-      @Override
-      public String toString() {
-         return this.name;
-      }
-
-      public static BlockLever.EnumOrientation byMetadata(int var0) {
-         if (var0 < 0 || var0 >= META_LOOKUP.length) {
-            var0 = 0;
-         }
-
-         return META_LOOKUP[var0];
-      }
-
-      public static BlockLever.EnumOrientation forFacings(EnumFacing var0, EnumFacing var1) {
-         switch (var0) {
+    public static int getMetadataForFacing(EnumFacing par0) {
+        switch (par0) {
             case DOWN:
-               switch (var1.getAxis()) {
-                  case X:
-                     return DOWN_X;
-                  case Z:
-                     return DOWN_Z;
-                  default:
-                     throw new IllegalArgumentException("Invalid entityFacing " + var1 + " for facing " + var0);
-               }
+                return 0;
             case UP:
-               switch (var1.getAxis()) {
-                  case X:
-                     return UP_X;
-                  case Z:
-                     return UP_Z;
-                  default:
-                     throw new IllegalArgumentException("Invalid entityFacing " + var1 + " for facing " + var0);
-               }
+                return 5;
             case NORTH:
-               return NORTH;
+                return 4;
             case SOUTH:
-               return SOUTH;
+                return 3;
             case WEST:
-               return WEST;
+                return 2;
             case EAST:
-               return EAST;
+                return 1;
             default:
-               throw new IllegalArgumentException("Invalid facing: " + var0);
-         }
-      }
+                return -1;
+        }
+    }
 
-      @Override
-      public String getName() {
-         return this.name;
-      }
+    @Override
+    public void onNeighborBlockChange(World par0, BlockPos par1, IBlockState par2, Block par3) {
+        if (this.func_181091_e(par0, par1, par2)
+            && !func_181090_a(par0, par1, par2.getValue(FACING).getFacing().getOpposite())) {
+            this.dropBlockAsItem(par0, par1, par2, 0);
+            par0.setBlockToAir(par1);
+        }
+    }
 
-      static {
-         for (BlockLever.EnumOrientation var3 : values()) {
-            META_LOOKUP[var3.getMetadata()] = var3;
-         }
-      }
-   }
+    private boolean func_181091_e(World par0, BlockPos par1, IBlockState par2) {
+        if (this.canPlaceBlockAt(par0, par1)) {
+            return true;
+        }
+
+        this.dropBlockAsItem(par0, par1, par2, 0);
+        par0.setBlockToAir(par1);
+        return false;
+    }
+
+    @Override
+    public void setBlockBoundsBasedOnState(IBlockAccess par0, BlockPos par1) {
+        float var3 = 0.1875F;
+        switch ((BlockLever.EnumOrientation)par0.getBlockState(par1).getValue(FACING)) {
+            case EAST:
+                this.setBlockBounds(0.0F, 0.2F, 0.5F - var3, var3 * 2.0F, 0.8F, 0.5F + var3);
+                break;
+            case WEST:
+                this.setBlockBounds(1.0F - var3 * 2.0F, 0.2F, 0.5F - var3, 1.0F, 0.8F, 0.5F + var3);
+                break;
+            case SOUTH:
+                this.setBlockBounds(0.5F - var3, 0.2F, 0.0F, 0.5F + var3, 0.8F, var3 * 2.0F);
+                break;
+            case NORTH:
+                this.setBlockBounds(0.5F - var3, 0.2F, 1.0F - var3 * 2.0F, 0.5F + var3, 0.8F, 1.0F);
+                break;
+            case UP_Z:
+            case UP_X:
+                var3 = 0.25F;
+                this.setBlockBounds(0.5F - var3, 0.0F, 0.5F - var3, 0.5F + var3, 0.6F, 0.5F + var3);
+                break;
+            case DOWN_X:
+            case DOWN_Z:
+                var3 = 0.25F;
+                this.setBlockBounds(0.5F - var3, 0.4F, 0.5F - var3, 0.5F + var3, 1.0F, 0.5F + var3);
+        }
+    }
+
+    @Override
+    public boolean onBlockActivated(
+        World par0,
+        BlockPos par1,
+        IBlockState par2,
+        EntityPlayer par3,
+        EnumFacing par4,
+        float par5,
+        float par6,
+        float par7
+    ) {
+        if (par0.isRemote) {
+            return true;
+        }
+
+        par2 = par2.cycleProperty(POWERED);
+        par0.setBlockState(par1, par2, 3);
+        par0.playSoundEffect(
+            par1.getX() + 0.5,
+            par1.getY() + 0.5,
+            par1.getZ() + 0.5,
+            "random.click",
+            0.3F,
+            par2.getValue(POWERED) ? 0.6F : 0.5F
+        );
+        par0.notifyNeighborsOfStateChange(par1, this);
+        EnumFacing var9 = par2.getValue(FACING).getFacing();
+        par0.notifyNeighborsOfStateChange(par1.offset(var9.getOpposite()), this);
+        return true;
+    }
+
+    @Override
+    public void breakBlock(World par0, BlockPos par1, IBlockState par2) {
+        if (par2.getValue(POWERED)) {
+            par0.notifyNeighborsOfStateChange(par1, this);
+            EnumFacing var4 = par2.getValue(FACING).getFacing();
+            par0.notifyNeighborsOfStateChange(par1.offset(var4.getOpposite()), this);
+        }
+
+        super.breakBlock(par0, par1, par2);
+    }
+
+    @Override
+    public int getWeakPower(IBlockAccess par0, BlockPos par1, IBlockState par2, EnumFacing par3) {
+        return par2.getValue(POWERED) ? 15 : 0;
+    }
+
+    @Override
+    public int getStrongPower(IBlockAccess par0, BlockPos par1, IBlockState par2, EnumFacing par3) {
+        return !par2.getValue(POWERED) ? 0 : (par2.getValue(FACING).getFacing() == par3 ? 15 : 0);
+    }
+
+    @Override
+    public boolean canProvidePower() {
+        return true;
+    }
+
+    @Override
+    public IBlockState getStateFromMeta(int par0) {
+        return this.getDefaultState()
+            .withProperty(FACING, BlockLever.EnumOrientation.byMetadata(par0 & 7))
+            .withProperty(POWERED, (par0 & 8) > 0);
+    }
+
+    @Override
+    public int getMetaFromState(IBlockState par0) {
+        int var2 = 0;
+        var2 |= par0.getValue(FACING).getMetadata();
+        if (par0.getValue(POWERED)) {
+            var2 |= 8;
+        }
+
+        return var2;
+    }
+
+    @Override
+    protected BlockState createBlockState() {
+        return new BlockState(this, FACING, POWERED);
+    }
+
+    public enum EnumOrientation implements IStringSerializable {
+        DOWN_X(0, "down_x", EnumFacing.DOWN),
+        EAST(1, "east", EnumFacing.EAST),
+        WEST(2, "west", EnumFacing.WEST),
+        SOUTH(3, "south", EnumFacing.SOUTH),
+        NORTH(4, "north", EnumFacing.NORTH),
+        UP_Z(5, "up_z", EnumFacing.UP),
+        UP_X(6, "up_x", EnumFacing.UP),
+        DOWN_Z(7, "down_z", EnumFacing.DOWN);
+
+        private static final BlockLever.EnumOrientation[] META_LOOKUP = new BlockLever.EnumOrientation[values().length];
+        private final int meta;
+        private final String name;
+        private final EnumFacing facing;
+
+        EnumOrientation(int par2, String par3, EnumFacing par4) {
+            this.meta = par2;
+            this.name = par3;
+            this.facing = par4;
+        }
+
+        public int getMetadata() {
+            return this.meta;
+        }
+
+        public EnumFacing getFacing() {
+            return this.facing;
+        }
+
+        @Override
+        public String toString() {
+            return this.name;
+        }
+
+        public static BlockLever.EnumOrientation byMetadata(int par0) {
+            if (par0 < 0 || par0 >= META_LOOKUP.length) {
+                par0 = 0;
+            }
+
+            return META_LOOKUP[par0];
+        }
+
+        public static BlockLever.EnumOrientation forFacings(EnumFacing par0, EnumFacing par1) {
+            switch (par0) {
+                case DOWN:
+                    switch (par1.getAxis()) {
+                        case X:
+                            return DOWN_X;
+                        case Z:
+                            return DOWN_Z;
+                        default:
+                            throw new IllegalArgumentException("Invalid entityFacing " + par1 + " for facing " + par0);
+                    }
+                case UP:
+                    switch (par1.getAxis()) {
+                        case X:
+                            return UP_X;
+                        case Z:
+                            return UP_Z;
+                        default:
+                            throw new IllegalArgumentException("Invalid entityFacing " + par1 + " for facing " + par0);
+                    }
+                case NORTH:
+                    return NORTH;
+                case SOUTH:
+                    return SOUTH;
+                case WEST:
+                    return WEST;
+                case EAST:
+                    return EAST;
+                default:
+                    throw new IllegalArgumentException("Invalid facing: " + par0);
+            }
+        }
+
+        @Override
+        public String getName() {
+            return this.name;
+        }
+
+        static {
+            for (BlockLever.EnumOrientation var3 : values()) {
+                META_LOOKUP[var3.getMetadata()] = var3;
+            }
+        }
+    }
 }

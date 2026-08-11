@@ -3,17 +3,17 @@ package net.minecraft.potion;
 import net.minecraft.util.ResourceLocation;
 
 public class PotionHealth extends Potion {
-   public PotionHealth(int var1, ResourceLocation var2, boolean var3, int var4) {
-      super(var1, var2, var3, var4);
-   }
+    public PotionHealth(int par0, ResourceLocation par1, boolean par2, int par3) {
+        super(par0, par1, par2, par3);
+    }
 
-   @Override
-   public boolean isInstant() {
-      return true;
-   }
+    @Override
+    public boolean isInstant() {
+        return true;
+    }
 
-   @Override
-   public boolean isReady(int var1, int var2) {
-      return var1 >= 1;
-   }
+    @Override
+    public boolean isReady(int par0, int par1) {
+        return par0 >= 1;
+    }
 }

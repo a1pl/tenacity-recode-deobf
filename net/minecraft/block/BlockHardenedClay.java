@@ -6,13 +6,13 @@ import net.minecraft.block.state.IBlockState;
 import net.minecraft.creativetab.CreativeTabs;
 
 public class BlockHardenedClay extends Block {
-   public BlockHardenedClay() {
-      super(Material.rock);
-      this.setCreativeTab(CreativeTabs.tabBlock);
-   }
+    public BlockHardenedClay() {
+        super(Material.rock);
+        this.setCreativeTab(CreativeTabs.tabBlock);
+    }
 
-   @Override
-   public MapColor getMapColor(IBlockState var1) {
-      return MapColor.adobeColor;
-   }
+    @Override
+    public MapColor getMapColor(IBlockState par0) {
+        return MapColor.adobeColor;
+    }
 }

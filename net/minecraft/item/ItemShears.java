@@ -9,34 +9,36 @@ import net.minecraft.util.BlockPos;
 import net.minecraft.world.World;
 
 public class ItemShears extends Item {
-   public ItemShears() {
-      this.setMaxStackSize(1);
-      this.setMaxDamage(238);
-      this.setCreativeTab(CreativeTabs.tabTools);
-   }
+    public ItemShears() {
+        this.setMaxStackSize(1);
+        this.setMaxDamage(238);
+        this.setCreativeTab(CreativeTabs.tabTools);
+    }
 
-   @Override
-   public boolean onBlockDestroyed(ItemStack var1, World var2, Block var3, BlockPos var4, EntityLivingBase var5) {
-      if (var3.getMaterial() != Material.leaves
-         && var3 != Blocks.web
-         && var3 != Blocks.tallgrass
-         && var3 != Blocks.vine
-         && var3 != Blocks.tripwire
-         && var3 != Blocks.wool) {
-         return super.onBlockDestroyed(var1, var2, var3, var4, var5);
-      } else {
-         var1.damageItem(1, var5);
-         return true;
-      }
-   }
+    @Override
+    public boolean onBlockDestroyed(ItemStack par0, World par1, Block par2, BlockPos par3, EntityLivingBase par4) {
+        if (par2.getMaterial() != Material.leaves
+            && par2 != Blocks.web
+            && par2 != Blocks.tallgrass
+            && par2 != Blocks.vine
+            && par2 != Blocks.tripwire
+            && par2 != Blocks.wool) {
+            return super.onBlockDestroyed(par0, par1, par2, par3, par4);
+        }
 
-   @Override
-   public boolean canHarvestBlock(Block var1) {
-      return var1 == Blocks.web || var1 == Blocks.redstone_wire || var1 == Blocks.tripwire;
-   }
+        par0.damageItem(1, par4);
+        return true;
+    }
 
-   @Override
-   public float getStrVsBlock(ItemStack var1, Block var2) {
-      return var2 != Blocks.web && var2.getMaterial() != Material.leaves ? (var2 == Blocks.wool ? 5.0F : super.getStrVsBlock(var1, var2)) : 15.0F;
-   }
+    @Override
+    public boolean canHarvestBlock(Block par0) {
+        return par0 == Blocks.web || par0 == Blocks.redstone_wire || par0 == Blocks.tripwire;
+    }
+
+    @Override
+    public float getStrVsBlock(ItemStack par0, Block par1) {
+        return par1 != Blocks.web && par1.getMaterial() != Material.leaves
+            ? (par1 == Blocks.wool ? 5.0F : super.getStrVsBlock(par0, par1))
+            : 15.0F;
+    }
 }

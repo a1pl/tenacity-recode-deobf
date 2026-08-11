@@ -8,37 +8,41 @@ import net.minecraft.util.EnumFacing;
 import net.minecraft.world.World;
 
 public class WorldGenGlowStone1 extends WorldGenerator {
-   @Override
-   public boolean generate(World var1, Random var2, BlockPos var3) {
-      if (!var1.isAirBlock(var3)) {
-         return false;
-      } else if (var1.getBlockState(var3.up()).getBlock() != Blocks.netherrack) {
-         return false;
-      } else {
-         var1.setBlockState(var3, Blocks.glowstone.getDefaultState(), 2);
+    @Override
+    public boolean generate(World par0, Random par1, BlockPos par2) {
+        if (!par0.isAirBlock(par2)) {
+            return false;
+        }
 
-         for (int var4 = 0; var4 < 1500; var4++) {
-            BlockPos var5 = var3.add(var2.nextInt(8) - var2.nextInt(8), -var2.nextInt(12), var2.nextInt(8) - var2.nextInt(8));
-            if (var1.getBlockState(var5).getBlock().getMaterial() == Material.air) {
-               int var6 = 0;
+        if (par0.getBlockState(par2.up()).getBlock() != Blocks.netherrack) {
+            return false;
+        }
 
-               for (EnumFacing var10 : EnumFacing.values()) {
-                  if (var1.getBlockState(var5.offset(var10)).getBlock() == Blocks.glowstone) {
-                     var6++;
-                  }
+        par0.setBlockState(par2, Blocks.glowstone.getDefaultState(), 2);
 
-                  if (var6 > 1) {
-                     break;
-                  }
-               }
+        for (int var4 = 0; var4 < 1500; var4++) {
+            BlockPos var5 = par2.add(
+                par1.nextInt(8) - par1.nextInt(8), -par1.nextInt(12), par1.nextInt(8) - par1.nextInt(8)
+            );
+            if (par0.getBlockState(var5).getBlock().getMaterial() == Material.air) {
+                int var6 = 0;
 
-               if (var6 == 1) {
-                  var1.setBlockState(var5, Blocks.glowstone.getDefaultState(), 2);
-               }
+                for (EnumFacing var10 : EnumFacing.values()) {
+                    if (par0.getBlockState(var5.offset(var10)).getBlock() == Blocks.glowstone) {
+                        var6++;
+                    }
+
+                    if (var6 > 1) {
+                        break;
+                    }
+                }
+
+                if (var6 == 1) {
+                    par0.setBlockState(var5, Blocks.glowstone.getDefaultState(), 2);
+                }
             }
-         }
+        }
 
-         return true;
-      }
-   }
+        return true;
+    }
 }

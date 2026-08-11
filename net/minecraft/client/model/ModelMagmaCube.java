@@ -5,49 +5,49 @@ import net.minecraft.entity.EntityLivingBase;
 import net.minecraft.entity.monster.EntityMagmaCube;
 
 public class ModelMagmaCube extends ModelBase {
-   ModelRenderer[] segments = new ModelRenderer[8];
-   ModelRenderer core;
+    ModelRenderer[] segments = new ModelRenderer[8];
+    ModelRenderer core;
 
-   public ModelMagmaCube() {
-      for (int var1 = 0; var1 < this.segments.length; var1++) {
-         byte var2 = 0;
-         int var3 = var1;
-         if (var1 == 2) {
-            var2 = 24;
-            var3 = 10;
-         } else if (var1 == 3) {
-            var2 = 24;
-            var3 = 19;
-         }
+    public ModelMagmaCube() {
+        for (int var1 = 0; var1 < this.segments.length; var1++) {
+            byte var2 = 0;
+            int var3 = var1;
+            if (var1 == 2) {
+                var2 = 24;
+                var3 = 10;
+            } else if (var1 == 3) {
+                var2 = 24;
+                var3 = 19;
+            }
 
-         this.segments[var1] = new ModelRenderer(this, var2, var3);
-         this.segments[var1].addBox(-4.0F, 16 + var1, -4.0F, 8, 1, 8);
-      }
+            this.segments[var1] = new ModelRenderer(this, var2, var3);
+            this.segments[var1].addBox(-4.0F, 16 + var1, -4.0F, 8, 1, 8);
+        }
 
-      this.core = new ModelRenderer(this, 0, 16);
-      this.core.addBox(-2.0F, 18.0F, -2.0F, 4, 4, 4);
-   }
+        this.core = new ModelRenderer(this, 0, 16);
+        this.core.addBox(-2.0F, 18.0F, -2.0F, 4, 4, 4);
+    }
 
-   @Override
-   public void setLivingAnimations(EntityLivingBase var1, float var2, float var3, float var4) {
-      EntityMagmaCube var5 = (EntityMagmaCube)var1;
-      float var6 = var5.prevSquishFactor + (var5.squishFactor - var5.prevSquishFactor) * var4;
-      if (var6 < 0.0F) {
-         var6 = 0.0F;
-      }
+    @Override
+    public void setLivingAnimations(EntityLivingBase par0, float par1, float par2, float par3) {
+        EntityMagmaCube var5 = (EntityMagmaCube)par0;
+        float var6 = var5.prevSquishFactor + (var5.squishFactor - var5.prevSquishFactor) * par3;
+        if (var6 < 0.0F) {
+            var6 = 0.0F;
+        }
 
-      for (int var7 = 0; var7 < this.segments.length; var7++) {
-         this.segments[var7].rotationPointY = -(4 - var7) * var6 * 1.7F;
-      }
-   }
+        for (int var7 = 0; var7 < this.segments.length; var7++) {
+            this.segments[var7].rotationPointY = -(4 - var7) * var6 * 1.7F;
+        }
+    }
 
-   @Override
-   public void render(Entity var1, float var2, float var3, float var4, float var5, float var6, float var7) {
-      this.setRotationAngles(var2, var3, var4, var5, var6, var7, var1);
-      this.core.render(var7);
+    @Override
+    public void render(Entity par0, float par1, float par2, float par3, float par4, float par5, float par6) {
+        this.setRotationAngles(par1, par2, par3, par4, par5, par6, par0);
+        this.core.render(par6);
 
-      for (int var8 = 0; var8 < this.segments.length; var8++) {
-         this.segments[var8].render(var7);
-      }
-   }
+        for (int var8 = 0; var8 < this.segments.length; var8++) {
+            this.segments[var8].render(par6);
+        }
+    }
 }

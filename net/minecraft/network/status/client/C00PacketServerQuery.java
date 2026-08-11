@@ -6,20 +6,20 @@ import net.minecraft.network.PacketBuffer;
 import net.minecraft.network.status.INetHandlerStatusServer;
 
 public class C00PacketServerQuery implements Packet<INetHandlerStatusServer> {
-   @Override
-   public void readPacketData(PacketBuffer var1) throws IOException {
-   }
+    @Override
+    public void readPacketData(PacketBuffer par0) throws IOException {
+    }
 
-   @Override
-   public void writePacketData(PacketBuffer var1) throws IOException {
-   }
+    @Override
+    public void writePacketData(PacketBuffer par0) throws IOException {
+    }
 
-   public void processPacket(INetHandlerStatusServer var1) {
-      var1.processServerQuery(this);
-   }
+    public void processPacket(INetHandlerStatusServer par0) {
+        par0.processServerQuery(this);
+    }
 
-   @Override
-   public int getID() {
-      return 2;
-   }
+    @Override
+    public int getID() {
+        return 2;
+    }
 }

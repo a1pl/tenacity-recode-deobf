@@ -6,44 +6,46 @@ import net.minecraft.server.MinecraftServer;
 import net.minecraft.util.BlockPos;
 
 public class CommandSetSpawnpoint extends CommandBase {
-   @Override
-   public String getCommandName() {
-      return "spawnpoint";
-   }
+    @Override
+    public String getCommandName() {
+        return "spawnpoint";
+    }
 
-   @Override
-   public int getRequiredPermissionLevel() {
-      return 2;
-   }
+    @Override
+    public int getRequiredPermissionLevel() {
+        return 2;
+    }
 
-   @Override
-   public String getCommandUsage(ICommandSender var1) {
-      return "commands.spawnpoint.usage";
-   }
+    @Override
+    public String getCommandUsage(ICommandSender par0) {
+        return "commands.spawnpoint.usage";
+    }
 
-   @Override
-   public void processCommand(ICommandSender var1, String[] var2) throws CommandException {
-      if (var2.length > 1 && var2.length < 4) {
-         throw new WrongUsageException("commands.spawnpoint.usage");
-      } else {
-         EntityPlayerMP var3 = var2.length > 0 ? getPlayer(var1, var2[0]) : getCommandSenderAsPlayer(var1);
-         BlockPos var4 = var2.length > 3 ? parseBlockPos(var1, var2, 1, true) : var3.getPosition();
-         if (var3.worldObj != null) {
+    @Override
+    public void processCommand(ICommandSender par0, String[] par1) throws CommandException {
+        if (par1.length > 1 && par1.length < 4) {
+            throw new WrongUsageException("commands.spawnpoint.usage");
+        }
+
+        EntityPlayerMP var3 = par1.length > 0 ? getPlayer(par0, par1[0]) : getCommandSenderAsPlayer(par0);
+        BlockPos var4 = par1.length > 3 ? parseBlockPos(par0, par1, 1, true) : var3.getPosition();
+        if (var3.worldObj != null) {
             var3.setSpawnPoint(var4, true);
-            notifyOperators(var1, this, "commands.spawnpoint.success", var3.getName(), var4.getX(), var4.getY(), var4.getZ());
-         }
-      }
-   }
+            notifyOperators(
+                par0, this, "commands.spawnpoint.success", var3.getName(), var4.getX(), var4.getY(), var4.getZ()
+            );
+        }
+    }
 
-   @Override
-   public List<String> addTabCompletionOptions(ICommandSender var1, String[] var2, BlockPos var3) {
-      return var2.length == 1
-         ? getListOfStringsMatchingLastWord(var2, MinecraftServer.getServer().getAllUsernames())
-         : (var2.length > 1 && var2.length <= 4 ? func_175771_a(var2, 1, var3) : null);
-   }
+    @Override
+    public List<String> addTabCompletionOptions(ICommandSender par0, String[] par1, BlockPos par2) {
+        return par1.length == 1
+            ? getListOfStringsMatchingLastWord(par1, MinecraftServer.getServer().getAllUsernames())
+            : (par1.length > 1 && par1.length <= 4 ? func_175771_a(par1, 1, par2) : null);
+    }
 
-   @Override
-   public boolean isUsernameIndex(String[] var1, int var2) {
-      return var2 == 0;
-   }
+    @Override
+    public boolean isUsernameIndex(String[] par0, int par1) {
+        return par1 == 0;
+    }
 }

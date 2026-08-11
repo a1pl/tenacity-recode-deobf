@@ -15,81 +15,82 @@ import net.minecraft.util.BlockPos;
 import net.minecraft.world.World;
 
 public class BlockNetherWart extends BlockBush {
-   public static final PropertyInteger AGE = PropertyInteger.create("age", 0, 3);
+    public static final PropertyInteger AGE = PropertyInteger.create("age", 0, 3);
 
-   protected BlockNetherWart() {
-      super(Material.plants, MapColor.redColor);
-      this.setDefaultState(this.blockState.getBaseState().withProperty(AGE, 0));
-      this.setTickRandomly(true);
-      this.setBlockBounds(0.0F, 0.0F, 0.0F, 1.0F, 0.25F, 1.0F);
-      this.setCreativeTab((CreativeTabs)null);
-   }
+    protected BlockNetherWart() {
+        super(Material.plants, MapColor.redColor);
+        this.setDefaultState(this.blockState.getBaseState().withProperty(AGE, 0));
+        this.setTickRandomly(true);
+        float var1 = 0.5F;
+        this.setBlockBounds(0.5F - var1, 0.0F, 0.5F - var1, 0.5F + var1, 0.25F, 0.5F + var1);
+        this.setCreativeTab((CreativeTabs)null);
+    }
 
-   @Override
-   protected boolean canPlaceBlockOn(Block var1) {
-      return var1 == Blocks.soul_sand;
-   }
+    @Override
+    protected boolean canPlaceBlockOn(Block par0) {
+        return par0 == Blocks.soul_sand;
+    }
 
-   @Override
-   public boolean canBlockStay(World var1, BlockPos var2, IBlockState var3) {
-      return this.canPlaceBlockOn(var1.getBlockState(var2.down()).getBlock());
-   }
+    @Override
+    public boolean canBlockStay(World par0, BlockPos par1, IBlockState par2) {
+        return this.canPlaceBlockOn(par0.getBlockState(par1.down()).getBlock());
+    }
 
-   @Override
-   public void updateTick(World var1, BlockPos var2, IBlockState var3, Random var4) {
-      int var5 = var3.getValue(AGE);
-      if (var5 < 3 && var4.nextInt(10) == 0) {
-         var3 = var3.withProperty(AGE, var5 + 1);
-         var1.setBlockState(var2, var3, 2);
-      }
+    @Override
+    public void updateTick(World par0, BlockPos par1, IBlockState par2, Random par3) {
+        int var5 = par2.getValue(AGE);
+        if (var5 < 3 && par3.nextInt(10) == 0) {
+            par2 = par2.withProperty(AGE, var5 + 1);
+            par0.setBlockState(par1, par2, 2);
+        }
 
-      super.updateTick(var1, var2, var3, var4);
-   }
+        super.updateTick(par0, par1, par2, par3);
+    }
 
-   @Override
-   public void dropBlockAsItemWithChance(World var1, BlockPos var2, IBlockState var3, float var4, int var5) {
-      if (!var1.isRemote) {
-         int var6 = 1;
-         if (var3.getValue(AGE) >= 3) {
-            var6 = 2 + var1.rand.nextInt(3);
-            if (var5 > 0) {
-               var6 += var1.rand.nextInt(var5 + 1);
+    @Override
+    public void dropBlockAsItemWithChance(World par0, BlockPos par1, IBlockState par2, float par3, int par4) {
+        if (!par0.isRemote) {
+            int var6 = 1;
+            if (par2.getValue(AGE) >= 3) {
+                var6 = 2 + par0.rand.nextInt(3);
+                if (par4 > 0) {
+                    var6 += par0.rand.nextInt(par4 + 1);
+                }
             }
-         }
 
-         for (int var7 = 0; var7 < var6; var7++) {
-            spawnAsEntity(var1, var2, new ItemStack(Items.nether_wart));
-         }
-      }
-   }
+            for (int var7 = 0; var7 < var6; var7++) {
+                spawnAsEntity(par0, par1, new ItemStack(Items.nether_wart));
+            }
+        }
+    }
 
-   @Override
-   public Item getItemDropped(IBlockState var1, Random var2, int var3) {
-      return null;
-   }
+    @Override
+    public Item getItemDropped(IBlockState par0, Random par1, int par2) {
+        return null;
+    }
 
-   @Override
-   public int quantityDropped(Random var1) {
-      return 0;
-   }
+    @Override
+    public int quantityDropped(Random par0) {
+        return 0;
+    }
 
-   @Override
-   public Item getItem(World var1, BlockPos var2) {
-      return Items.nether_wart;
-   }
+    @Override
+    public Item getItem(World par0, BlockPos par1) {
+        return Items.nether_wart;
+    }
 
-   @Override
-   public IBlockState getStateFromMeta(int var1) {
-      return this.getDefaultState().withProperty(AGE, var1);
-   }
+    @Override
+    public IBlockState getStateFromMeta(int par0) {
+        return this.getDefaultState().withProperty(AGE, par0);
+    }
 
-   @Override
-   public int getMetaFromState(IBlockState var1) {
-      return var1.getValue(AGE);
-   }
+    @Override
+    public int getMetaFromState(IBlockState par0) {
+        return par0.getValue(AGE);
+    }
 
-   @Override
-   protected BlockState createBlockState() {
-      return new BlockState(this, AGE);
-   }
+    @Override
+    protected BlockState createBlockState() {
+        return new BlockState(this, AGE);
+    }
 }

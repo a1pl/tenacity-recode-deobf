@@ -1,12 +1,12 @@
 package net.minecraft.world.gen.layer;
 
 public class GenLayerFuzzyZoom extends GenLayerZoom {
-   public GenLayerFuzzyZoom(long var1, GenLayer var3) {
-      super(var1, var3);
-   }
+    public GenLayerFuzzyZoom(long par0, GenLayer par1) {
+        super(par0, par1);
+    }
 
-   @Override
-   protected int selectModeOrRandom(int var1, int var2, int var3, int var4) {
-      return this.selectRandom(var1, var2, var3, var4);
-   }
+    @Override
+    protected int selectModeOrRandom(int par0, int par1, int par2, int par3) {
+        return this.selectRandom(par0, par1, par2, par3);
+    }
 }

@@ -6,43 +6,43 @@ import net.minecraft.network.PacketBuffer;
 import net.minecraft.network.play.INetHandlerPlayServer;
 
 public class C11PacketEnchantItem implements Packet<INetHandlerPlayServer> {
-   private int windowId;
-   private int button;
+    private int windowId;
+    private int button;
 
-   public C11PacketEnchantItem() {
-   }
+    public C11PacketEnchantItem() {
+    }
 
-   public C11PacketEnchantItem(int var1, int var2) {
-      this.windowId = var1;
-      this.button = var2;
-   }
+    public C11PacketEnchantItem(int par0, int par1) {
+        this.windowId = par0;
+        this.button = par1;
+    }
 
-   public void processPacket(INetHandlerPlayServer var1) {
-      var1.processEnchantItem(this);
-   }
+    public void processPacket(INetHandlerPlayServer par0) {
+        par0.processEnchantItem(this);
+    }
 
-   @Override
-   public void readPacketData(PacketBuffer var1) throws IOException {
-      this.windowId = var1.readByte();
-      this.button = var1.readByte();
-   }
+    @Override
+    public void readPacketData(PacketBuffer par0) throws IOException {
+        this.windowId = par0.readByte();
+        this.button = par0.readByte();
+    }
 
-   @Override
-   public void writePacketData(PacketBuffer var1) throws IOException {
-      var1.writeByte(this.windowId);
-      var1.writeByte(this.button);
-   }
+    @Override
+    public void writePacketData(PacketBuffer par0) throws IOException {
+        par0.writeByte(this.windowId);
+        par0.writeByte(this.button);
+    }
 
-   public int getWindowId() {
-      return this.windowId;
-   }
+    public int getWindowId() {
+        return this.windowId;
+    }
 
-   public int getButton() {
-      return this.button;
-   }
+    public int getButton() {
+        return this.button;
+    }
 
-   @Override
-   public int getID() {
-      return 17;
-   }
+    @Override
+    public int getID() {
+        return 17;
+    }
 }

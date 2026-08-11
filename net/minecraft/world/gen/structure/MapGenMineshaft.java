@@ -5,31 +5,32 @@ import java.util.Map.Entry;
 import net.minecraft.util.MathHelper;
 
 public class MapGenMineshaft extends MapGenStructure {
-   private double field_82673_e = 0.004;
+    private double field_82673_e = 0.004;
 
-   public MapGenMineshaft() {
-   }
+    public MapGenMineshaft() {
+    }
 
-   @Override
-   public String getStructureName() {
-      return "Mineshaft";
-   }
+    @Override
+    public String getStructureName() {
+        return "Mineshaft";
+    }
 
-   public MapGenMineshaft(Map<String, String> var1) {
-      for (Entry var3 : var1.entrySet()) {
-         if (((String)var3.getKey()).equals("chance")) {
-            this.field_82673_e = MathHelper.parseDoubleWithDefault((String)var3.getValue(), this.field_82673_e);
-         }
-      }
-   }
+    public MapGenMineshaft(Map<String, String> par0) {
+        for (Entry var3 : par0.entrySet()) {
+            if (((String)var3.getKey()).equals("chance")) {
+                this.field_82673_e = MathHelper.parseDoubleWithDefault((String)var3.getValue(), this.field_82673_e);
+            }
+        }
+    }
 
-   @Override
-   protected boolean canSpawnStructureAtCoords(int var1, int var2) {
-      return this.rand.nextDouble() < this.field_82673_e && this.rand.nextInt(80) < Math.max(Math.abs(var1), Math.abs(var2));
-   }
+    @Override
+    protected boolean canSpawnStructureAtCoords(int par0, int par1) {
+        return this.rand.nextDouble() < this.field_82673_e
+            && this.rand.nextInt(80) < Math.max(Math.abs(par0), Math.abs(par1));
+    }
 
-   @Override
-   protected StructureStart getStructureStart(int var1, int var2) {
-      return new StructureMineshaftStart(this.worldObj, this.rand, var1, var2);
-   }
+    @Override
+    protected StructureStart getStructureStart(int par0, int par1) {
+        return new StructureMineshaftStart(this.worldObj, this.rand, par0, par1);
+    }
 }

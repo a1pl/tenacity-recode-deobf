@@ -4,5 +4,5 @@ import net.minecraft.client.resources.model.IBakedModel;
 import net.minecraft.item.ItemStack;
 
 public interface ISmartItemModel extends IBakedModel {
-   IBakedModel handleItemState(ItemStack var1);
+    IBakedModel handleItemState(ItemStack par0);
 }

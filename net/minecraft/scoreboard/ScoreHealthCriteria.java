@@ -5,32 +5,32 @@ import net.minecraft.entity.player.EntityPlayer;
 import net.minecraft.util.MathHelper;
 
 public class ScoreHealthCriteria extends ScoreDummyCriteria {
-   public ScoreHealthCriteria(String var1) {
-      super(var1);
-   }
+    public ScoreHealthCriteria(String par0) {
+        super(par0);
+    }
 
-   @Override
-   public int setScore(List<EntityPlayer> var1) {
-      float var2 = 0.0F;
+    @Override
+    public int setScore(List<EntityPlayer> par0) {
+        float var2 = 0.0F;
 
-      for (EntityPlayer var4 : var1) {
-         var2 += var4.getHealth() + var4.getAbsorptionAmount();
-      }
+        for (EntityPlayer var4 : par0) {
+            var2 += var4.getHealth() + var4.getAbsorptionAmount();
+        }
 
-      if (var1.size() > 0) {
-         var2 /= var1.size();
-      }
+        if (par0.size() > 0) {
+            var2 /= par0.size();
+        }
 
-      return MathHelper.ceiling_float_int(var2);
-   }
+        return MathHelper.ceiling_float_int(var2);
+    }
 
-   @Override
-   public boolean isReadOnly() {
-      return true;
-   }
+    @Override
+    public boolean isReadOnly() {
+        return true;
+    }
 
-   @Override
-   public IScoreObjectiveCriteria.EnumRenderType getRenderType() {
-      return IScoreObjectiveCriteria.EnumRenderType.HEARTS;
-   }
+    @Override
+    public IScoreObjectiveCriteria.EnumRenderType getRenderType() {
+        return IScoreObjectiveCriteria.EnumRenderType.HEARTS;
+    }
 }

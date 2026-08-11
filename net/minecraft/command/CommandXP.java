@@ -6,71 +6,71 @@ import net.minecraft.server.MinecraftServer;
 import net.minecraft.util.BlockPos;
 
 public class CommandXP extends CommandBase {
-   @Override
-   public String getCommandName() {
-      return "xp";
-   }
+    @Override
+    public String getCommandName() {
+        return "xp";
+    }
 
-   @Override
-   public int getRequiredPermissionLevel() {
-      return 2;
-   }
+    @Override
+    public int getRequiredPermissionLevel() {
+        return 2;
+    }
 
-   @Override
-   public String getCommandUsage(ICommandSender var1) {
-      return "commands.xp.usage";
-   }
+    @Override
+    public String getCommandUsage(ICommandSender par0) {
+        return "commands.xp.usage";
+    }
 
-   @Override
-   public void processCommand(ICommandSender var1, String[] var2) throws CommandException {
-      if (var2.length <= 0) {
-         throw new WrongUsageException("commands.xp.usage");
-      } else {
-         String var3 = var2[0];
-         boolean var4 = var3.endsWith("l") || var3.endsWith("L");
-         if (var4 && var3.length() > 1) {
+    @Override
+    public void processCommand(ICommandSender par0, String[] par1) throws CommandException {
+        if (par1.length <= 0) {
+            throw new WrongUsageException("commands.xp.usage");
+        }
+
+        String var3 = par1[0];
+        boolean var4 = var3.endsWith("l") || var3.endsWith("L");
+        if (var4 && var3.length() > 1) {
             var3 = var3.substring(0, var3.length() - 1);
-         }
+        }
 
-         int var5 = parseInt(var3);
-         boolean var6 = var5 < 0;
-         if (var6) {
+        int var5 = parseInt(var3);
+        boolean var6 = var5 < 0;
+        if (var6) {
             var5 *= -1;
-         }
+        }
 
-         EntityPlayerMP var7 = var2.length > 1 ? getPlayer(var1, var2[1]) : getCommandSenderAsPlayer(var1);
-         if (var4) {
-            var1.setCommandStat(CommandResultStats.Type.QUERY_RESULT, var7.experienceLevel);
+        EntityPlayerMP var7 = par1.length > 1 ? getPlayer(par0, par1[1]) : getCommandSenderAsPlayer(par0);
+        if (var4) {
+            par0.setCommandStat(CommandResultStats.Type.QUERY_RESULT, var7.experienceLevel);
             if (var6) {
-               var7.addExperienceLevel(-var5);
-               notifyOperators(var1, this, "commands.xp.success.negative.levels", var5, var7.getName());
+                var7.addExperienceLevel(-var5);
+                notifyOperators(par0, this, "commands.xp.success.negative.levels", var5, var7.getName());
             } else {
-               var7.addExperienceLevel(var5);
-               notifyOperators(var1, this, "commands.xp.success.levels", var5, var7.getName());
+                var7.addExperienceLevel(var5);
+                notifyOperators(par0, this, "commands.xp.success.levels", var5, var7.getName());
             }
-         } else {
-            var1.setCommandStat(CommandResultStats.Type.QUERY_RESULT, var7.experienceTotal);
+        } else {
+            par0.setCommandStat(CommandResultStats.Type.QUERY_RESULT, var7.experienceTotal);
             if (var6) {
-               throw new CommandException("commands.xp.failure.widthdrawXp");
+                throw new CommandException("commands.xp.failure.widthdrawXp");
             }
 
             var7.addExperience(var5);
-            notifyOperators(var1, this, "commands.xp.success", var5, var7.getName());
-         }
-      }
-   }
+            notifyOperators(par0, this, "commands.xp.success", var5, var7.getName());
+        }
+    }
 
-   @Override
-   public List<String> addTabCompletionOptions(ICommandSender var1, String[] var2, BlockPos var3) {
-      return var2.length == 2 ? getListOfStringsMatchingLastWord(var2, this.getAllUsernames()) : null;
-   }
+    @Override
+    public List<String> addTabCompletionOptions(ICommandSender par0, String[] par1, BlockPos par2) {
+        return par1.length == 2 ? getListOfStringsMatchingLastWord(par1, this.getAllUsernames()) : null;
+    }
 
-   protected String[] getAllUsernames() {
-      return MinecraftServer.getServer().getAllUsernames();
-   }
+    protected String[] getAllUsernames() {
+        return MinecraftServer.getServer().getAllUsernames();
+    }
 
-   @Override
-   public boolean isUsernameIndex(String[] var1, int var2) {
-      return var2 == 1;
-   }
+    @Override
+    public boolean isUsernameIndex(String[] par0, int par1) {
+        return par1 == 1;
+    }
 }

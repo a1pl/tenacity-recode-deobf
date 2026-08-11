@@ -16,118 +16,124 @@ import net.minecraft.util.IStringSerializable;
 import net.minecraft.world.World;
 
 public class BlockQuartz extends Block {
-   public static final PropertyEnum<BlockQuartz.EnumType> VARIANT = PropertyEnum.create("variant", BlockQuartz.EnumType.class);
+    public static final PropertyEnum<BlockQuartz.EnumType> VARIANT = PropertyEnum.create(
+        "variant", BlockQuartz.EnumType.class
+    );
 
-   public BlockQuartz() {
-      super(Material.rock);
-      this.setDefaultState(this.blockState.getBaseState().withProperty(VARIANT, BlockQuartz.EnumType.DEFAULT));
-      this.setCreativeTab(CreativeTabs.tabBlock);
-   }
+    public BlockQuartz() {
+        super(Material.rock);
+        this.setDefaultState(this.blockState.getBaseState().withProperty(VARIANT, BlockQuartz.EnumType.DEFAULT));
+        this.setCreativeTab(CreativeTabs.tabBlock);
+    }
 
-   @Override
-   public IBlockState onBlockPlaced(World var1, BlockPos var2, EnumFacing var3, float var4, float var5, float var6, int var7, EntityLivingBase var8) {
-      if (var7 == BlockQuartz.EnumType.LINES_Y.getMetadata()) {
-         switch (var3.getAxis()) {
-            case Z:
-               return this.getDefaultState().withProperty(VARIANT, BlockQuartz.EnumType.LINES_Z);
-            case X:
-               return this.getDefaultState().withProperty(VARIANT, BlockQuartz.EnumType.LINES_X);
-            case Y:
-            default:
-               return this.getDefaultState().withProperty(VARIANT, BlockQuartz.EnumType.LINES_Y);
-         }
-      } else {
-         return var7 == BlockQuartz.EnumType.CHISELED.getMetadata()
-            ? this.getDefaultState().withProperty(VARIANT, BlockQuartz.EnumType.CHISELED)
-            : this.getDefaultState().withProperty(VARIANT, BlockQuartz.EnumType.DEFAULT);
-      }
-   }
+    @Override
+    public IBlockState onBlockPlaced(
+        World par0, BlockPos par1, EnumFacing par2, float par3, float par4, float par5, int par6, EntityLivingBase par7
+    ) {
+        if (par6 == BlockQuartz.EnumType.LINES_Y.getMetadata()) {
+            switch (par2.getAxis()) {
+                case Z:
+                    return this.getDefaultState().withProperty(VARIANT, BlockQuartz.EnumType.LINES_Z);
+                case X:
+                    return this.getDefaultState().withProperty(VARIANT, BlockQuartz.EnumType.LINES_X);
+                case Y:
+                default:
+                    return this.getDefaultState().withProperty(VARIANT, BlockQuartz.EnumType.LINES_Y);
+            }
+        } else {
+            return par6 == BlockQuartz.EnumType.CHISELED.getMetadata()
+                ? this.getDefaultState().withProperty(VARIANT, BlockQuartz.EnumType.CHISELED)
+                : this.getDefaultState().withProperty(VARIANT, BlockQuartz.EnumType.DEFAULT);
+        }
+    }
 
-   @Override
-   public int damageDropped(IBlockState var1) {
-      BlockQuartz.EnumType var2 = var1.getValue(VARIANT);
-      return var2 != BlockQuartz.EnumType.LINES_X && var2 != BlockQuartz.EnumType.LINES_Z ? var2.getMetadata() : BlockQuartz.EnumType.LINES_Y.getMetadata();
-   }
+    @Override
+    public int damageDropped(IBlockState par0) {
+        BlockQuartz.EnumType var2 = par0.getValue(VARIANT);
+        return var2 != BlockQuartz.EnumType.LINES_X && var2 != BlockQuartz.EnumType.LINES_Z
+            ? var2.getMetadata()
+            : BlockQuartz.EnumType.LINES_Y.getMetadata();
+    }
 
-   @Override
-   protected ItemStack createStackedBlock(IBlockState var1) {
-      BlockQuartz.EnumType var2 = var1.getValue(VARIANT);
-      return var2 != BlockQuartz.EnumType.LINES_X && var2 != BlockQuartz.EnumType.LINES_Z
-         ? super.createStackedBlock(var1)
-         : new ItemStack(Item.getItemFromBlock(this), 1, BlockQuartz.EnumType.LINES_Y.getMetadata());
-   }
+    @Override
+    protected ItemStack createStackedBlock(IBlockState par0) {
+        BlockQuartz.EnumType var2 = par0.getValue(VARIANT);
+        return var2 != BlockQuartz.EnumType.LINES_X && var2 != BlockQuartz.EnumType.LINES_Z
+            ? super.createStackedBlock(par0)
+            : new ItemStack(Item.getItemFromBlock(this), 1, BlockQuartz.EnumType.LINES_Y.getMetadata());
+    }
 
-   @Override
-   public void getSubBlocks(Item var1, CreativeTabs var2, List<ItemStack> var3) {
-      var3.add(new ItemStack(var1, 1, BlockQuartz.EnumType.DEFAULT.getMetadata()));
-      var3.add(new ItemStack(var1, 1, BlockQuartz.EnumType.CHISELED.getMetadata()));
-      var3.add(new ItemStack(var1, 1, BlockQuartz.EnumType.LINES_Y.getMetadata()));
-   }
+    @Override
+    public void getSubBlocks(Item par0, CreativeTabs par1, List<ItemStack> par2) {
+        par2.add(new ItemStack(par0, 1, BlockQuartz.EnumType.DEFAULT.getMetadata()));
+        par2.add(new ItemStack(par0, 1, BlockQuartz.EnumType.CHISELED.getMetadata()));
+        par2.add(new ItemStack(par0, 1, BlockQuartz.EnumType.LINES_Y.getMetadata()));
+    }
 
-   @Override
-   public MapColor getMapColor(IBlockState var1) {
-      return MapColor.quartzColor;
-   }
+    @Override
+    public MapColor getMapColor(IBlockState par0) {
+        return MapColor.quartzColor;
+    }
 
-   @Override
-   public IBlockState getStateFromMeta(int var1) {
-      return this.getDefaultState().withProperty(VARIANT, BlockQuartz.EnumType.byMetadata(var1));
-   }
+    @Override
+    public IBlockState getStateFromMeta(int par0) {
+        return this.getDefaultState().withProperty(VARIANT, BlockQuartz.EnumType.byMetadata(par0));
+    }
 
-   @Override
-   public int getMetaFromState(IBlockState var1) {
-      return var1.getValue(VARIANT).getMetadata();
-   }
+    @Override
+    public int getMetaFromState(IBlockState par0) {
+        return par0.getValue(VARIANT).getMetadata();
+    }
 
-   @Override
-   protected BlockState createBlockState() {
-      return new BlockState(this, VARIANT);
-   }
+    @Override
+    protected BlockState createBlockState() {
+        return new BlockState(this, VARIANT);
+    }
 
-   public static enum EnumType implements IStringSerializable {
-      DEFAULT(0, "default", "default"),
-      CHISELED(1, "chiseled", "chiseled"),
-      LINES_Y(2, "lines_y", "lines"),
-      LINES_X(3, "lines_x", "lines"),
-      LINES_Z(4, "lines_z", "lines");
+    public enum EnumType implements IStringSerializable {
+        DEFAULT(0, "default", "default"),
+        CHISELED(1, "chiseled", "chiseled"),
+        LINES_Y(2, "lines_y", "lines"),
+        LINES_X(3, "lines_x", "lines"),
+        LINES_Z(4, "lines_z", "lines");
 
-      private static final BlockQuartz.EnumType[] META_LOOKUP = new BlockQuartz.EnumType[values().length];
-      private final int meta;
-      private final String field_176805_h;
-      private final String unlocalizedName;
+        private static final BlockQuartz.EnumType[] META_LOOKUP = new BlockQuartz.EnumType[values().length];
+        private final int meta;
+        private final String field_176805_h;
+        private final String unlocalizedName;
 
-      private EnumType(int var3, String var4, String var5) {
-         this.meta = var3;
-         this.field_176805_h = var4;
-         this.unlocalizedName = var5;
-      }
+        EnumType(int par2, String par3, String par4) {
+            this.meta = par2;
+            this.field_176805_h = par3;
+            this.unlocalizedName = par4;
+        }
 
-      public int getMetadata() {
-         return this.meta;
-      }
+        public int getMetadata() {
+            return this.meta;
+        }
 
-      @Override
-      public String toString() {
-         return this.unlocalizedName;
-      }
+        @Override
+        public String toString() {
+            return this.unlocalizedName;
+        }
 
-      public static BlockQuartz.EnumType byMetadata(int var0) {
-         if (var0 < 0 || var0 >= META_LOOKUP.length) {
-            var0 = 0;
-         }
+        public static BlockQuartz.EnumType byMetadata(int par0) {
+            if (par0 < 0 || par0 >= META_LOOKUP.length) {
+                par0 = 0;
+            }
 
-         return META_LOOKUP[var0];
-      }
+            return META_LOOKUP[par0];
+        }
 
-      @Override
-      public String getName() {
-         return this.field_176805_h;
-      }
+        @Override
+        public String getName() {
+            return this.field_176805_h;
+        }
 
-      static {
-         for (BlockQuartz.EnumType var3 : values()) {
-            META_LOOKUP[var3.getMetadata()] = var3;
-         }
-      }
-   }
+        static {
+            for (BlockQuartz.EnumType var3 : values()) {
+                META_LOOKUP[var3.getMetadata()] = var3;
+            }
+        }
+    }
 }

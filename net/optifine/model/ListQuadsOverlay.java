@@ -8,36 +8,38 @@ import net.minecraft.client.renderer.block.model.BakedQuad;
 import net.minecraft.init.Blocks;
 
 public class ListQuadsOverlay {
-   private List<BakedQuad> listQuads = new ArrayList<>();
-   private List<IBlockState> listBlockStates = new ArrayList<>();
-   private List<BakedQuad> listQuadsSingle = Arrays.asList();
+    private List<BakedQuad> listQuads = new ArrayList<>();
+    private List<IBlockState> listBlockStates = new ArrayList<>();
+    private List<BakedQuad> listQuadsSingle = Arrays.asList();
 
-   public void addQuad(BakedQuad var1, IBlockState var2) {
-      if (var1 != null) {
-         this.listQuads.add(var1);
-         this.listBlockStates.add(var2);
-      }
-   }
+    public void addQuad(BakedQuad par0, IBlockState par1) {
+        if (par0 != null) {
+            this.listQuads.add(par0);
+            this.listBlockStates.add(par1);
+        }
+    }
 
-   public int size() {
-      return this.listQuads.size();
-   }
+    public int size() {
+        return this.listQuads.size();
+    }
 
-   public BakedQuad getQuad(int var1) {
-      return this.listQuads.get(var1);
-   }
+    public BakedQuad getQuad(int par0) {
+        return this.listQuads.get(par0);
+    }
 
-   public IBlockState getBlockState(int var1) {
-      return var1 >= 0 && var1 < this.listBlockStates.size() ? this.listBlockStates.get(var1) : Blocks.air.getDefaultState();
-   }
+    public IBlockState getBlockState(int par0) {
+        return par0 >= 0 && par0 < this.listBlockStates.size()
+            ? this.listBlockStates.get(par0)
+            : Blocks.air.getDefaultState();
+    }
 
-   public List<BakedQuad> getListQuadsSingle(BakedQuad var1) {
-      this.listQuadsSingle.set(0, var1);
-      return this.listQuadsSingle;
-   }
+    public List<BakedQuad> getListQuadsSingle(BakedQuad par0) {
+        this.listQuadsSingle.set(0, par0);
+        return this.listQuadsSingle;
+    }
 
-   public void clear() {
-      this.listQuads.clear();
-      this.listBlockStates.clear();
-   }
+    public void clear() {
+        this.listQuads.clear();
+        this.listBlockStates.clear();
+    }
 }

@@ -1,20 +1,20 @@
 package net.minecraft.client.audio;
 
 public class SoundEventAccessor implements ISoundEventAccessor<SoundPoolEntry> {
-   private final SoundPoolEntry entry;
-   private final int weight;
+    private final SoundPoolEntry entry;
+    private final int weight;
 
-   SoundEventAccessor(SoundPoolEntry var1, int var2) {
-      this.entry = var1;
-      this.weight = var2;
-   }
+    SoundEventAccessor(SoundPoolEntry par0, int par1) {
+        this.entry = par0;
+        this.weight = par1;
+    }
 
-   @Override
-   public int getWeight() {
-      return this.weight;
-   }
+    @Override
+    public int getWeight() {
+        return this.weight;
+    }
 
-   public SoundPoolEntry cloneEntry() {
-      return new SoundPoolEntry(this.entry);
-   }
+    public SoundPoolEntry cloneEntry() {
+        return new SoundPoolEntry(this.entry);
+    }
 }

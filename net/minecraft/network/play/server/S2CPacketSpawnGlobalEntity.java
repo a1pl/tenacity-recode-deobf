@@ -9,64 +9,64 @@ import net.minecraft.network.play.INetHandlerPlayClient;
 import net.minecraft.util.MathHelper;
 
 public class S2CPacketSpawnGlobalEntity implements Packet<INetHandlerPlayClient> {
-   private int entityId;
-   private int x;
-   private int y;
-   private int z;
-   private int type;
+    private int entityId;
+    private int x;
+    private int y;
+    private int z;
+    private int type;
 
-   public S2CPacketSpawnGlobalEntity() {
-   }
+    public S2CPacketSpawnGlobalEntity() {
+    }
 
-   public S2CPacketSpawnGlobalEntity(Entity var1) {
-      this.entityId = var1.getEntityId();
-      this.x = MathHelper.floor_double(var1.posX * 32.0);
-      this.y = MathHelper.floor_double(var1.posY * 32.0);
-      this.z = MathHelper.floor_double(var1.posZ * 32.0);
-      if (var1 instanceof EntityLightningBolt) {
-         this.type = 1;
-      }
-   }
+    public S2CPacketSpawnGlobalEntity(Entity par0) {
+        this.entityId = par0.getEntityId();
+        this.x = MathHelper.floor_double(par0.posX * 32.0);
+        this.y = MathHelper.floor_double(par0.posY * 32.0);
+        this.z = MathHelper.floor_double(par0.posZ * 32.0);
+        if (par0 instanceof EntityLightningBolt) {
+            this.type = 1;
+        }
+    }
 
-   @Override
-   public void readPacketData(PacketBuffer var1) throws IOException {
-      this.entityId = var1.readVarIntFromBuffer();
-      this.type = var1.readByte();
-      this.x = var1.readInt();
-      this.y = var1.readInt();
-      this.z = var1.readInt();
-   }
+    @Override
+    public void readPacketData(PacketBuffer par0) throws IOException {
+        this.entityId = par0.readVarIntFromBuffer();
+        this.type = par0.readByte();
+        this.x = par0.readInt();
+        this.y = par0.readInt();
+        this.z = par0.readInt();
+    }
 
-   @Override
-   public void writePacketData(PacketBuffer var1) throws IOException {
-      var1.writeVarIntToBuffer(this.entityId);
-      var1.writeByte(this.type);
-      var1.writeInt(this.x);
-      var1.writeInt(this.y);
-      var1.writeInt(this.z);
-   }
+    @Override
+    public void writePacketData(PacketBuffer par0) throws IOException {
+        par0.writeVarIntToBuffer(this.entityId);
+        par0.writeByte(this.type);
+        par0.writeInt(this.x);
+        par0.writeInt(this.y);
+        par0.writeInt(this.z);
+    }
 
-   public void processPacket(INetHandlerPlayClient var1) {
-      var1.handleSpawnGlobalEntity(this);
-   }
+    public void processPacket(INetHandlerPlayClient par0) {
+        par0.handleSpawnGlobalEntity(this);
+    }
 
-   public int func_149052_c() {
-      return this.entityId;
-   }
+    public int func_149052_c() {
+        return this.entityId;
+    }
 
-   public int func_149051_d() {
-      return this.x;
-   }
+    public int func_149051_d() {
+        return this.x;
+    }
 
-   public int func_149050_e() {
-      return this.y;
-   }
+    public int func_149050_e() {
+        return this.y;
+    }
 
-   public int func_149049_f() {
-      return this.z;
-   }
+    public int func_149049_f() {
+        return this.z;
+    }
 
-   public int func_149053_g() {
-      return this.type;
-   }
+    public int func_149053_g() {
+        return this.type;
+    }
 }

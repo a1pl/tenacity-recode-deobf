@@ -15,77 +15,83 @@ import net.minecraft.world.IWorldNameable;
 import net.optifine.reflect.Reflector;
 
 public class TileEntityUtils {
-   public static String getTileEntityName(IBlockAccess var0, BlockPos var1) {
-      TileEntity var2 = var0.getTileEntity(var1);
-      return getTileEntityName(var2);
-   }
+    public static String getTileEntityName(IBlockAccess par0, BlockPos par1) {
+        TileEntity var2 = par0.getTileEntity(par1);
+        return getTileEntityName(var2);
+    }
 
-   public static String getTileEntityName(TileEntity var0) {
-      if (!(var0 instanceof IWorldNameable)) {
-         return null;
-      } else {
-         IWorldNameable var1 = (IWorldNameable)var0;
-         updateTileEntityName(var0);
-         return !var1.hasCustomName() ? null : var1.getName();
-      }
-   }
+    public static String getTileEntityName(TileEntity par0) {
+        if (!(par0 instanceof IWorldNameable)) {
+            return null;
+        }
 
-   public static void updateTileEntityName(TileEntity var0) {
-      BlockPos var1 = var0.getPos();
-      String var2 = getTileEntityRawName(var0);
-      if (var2 == null) {
-         String var3 = getServerTileEntityRawName(var1);
-         var3 = Config.normalize(var3);
-         setTileEntityRawName(var0, var3);
-      }
-   }
+        IWorldNameable var1 = (IWorldNameable)par0;
+        updateTileEntityName(par0);
+        return !var1.hasCustomName() ? null : var1.getName();
+    }
 
-   public static String getServerTileEntityRawName(BlockPos var0) {
-      TileEntity var1 = IntegratedServerUtils.getTileEntity(var0);
-      return var1 == null ? null : getTileEntityRawName(var1);
-   }
+    public static void updateTileEntityName(TileEntity par0) {
+        BlockPos var1 = par0.getPos();
+        String var2 = getTileEntityRawName(par0);
+        if (var2 == null) {
+            String var3 = getServerTileEntityRawName(var1);
+            var3 = Config.normalize(var3);
+            setTileEntityRawName(par0, var3);
+        }
+    }
 
-   public static String getTileEntityRawName(TileEntity var0) {
-      if (var0 instanceof TileEntityBeacon) {
-         return (String)Reflector.getFieldValue(var0, Reflector.TileEntityBeacon_customName);
-      } else if (var0 instanceof TileEntityBrewingStand) {
-         return (String)Reflector.getFieldValue(var0, Reflector.TileEntityBrewingStand_customName);
-      } else if (var0 instanceof TileEntityEnchantmentTable) {
-         return (String)Reflector.getFieldValue(var0, Reflector.TileEntityEnchantmentTable_customName);
-      } else if (var0 instanceof TileEntityFurnace) {
-         return (String)Reflector.getFieldValue(var0, Reflector.TileEntityFurnace_customName);
-      } else {
-         if (var0 instanceof IWorldNameable) {
-            IWorldNameable var1 = (IWorldNameable)var0;
+    public static String getServerTileEntityRawName(BlockPos par0) {
+        TileEntity var1 = IntegratedServerUtils.getTileEntity(par0);
+        return var1 == null ? null : getTileEntityRawName(var1);
+    }
+
+    public static String getTileEntityRawName(TileEntity par0) {
+        if (par0 instanceof TileEntityBeacon) {
+            return (String)Reflector.getFieldValue(par0, Reflector.TileEntityBeacon_customName);
+        }
+
+        if (par0 instanceof TileEntityBrewingStand) {
+            return (String)Reflector.getFieldValue(par0, Reflector.TileEntityBrewingStand_customName);
+        }
+
+        if (par0 instanceof TileEntityEnchantmentTable) {
+            return (String)Reflector.getFieldValue(par0, Reflector.TileEntityEnchantmentTable_customName);
+        }
+
+        if (par0 instanceof TileEntityFurnace) {
+            return (String)Reflector.getFieldValue(par0, Reflector.TileEntityFurnace_customName);
+        }
+
+        if (par0 instanceof IWorldNameable) {
+            IWorldNameable var1 = (IWorldNameable)par0;
             if (var1.hasCustomName()) {
-               return var1.getName();
+                return var1.getName();
             }
-         }
+        }
 
-         return null;
-      }
-   }
+        return null;
+    }
 
-   public static boolean setTileEntityRawName(TileEntity var0, String var1) {
-      if (var0 instanceof TileEntityBeacon) {
-         return Reflector.setFieldValue(var0, Reflector.TileEntityBeacon_customName, var1);
-      } else if (var0 instanceof TileEntityBrewingStand) {
-         return Reflector.setFieldValue(var0, Reflector.TileEntityBrewingStand_customName, var1);
-      } else if (var0 instanceof TileEntityEnchantmentTable) {
-         return Reflector.setFieldValue(var0, Reflector.TileEntityEnchantmentTable_customName, var1);
-      } else if (var0 instanceof TileEntityFurnace) {
-         return Reflector.setFieldValue(var0, Reflector.TileEntityFurnace_customName, var1);
-      } else if (var0 instanceof TileEntityChest) {
-         ((TileEntityChest)var0).setCustomName(var1);
-         return true;
-      } else if (var0 instanceof TileEntityDispenser) {
-         ((TileEntityDispenser)var0).setCustomName(var1);
-         return true;
-      } else if (var0 instanceof TileEntityHopper) {
-         ((TileEntityHopper)var0).setCustomName(var1);
-         return true;
-      } else {
-         return false;
-      }
-   }
+    public static boolean setTileEntityRawName(TileEntity par0, String par1) {
+        if (par0 instanceof TileEntityBeacon) {
+            return Reflector.setFieldValue(par0, Reflector.TileEntityBeacon_customName, par1);
+        } else if (par0 instanceof TileEntityBrewingStand) {
+            return Reflector.setFieldValue(par0, Reflector.TileEntityBrewingStand_customName, par1);
+        } else if (par0 instanceof TileEntityEnchantmentTable) {
+            return Reflector.setFieldValue(par0, Reflector.TileEntityEnchantmentTable_customName, par1);
+        } else if (par0 instanceof TileEntityFurnace) {
+            return Reflector.setFieldValue(par0, Reflector.TileEntityFurnace_customName, par1);
+        } else if (par0 instanceof TileEntityChest) {
+            ((TileEntityChest)par0).setCustomName(par1);
+            return true;
+        } else if (par0 instanceof TileEntityDispenser) {
+            ((TileEntityDispenser)par0).setCustomName(par1);
+            return true;
+        } else if (par0 instanceof TileEntityHopper) {
+            ((TileEntityHopper)par0).setCustomName(par1);
+            return true;
+        } else {
+            return false;
+        }
+    }
 }

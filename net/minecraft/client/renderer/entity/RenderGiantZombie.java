@@ -9,32 +9,32 @@ import net.minecraft.entity.monster.EntityGiantZombie;
 import net.minecraft.util.ResourceLocation;
 
 public class RenderGiantZombie extends RenderLiving<EntityGiantZombie> {
-   private static final ResourceLocation zombieTextures = new ResourceLocation("textures/entity/zombie/zombie.png");
-   private float scale;
+    private static final ResourceLocation zombieTextures = new ResourceLocation("textures/entity/zombie/zombie.png");
+    private float scale;
 
-   public RenderGiantZombie(RenderManager var1, ModelBase var2, float var3, float var4) {
-      super(var1, var2, var3 * var4);
-      this.scale = var4;
-      this.addLayer(new LayerHeldItem(this));
-      this.addLayer(new LayerBipedArmor(this) {
-         @Override
-         protected void initArmor() {
-            this.modelLeggings = new ModelZombie(0.5F, true);
-            this.modelArmor = new ModelZombie(1.0F, true);
-         }
-      });
-   }
+    public RenderGiantZombie(RenderManager par0, ModelBase par1, float par2, float par3) {
+        super(par0, par1, par2 * par3);
+        this.scale = par3;
+        this.addLayer(new LayerHeldItem(this));
+        this.addLayer(new LayerBipedArmor(this) {
+            @Override
+            protected void initArmor() {
+                this.modelLeggings = new ModelZombie(0.5F, true);
+                this.modelArmor = new ModelZombie(1.0F, true);
+            }
+        });
+    }
 
-   @Override
-   public void transformHeldFull3DItemLayer() {
-      GlStateManager.translate(0.0F, 0.1875F, 0.0F);
-   }
+    @Override
+    public void transformHeldFull3DItemLayer() {
+        GlStateManager.translate(0.0F, 0.1875F, 0.0F);
+    }
 
-   protected void preRenderCallback(EntityGiantZombie var1, float var2) {
-      GlStateManager.scale(this.scale, this.scale, this.scale);
-   }
+    protected void preRenderCallback(EntityGiantZombie par0, float par1) {
+        GlStateManager.scale(this.scale, this.scale, this.scale);
+    }
 
-   protected ResourceLocation getEntityTexture(EntityGiantZombie var1) {
-      return zombieTextures;
-   }
+    protected ResourceLocation getEntityTexture(EntityGiantZombie par0) {
+        return zombieTextures;
+    }
 }

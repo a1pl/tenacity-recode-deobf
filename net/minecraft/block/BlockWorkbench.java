@@ -17,54 +17,63 @@ import net.minecraft.world.IInteractionObject;
 import net.minecraft.world.World;
 
 public class BlockWorkbench extends Block {
-   protected BlockWorkbench() {
-      super(Material.wood);
-      this.setCreativeTab(CreativeTabs.tabDecorations);
-   }
+    protected BlockWorkbench() {
+        super(Material.wood);
+        this.setCreativeTab(CreativeTabs.tabDecorations);
+    }
 
-   @Override
-   public boolean onBlockActivated(World var1, BlockPos var2, IBlockState var3, EntityPlayer var4, EnumFacing var5, float var6, float var7, float var8) {
-      if (var1.isRemote) {
-         return true;
-      } else {
-         var4.displayGui(new BlockWorkbench.InterfaceCraftingTable(var1, var2));
-         var4.triggerAchievement(StatList.field_181742_Z);
-         return true;
-      }
-   }
+    @Override
+    public boolean onBlockActivated(
+        World par0,
+        BlockPos par1,
+        IBlockState par2,
+        EntityPlayer par3,
+        EnumFacing par4,
+        float par5,
+        float par6,
+        float par7
+    ) {
+        if (par0.isRemote) {
+            return true;
+        }
 
-   public static class InterfaceCraftingTable implements IInteractionObject {
-      private final World world;
-      private final BlockPos position;
+        par3.displayGui(new BlockWorkbench.InterfaceCraftingTable(par0, par1));
+        par3.triggerAchievement(StatList.field_181742_Z);
+        return true;
+    }
 
-      public InterfaceCraftingTable(World var1, BlockPos var2) {
-         this.world = var1;
-         this.position = var2;
-      }
+    public static class InterfaceCraftingTable implements IInteractionObject {
+        private final World world;
+        private final BlockPos position;
 
-      @Override
-      public String getName() {
-         return null;
-      }
+        public InterfaceCraftingTable(World par0, BlockPos par1) {
+            this.world = par0;
+            this.position = par1;
+        }
 
-      @Override
-      public boolean hasCustomName() {
-         return false;
-      }
+        @Override
+        public String getName() {
+            return null;
+        }
 
-      @Override
-      public IChatComponent getDisplayName() {
-         return new ChatComponentTranslation(Blocks.crafting_table.getUnlocalizedName() + ".name");
-      }
+        @Override
+        public boolean hasCustomName() {
+            return false;
+        }
 
-      @Override
-      public Container createContainer(InventoryPlayer var1, EntityPlayer var2) {
-         return new ContainerWorkbench(var1, this.world, this.position);
-      }
+        @Override
+        public IChatComponent getDisplayName() {
+            return new ChatComponentTranslation(Blocks.crafting_table.getUnlocalizedName() + ".name");
+        }
 
-      @Override
-      public String getGuiID() {
-         return "minecraft:crafting_table";
-      }
-   }
+        @Override
+        public Container createContainer(InventoryPlayer par0, EntityPlayer par1) {
+            return new ContainerWorkbench(par0, this.world, this.position);
+        }
+
+        @Override
+        public String getGuiID() {
+            return "minecraft:crafting_table";
+        }
+    }
 }

@@ -7,24 +7,24 @@ import net.minecraft.stats.StatList;
 import net.minecraft.world.World;
 
 public class ItemEnderPearl extends Item {
-   public ItemEnderPearl() {
-      this.maxStackSize = 16;
-      this.setCreativeTab(CreativeTabs.tabMisc);
-   }
+    public ItemEnderPearl() {
+        this.maxStackSize = 16;
+        this.setCreativeTab(CreativeTabs.tabMisc);
+    }
 
-   @Override
-   public ItemStack onItemRightClick(ItemStack var1, World var2, EntityPlayer var3) {
-      if (var3.capabilities.isCreativeMode) {
-         return var1;
-      } else {
-         var1.stackSize--;
-         var2.playSoundAtEntity(var3, "random.bow", 0.5F, 0.4F / (itemRand.nextFloat() * 0.4F + 0.8F));
-         if (!var2.isRemote) {
-            var2.spawnEntityInWorld(new EntityEnderPearl(var2, var3));
-         }
+    @Override
+    public ItemStack onItemRightClick(ItemStack par0, World par1, EntityPlayer par2) {
+        if (par2.capabilities.isCreativeMode) {
+            return par0;
+        }
 
-         var3.triggerAchievement(StatList.objectUseStats[Item.getIdFromItem(this)]);
-         return var1;
-      }
-   }
+        par0.stackSize--;
+        par1.playSoundAtEntity(par2, "random.bow", 0.5F, 0.4F / (itemRand.nextFloat() * 0.4F + 0.8F));
+        if (!par1.isRemote) {
+            par1.spawnEntityInWorld(new EntityEnderPearl(par1, par2));
+        }
+
+        par2.triggerAchievement(StatList.objectUseStats[Item.getIdFromItem(this)]);
+        return par0;
+    }
 }

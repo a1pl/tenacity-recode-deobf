@@ -31,180 +31,213 @@ import org.apache.logging.log4j.LogManager;
 import org.apache.logging.log4j.Logger;
 
 public class NetHandlerLoginServer implements INetHandlerLoginServer, ITickable {
-   private static final AtomicInteger AUTHENTICATOR_THREAD_ID = new AtomicInteger(0);
-   private static final Logger logger = LogManager.getLogger();
-   private static final Random RANDOM = new Random();
-   private final byte[] verifyToken = new byte[4];
-   private final MinecraftServer server;
-   public final NetworkManager networkManager;
-   private NetHandlerLoginServer.LoginState currentLoginState = NetHandlerLoginServer.LoginState.HELLO;
-   private int connectionTimer;
-   private GameProfile loginGameProfile;
-   private String serverId = "";
-   private SecretKey secretKey;
-   private EntityPlayerMP player;
+    private static final AtomicInteger AUTHENTICATOR_THREAD_ID = new AtomicInteger(0);
+    private static final Logger logger = LogManager.getLogger();
+    private static final Random RANDOM = new Random();
+    private final byte[] verifyToken = new byte[4];
+    private final MinecraftServer server;
+    public final NetworkManager networkManager;
+    private NetHandlerLoginServer.LoginState currentLoginState = NetHandlerLoginServer.LoginState.HELLO;
+    private int connectionTimer;
+    private GameProfile loginGameProfile;
+    private String serverId = "";
+    private SecretKey secretKey;
+    private EntityPlayerMP player;
 
-   public NetHandlerLoginServer(MinecraftServer var1, NetworkManager var2) {
-      this.server = var1;
-      this.networkManager = var2;
-      RANDOM.nextBytes(this.verifyToken);
-   }
+    public NetHandlerLoginServer(MinecraftServer par0, NetworkManager par1) {
+        this.server = par0;
+        this.networkManager = par1;
+        RANDOM.nextBytes(this.verifyToken);
+    }
 
-   @Override
-   public void update() {
-      if (this.currentLoginState == NetHandlerLoginServer.LoginState.READY_TO_ACCEPT) {
-         this.tryAcceptPlayer();
-      } else if (this.currentLoginState == NetHandlerLoginServer.LoginState.DELAY_ACCEPT) {
-         EntityPlayerMP var1 = this.server.getConfigurationManager().getPlayerByUUID(this.loginGameProfile.getId());
-         if (var1 == null) {
+    @Override
+    public void update() {
+        if (this.currentLoginState == NetHandlerLoginServer.LoginState.READY_TO_ACCEPT) {
+            this.tryAcceptPlayer();
+        } else if (this.currentLoginState == NetHandlerLoginServer.LoginState.DELAY_ACCEPT) {
+            EntityPlayerMP var1 = this.server.getConfigurationManager().getPlayerByUUID(this.loginGameProfile.getId());
+            if (var1 == null) {
+                this.currentLoginState = NetHandlerLoginServer.LoginState.READY_TO_ACCEPT;
+                this.server.getConfigurationManager().initializeConnectionToPlayer(this.networkManager, this.player);
+                this.player = null;
+            }
+        }
+
+        if (this.connectionTimer++ == 600) {
+            this.closeConnection("Took too long to log in");
+        }
+    }
+
+    public void closeConnection(String par0) {
+        try {
+            logger.info("Disconnecting " + this.getConnectionInfo() + ": " + par0);
+            ChatComponentText var2 = new ChatComponentText(par0);
+            this.networkManager.sendPacket(new S00PacketDisconnect(var2));
+            this.networkManager.closeChannel(var2);
+        } catch (Exception var3) {
+            logger.error("Error whilst disconnecting player", var3);
+        }
+    }
+
+    public void tryAcceptPlayer() {
+        if (!this.loginGameProfile.isComplete()) {
+            this.loginGameProfile = this.getOfflineProfile(this.loginGameProfile);
+        }
+
+        String var1 = this.server
+            .getConfigurationManager()
+            .allowUserToConnect(this.networkManager.getRemoteAddress(), this.loginGameProfile);
+        if (var1 != null) {
+            this.closeConnection(var1);
+        } else {
+            this.currentLoginState = NetHandlerLoginServer.LoginState.ACCEPTED;
+            if (this.server.getNetworkCompressionTreshold() >= 0 && !this.networkManager.isLocalChannel()) {
+                this.networkManager
+                    .sendPacket(
+                        new S03PacketEnableCompression(this.server.getNetworkCompressionTreshold()),
+                        new ChannelFutureListener() {
+                            public void operationComplete(ChannelFuture par0) throws Exception {
+                                NetHandlerLoginServer.this.networkManager
+                                    .setCompressionTreshold(
+                                        NetHandlerLoginServer.this.server.getNetworkCompressionTreshold()
+                                    );
+                            }
+                        }
+                    );
+            }
+
+            this.networkManager.sendPacket(new S02PacketLoginSuccess(this.loginGameProfile));
+            EntityPlayerMP var2 = this.server.getConfigurationManager().getPlayerByUUID(this.loginGameProfile.getId());
+            if (var2 != null) {
+                this.currentLoginState = NetHandlerLoginServer.LoginState.DELAY_ACCEPT;
+                this.player = this.server.getConfigurationManager().createPlayerForUser(this.loginGameProfile);
+            } else {
+                this.server
+                    .getConfigurationManager()
+                    .initializeConnectionToPlayer(
+                        this.networkManager,
+                        this.server.getConfigurationManager().createPlayerForUser(this.loginGameProfile)
+                    );
+            }
+        }
+    }
+
+    @Override
+    public void onDisconnect(IChatComponent par0) {
+        logger.info(this.getConnectionInfo() + " lost connection: " + par0.getUnformattedText());
+    }
+
+    public String getConnectionInfo() {
+        return this.loginGameProfile != null
+            ? this.loginGameProfile.toString() + " (" + this.networkManager.getRemoteAddress().toString() + ")"
+            : String.valueOf(this.networkManager.getRemoteAddress());
+    }
+
+    @Override
+    public void processLoginStart(C00PacketLoginStart par0) {
+        Validate.validState(
+            this.currentLoginState == NetHandlerLoginServer.LoginState.HELLO, "Unexpected hello packet", new Object[0]
+        );
+        this.loginGameProfile = par0.getProfile();
+        if (this.server.isServerInOnlineMode() && !this.networkManager.isLocalChannel()) {
+            this.currentLoginState = NetHandlerLoginServer.LoginState.KEY;
+            this.networkManager
+                .sendPacket(
+                    new S01PacketEncryptionRequest(
+                        this.serverId, this.server.getKeyPair().getPublic(), this.verifyToken
+                    )
+                );
+        } else {
             this.currentLoginState = NetHandlerLoginServer.LoginState.READY_TO_ACCEPT;
-            this.server.getConfigurationManager().initializeConnectionToPlayer(this.networkManager, this.player);
-            this.player = null;
-         }
-      }
+        }
+    }
 
-      if (this.connectionTimer++ == 600) {
-         this.closeConnection("Took too long to log in");
-      }
-   }
+    @Override
+    public void processEncryptionResponse(C01PacketEncryptionResponse par0) {
+        Validate.validState(
+            this.currentLoginState == NetHandlerLoginServer.LoginState.KEY, "Unexpected key packet", new Object[0]
+        );
+        PrivateKey var2 = this.server.getKeyPair().getPrivate();
+        if (!Arrays.equals(this.verifyToken, par0.getVerifyToken(var2))) {
+            throw new IllegalStateException("Invalid nonce!");
+        }
 
-   public void closeConnection(String var1) {
-      try {
-         logger.info("Disconnecting " + this.getConnectionInfo() + ": " + var1);
-         ChatComponentText var2 = new ChatComponentText(var1);
-         this.networkManager.sendPacket(new S00PacketDisconnect(var2));
-         this.networkManager.closeChannel(var2);
-      } catch (Exception var3) {
-         logger.error("Error whilst disconnecting player", var3);
-      }
-   }
+        this.secretKey = par0.getSecretKey(var2);
+        this.currentLoginState = NetHandlerLoginServer.LoginState.AUTHENTICATING;
+        this.networkManager.enableEncryption(this.secretKey);
+        (new Thread("User Authenticator #" + AUTHENTICATOR_THREAD_ID.incrementAndGet()) {
+                @Override
+                public void run() {
+                    GameProfile var1 = NetHandlerLoginServer.this.loginGameProfile;
 
-   public void tryAcceptPlayer() {
-      if (!this.loginGameProfile.isComplete()) {
-         this.loginGameProfile = this.getOfflineProfile(this.loginGameProfile);
-      }
-
-      String var1 = this.server.getConfigurationManager().allowUserToConnect(this.networkManager.getRemoteAddress(), this.loginGameProfile);
-      if (var1 != null) {
-         this.closeConnection(var1);
-      } else {
-         this.currentLoginState = NetHandlerLoginServer.LoginState.ACCEPTED;
-         if (this.server.getNetworkCompressionTreshold() >= 0 && !this.networkManager.isLocalChannel()) {
-            this.networkManager.sendPacket(new S03PacketEnableCompression(this.server.getNetworkCompressionTreshold()), new ChannelFutureListener() {
-               public void operationComplete(ChannelFuture var1) throws Exception {
-                  NetHandlerLoginServer.this.networkManager.setCompressionTreshold(NetHandlerLoginServer.this.server.getNetworkCompressionTreshold());
-               }
-            });
-         }
-
-         this.networkManager.sendPacket(new S02PacketLoginSuccess(this.loginGameProfile));
-         EntityPlayerMP var2 = this.server.getConfigurationManager().getPlayerByUUID(this.loginGameProfile.getId());
-         if (var2 != null) {
-            this.currentLoginState = NetHandlerLoginServer.LoginState.DELAY_ACCEPT;
-            this.player = this.server.getConfigurationManager().createPlayerForUser(this.loginGameProfile);
-         } else {
-            this.server
-               .getConfigurationManager()
-               .initializeConnectionToPlayer(this.networkManager, this.server.getConfigurationManager().createPlayerForUser(this.loginGameProfile));
-         }
-      }
-   }
-
-   @Override
-   public void onDisconnect(IChatComponent var1) {
-      logger.info(this.getConnectionInfo() + " lost connection: " + var1.getUnformattedText());
-   }
-
-   public String getConnectionInfo() {
-      return this.loginGameProfile != null
-         ? this.loginGameProfile.toString() + " (" + this.networkManager.getRemoteAddress().toString() + ")"
-         : String.valueOf(this.networkManager.getRemoteAddress());
-   }
-
-   @Override
-   public void processLoginStart(C00PacketLoginStart var1) {
-      Validate.validState(this.currentLoginState == NetHandlerLoginServer.LoginState.HELLO, "Unexpected hello packet", new Object[0]);
-      this.loginGameProfile = var1.getProfile();
-      if (this.server.isServerInOnlineMode() && !this.networkManager.isLocalChannel()) {
-         this.currentLoginState = NetHandlerLoginServer.LoginState.KEY;
-         this.networkManager.sendPacket(new S01PacketEncryptionRequest(this.serverId, this.server.getKeyPair().getPublic(), this.verifyToken));
-      } else {
-         this.currentLoginState = NetHandlerLoginServer.LoginState.READY_TO_ACCEPT;
-      }
-   }
-
-   @Override
-   public void processEncryptionResponse(C01PacketEncryptionResponse var1) {
-      Validate.validState(this.currentLoginState == NetHandlerLoginServer.LoginState.KEY, "Unexpected key packet", new Object[0]);
-      PrivateKey var2 = this.server.getKeyPair().getPrivate();
-      if (!Arrays.equals(this.verifyToken, var1.getVerifyToken(var2))) {
-         throw new IllegalStateException("Invalid nonce!");
-      } else {
-         this.secretKey = var1.getSecretKey(var2);
-         this.currentLoginState = NetHandlerLoginServer.LoginState.AUTHENTICATING;
-         this.networkManager.enableEncryption(this.secretKey);
-         (new Thread("User Authenticator #" + AUTHENTICATOR_THREAD_ID.incrementAndGet()) {
-               @Override
-               public void run() {
-                  GameProfile var1x = NetHandlerLoginServer.this.loginGameProfile;
-
-                  try {
-                     String var2x = new BigInteger(
-                           CryptManager.getServerIdHash(
-                              NetHandlerLoginServer.this.serverId,
-                              NetHandlerLoginServer.this.server.getKeyPair().getPublic(),
-                              NetHandlerLoginServer.this.secretKey
-                           )
-                        )
-                        .toString(16);
-                     NetHandlerLoginServer.this.loginGameProfile = NetHandlerLoginServer.this.server
-                        .getMinecraftSessionService()
-                        .hasJoinedServer(new GameProfile((UUID)null, var1x.getName()), var2x);
-                     if (NetHandlerLoginServer.this.loginGameProfile != null) {
-                        NetHandlerLoginServer.logger
-                           .info(
-                              "UUID of player "
-                                 + NetHandlerLoginServer.this.loginGameProfile.getName()
-                                 + " is "
-                                 + NetHandlerLoginServer.this.loginGameProfile.getId()
-                           );
-                        NetHandlerLoginServer.this.currentLoginState = NetHandlerLoginServer.LoginState.READY_TO_ACCEPT;
-                     } else if (NetHandlerLoginServer.this.server.isSinglePlayer()) {
-                        NetHandlerLoginServer.logger.warn("Failed to verify username but will let them in anyway!");
-                        NetHandlerLoginServer.this.loginGameProfile = NetHandlerLoginServer.this.getOfflineProfile(var1x);
-                        NetHandlerLoginServer.this.currentLoginState = NetHandlerLoginServer.LoginState.READY_TO_ACCEPT;
-                     } else {
-                        NetHandlerLoginServer.this.closeConnection("Failed to verify username!");
-                        NetHandlerLoginServer.logger
-                           .error("Username '" + NetHandlerLoginServer.this.loginGameProfile.getName() + "' tried to join with an invalid session");
-                     }
-                  } catch (AuthenticationUnavailableException var3) {
-                     if (NetHandlerLoginServer.this.server.isSinglePlayer()) {
-                        NetHandlerLoginServer.logger.warn("Authentication servers are down but will let them in anyway!");
-                        NetHandlerLoginServer.this.loginGameProfile = NetHandlerLoginServer.this.getOfflineProfile(var1x);
-                        NetHandlerLoginServer.this.currentLoginState = NetHandlerLoginServer.LoginState.READY_TO_ACCEPT;
-                     } else {
-                        NetHandlerLoginServer.this.closeConnection("Authentication servers are down. Please try again later, sorry!");
-                        NetHandlerLoginServer.logger.error("Couldn't verify username because servers are unavailable");
-                     }
-                  }
-               }
+                    try {
+                        String var2x = new BigInteger(
+                                CryptManager.getServerIdHash(
+                                    NetHandlerLoginServer.this.serverId,
+                                    NetHandlerLoginServer.this.server.getKeyPair().getPublic(),
+                                    NetHandlerLoginServer.this.secretKey
+                                )
+                            )
+                            .toString(16);
+                        NetHandlerLoginServer.this.loginGameProfile = NetHandlerLoginServer.this.server
+                            .getMinecraftSessionService()
+                            .hasJoinedServer(new GameProfile((UUID)null, var1.getName()), var2x);
+                        if (NetHandlerLoginServer.this.loginGameProfile != null) {
+                            NetHandlerLoginServer.logger
+                                .info(
+                                    "UUID of player "
+                                        + NetHandlerLoginServer.this.loginGameProfile.getName()
+                                        + " is "
+                                        + NetHandlerLoginServer.this.loginGameProfile.getId()
+                                );
+                            NetHandlerLoginServer.this.currentLoginState = NetHandlerLoginServer.LoginState.READY_TO_ACCEPT;
+                        } else if (NetHandlerLoginServer.this.server.isSinglePlayer()) {
+                            NetHandlerLoginServer.logger.warn("Failed to verify username but will let them in anyway!");
+                            NetHandlerLoginServer.this.loginGameProfile = NetHandlerLoginServer.this.getOfflineProfile(
+                                var1
+                            );
+                            NetHandlerLoginServer.this.currentLoginState = NetHandlerLoginServer.LoginState.READY_TO_ACCEPT;
+                        } else {
+                            NetHandlerLoginServer.this.closeConnection("Failed to verify username!");
+                            NetHandlerLoginServer.logger
+                                .error(
+                                    "Username '"
+                                        + NetHandlerLoginServer.this.loginGameProfile.getName()
+                                        + "' tried to join with an invalid session"
+                                );
+                        }
+                    } catch (AuthenticationUnavailableException var3) {
+                        if (NetHandlerLoginServer.this.server.isSinglePlayer()) {
+                            NetHandlerLoginServer.logger
+                                .warn("Authentication servers are down but will let them in anyway!");
+                            NetHandlerLoginServer.this.loginGameProfile = NetHandlerLoginServer.this.getOfflineProfile(
+                                var1
+                            );
+                            NetHandlerLoginServer.this.currentLoginState = NetHandlerLoginServer.LoginState.READY_TO_ACCEPT;
+                        } else {
+                            NetHandlerLoginServer.this.closeConnection(
+                                "Authentication servers are down. Please try again later, sorry!"
+                            );
+                            NetHandlerLoginServer.logger
+                                .error("Couldn't verify username because servers are unavailable");
+                        }
+                    }
+                }
             })
             .start();
-      }
-   }
+    }
 
-   protected GameProfile getOfflineProfile(GameProfile var1) {
-      UUID var2 = UUID.nameUUIDFromBytes(("OfflinePlayer:" + var1.getName()).getBytes(Charsets.UTF_8));
-      return new GameProfile(var2, var1.getName());
-   }
+    protected GameProfile getOfflineProfile(GameProfile par0) {
+        UUID var2 = UUID.nameUUIDFromBytes(("OfflinePlayer:" + par0.getName()).getBytes(Charsets.UTF_8));
+        return new GameProfile(var2, par0.getName());
+    }
 
-   static enum LoginState {
-      HELLO,
-      KEY,
-      AUTHENTICATING,
-      READY_TO_ACCEPT,
-      DELAY_ACCEPT,
-      ACCEPTED;
-   }
+    enum LoginState {
+        HELLO,
+        KEY,
+        AUTHENTICATING,
+        READY_TO_ACCEPT,
+        DELAY_ACCEPT,
+        ACCEPTED;
+    }
 }

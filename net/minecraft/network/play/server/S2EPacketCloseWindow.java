@@ -8,33 +8,33 @@ import net.minecraft.network.PacketBuffer;
 import net.minecraft.network.play.INetHandlerPlayClient;
 
 public class S2EPacketCloseWindow implements Packet<INetHandlerPlayClient> {
-   private int windowId;
+    private int windowId;
 
-   public S2EPacketCloseWindow() {
-   }
+    public S2EPacketCloseWindow() {
+    }
 
-   public S2EPacketCloseWindow(int var1) {
-      this.windowId = var1;
-   }
+    public S2EPacketCloseWindow(int par0) {
+        this.windowId = par0;
+    }
 
-   public void processPacket(INetHandlerPlayClient var1) {
-      if (!(Minecraft.getMinecraft().currentScreen instanceof GuiChat)) {
-         var1.handleCloseWindow(this);
-      }
-   }
+    public void processPacket(INetHandlerPlayClient par0) {
+        if (!(Minecraft.getMinecraft().currentScreen instanceof GuiChat)) {
+            par0.handleCloseWindow(this);
+        }
+    }
 
-   @Override
-   public void readPacketData(PacketBuffer var1) throws IOException {
-      this.windowId = var1.readUnsignedByte();
-   }
+    @Override
+    public void readPacketData(PacketBuffer par0) throws IOException {
+        this.windowId = par0.readUnsignedByte();
+    }
 
-   @Override
-   public void writePacketData(PacketBuffer var1) throws IOException {
-      var1.writeByte(this.windowId);
-   }
+    @Override
+    public void writePacketData(PacketBuffer par0) throws IOException {
+        par0.writeByte(this.windowId);
+    }
 
-   @Override
-   public int getID() {
-      return 28;
-   }
+    @Override
+    public int getID() {
+        return 28;
+    }
 }

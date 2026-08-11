@@ -17,67 +17,73 @@ import net.minecraft.world.IBlockAccess;
 import net.minecraft.world.World;
 
 public class BlockEndPortal extends BlockContainer {
-   protected BlockEndPortal(Material var1) {
-      super(var1);
-      this.setLightLevel(1.0F);
-   }
+    protected BlockEndPortal(Material par0) {
+        super(par0);
+        this.setLightLevel(1.0F);
+    }
 
-   @Override
-   public TileEntity createNewTileEntity(World var1, int var2) {
-      return new TileEntityEndPortal();
-   }
+    @Override
+    public TileEntity createNewTileEntity(World par0, int par1) {
+        return new TileEntityEndPortal();
+    }
 
-   @Override
-   public void setBlockBoundsBasedOnState(IBlockAccess var1, BlockPos var2) {
-      this.setBlockBounds(0.0F, 0.0F, 0.0F, 1.0F, 0.0625F, 1.0F);
-   }
+    @Override
+    public void setBlockBoundsBasedOnState(IBlockAccess par0, BlockPos par1) {
+        float var3 = 0.0625F;
+        this.setBlockBounds(0.0F, 0.0F, 0.0F, 1.0F, var3, 1.0F);
+    }
 
-   @Override
-   public boolean shouldSideBeRendered(IBlockAccess var1, BlockPos var2, EnumFacing var3) {
-      return var3 == EnumFacing.DOWN ? super.shouldSideBeRendered(var1, var2, var3) : false;
-   }
+    @Override
+    public boolean shouldSideBeRendered(IBlockAccess par0, BlockPos par1, EnumFacing par2) {
+        return par2 == EnumFacing.DOWN ? super.shouldSideBeRendered(par0, par1, par2) : false;
+    }
 
-   @Override
-   public void addCollisionBoxesToList(World var1, BlockPos var2, IBlockState var3, AxisAlignedBB var4, List<AxisAlignedBB> var5, Entity var6) {
-   }
+    @Override
+    public void addCollisionBoxesToList(
+        World par0, BlockPos par1, IBlockState par2, AxisAlignedBB par3, List<AxisAlignedBB> par4, Entity par5
+    ) {
+    }
 
-   @Override
-   public boolean isOpaqueCube() {
-      return false;
-   }
+    @Override
+    public boolean isOpaqueCube() {
+        return false;
+    }
 
-   @Override
-   public boolean isFullCube() {
-      return false;
-   }
+    @Override
+    public boolean isFullCube() {
+        return false;
+    }
 
-   @Override
-   public int quantityDropped(Random var1) {
-      return 0;
-   }
+    @Override
+    public int quantityDropped(Random par0) {
+        return 0;
+    }
 
-   @Override
-   public void onEntityCollidedWithBlock(World var1, BlockPos var2, IBlockState var3, Entity var4) {
-      if (var4.ridingEntity == null && var4.riddenByEntity == null && !var1.isRemote) {
-         var4.travelToDimension(1);
-      }
-   }
+    @Override
+    public void onEntityCollidedWithBlock(World par0, BlockPos par1, IBlockState par2, Entity par3) {
+        if (par3.ridingEntity == null && par3.riddenByEntity == null && !par0.isRemote) {
+            par3.travelToDimension(1);
+        }
+    }
 
-   @Override
-   public void randomDisplayTick(World var1, BlockPos var2, IBlockState var3, Random var4) {
-      double var5 = var2.getX() + var4.nextFloat();
-      double var7 = var2.getY() + 0.8F;
-      double var9 = var2.getZ() + var4.nextFloat();
-      var1.spawnParticle(EnumParticleTypes.SMOKE_NORMAL, var5, var7, var9, 0.0, 0.0, 0.0);
-   }
+    @Override
+    public void randomDisplayTick(World par0, BlockPos par1, IBlockState par2, Random par3) {
+        double var5 = par1.getX() + par3.nextFloat();
+        double var7 = par1.getY() + 0.8F;
+        double var9 = par1.getZ() + par3.nextFloat();
+        double var11 = 0.0;
+        double var13 = 0.0;
+        double var15 = 0.0;
+        par0.spawnParticle(EnumParticleTypes.SMOKE_NORMAL, var5, var7, var9, var11, var13, var15);
+    }
 
-   @Override
-   public Item getItem(World var1, BlockPos var2) {
-      return null;
-   }
+    @Override
+    public Item getItem(World par0, BlockPos par1) {
+        return null;
+    }
 
-   @Override
-   public MapColor getMapColor(IBlockState var1) {
-      return MapColor.blackColor;
-   }
+    @Override
+    public MapColor getMapColor(IBlockState par0) {
+        return MapColor.blackColor;
+    }
 }

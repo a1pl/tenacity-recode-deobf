@@ -12,47 +12,47 @@ import net.minecraft.world.World;
 import net.minecraft.world.storage.MapData;
 
 public class ReflectorForge {
-   public static boolean renderFirstPersonHand(RenderGlobal var0, float var1, int var2) {
-      return false;
-   }
+    public static boolean renderFirstPersonHand(RenderGlobal par0, float par1, int par2) {
+        return false;
+    }
 
-   public static InputStream getOptiFineResourceStream(String var0) {
-      if (!Reflector.OptiFineClassTransformer_instance.exists()) {
-         return null;
-      } else {
-         Object var1 = Reflector.getFieldValue(Reflector.OptiFineClassTransformer_instance);
-         if (var1 == null) {
+    public static InputStream getOptiFineResourceStream(String par0) {
+        if (!Reflector.OptiFineClassTransformer_instance.exists()) {
             return null;
-         } else {
-            if (var0.startsWith("/")) {
-               var0 = var0.substring(1);
-            }
+        }
 
-            byte[] var2 = (byte[])Reflector.call(var1, Reflector.OptiFineClassTransformer_getOptiFineResource, var0);
-            return var2 == null ? null : new ByteArrayInputStream(var2);
-         }
-      }
-   }
+        Object var1 = Reflector.getFieldValue(Reflector.OptiFineClassTransformer_instance);
+        if (var1 == null) {
+            return null;
+        }
 
-   public static boolean blockHasTileEntity(IBlockState var0) {
-      Block var1 = var0.getBlock();
-      return var1.hasTileEntity();
-   }
+        if (par0.startsWith("/")) {
+            par0 = par0.substring(1);
+        }
 
-   public static boolean isItemDamaged(ItemStack var0) {
-      return var0.isItemDamaged();
-   }
+        byte[] var2 = (byte[])Reflector.call(var1, Reflector.OptiFineClassTransformer_getOptiFineResource, par0);
+        return var2 == null ? null : new ByteArrayInputStream(var2);
+    }
 
-   public static boolean armorHasOverlay(ItemArmor var0, ItemStack var1) {
-      int var2 = var0.getColor(var1);
-      return var2 != -1;
-   }
+    public static boolean blockHasTileEntity(IBlockState par0) {
+        Block var1 = par0.getBlock();
+        return var1.hasTileEntity();
+    }
 
-   public static MapData getMapData(ItemMap var0, ItemStack var1, World var2) {
-      return var0.getMapData(var1, var2);
-   }
+    public static boolean isItemDamaged(ItemStack par0) {
+        return par0.isItemDamaged();
+    }
 
-   public static String[] getForgeModIds() {
-      return new String[0];
-   }
+    public static boolean armorHasOverlay(ItemArmor par0, ItemStack par1) {
+        int var2 = par0.getColor(par1);
+        return var2 != -1;
+    }
+
+    public static MapData getMapData(ItemMap par0, ItemStack par1, World par2) {
+        return par0.getMapData(par1, par2);
+    }
+
+    public static String[] getForgeModIds() {
+        return new String[0];
+    }
 }

@@ -9,23 +9,23 @@ import net.minecraft.init.Items;
 import net.minecraft.item.Item;
 
 public class BlockMelon extends Block {
-   protected BlockMelon() {
-      super(Material.gourd, MapColor.limeColor);
-      this.setCreativeTab(CreativeTabs.tabBlock);
-   }
+    protected BlockMelon() {
+        super(Material.gourd, MapColor.limeColor);
+        this.setCreativeTab(CreativeTabs.tabBlock);
+    }
 
-   @Override
-   public Item getItemDropped(IBlockState var1, Random var2, int var3) {
-      return Items.melon;
-   }
+    @Override
+    public Item getItemDropped(IBlockState par0, Random par1, int par2) {
+        return Items.melon;
+    }
 
-   @Override
-   public int quantityDropped(Random var1) {
-      return 3 + var1.nextInt(5);
-   }
+    @Override
+    public int quantityDropped(Random par0) {
+        return 3 + par0.nextInt(5);
+    }
 
-   @Override
-   public int quantityDroppedWithBonus(int var1, Random var2) {
-      return Math.min(9, this.quantityDropped(var2) + var2.nextInt(1 + var1));
-   }
+    @Override
+    public int quantityDroppedWithBonus(int par0, Random par1) {
+        return Math.min(9, this.quantityDropped(par1) + par1.nextInt(1 + par0));
+    }
 }

@@ -7,27 +7,31 @@ import net.minecraft.util.BlockPos;
 import net.minecraft.world.World;
 
 public class WorldGenFlowers extends WorldGenerator {
-   private BlockFlower flower;
-   private IBlockState field_175915_b;
+    private BlockFlower flower;
+    private IBlockState field_175915_b;
 
-   public WorldGenFlowers(BlockFlower var1, BlockFlower.EnumFlowerType var2) {
-      this.setGeneratedBlock(var1, var2);
-   }
+    public WorldGenFlowers(BlockFlower par0, BlockFlower.EnumFlowerType par1) {
+        this.setGeneratedBlock(par0, par1);
+    }
 
-   public void setGeneratedBlock(BlockFlower var1, BlockFlower.EnumFlowerType var2) {
-      this.flower = var1;
-      this.field_175915_b = var1.getDefaultState().withProperty(var1.getTypeProperty(), var2);
-   }
+    public void setGeneratedBlock(BlockFlower par0, BlockFlower.EnumFlowerType par1) {
+        this.flower = par0;
+        this.field_175915_b = par0.getDefaultState().withProperty(par0.getTypeProperty(), par1);
+    }
 
-   @Override
-   public boolean generate(World var1, Random var2, BlockPos var3) {
-      for (int var4 = 0; var4 < 64; var4++) {
-         BlockPos var5 = var3.add(var2.nextInt(8) - var2.nextInt(8), var2.nextInt(4) - var2.nextInt(4), var2.nextInt(8) - var2.nextInt(8));
-         if (var1.isAirBlock(var5) && (!var1.provider.getHasNoSky() || var5.getY() < 255) && this.flower.canBlockStay(var1, var5, this.field_175915_b)) {
-            var1.setBlockState(var5, this.field_175915_b, 2);
-         }
-      }
+    @Override
+    public boolean generate(World par0, Random par1, BlockPos par2) {
+        for (int var4 = 0; var4 < 64; var4++) {
+            BlockPos var5 = par2.add(
+                par1.nextInt(8) - par1.nextInt(8), par1.nextInt(4) - par1.nextInt(4), par1.nextInt(8) - par1.nextInt(8)
+            );
+            if (par0.isAirBlock(var5)
+                && (!par0.provider.getHasNoSky() || var5.getY() < 255)
+                && this.flower.canBlockStay(par0, var5, this.field_175915_b)) {
+                par0.setBlockState(var5, this.field_175915_b, 2);
+            }
+        }
 
-      return true;
-   }
+        return true;
+    }
 }

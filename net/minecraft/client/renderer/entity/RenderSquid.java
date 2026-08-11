@@ -6,27 +6,27 @@ import net.minecraft.entity.passive.EntitySquid;
 import net.minecraft.util.ResourceLocation;
 
 public class RenderSquid extends RenderLiving<EntitySquid> {
-   private static final ResourceLocation squidTextures = new ResourceLocation("textures/entity/squid.png");
+    private static final ResourceLocation squidTextures = new ResourceLocation("textures/entity/squid.png");
 
-   public RenderSquid(RenderManager var1, ModelBase var2, float var3) {
-      super(var1, var2, var3);
-   }
+    public RenderSquid(RenderManager par0, ModelBase par1, float par2) {
+        super(par0, par1, par2);
+    }
 
-   protected ResourceLocation getEntityTexture(EntitySquid var1) {
-      return squidTextures;
-   }
+    protected ResourceLocation getEntityTexture(EntitySquid par0) {
+        return squidTextures;
+    }
 
-   protected void rotateCorpse(EntitySquid var1, float var2, float var3, float var4) {
-      float var5 = var1.prevSquidPitch + (var1.squidPitch - var1.prevSquidPitch) * var4;
-      float var6 = var1.prevSquidYaw + (var1.squidYaw - var1.prevSquidYaw) * var4;
-      GlStateManager.translate(0.0F, 0.5F, 0.0F);
-      GlStateManager.rotate(180.0F - var3, 0.0F, 1.0F, 0.0F);
-      GlStateManager.rotate(var5, 1.0F, 0.0F, 0.0F);
-      GlStateManager.rotate(var6, 0.0F, 1.0F, 0.0F);
-      GlStateManager.translate(0.0F, -1.2F, 0.0F);
-   }
+    protected void rotateCorpse(EntitySquid par0, float par1, float par2, float par3) {
+        float var5 = par0.prevSquidPitch + (par0.squidPitch - par0.prevSquidPitch) * par3;
+        float var6 = par0.prevSquidYaw + (par0.squidYaw - par0.prevSquidYaw) * par3;
+        GlStateManager.translate(0.0F, 0.5F, 0.0F);
+        GlStateManager.rotate(180.0F - par2, 0.0F, 1.0F, 0.0F);
+        GlStateManager.rotate(var5, 1.0F, 0.0F, 0.0F);
+        GlStateManager.rotate(var6, 0.0F, 1.0F, 0.0F);
+        GlStateManager.translate(0.0F, -1.2F, 0.0F);
+    }
 
-   protected float handleRotationFloat(EntitySquid var1, float var2) {
-      return var1.lastTentacleAngle + (var1.tentacleAngle - var1.lastTentacleAngle) * var2;
-   }
+    protected float handleRotationFloat(EntitySquid par0, float par1) {
+        return par0.lastTentacleAngle + (par0.tentacleAngle - par0.lastTentacleAngle) * par1;
+    }
 }

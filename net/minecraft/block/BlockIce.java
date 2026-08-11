@@ -16,61 +16,61 @@ import net.minecraft.world.EnumSkyBlock;
 import net.minecraft.world.World;
 
 public class BlockIce extends BlockBreakable {
-   public BlockIce() {
-      super(Material.ice, false);
-      this.slipperiness = 0.98F;
-      this.setTickRandomly(true);
-      this.setCreativeTab(CreativeTabs.tabBlock);
-   }
+    public BlockIce() {
+        super(Material.ice, false);
+        this.slipperiness = 0.98F;
+        this.setTickRandomly(true);
+        this.setCreativeTab(CreativeTabs.tabBlock);
+    }
 
-   @Override
-   public EnumWorldBlockLayer getBlockLayer() {
-      return EnumWorldBlockLayer.TRANSLUCENT;
-   }
+    @Override
+    public EnumWorldBlockLayer getBlockLayer() {
+        return EnumWorldBlockLayer.TRANSLUCENT;
+    }
 
-   @Override
-   public void harvestBlock(World var1, EntityPlayer var2, BlockPos var3, IBlockState var4, TileEntity var5) {
-      var2.triggerAchievement(StatList.mineBlockStatArray[Block.getIdFromBlock(this)]);
-      var2.addExhaustion(0.025F);
-      if (this.canSilkHarvest() && EnchantmentHelper.getSilkTouchModifier(var2)) {
-         ItemStack var8 = this.createStackedBlock(var4);
-         if (var8 != null) {
-            spawnAsEntity(var1, var3, var8);
-         }
-      } else {
-         if (var1.provider.doesWaterVaporize()) {
-            var1.setBlockToAir(var3);
-            return;
-         }
+    @Override
+    public void harvestBlock(World par0, EntityPlayer par1, BlockPos par2, IBlockState par3, TileEntity par4) {
+        par1.triggerAchievement(StatList.mineBlockStatArray[Block.getIdFromBlock(this)]);
+        par1.addExhaustion(0.025F);
+        if (this.canSilkHarvest() && EnchantmentHelper.getSilkTouchModifier(par1)) {
+            ItemStack var8 = this.createStackedBlock(par3);
+            if (var8 != null) {
+                spawnAsEntity(par0, par2, var8);
+            }
+        } else {
+            if (par0.provider.doesWaterVaporize()) {
+                par0.setBlockToAir(par2);
+                return;
+            }
 
-         int var6 = EnchantmentHelper.getFortuneModifier(var2);
-         this.dropBlockAsItem(var1, var3, var4, var6);
-         Material var7 = var1.getBlockState(var3.down()).getBlock().getMaterial();
-         if (var7.blocksMovement() || var7.isLiquid()) {
-            var1.setBlockState(var3, Blocks.flowing_water.getDefaultState());
-         }
-      }
-   }
+            int var6 = EnchantmentHelper.getFortuneModifier(par1);
+            this.dropBlockAsItem(par0, par2, par3, var6);
+            Material var7 = par0.getBlockState(par2.down()).getBlock().getMaterial();
+            if (var7.blocksMovement() || var7.isLiquid()) {
+                par0.setBlockState(par2, Blocks.flowing_water.getDefaultState());
+            }
+        }
+    }
 
-   @Override
-   public int quantityDropped(Random var1) {
-      return 0;
-   }
+    @Override
+    public int quantityDropped(Random par0) {
+        return 0;
+    }
 
-   @Override
-   public void updateTick(World var1, BlockPos var2, IBlockState var3, Random var4) {
-      if (var1.getLightFor(EnumSkyBlock.BLOCK, var2) > 11 - this.getLightOpacity()) {
-         if (var1.provider.doesWaterVaporize()) {
-            var1.setBlockToAir(var2);
-         } else {
-            this.dropBlockAsItem(var1, var2, var1.getBlockState(var2), 0);
-            var1.setBlockState(var2, Blocks.water.getDefaultState());
-         }
-      }
-   }
+    @Override
+    public void updateTick(World par0, BlockPos par1, IBlockState par2, Random par3) {
+        if (par0.getLightFor(EnumSkyBlock.BLOCK, par1) > 11 - this.getLightOpacity()) {
+            if (par0.provider.doesWaterVaporize()) {
+                par0.setBlockToAir(par1);
+            } else {
+                this.dropBlockAsItem(par0, par1, par0.getBlockState(par1), 0);
+                par0.setBlockState(par1, Blocks.water.getDefaultState());
+            }
+        }
+    }
 
-   @Override
-   public int getMobilityFlag() {
-      return 0;
-   }
+    @Override
+    public int getMobilityFlag() {
+        return 0;
+    }
 }

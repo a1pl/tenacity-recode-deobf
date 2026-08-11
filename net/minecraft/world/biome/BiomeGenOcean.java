@@ -5,18 +5,18 @@ import net.minecraft.world.World;
 import net.minecraft.world.chunk.ChunkPrimer;
 
 public class BiomeGenOcean extends BiomeGenBase {
-   public BiomeGenOcean(int var1) {
-      super(var1);
-      this.spawnableCreatureList.clear();
-   }
+    public BiomeGenOcean(int par0) {
+        super(par0);
+        this.spawnableCreatureList.clear();
+    }
 
-   @Override
-   public BiomeGenBase.TempCategory getTempCategory() {
-      return BiomeGenBase.TempCategory.OCEAN;
-   }
+    @Override
+    public BiomeGenBase.TempCategory getTempCategory() {
+        return BiomeGenBase.TempCategory.OCEAN;
+    }
 
-   @Override
-   public void genTerrainBlocks(World var1, Random var2, ChunkPrimer var3, int var4, int var5, double var6) {
-      super.genTerrainBlocks(var1, var2, var3, var4, var5, var6);
-   }
+    @Override
+    public void genTerrainBlocks(World par0, Random par1, ChunkPrimer par2, int par3, int par4, double par5) {
+        super.genTerrainBlocks(par0, par1, par2, par3, par4, par5);
+    }
 }

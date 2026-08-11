@@ -17,54 +17,57 @@ import org.apache.logging.log4j.LogManager;
 import org.apache.logging.log4j.Logger;
 
 public class PreYggdrasilConverter {
-   private static final Logger LOGGER = LogManager.getLogger();
-   public static final File OLD_IPBAN_FILE = new File("banned-ips.txt");
-   public static final File OLD_PLAYERBAN_FILE = new File("banned-players.txt");
-   public static final File OLD_OPS_FILE = new File("ops.txt");
-   public static final File OLD_WHITELIST_FILE = new File("white-list.txt");
+    private static final Logger LOGGER = LogManager.getLogger();
+    public static final File OLD_IPBAN_FILE = new File("banned-ips.txt");
+    public static final File OLD_PLAYERBAN_FILE = new File("banned-players.txt");
+    public static final File OLD_OPS_FILE = new File("ops.txt");
+    public static final File OLD_WHITELIST_FILE = new File("white-list.txt");
 
-   private static void lookupNames(MinecraftServer var0, Collection<String> var1, ProfileLookupCallback var2) {
-      String[] var3 = (String[])Iterators.toArray(Iterators.filter(var1.iterator(), new Predicate<String>() {
-         public boolean apply(String var1) {
-            return !StringUtils.isNullOrEmpty(var1);
-         }
-      }), String.class);
-      if (var0.isServerInOnlineMode()) {
-         var0.getGameProfileRepository().findProfilesByNames(var3, Agent.MINECRAFT, var2);
-      } else {
-         for (String var7 : var3) {
-            UUID var8 = EntityPlayer.getUUID(new GameProfile((UUID)null, var7));
-            GameProfile var9 = new GameProfile(var8, var7);
-            var2.onProfileLookupSucceeded(var9);
-         }
-      }
-   }
+    private static void lookupNames(MinecraftServer par0, Collection<String> par1, ProfileLookupCallback par2) {
+        String[] var3 = (String[])Iterators.toArray(Iterators.filter(par1.iterator(), new Predicate<String>() {
+            public boolean apply(String par0) {
+                return !StringUtils.isNullOrEmpty(par0);
+            }
+        }), String.class);
+        if (par0.isServerInOnlineMode()) {
+            par0.getGameProfileRepository().findProfilesByNames(var3, Agent.MINECRAFT, par2);
+        } else {
+            for (String var7 : var3) {
+                UUID var8 = EntityPlayer.getUUID(new GameProfile((UUID)null, var7));
+                GameProfile var9 = new GameProfile(var8, var7);
+                par2.onProfileLookupSucceeded(var9);
+            }
+        }
+    }
 
-   public static String getStringUUIDFromName(String var0) {
-      if (!StringUtils.isNullOrEmpty(var0) && var0.length() <= 16) {
-         final MinecraftServer var1 = MinecraftServer.getServer();
-         GameProfile var2 = var1.getPlayerProfileCache().getGameProfileForUsername(var0);
-         if (var2 != null && var2.getId() != null) {
-            return var2.getId().toString();
-         } else if (!var1.isSinglePlayer() && var1.isServerInOnlineMode()) {
-            final ArrayList var3 = Lists.newArrayList();
-            ProfileLookupCallback var4 = new ProfileLookupCallback() {
-               public void onProfileLookupSucceeded(GameProfile var1x) {
-                  var1.getPlayerProfileCache().addEntry(var1x);
-                  var3.add(var1x);
-               }
+    public static String getStringUUIDFromName(String par0) {
+        if (!StringUtils.isNullOrEmpty(par0) && par0.length() <= 16) {
+            final MinecraftServer var1 = MinecraftServer.getServer();
+            GameProfile var2 = var1.getPlayerProfileCache().getGameProfileForUsername(par0);
+            if (var2 != null && var2.getId() != null) {
+                return var2.getId().toString();
+            } else if (!var1.isSinglePlayer() && var1.isServerInOnlineMode()) {
+                final ArrayList var3 = Lists.newArrayList();
+                ProfileLookupCallback var4 = new ProfileLookupCallback() {
+                    public void onProfileLookupSucceeded(GameProfile par0) {
+                        var1.getPlayerProfileCache().addEntry(par0);
+                        var3.add(par0);
+                    }
 
-               public void onProfileLookupFailed(GameProfile var1x, Exception var2x) {
-                  PreYggdrasilConverter.LOGGER.warn("Could not lookup user whitelist entry for " + var1x.getName(), var2x);
-               }
-            };
-            lookupNames(var1, Lists.newArrayList(new String[]{var0}), var4);
-            return var3.size() > 0 && ((GameProfile)var3.get(0)).getId() != null ? ((GameProfile)var3.get(0)).getId().toString() : "";
-         } else {
-            return EntityPlayer.getUUID(new GameProfile((UUID)null, var0)).toString();
-         }
-      } else {
-         return var0;
-      }
-   }
+                    public void onProfileLookupFailed(GameProfile par0, Exception par1) {
+                        PreYggdrasilConverter.LOGGER
+                            .warn("Could not lookup user whitelist entry for " + par0.getName(), par1);
+                    }
+                };
+                lookupNames(var1, Lists.newArrayList(new String[]{par0}), var4);
+                return var3.size() > 0 && ((GameProfile)var3.get(0)).getId() != null
+                    ? ((GameProfile)var3.get(0)).getId().toString()
+                    : "";
+            } else {
+                return EntityPlayer.getUUID(new GameProfile((UUID)null, par0)).toString();
+            }
+        } else {
+            return par0;
+        }
+    }
 }

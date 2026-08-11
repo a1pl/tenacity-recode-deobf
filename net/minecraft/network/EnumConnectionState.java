@@ -112,205 +112,218 @@ import net.minecraft.network.status.server.S01PacketPong;
 import org.apache.logging.log4j.LogManager;
 
 public enum EnumConnectionState {
-   HANDSHAKING(-1) {
-      {
-         this.registerPacket(EnumPacketDirection.SERVERBOUND, C00Handshake.class);
-      }
-   },
-   PLAY(0) {
-      {
-         this.registerPacket(EnumPacketDirection.CLIENTBOUND, S00PacketKeepAlive.class);
-         this.registerPacket(EnumPacketDirection.CLIENTBOUND, S01PacketJoinGame.class);
-         this.registerPacket(EnumPacketDirection.CLIENTBOUND, S02PacketChat.class);
-         this.registerPacket(EnumPacketDirection.CLIENTBOUND, S03PacketTimeUpdate.class);
-         this.registerPacket(EnumPacketDirection.CLIENTBOUND, S04PacketEntityEquipment.class);
-         this.registerPacket(EnumPacketDirection.CLIENTBOUND, S05PacketSpawnPosition.class);
-         this.registerPacket(EnumPacketDirection.CLIENTBOUND, S06PacketUpdateHealth.class);
-         this.registerPacket(EnumPacketDirection.CLIENTBOUND, S07PacketRespawn.class);
-         this.registerPacket(EnumPacketDirection.CLIENTBOUND, S08PacketPlayerPosLook.class);
-         this.registerPacket(EnumPacketDirection.CLIENTBOUND, S09PacketHeldItemChange.class);
-         this.registerPacket(EnumPacketDirection.CLIENTBOUND, S0APacketUseBed.class);
-         this.registerPacket(EnumPacketDirection.CLIENTBOUND, S0BPacketAnimation.class);
-         this.registerPacket(EnumPacketDirection.CLIENTBOUND, S0CPacketSpawnPlayer.class);
-         this.registerPacket(EnumPacketDirection.CLIENTBOUND, S0DPacketCollectItem.class);
-         this.registerPacket(EnumPacketDirection.CLIENTBOUND, S0EPacketSpawnObject.class);
-         this.registerPacket(EnumPacketDirection.CLIENTBOUND, S0FPacketSpawnMob.class);
-         this.registerPacket(EnumPacketDirection.CLIENTBOUND, S10PacketSpawnPainting.class);
-         this.registerPacket(EnumPacketDirection.CLIENTBOUND, S11PacketSpawnExperienceOrb.class);
-         this.registerPacket(EnumPacketDirection.CLIENTBOUND, S12PacketEntityVelocity.class);
-         this.registerPacket(EnumPacketDirection.CLIENTBOUND, S13PacketDestroyEntities.class);
-         this.registerPacket(EnumPacketDirection.CLIENTBOUND, S14PacketEntity.class);
-         this.registerPacket(EnumPacketDirection.CLIENTBOUND, S14PacketEntity.S15PacketEntityRelMove.class);
-         this.registerPacket(EnumPacketDirection.CLIENTBOUND, S14PacketEntity.S16PacketEntityLook.class);
-         this.registerPacket(EnumPacketDirection.CLIENTBOUND, S14PacketEntity.S17PacketEntityLookMove.class);
-         this.registerPacket(EnumPacketDirection.CLIENTBOUND, S18PacketEntityTeleport.class);
-         this.registerPacket(EnumPacketDirection.CLIENTBOUND, S19PacketEntityHeadLook.class);
-         this.registerPacket(EnumPacketDirection.CLIENTBOUND, S19PacketEntityStatus.class);
-         this.registerPacket(EnumPacketDirection.CLIENTBOUND, S1BPacketEntityAttach.class);
-         this.registerPacket(EnumPacketDirection.CLIENTBOUND, S1CPacketEntityMetadata.class);
-         this.registerPacket(EnumPacketDirection.CLIENTBOUND, S1DPacketEntityEffect.class);
-         this.registerPacket(EnumPacketDirection.CLIENTBOUND, S1EPacketRemoveEntityEffect.class);
-         this.registerPacket(EnumPacketDirection.CLIENTBOUND, S1FPacketSetExperience.class);
-         this.registerPacket(EnumPacketDirection.CLIENTBOUND, S20PacketEntityProperties.class);
-         this.registerPacket(EnumPacketDirection.CLIENTBOUND, S21PacketChunkData.class);
-         this.registerPacket(EnumPacketDirection.CLIENTBOUND, S22PacketMultiBlockChange.class);
-         this.registerPacket(EnumPacketDirection.CLIENTBOUND, S23PacketBlockChange.class);
-         this.registerPacket(EnumPacketDirection.CLIENTBOUND, S24PacketBlockAction.class);
-         this.registerPacket(EnumPacketDirection.CLIENTBOUND, S25PacketBlockBreakAnim.class);
-         this.registerPacket(EnumPacketDirection.CLIENTBOUND, S26PacketMapChunkBulk.class);
-         this.registerPacket(EnumPacketDirection.CLIENTBOUND, S27PacketExplosion.class);
-         this.registerPacket(EnumPacketDirection.CLIENTBOUND, S28PacketEffect.class);
-         this.registerPacket(EnumPacketDirection.CLIENTBOUND, S29PacketSoundEffect.class);
-         this.registerPacket(EnumPacketDirection.CLIENTBOUND, S2APacketParticles.class);
-         this.registerPacket(EnumPacketDirection.CLIENTBOUND, S2BPacketChangeGameState.class);
-         this.registerPacket(EnumPacketDirection.CLIENTBOUND, S2CPacketSpawnGlobalEntity.class);
-         this.registerPacket(EnumPacketDirection.CLIENTBOUND, S2DPacketOpenWindow.class);
-         this.registerPacket(EnumPacketDirection.CLIENTBOUND, S2EPacketCloseWindow.class);
-         this.registerPacket(EnumPacketDirection.CLIENTBOUND, S2FPacketSetSlot.class);
-         this.registerPacket(EnumPacketDirection.CLIENTBOUND, S30PacketWindowItems.class);
-         this.registerPacket(EnumPacketDirection.CLIENTBOUND, S31PacketWindowProperty.class);
-         this.registerPacket(EnumPacketDirection.CLIENTBOUND, S32PacketConfirmTransaction.class);
-         this.registerPacket(EnumPacketDirection.CLIENTBOUND, S33PacketUpdateSign.class);
-         this.registerPacket(EnumPacketDirection.CLIENTBOUND, S34PacketMaps.class);
-         this.registerPacket(EnumPacketDirection.CLIENTBOUND, S35PacketUpdateTileEntity.class);
-         this.registerPacket(EnumPacketDirection.CLIENTBOUND, S36PacketSignEditorOpen.class);
-         this.registerPacket(EnumPacketDirection.CLIENTBOUND, S37PacketStatistics.class);
-         this.registerPacket(EnumPacketDirection.CLIENTBOUND, S38PacketPlayerListItem.class);
-         this.registerPacket(EnumPacketDirection.CLIENTBOUND, S39PacketPlayerAbilities.class);
-         this.registerPacket(EnumPacketDirection.CLIENTBOUND, S3APacketTabComplete.class);
-         this.registerPacket(EnumPacketDirection.CLIENTBOUND, S3BPacketScoreboardObjective.class);
-         this.registerPacket(EnumPacketDirection.CLIENTBOUND, S3CPacketUpdateScore.class);
-         this.registerPacket(EnumPacketDirection.CLIENTBOUND, S3DPacketDisplayScoreboard.class);
-         this.registerPacket(EnumPacketDirection.CLIENTBOUND, S3EPacketTeams.class);
-         this.registerPacket(EnumPacketDirection.CLIENTBOUND, S3FPacketCustomPayload.class);
-         this.registerPacket(EnumPacketDirection.CLIENTBOUND, S40PacketDisconnect.class);
-         this.registerPacket(EnumPacketDirection.CLIENTBOUND, S41PacketServerDifficulty.class);
-         this.registerPacket(EnumPacketDirection.CLIENTBOUND, S42PacketCombatEvent.class);
-         this.registerPacket(EnumPacketDirection.CLIENTBOUND, S43PacketCamera.class);
-         this.registerPacket(EnumPacketDirection.CLIENTBOUND, S44PacketWorldBorder.class);
-         this.registerPacket(EnumPacketDirection.CLIENTBOUND, S45PacketTitle.class);
-         this.registerPacket(EnumPacketDirection.CLIENTBOUND, S46PacketSetCompressionLevel.class);
-         this.registerPacket(EnumPacketDirection.CLIENTBOUND, S47PacketPlayerListHeaderFooter.class);
-         this.registerPacket(EnumPacketDirection.CLIENTBOUND, S48PacketResourcePackSend.class);
-         this.registerPacket(EnumPacketDirection.CLIENTBOUND, S49PacketUpdateEntityNBT.class);
-         this.registerPacket(EnumPacketDirection.SERVERBOUND, C00PacketKeepAlive.class);
-         this.registerPacket(EnumPacketDirection.SERVERBOUND, C01PacketChatMessage.class);
-         this.registerPacket(EnumPacketDirection.SERVERBOUND, C02PacketUseEntity.class);
-         this.registerPacket(EnumPacketDirection.SERVERBOUND, C03PacketPlayer.class);
-         this.registerPacket(EnumPacketDirection.SERVERBOUND, C03PacketPlayer.C04PacketPlayerPosition.class);
-         this.registerPacket(EnumPacketDirection.SERVERBOUND, C03PacketPlayer.C05PacketPlayerLook.class);
-         this.registerPacket(EnumPacketDirection.SERVERBOUND, C03PacketPlayer.C06PacketPlayerPosLook.class);
-         this.registerPacket(EnumPacketDirection.SERVERBOUND, C07PacketPlayerDigging.class);
-         this.registerPacket(EnumPacketDirection.SERVERBOUND, C08PacketPlayerBlockPlacement.class);
-         this.registerPacket(EnumPacketDirection.SERVERBOUND, C09PacketHeldItemChange.class);
-         this.registerPacket(EnumPacketDirection.SERVERBOUND, C0APacketAnimation.class);
-         this.registerPacket(EnumPacketDirection.SERVERBOUND, C0BPacketEntityAction.class);
-         this.registerPacket(EnumPacketDirection.SERVERBOUND, C0CPacketInput.class);
-         this.registerPacket(EnumPacketDirection.SERVERBOUND, C0DPacketCloseWindow.class);
-         this.registerPacket(EnumPacketDirection.SERVERBOUND, C0EPacketClickWindow.class);
-         this.registerPacket(EnumPacketDirection.SERVERBOUND, C0FPacketConfirmTransaction.class);
-         this.registerPacket(EnumPacketDirection.SERVERBOUND, C10PacketCreativeInventoryAction.class);
-         this.registerPacket(EnumPacketDirection.SERVERBOUND, C11PacketEnchantItem.class);
-         this.registerPacket(EnumPacketDirection.SERVERBOUND, C12PacketUpdateSign.class);
-         this.registerPacket(EnumPacketDirection.SERVERBOUND, C13PacketPlayerAbilities.class);
-         this.registerPacket(EnumPacketDirection.SERVERBOUND, C14PacketTabComplete.class);
-         this.registerPacket(EnumPacketDirection.SERVERBOUND, C15PacketClientSettings.class);
-         this.registerPacket(EnumPacketDirection.SERVERBOUND, C16PacketClientStatus.class);
-         this.registerPacket(EnumPacketDirection.SERVERBOUND, C17PacketCustomPayload.class);
-         this.registerPacket(EnumPacketDirection.SERVERBOUND, C18PacketSpectate.class);
-         this.registerPacket(EnumPacketDirection.SERVERBOUND, C19PacketResourcePackStatus.class);
-      }
-   },
-   STATUS(1) {
-      {
-         this.registerPacket(EnumPacketDirection.SERVERBOUND, C00PacketServerQuery.class);
-         this.registerPacket(EnumPacketDirection.CLIENTBOUND, S00PacketServerInfo.class);
-         this.registerPacket(EnumPacketDirection.SERVERBOUND, C01PacketPing.class);
-         this.registerPacket(EnumPacketDirection.CLIENTBOUND, S01PacketPong.class);
-      }
-   },
-   LOGIN(2) {
-      {
-         this.registerPacket(EnumPacketDirection.CLIENTBOUND, S00PacketDisconnect.class);
-         this.registerPacket(EnumPacketDirection.CLIENTBOUND, S01PacketEncryptionRequest.class);
-         this.registerPacket(EnumPacketDirection.CLIENTBOUND, S02PacketLoginSuccess.class);
-         this.registerPacket(EnumPacketDirection.CLIENTBOUND, S03PacketEnableCompression.class);
-         this.registerPacket(EnumPacketDirection.SERVERBOUND, C00PacketLoginStart.class);
-         this.registerPacket(EnumPacketDirection.SERVERBOUND, C01PacketEncryptionResponse.class);
-      }
-   };
+    HANDSHAKING(-1) {
+        {
+            this.registerPacket(EnumPacketDirection.SERVERBOUND, C00Handshake.class);
+        }
+    },
+    PLAY(0) {
+        {
+            this.registerPacket(EnumPacketDirection.CLIENTBOUND, S00PacketKeepAlive.class);
+            this.registerPacket(EnumPacketDirection.CLIENTBOUND, S01PacketJoinGame.class);
+            this.registerPacket(EnumPacketDirection.CLIENTBOUND, S02PacketChat.class);
+            this.registerPacket(EnumPacketDirection.CLIENTBOUND, S03PacketTimeUpdate.class);
+            this.registerPacket(EnumPacketDirection.CLIENTBOUND, S04PacketEntityEquipment.class);
+            this.registerPacket(EnumPacketDirection.CLIENTBOUND, S05PacketSpawnPosition.class);
+            this.registerPacket(EnumPacketDirection.CLIENTBOUND, S06PacketUpdateHealth.class);
+            this.registerPacket(EnumPacketDirection.CLIENTBOUND, S07PacketRespawn.class);
+            this.registerPacket(EnumPacketDirection.CLIENTBOUND, S08PacketPlayerPosLook.class);
+            this.registerPacket(EnumPacketDirection.CLIENTBOUND, S09PacketHeldItemChange.class);
+            this.registerPacket(EnumPacketDirection.CLIENTBOUND, S0APacketUseBed.class);
+            this.registerPacket(EnumPacketDirection.CLIENTBOUND, S0BPacketAnimation.class);
+            this.registerPacket(EnumPacketDirection.CLIENTBOUND, S0CPacketSpawnPlayer.class);
+            this.registerPacket(EnumPacketDirection.CLIENTBOUND, S0DPacketCollectItem.class);
+            this.registerPacket(EnumPacketDirection.CLIENTBOUND, S0EPacketSpawnObject.class);
+            this.registerPacket(EnumPacketDirection.CLIENTBOUND, S0FPacketSpawnMob.class);
+            this.registerPacket(EnumPacketDirection.CLIENTBOUND, S10PacketSpawnPainting.class);
+            this.registerPacket(EnumPacketDirection.CLIENTBOUND, S11PacketSpawnExperienceOrb.class);
+            this.registerPacket(EnumPacketDirection.CLIENTBOUND, S12PacketEntityVelocity.class);
+            this.registerPacket(EnumPacketDirection.CLIENTBOUND, S13PacketDestroyEntities.class);
+            this.registerPacket(EnumPacketDirection.CLIENTBOUND, S14PacketEntity.class);
+            this.registerPacket(EnumPacketDirection.CLIENTBOUND, S14PacketEntity.S15PacketEntityRelMove.class);
+            this.registerPacket(EnumPacketDirection.CLIENTBOUND, S14PacketEntity.S16PacketEntityLook.class);
+            this.registerPacket(EnumPacketDirection.CLIENTBOUND, S14PacketEntity.S17PacketEntityLookMove.class);
+            this.registerPacket(EnumPacketDirection.CLIENTBOUND, S18PacketEntityTeleport.class);
+            this.registerPacket(EnumPacketDirection.CLIENTBOUND, S19PacketEntityHeadLook.class);
+            this.registerPacket(EnumPacketDirection.CLIENTBOUND, S19PacketEntityStatus.class);
+            this.registerPacket(EnumPacketDirection.CLIENTBOUND, S1BPacketEntityAttach.class);
+            this.registerPacket(EnumPacketDirection.CLIENTBOUND, S1CPacketEntityMetadata.class);
+            this.registerPacket(EnumPacketDirection.CLIENTBOUND, S1DPacketEntityEffect.class);
+            this.registerPacket(EnumPacketDirection.CLIENTBOUND, S1EPacketRemoveEntityEffect.class);
+            this.registerPacket(EnumPacketDirection.CLIENTBOUND, S1FPacketSetExperience.class);
+            this.registerPacket(EnumPacketDirection.CLIENTBOUND, S20PacketEntityProperties.class);
+            this.registerPacket(EnumPacketDirection.CLIENTBOUND, S21PacketChunkData.class);
+            this.registerPacket(EnumPacketDirection.CLIENTBOUND, S22PacketMultiBlockChange.class);
+            this.registerPacket(EnumPacketDirection.CLIENTBOUND, S23PacketBlockChange.class);
+            this.registerPacket(EnumPacketDirection.CLIENTBOUND, S24PacketBlockAction.class);
+            this.registerPacket(EnumPacketDirection.CLIENTBOUND, S25PacketBlockBreakAnim.class);
+            this.registerPacket(EnumPacketDirection.CLIENTBOUND, S26PacketMapChunkBulk.class);
+            this.registerPacket(EnumPacketDirection.CLIENTBOUND, S27PacketExplosion.class);
+            this.registerPacket(EnumPacketDirection.CLIENTBOUND, S28PacketEffect.class);
+            this.registerPacket(EnumPacketDirection.CLIENTBOUND, S29PacketSoundEffect.class);
+            this.registerPacket(EnumPacketDirection.CLIENTBOUND, S2APacketParticles.class);
+            this.registerPacket(EnumPacketDirection.CLIENTBOUND, S2BPacketChangeGameState.class);
+            this.registerPacket(EnumPacketDirection.CLIENTBOUND, S2CPacketSpawnGlobalEntity.class);
+            this.registerPacket(EnumPacketDirection.CLIENTBOUND, S2DPacketOpenWindow.class);
+            this.registerPacket(EnumPacketDirection.CLIENTBOUND, S2EPacketCloseWindow.class);
+            this.registerPacket(EnumPacketDirection.CLIENTBOUND, S2FPacketSetSlot.class);
+            this.registerPacket(EnumPacketDirection.CLIENTBOUND, S30PacketWindowItems.class);
+            this.registerPacket(EnumPacketDirection.CLIENTBOUND, S31PacketWindowProperty.class);
+            this.registerPacket(EnumPacketDirection.CLIENTBOUND, S32PacketConfirmTransaction.class);
+            this.registerPacket(EnumPacketDirection.CLIENTBOUND, S33PacketUpdateSign.class);
+            this.registerPacket(EnumPacketDirection.CLIENTBOUND, S34PacketMaps.class);
+            this.registerPacket(EnumPacketDirection.CLIENTBOUND, S35PacketUpdateTileEntity.class);
+            this.registerPacket(EnumPacketDirection.CLIENTBOUND, S36PacketSignEditorOpen.class);
+            this.registerPacket(EnumPacketDirection.CLIENTBOUND, S37PacketStatistics.class);
+            this.registerPacket(EnumPacketDirection.CLIENTBOUND, S38PacketPlayerListItem.class);
+            this.registerPacket(EnumPacketDirection.CLIENTBOUND, S39PacketPlayerAbilities.class);
+            this.registerPacket(EnumPacketDirection.CLIENTBOUND, S3APacketTabComplete.class);
+            this.registerPacket(EnumPacketDirection.CLIENTBOUND, S3BPacketScoreboardObjective.class);
+            this.registerPacket(EnumPacketDirection.CLIENTBOUND, S3CPacketUpdateScore.class);
+            this.registerPacket(EnumPacketDirection.CLIENTBOUND, S3DPacketDisplayScoreboard.class);
+            this.registerPacket(EnumPacketDirection.CLIENTBOUND, S3EPacketTeams.class);
+            this.registerPacket(EnumPacketDirection.CLIENTBOUND, S3FPacketCustomPayload.class);
+            this.registerPacket(EnumPacketDirection.CLIENTBOUND, S40PacketDisconnect.class);
+            this.registerPacket(EnumPacketDirection.CLIENTBOUND, S41PacketServerDifficulty.class);
+            this.registerPacket(EnumPacketDirection.CLIENTBOUND, S42PacketCombatEvent.class);
+            this.registerPacket(EnumPacketDirection.CLIENTBOUND, S43PacketCamera.class);
+            this.registerPacket(EnumPacketDirection.CLIENTBOUND, S44PacketWorldBorder.class);
+            this.registerPacket(EnumPacketDirection.CLIENTBOUND, S45PacketTitle.class);
+            this.registerPacket(EnumPacketDirection.CLIENTBOUND, S46PacketSetCompressionLevel.class);
+            this.registerPacket(EnumPacketDirection.CLIENTBOUND, S47PacketPlayerListHeaderFooter.class);
+            this.registerPacket(EnumPacketDirection.CLIENTBOUND, S48PacketResourcePackSend.class);
+            this.registerPacket(EnumPacketDirection.CLIENTBOUND, S49PacketUpdateEntityNBT.class);
+            this.registerPacket(EnumPacketDirection.SERVERBOUND, C00PacketKeepAlive.class);
+            this.registerPacket(EnumPacketDirection.SERVERBOUND, C01PacketChatMessage.class);
+            this.registerPacket(EnumPacketDirection.SERVERBOUND, C02PacketUseEntity.class);
+            this.registerPacket(EnumPacketDirection.SERVERBOUND, C03PacketPlayer.class);
+            this.registerPacket(EnumPacketDirection.SERVERBOUND, C03PacketPlayer.C04PacketPlayerPosition.class);
+            this.registerPacket(EnumPacketDirection.SERVERBOUND, C03PacketPlayer.C05PacketPlayerLook.class);
+            this.registerPacket(EnumPacketDirection.SERVERBOUND, C03PacketPlayer.C06PacketPlayerPosLook.class);
+            this.registerPacket(EnumPacketDirection.SERVERBOUND, C07PacketPlayerDigging.class);
+            this.registerPacket(EnumPacketDirection.SERVERBOUND, C08PacketPlayerBlockPlacement.class);
+            this.registerPacket(EnumPacketDirection.SERVERBOUND, C09PacketHeldItemChange.class);
+            this.registerPacket(EnumPacketDirection.SERVERBOUND, C0APacketAnimation.class);
+            this.registerPacket(EnumPacketDirection.SERVERBOUND, C0BPacketEntityAction.class);
+            this.registerPacket(EnumPacketDirection.SERVERBOUND, C0CPacketInput.class);
+            this.registerPacket(EnumPacketDirection.SERVERBOUND, C0DPacketCloseWindow.class);
+            this.registerPacket(EnumPacketDirection.SERVERBOUND, C0EPacketClickWindow.class);
+            this.registerPacket(EnumPacketDirection.SERVERBOUND, C0FPacketConfirmTransaction.class);
+            this.registerPacket(EnumPacketDirection.SERVERBOUND, C10PacketCreativeInventoryAction.class);
+            this.registerPacket(EnumPacketDirection.SERVERBOUND, C11PacketEnchantItem.class);
+            this.registerPacket(EnumPacketDirection.SERVERBOUND, C12PacketUpdateSign.class);
+            this.registerPacket(EnumPacketDirection.SERVERBOUND, C13PacketPlayerAbilities.class);
+            this.registerPacket(EnumPacketDirection.SERVERBOUND, C14PacketTabComplete.class);
+            this.registerPacket(EnumPacketDirection.SERVERBOUND, C15PacketClientSettings.class);
+            this.registerPacket(EnumPacketDirection.SERVERBOUND, C16PacketClientStatus.class);
+            this.registerPacket(EnumPacketDirection.SERVERBOUND, C17PacketCustomPayload.class);
+            this.registerPacket(EnumPacketDirection.SERVERBOUND, C18PacketSpectate.class);
+            this.registerPacket(EnumPacketDirection.SERVERBOUND, C19PacketResourcePackStatus.class);
+        }
+    },
+    STATUS(1) {
+        {
+            this.registerPacket(EnumPacketDirection.SERVERBOUND, C00PacketServerQuery.class);
+            this.registerPacket(EnumPacketDirection.CLIENTBOUND, S00PacketServerInfo.class);
+            this.registerPacket(EnumPacketDirection.SERVERBOUND, C01PacketPing.class);
+            this.registerPacket(EnumPacketDirection.CLIENTBOUND, S01PacketPong.class);
+        }
+    },
+    LOGIN(2) {
+        {
+            this.registerPacket(EnumPacketDirection.CLIENTBOUND, S00PacketDisconnect.class);
+            this.registerPacket(EnumPacketDirection.CLIENTBOUND, S01PacketEncryptionRequest.class);
+            this.registerPacket(EnumPacketDirection.CLIENTBOUND, S02PacketLoginSuccess.class);
+            this.registerPacket(EnumPacketDirection.CLIENTBOUND, S03PacketEnableCompression.class);
+            this.registerPacket(EnumPacketDirection.SERVERBOUND, C00PacketLoginStart.class);
+            this.registerPacket(EnumPacketDirection.SERVERBOUND, C01PacketEncryptionResponse.class);
+        }
+    };
 
-   private static final EnumConnectionState[] STATES_BY_ID = new EnumConnectionState[4];
-   private static final Map<Class<? extends Packet>, EnumConnectionState> STATES_BY_CLASS = Maps.newHashMap();
-   private final int id;
-   private final Map<EnumPacketDirection, BiMap<Integer, Class<? extends Packet>>> directionMaps = Maps.newEnumMap(EnumPacketDirection.class);
+    private static int field_181136_e = -1;
+    private static int field_181137_f = 2;
+    private static final EnumConnectionState[] STATES_BY_ID = new EnumConnectionState[field_181137_f
+        - field_181136_e
+        + 1];
+    private static final Map<Class<? extends Packet>, EnumConnectionState> STATES_BY_CLASS = Maps.newHashMap();
+    private final int id;
+    private final Map<EnumPacketDirection, BiMap<Integer, Class<? extends Packet>>> directionMaps = Maps.newEnumMap(
+        EnumPacketDirection.class
+    );
 
-   private EnumConnectionState(int var3) {
-      this.id = var3;
-   }
+    EnumConnectionState(int par2) {
+        this.id = par2;
+    }
 
-   protected EnumConnectionState registerPacket(EnumPacketDirection var1, Class<? extends Packet> var2) {
-      Object var3 = this.directionMaps.get(var1);
-      if (var3 == null) {
-         var3 = HashBiMap.create();
-         this.directionMaps.put(var1, (BiMap<Integer, Class<? extends Packet>>)var3);
-      }
+    protected EnumConnectionState registerPacket(EnumPacketDirection par0, Class<? extends Packet> par1) {
+        Object var3 = this.directionMaps.get(par0);
+        if (var3 == null) {
+            var3 = HashBiMap.create();
+            this.directionMaps.put(par0, (BiMap<Integer, Class<? extends Packet>>)var3);
+        }
 
-      if (var3.containsValue(var2)) {
-         String var4 = var1 + " packet " + var2 + " is already known to ID " + var3.inverse().get(var2);
-         LogManager.getLogger().fatal(var4);
-         throw new IllegalArgumentException(var4);
-      } else {
-         var3.put(var3.size(), var2);
-         return this;
-      }
-   }
+        if (var3.containsValue(par1)) {
+            String var4 = par0 + " packet " + par1 + " is already known to ID " + var3.inverse().get(par1);
+            LogManager.getLogger().fatal(var4);
+            throw new IllegalArgumentException(var4);
+        } else {
+            var3.put(var3.size(), par1);
+            return this;
+        }
+    }
 
-   public Integer getPacketId(EnumPacketDirection var1, Packet var2) {
-      return (Integer)this.directionMaps.get(var1).inverse().get(var2.getClass());
-   }
+    public Integer getPacketId(EnumPacketDirection par0, Packet par1) {
+        return (Integer)this.directionMaps.get(par0).inverse().get(par1.getClass());
+    }
 
-   public Packet getPacket(EnumPacketDirection var1, int var2) throws InstantiationException, IllegalAccessException {
-      Class var3 = (Class)this.directionMaps.get(var1).get(var2);
-      return var3 == null ? null : (Packet)var3.newInstance();
-   }
+    public Packet getPacket(EnumPacketDirection par0, int par1) throws InstantiationException, IllegalAccessException {
+        Class var3 = (Class)this.directionMaps.get(par0).get(par1);
+        return var3 == null ? null : (Packet)var3.newInstance();
+    }
 
-   public int getId() {
-      return this.id;
-   }
+    public int getId() {
+        return this.id;
+    }
 
-   public static EnumConnectionState getById(int var0) {
-      return var0 >= -1 && var0 <= 2 ? STATES_BY_ID[var0 - -1] : null;
-   }
+    public static EnumConnectionState getById(int par0) {
+        return par0 >= field_181136_e && par0 <= field_181137_f ? STATES_BY_ID[par0 - field_181136_e] : null;
+    }
 
-   public static EnumConnectionState getFromPacket(Packet var0) {
-      return STATES_BY_CLASS.get(var0.getClass());
-   }
+    public static EnumConnectionState getFromPacket(Packet par0) {
+        return STATES_BY_CLASS.get(par0.getClass());
+    }
 
-   static {
-      for (EnumConnectionState var3 : values()) {
-         int var4 = var3.getId();
-         if (var4 < -1 || var4 > 2) {
-            throw new Error("Invalid protocol ID " + Integer.toString(var4));
-         }
-
-         STATES_BY_ID[var4 - -1] = var3;
-
-         for (EnumPacketDirection var6 : var3.directionMaps.keySet()) {
-            for (Class var8 : var3.directionMaps.get(var6).values()) {
-               if (STATES_BY_CLASS.containsKey(var8) && STATES_BY_CLASS.get(var8) != var3) {
-                  throw new Error("Packet " + var8 + " is already assigned to protocol " + STATES_BY_CLASS.get(var8) + " - can't reassign to " + var3);
-               }
-
-               try {
-                  var8.newInstance();
-               } catch (Throwable var9) {
-                  throw new Error("Packet " + var8 + " fails instantiation checks! " + var8);
-               }
-
-               STATES_BY_CLASS.put(var8, var3);
+    static {
+        for (EnumConnectionState var3 : values()) {
+            int var4 = var3.getId();
+            if (var4 < field_181136_e || var4 > field_181137_f) {
+                throw new Error("Invalid protocol ID " + Integer.toString(var4));
             }
-         }
-      }
-   }
+
+            STATES_BY_ID[var4 - field_181136_e] = var3;
+
+            for (EnumPacketDirection var6 : var3.directionMaps.keySet()) {
+                for (Class var8 : var3.directionMaps.get(var6).values()) {
+                    if (STATES_BY_CLASS.containsKey(var8) && STATES_BY_CLASS.get(var8) != var3) {
+                        throw new Error(
+                            "Packet "
+                                + var8
+                                + " is already assigned to protocol "
+                                + STATES_BY_CLASS.get(var8)
+                                + " - can't reassign to "
+                                + var3
+                        );
+                    }
+
+                    try {
+                        var8.newInstance();
+                    } catch (Throwable var10) {
+                        throw new Error("Packet " + var8 + " fails instantiation checks! " + var8);
+                    }
+
+                    STATES_BY_CLASS.put(var8, var3);
+                }
+            }
+        }
+    }
 }

@@ -3,40 +3,42 @@ package net.minecraft.item;
 import net.minecraft.block.Block;
 
 public class ItemColored extends ItemBlock {
-   private final Block coloredBlock;
-   private String[] subtypeNames;
+    private final Block coloredBlock;
+    private String[] subtypeNames;
 
-   public ItemColored(Block var1, boolean var2) {
-      super(var1);
-      this.coloredBlock = var1;
-      if (var2) {
-         this.setMaxDamage(0);
-         this.setHasSubtypes(true);
-      }
-   }
+    public ItemColored(Block par0, boolean par1) {
+        super(par0);
+        this.coloredBlock = par0;
+        if (par1) {
+            this.setMaxDamage(0);
+            this.setHasSubtypes(true);
+        }
+    }
 
-   @Override
-   public int getColorFromItemStack(ItemStack var1, int var2) {
-      return this.coloredBlock.getRenderColor(this.coloredBlock.getStateFromMeta(var1.getMetadata()));
-   }
+    @Override
+    public int getColorFromItemStack(ItemStack par0, int par1) {
+        return this.coloredBlock.getRenderColor(this.coloredBlock.getStateFromMeta(par0.getMetadata()));
+    }
 
-   @Override
-   public int getMetadata(int var1) {
-      return var1;
-   }
+    @Override
+    public int getMetadata(int par0) {
+        return par0;
+    }
 
-   public ItemColored setSubtypeNames(String[] var1) {
-      this.subtypeNames = var1;
-      return this;
-   }
+    public ItemColored setSubtypeNames(String[] par0) {
+        this.subtypeNames = par0;
+        return this;
+    }
 
-   @Override
-   public String getUnlocalizedName(ItemStack var1) {
-      if (this.subtypeNames == null) {
-         return super.getUnlocalizedName(var1);
-      } else {
-         int var2 = var1.getMetadata();
-         return var2 >= 0 && var2 < this.subtypeNames.length ? super.getUnlocalizedName(var1) + "." + this.subtypeNames[var2] : super.getUnlocalizedName(var1);
-      }
-   }
+    @Override
+    public String getUnlocalizedName(ItemStack par0) {
+        if (this.subtypeNames == null) {
+            return super.getUnlocalizedName(par0);
+        }
+
+        int var2 = par0.getMetadata();
+        return var2 >= 0 && var2 < this.subtypeNames.length
+            ? super.getUnlocalizedName(par0) + "." + this.subtypeNames[var2]
+            : super.getUnlocalizedName(par0);
+    }
 }

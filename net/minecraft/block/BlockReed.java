@@ -16,120 +16,124 @@ import net.minecraft.world.IBlockAccess;
 import net.minecraft.world.World;
 
 public class BlockReed extends Block {
-   public static final PropertyInteger AGE = PropertyInteger.create("age", 0, 15);
+    public static final PropertyInteger AGE = PropertyInteger.create("age", 0, 15);
 
-   protected BlockReed() {
-      super(Material.plants);
-      this.setDefaultState(this.blockState.getBaseState().withProperty(AGE, 0));
-      this.setBlockBounds(0.125F, 0.0F, 0.125F, 0.875F, 1.0F, 0.875F);
-      this.setTickRandomly(true);
-   }
+    protected BlockReed() {
+        super(Material.plants);
+        this.setDefaultState(this.blockState.getBaseState().withProperty(AGE, 0));
+        float var1 = 0.375F;
+        this.setBlockBounds(0.5F - var1, 0.0F, 0.5F - var1, 0.5F + var1, 1.0F, 0.5F + var1);
+        this.setTickRandomly(true);
+    }
 
-   @Override
-   public void updateTick(World var1, BlockPos var2, IBlockState var3, Random var4) {
-      if ((var1.getBlockState(var2.down()).getBlock() == Blocks.reeds || this.checkForDrop(var1, var2, var3)) && var1.isAirBlock(var2.up())) {
-         int var5 = 1;
+    @Override
+    public void updateTick(World par0, BlockPos par1, IBlockState par2, Random par3) {
+        if ((par0.getBlockState(par1.down()).getBlock() == Blocks.reeds || this.checkForDrop(par0, par1, par2))
+            && par0.isAirBlock(par1.up())) {
+            int var5 = 1;
 
-         while (var1.getBlockState(var2.down(var5)).getBlock() == this) {
-            var5++;
-         }
-
-         if (var5 < 3) {
-            int var6 = var3.getValue(AGE);
-            if (var6 == 15) {
-               var1.setBlockState(var2.up(), this.getDefaultState());
-               var1.setBlockState(var2, var3.withProperty(AGE, 0), 4);
-            } else {
-               var1.setBlockState(var2, var3.withProperty(AGE, var6 + 1), 4);
+            while (par0.getBlockState(par1.down(var5)).getBlock() == this) {
+                var5++;
             }
-         }
-      }
-   }
 
-   @Override
-   public boolean canPlaceBlockAt(World var1, BlockPos var2) {
-      Block var3 = var1.getBlockState(var2.down()).getBlock();
-      if (var3 == this) {
-         return true;
-      } else if (var3 != Blocks.grass && var3 != Blocks.dirt && var3 != Blocks.sand) {
-         return false;
-      } else {
-         for (EnumFacing var5 : EnumFacing.Plane.HORIZONTAL) {
-            if (var1.getBlockState(var2.offset(var5).down()).getBlock().getMaterial() == Material.water) {
-               return true;
+            if (var5 < 3) {
+                int var6 = par2.getValue(AGE);
+                if (var6 == 15) {
+                    par0.setBlockState(par1.up(), this.getDefaultState());
+                    par0.setBlockState(par1, par2.withProperty(AGE, 0), 4);
+                } else {
+                    par0.setBlockState(par1, par2.withProperty(AGE, var6 + 1), 4);
+                }
             }
-         }
+        }
+    }
 
-         return false;
-      }
-   }
+    @Override
+    public boolean canPlaceBlockAt(World par0, BlockPos par1) {
+        Block var3 = par0.getBlockState(par1.down()).getBlock();
+        if (var3 == this) {
+            return true;
+        }
 
-   @Override
-   public void onNeighborBlockChange(World var1, BlockPos var2, IBlockState var3, Block var4) {
-      this.checkForDrop(var1, var2, var3);
-   }
+        if (var3 != Blocks.grass && var3 != Blocks.dirt && var3 != Blocks.sand) {
+            return false;
+        }
 
-   protected final boolean checkForDrop(World var1, BlockPos var2, IBlockState var3) {
-      if (this.canBlockStay(var1, var2)) {
-         return true;
-      } else {
-         this.dropBlockAsItem(var1, var2, var3, 0);
-         var1.setBlockToAir(var2);
-         return false;
-      }
-   }
+        for (EnumFacing var5 : EnumFacing.Plane.HORIZONTAL) {
+            if (par0.getBlockState(par1.offset(var5).down()).getBlock().getMaterial() == Material.water) {
+                return true;
+            }
+        }
 
-   public boolean canBlockStay(World var1, BlockPos var2) {
-      return this.canPlaceBlockAt(var1, var2);
-   }
+        return false;
+    }
 
-   @Override
-   public AxisAlignedBB getCollisionBoundingBox(World var1, BlockPos var2, IBlockState var3) {
-      return null;
-   }
+    @Override
+    public void onNeighborBlockChange(World par0, BlockPos par1, IBlockState par2, Block par3) {
+        this.checkForDrop(par0, par1, par2);
+    }
 
-   @Override
-   public Item getItemDropped(IBlockState var1, Random var2, int var3) {
-      return Items.reeds;
-   }
+    protected final boolean checkForDrop(World par0, BlockPos par1, IBlockState par2) {
+        if (this.canBlockStay(par0, par1)) {
+            return true;
+        }
 
-   @Override
-   public boolean isOpaqueCube() {
-      return false;
-   }
+        this.dropBlockAsItem(par0, par1, par2, 0);
+        par0.setBlockToAir(par1);
+        return false;
+    }
 
-   @Override
-   public boolean isFullCube() {
-      return false;
-   }
+    public boolean canBlockStay(World par0, BlockPos par1) {
+        return this.canPlaceBlockAt(par0, par1);
+    }
 
-   @Override
-   public Item getItem(World var1, BlockPos var2) {
-      return Items.reeds;
-   }
+    @Override
+    public AxisAlignedBB getCollisionBoundingBox(World par0, BlockPos par1, IBlockState par2) {
+        return null;
+    }
 
-   @Override
-   public int colorMultiplier(IBlockAccess var1, BlockPos var2, int var3) {
-      return var1.getBiomeGenForCoords(var2).getGrassColorAtPos(var2);
-   }
+    @Override
+    public Item getItemDropped(IBlockState par0, Random par1, int par2) {
+        return Items.reeds;
+    }
 
-   @Override
-   public EnumWorldBlockLayer getBlockLayer() {
-      return EnumWorldBlockLayer.CUTOUT;
-   }
+    @Override
+    public boolean isOpaqueCube() {
+        return false;
+    }
 
-   @Override
-   public IBlockState getStateFromMeta(int var1) {
-      return this.getDefaultState().withProperty(AGE, var1);
-   }
+    @Override
+    public boolean isFullCube() {
+        return false;
+    }
 
-   @Override
-   public int getMetaFromState(IBlockState var1) {
-      return var1.getValue(AGE);
-   }
+    @Override
+    public Item getItem(World par0, BlockPos par1) {
+        return Items.reeds;
+    }
 
-   @Override
-   protected BlockState createBlockState() {
-      return new BlockState(this, AGE);
-   }
+    @Override
+    public int colorMultiplier(IBlockAccess par0, BlockPos par1, int par2) {
+        return par0.getBiomeGenForCoords(par1).getGrassColorAtPos(par1);
+    }
+
+    @Override
+    public EnumWorldBlockLayer getBlockLayer() {
+        return EnumWorldBlockLayer.CUTOUT;
+    }
+
+    @Override
+    public IBlockState getStateFromMeta(int par0) {
+        return this.getDefaultState().withProperty(AGE, par0);
+    }
+
+    @Override
+    public int getMetaFromState(IBlockState par0) {
+        return par0.getValue(AGE);
+    }
+
+    @Override
+    protected BlockState createBlockState() {
+        return new BlockState(this, AGE);
+    }
 }

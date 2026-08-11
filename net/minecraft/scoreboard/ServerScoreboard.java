@@ -15,200 +15,210 @@ import net.minecraft.network.play.server.S3EPacketTeams;
 import net.minecraft.server.MinecraftServer;
 
 public class ServerScoreboard extends Scoreboard {
-   private final MinecraftServer scoreboardMCServer;
-   private final Set<ScoreObjective> field_96553_b = Sets.newHashSet();
-   private ScoreboardSaveData scoreboardSaveData;
+    private final MinecraftServer scoreboardMCServer;
+    private final Set<ScoreObjective> field_96553_b = Sets.newHashSet();
+    private ScoreboardSaveData scoreboardSaveData;
 
-   public ServerScoreboard(MinecraftServer var1) {
-      this.scoreboardMCServer = var1;
-   }
+    public ServerScoreboard(MinecraftServer par0) {
+        this.scoreboardMCServer = par0;
+    }
 
-   @Override
-   public void func_96536_a(Score var1) {
-      super.func_96536_a(var1);
-      if (this.field_96553_b.contains(var1.getObjective())) {
-         this.scoreboardMCServer.getConfigurationManager().sendPacketToAllPlayers(new S3CPacketUpdateScore(var1));
-      }
+    @Override
+    public void func_96536_a(Score par0) {
+        super.func_96536_a(par0);
+        if (this.field_96553_b.contains(par0.getObjective())) {
+            this.scoreboardMCServer.getConfigurationManager().sendPacketToAllPlayers(new S3CPacketUpdateScore(par0));
+        }
 
-      this.markSaveDataDirty();
-   }
+        this.markSaveDataDirty();
+    }
 
-   @Override
-   public void func_96516_a(String var1) {
-      super.func_96516_a(var1);
-      this.scoreboardMCServer.getConfigurationManager().sendPacketToAllPlayers(new S3CPacketUpdateScore(var1));
-      this.markSaveDataDirty();
-   }
+    @Override
+    public void func_96516_a(String par0) {
+        super.func_96516_a(par0);
+        this.scoreboardMCServer.getConfigurationManager().sendPacketToAllPlayers(new S3CPacketUpdateScore(par0));
+        this.markSaveDataDirty();
+    }
 
-   @Override
-   public void func_178820_a(String var1, ScoreObjective var2) {
-      super.func_178820_a(var1, var2);
-      this.scoreboardMCServer.getConfigurationManager().sendPacketToAllPlayers(new S3CPacketUpdateScore(var1, var2));
-      this.markSaveDataDirty();
-   }
+    @Override
+    public void func_178820_a(String par0, ScoreObjective par1) {
+        super.func_178820_a(par0, par1);
+        this.scoreboardMCServer.getConfigurationManager().sendPacketToAllPlayers(new S3CPacketUpdateScore(par0, par1));
+        this.markSaveDataDirty();
+    }
 
-   @Override
-   public void setObjectiveInDisplaySlot(int var1, ScoreObjective var2) {
-      ScoreObjective var3 = this.getObjectiveInDisplaySlot(var1);
-      super.setObjectiveInDisplaySlot(var1, var2);
-      if (var3 != var2 && var3 != null) {
-         if (this.func_96552_h(var3) > 0) {
-            this.scoreboardMCServer.getConfigurationManager().sendPacketToAllPlayers(new S3DPacketDisplayScoreboard(var1, var2));
-         } else {
-            this.sendDisplaySlotRemovalPackets(var3);
-         }
-      }
+    @Override
+    public void setObjectiveInDisplaySlot(int par0, ScoreObjective par1) {
+        ScoreObjective var3 = this.getObjectiveInDisplaySlot(par0);
+        super.setObjectiveInDisplaySlot(par0, par1);
+        if (var3 != par1 && var3 != null) {
+            if (this.func_96552_h(var3) > 0) {
+                this.scoreboardMCServer
+                    .getConfigurationManager()
+                    .sendPacketToAllPlayers(new S3DPacketDisplayScoreboard(par0, par1));
+            } else {
+                this.sendDisplaySlotRemovalPackets(var3);
+            }
+        }
 
-      if (var2 != null) {
-         if (this.field_96553_b.contains(var2)) {
-            this.scoreboardMCServer.getConfigurationManager().sendPacketToAllPlayers(new S3DPacketDisplayScoreboard(var1, var2));
-         } else {
-            this.func_96549_e(var2);
-         }
-      }
+        if (par1 != null) {
+            if (this.field_96553_b.contains(par1)) {
+                this.scoreboardMCServer
+                    .getConfigurationManager()
+                    .sendPacketToAllPlayers(new S3DPacketDisplayScoreboard(par0, par1));
+            } else {
+                this.func_96549_e(par1);
+            }
+        }
 
-      this.markSaveDataDirty();
-   }
+        this.markSaveDataDirty();
+    }
 
-   @Override
-   public boolean addPlayerToTeam(String var1, String var2) {
-      if (super.addPlayerToTeam(var1, var2)) {
-         ScorePlayerTeam var3 = this.getTeam(var2);
-         this.scoreboardMCServer.getConfigurationManager().sendPacketToAllPlayers(new S3EPacketTeams(var3, Arrays.asList(var1), 3));
-         this.markSaveDataDirty();
-         return true;
-      } else {
-         return false;
-      }
-   }
+    @Override
+    public boolean addPlayerToTeam(String par0, String par1) {
+        if (super.addPlayerToTeam(par0, par1)) {
+            ScorePlayerTeam var3 = this.getTeam(par1);
+            this.scoreboardMCServer
+                .getConfigurationManager()
+                .sendPacketToAllPlayers(new S3EPacketTeams(var3, Arrays.asList(par0), 3));
+            this.markSaveDataDirty();
+            return true;
+        } else {
+            return false;
+        }
+    }
 
-   @Override
-   public void removePlayerFromTeam(String var1, ScorePlayerTeam var2) {
-      super.removePlayerFromTeam(var1, var2);
-      this.scoreboardMCServer.getConfigurationManager().sendPacketToAllPlayers(new S3EPacketTeams(var2, Arrays.asList(var1), 4));
-      this.markSaveDataDirty();
-   }
+    @Override
+    public void removePlayerFromTeam(String par0, ScorePlayerTeam par1) {
+        super.removePlayerFromTeam(par0, par1);
+        this.scoreboardMCServer
+            .getConfigurationManager()
+            .sendPacketToAllPlayers(new S3EPacketTeams(par1, Arrays.asList(par0), 4));
+        this.markSaveDataDirty();
+    }
 
-   @Override
-   public void onScoreObjectiveAdded(ScoreObjective var1) {
-      super.onScoreObjectiveAdded(var1);
-      this.markSaveDataDirty();
-   }
+    @Override
+    public void onScoreObjectiveAdded(ScoreObjective par0) {
+        super.onScoreObjectiveAdded(par0);
+        this.markSaveDataDirty();
+    }
 
-   @Override
-   public void onObjectiveDisplayNameChanged(ScoreObjective var1) {
-      super.onObjectiveDisplayNameChanged(var1);
-      if (this.field_96553_b.contains(var1)) {
-         this.scoreboardMCServer.getConfigurationManager().sendPacketToAllPlayers(new S3BPacketScoreboardObjective(var1, 2));
-      }
+    @Override
+    public void onObjectiveDisplayNameChanged(ScoreObjective par0) {
+        super.onObjectiveDisplayNameChanged(par0);
+        if (this.field_96553_b.contains(par0)) {
+            this.scoreboardMCServer
+                .getConfigurationManager()
+                .sendPacketToAllPlayers(new S3BPacketScoreboardObjective(par0, 2));
+        }
 
-      this.markSaveDataDirty();
-   }
+        this.markSaveDataDirty();
+    }
 
-   @Override
-   public void onScoreObjectiveRemoved(ScoreObjective var1) {
-      super.onScoreObjectiveRemoved(var1);
-      if (this.field_96553_b.contains(var1)) {
-         this.sendDisplaySlotRemovalPackets(var1);
-      }
+    @Override
+    public void onScoreObjectiveRemoved(ScoreObjective par0) {
+        super.onScoreObjectiveRemoved(par0);
+        if (this.field_96553_b.contains(par0)) {
+            this.sendDisplaySlotRemovalPackets(par0);
+        }
 
-      this.markSaveDataDirty();
-   }
+        this.markSaveDataDirty();
+    }
 
-   @Override
-   public void broadcastTeamCreated(ScorePlayerTeam var1) {
-      super.broadcastTeamCreated(var1);
-      this.scoreboardMCServer.getConfigurationManager().sendPacketToAllPlayers(new S3EPacketTeams(var1, 0));
-      this.markSaveDataDirty();
-   }
+    @Override
+    public void broadcastTeamCreated(ScorePlayerTeam par0) {
+        super.broadcastTeamCreated(par0);
+        this.scoreboardMCServer.getConfigurationManager().sendPacketToAllPlayers(new S3EPacketTeams(par0, 0));
+        this.markSaveDataDirty();
+    }
 
-   @Override
-   public void sendTeamUpdate(ScorePlayerTeam var1) {
-      super.sendTeamUpdate(var1);
-      this.scoreboardMCServer.getConfigurationManager().sendPacketToAllPlayers(new S3EPacketTeams(var1, 2));
-      this.markSaveDataDirty();
-   }
+    @Override
+    public void sendTeamUpdate(ScorePlayerTeam par0) {
+        super.sendTeamUpdate(par0);
+        this.scoreboardMCServer.getConfigurationManager().sendPacketToAllPlayers(new S3EPacketTeams(par0, 2));
+        this.markSaveDataDirty();
+    }
 
-   @Override
-   public void func_96513_c(ScorePlayerTeam var1) {
-      super.func_96513_c(var1);
-      this.scoreboardMCServer.getConfigurationManager().sendPacketToAllPlayers(new S3EPacketTeams(var1, 1));
-      this.markSaveDataDirty();
-   }
+    @Override
+    public void func_96513_c(ScorePlayerTeam par0) {
+        super.func_96513_c(par0);
+        this.scoreboardMCServer.getConfigurationManager().sendPacketToAllPlayers(new S3EPacketTeams(par0, 1));
+        this.markSaveDataDirty();
+    }
 
-   public void func_96547_a(ScoreboardSaveData var1) {
-      this.scoreboardSaveData = var1;
-   }
+    public void func_96547_a(ScoreboardSaveData par0) {
+        this.scoreboardSaveData = par0;
+    }
 
-   protected void markSaveDataDirty() {
-      if (this.scoreboardSaveData != null) {
-         this.scoreboardSaveData.markDirty();
-      }
-   }
+    protected void markSaveDataDirty() {
+        if (this.scoreboardSaveData != null) {
+            this.scoreboardSaveData.markDirty();
+        }
+    }
 
-   public List<Packet> func_96550_d(ScoreObjective var1) {
-      ArrayList var2 = Lists.newArrayList();
-      var2.add(new S3BPacketScoreboardObjective(var1, 0));
+    public List<Packet> func_96550_d(ScoreObjective par0) {
+        ArrayList var2 = Lists.newArrayList();
+        var2.add(new S3BPacketScoreboardObjective(par0, 0));
 
-      for (int var3 = 0; var3 < 19; var3++) {
-         if (this.getObjectiveInDisplaySlot(var3) == var1) {
-            var2.add(new S3DPacketDisplayScoreboard(var3, var1));
-         }
-      }
+        for (int var3 = 0; var3 < 19; var3++) {
+            if (this.getObjectiveInDisplaySlot(var3) == par0) {
+                var2.add(new S3DPacketDisplayScoreboard(var3, par0));
+            }
+        }
 
-      for (Score var4 : this.getSortedScores(var1)) {
-         var2.add(new S3CPacketUpdateScore(var4));
-      }
+        for (Score var4 : this.getSortedScores(par0)) {
+            var2.add(new S3CPacketUpdateScore(var4));
+        }
 
-      return var2;
-   }
+        return var2;
+    }
 
-   public void func_96549_e(ScoreObjective var1) {
-      List var2 = this.func_96550_d(var1);
+    public void func_96549_e(ScoreObjective par0) {
+        List var2 = this.func_96550_d(par0);
 
-      for (EntityPlayerMP var4 : this.scoreboardMCServer.getConfigurationManager().getPlayerList()) {
-         for (Packet var6 : var2) {
-            var4.playerNetServerHandler.sendPacket(var6);
-         }
-      }
+        for (EntityPlayerMP var4 : this.scoreboardMCServer.getConfigurationManager().getPlayerList()) {
+            for (Packet var6 : var2) {
+                var4.playerNetServerHandler.sendPacket(var6);
+            }
+        }
 
-      this.field_96553_b.add(var1);
-   }
+        this.field_96553_b.add(par0);
+    }
 
-   public List<Packet> func_96548_f(ScoreObjective var1) {
-      ArrayList var2 = Lists.newArrayList();
-      var2.add(new S3BPacketScoreboardObjective(var1, 1));
+    public List<Packet> func_96548_f(ScoreObjective par0) {
+        ArrayList var2 = Lists.newArrayList();
+        var2.add(new S3BPacketScoreboardObjective(par0, 1));
 
-      for (int var3 = 0; var3 < 19; var3++) {
-         if (this.getObjectiveInDisplaySlot(var3) == var1) {
-            var2.add(new S3DPacketDisplayScoreboard(var3, var1));
-         }
-      }
+        for (int var3 = 0; var3 < 19; var3++) {
+            if (this.getObjectiveInDisplaySlot(var3) == par0) {
+                var2.add(new S3DPacketDisplayScoreboard(var3, par0));
+            }
+        }
 
-      return var2;
-   }
+        return var2;
+    }
 
-   public void sendDisplaySlotRemovalPackets(ScoreObjective var1) {
-      List var2 = this.func_96548_f(var1);
+    public void sendDisplaySlotRemovalPackets(ScoreObjective par0) {
+        List var2 = this.func_96548_f(par0);
 
-      for (EntityPlayerMP var4 : this.scoreboardMCServer.getConfigurationManager().getPlayerList()) {
-         for (Packet var6 : var2) {
-            var4.playerNetServerHandler.sendPacket(var6);
-         }
-      }
+        for (EntityPlayerMP var4 : this.scoreboardMCServer.getConfigurationManager().getPlayerList()) {
+            for (Packet var6 : var2) {
+                var4.playerNetServerHandler.sendPacket(var6);
+            }
+        }
 
-      this.field_96553_b.remove(var1);
-   }
+        this.field_96553_b.remove(par0);
+    }
 
-   public int func_96552_h(ScoreObjective var1) {
-      int var2 = 0;
+    public int func_96552_h(ScoreObjective par0) {
+        int var2 = 0;
 
-      for (int var3 = 0; var3 < 19; var3++) {
-         if (this.getObjectiveInDisplaySlot(var3) == var1) {
-            var2++;
-         }
-      }
+        for (int var3 = 0; var3 < 19; var3++) {
+            if (this.getObjectiveInDisplaySlot(var3) == par0) {
+                var2++;
+            }
+        }
 
-      return var2;
-   }
+        return var2;
+    }
 }

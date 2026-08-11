@@ -11,49 +11,49 @@ import net.minecraft.util.EnumWorldBlockLayer;
 import net.minecraft.world.World;
 
 public class BlockMobSpawner extends BlockContainer {
-   protected BlockMobSpawner() {
-      super(Material.rock);
-   }
+    protected BlockMobSpawner() {
+        super(Material.rock);
+    }
 
-   @Override
-   public TileEntity createNewTileEntity(World var1, int var2) {
-      return new TileEntityMobSpawner();
-   }
+    @Override
+    public TileEntity createNewTileEntity(World par0, int par1) {
+        return new TileEntityMobSpawner();
+    }
 
-   @Override
-   public Item getItemDropped(IBlockState var1, Random var2, int var3) {
-      return null;
-   }
+    @Override
+    public Item getItemDropped(IBlockState par0, Random par1, int par2) {
+        return null;
+    }
 
-   @Override
-   public int quantityDropped(Random var1) {
-      return 0;
-   }
+    @Override
+    public int quantityDropped(Random par0) {
+        return 0;
+    }
 
-   @Override
-   public void dropBlockAsItemWithChance(World var1, BlockPos var2, IBlockState var3, float var4, int var5) {
-      super.dropBlockAsItemWithChance(var1, var2, var3, var4, var5);
-      int var6 = 15 + var1.rand.nextInt(15) + var1.rand.nextInt(15);
-      this.dropXpOnBlockBreak(var1, var2, var6);
-   }
+    @Override
+    public void dropBlockAsItemWithChance(World par0, BlockPos par1, IBlockState par2, float par3, int par4) {
+        super.dropBlockAsItemWithChance(par0, par1, par2, par3, par4);
+        int var6 = 15 + par0.rand.nextInt(15) + par0.rand.nextInt(15);
+        this.dropXpOnBlockBreak(par0, par1, var6);
+    }
 
-   @Override
-   public boolean isOpaqueCube() {
-      return false;
-   }
+    @Override
+    public boolean isOpaqueCube() {
+        return false;
+    }
 
-   @Override
-   public int getRenderType() {
-      return 3;
-   }
+    @Override
+    public int getRenderType() {
+        return 3;
+    }
 
-   @Override
-   public EnumWorldBlockLayer getBlockLayer() {
-      return EnumWorldBlockLayer.CUTOUT;
-   }
+    @Override
+    public EnumWorldBlockLayer getBlockLayer() {
+        return EnumWorldBlockLayer.CUTOUT;
+    }
 
-   @Override
-   public Item getItem(World var1, BlockPos var2) {
-      return null;
-   }
+    @Override
+    public Item getItem(World par0, BlockPos par1) {
+        return null;
+    }
 }

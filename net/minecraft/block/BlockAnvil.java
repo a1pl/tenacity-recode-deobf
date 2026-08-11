@@ -25,131 +25,149 @@ import net.minecraft.world.IInteractionObject;
 import net.minecraft.world.World;
 
 public class BlockAnvil extends BlockFalling {
-   public static final PropertyDirection FACING = PropertyDirection.create("facing", EnumFacing.Plane.HORIZONTAL);
-   public static final PropertyInteger DAMAGE = PropertyInteger.create("damage", 0, 2);
+    public static final PropertyDirection FACING = PropertyDirection.create("facing", EnumFacing.Plane.HORIZONTAL);
+    public static final PropertyInteger DAMAGE = PropertyInteger.create("damage", 0, 2);
 
-   protected BlockAnvil() {
-      super(Material.anvil);
-      this.setDefaultState(this.blockState.getBaseState().withProperty(FACING, EnumFacing.NORTH).withProperty(DAMAGE, 0));
-      this.setLightOpacity(0);
-      this.setCreativeTab(CreativeTabs.tabDecorations);
-   }
+    protected BlockAnvil() {
+        super(Material.anvil);
+        this.setDefaultState(
+            this.blockState.getBaseState().withProperty(FACING, EnumFacing.NORTH).withProperty(DAMAGE, 0)
+        );
+        this.setLightOpacity(0);
+        this.setCreativeTab(CreativeTabs.tabDecorations);
+    }
 
-   @Override
-   public boolean isFullCube() {
-      return false;
-   }
+    @Override
+    public boolean isFullCube() {
+        return false;
+    }
 
-   @Override
-   public boolean isOpaqueCube() {
-      return false;
-   }
+    @Override
+    public boolean isOpaqueCube() {
+        return false;
+    }
 
-   @Override
-   public IBlockState onBlockPlaced(World var1, BlockPos var2, EnumFacing var3, float var4, float var5, float var6, int var7, EntityLivingBase var8) {
-      EnumFacing var9 = var8.getHorizontalFacing().rotateY();
-      return super.onBlockPlaced(var1, var2, var3, var4, var5, var6, var7, var8).withProperty(FACING, var9).withProperty(DAMAGE, var7 >> 2);
-   }
+    @Override
+    public IBlockState onBlockPlaced(
+        World par0, BlockPos par1, EnumFacing par2, float par3, float par4, float par5, int par6, EntityLivingBase par7
+    ) {
+        EnumFacing var9 = par7.getHorizontalFacing().rotateY();
+        return super.onBlockPlaced(par0, par1, par2, par3, par4, par5, par6, par7)
+            .withProperty(FACING, var9)
+            .withProperty(DAMAGE, par6 >> 2);
+    }
 
-   @Override
-   public boolean onBlockActivated(World var1, BlockPos var2, IBlockState var3, EntityPlayer var4, EnumFacing var5, float var6, float var7, float var8) {
-      if (!var1.isRemote) {
-         var4.displayGui(new BlockAnvil.Anvil(var1, var2));
-      }
+    @Override
+    public boolean onBlockActivated(
+        World par0,
+        BlockPos par1,
+        IBlockState par2,
+        EntityPlayer par3,
+        EnumFacing par4,
+        float par5,
+        float par6,
+        float par7
+    ) {
+        if (!par0.isRemote) {
+            par3.displayGui(new BlockAnvil.Anvil(par0, par1));
+        }
 
-      return true;
-   }
+        return true;
+    }
 
-   @Override
-   public int damageDropped(IBlockState var1) {
-      return var1.getValue(DAMAGE);
-   }
+    @Override
+    public int damageDropped(IBlockState par0) {
+        return par0.getValue(DAMAGE);
+    }
 
-   @Override
-   public void setBlockBoundsBasedOnState(IBlockAccess var1, BlockPos var2) {
-      EnumFacing var3 = var1.getBlockState(var2).getValue(FACING);
-      if (var3.getAxis() == EnumFacing.Axis.X) {
-         this.setBlockBounds(0.0F, 0.0F, 0.125F, 1.0F, 1.0F, 0.875F);
-      } else {
-         this.setBlockBounds(0.125F, 0.0F, 0.0F, 0.875F, 1.0F, 1.0F);
-      }
-   }
+    @Override
+    public void setBlockBoundsBasedOnState(IBlockAccess par0, BlockPos par1) {
+        EnumFacing var3 = par0.getBlockState(par1).getValue(FACING);
+        if (var3.getAxis() == EnumFacing.Axis.X) {
+            this.setBlockBounds(0.0F, 0.0F, 0.125F, 1.0F, 1.0F, 0.875F);
+        } else {
+            this.setBlockBounds(0.125F, 0.0F, 0.0F, 0.875F, 1.0F, 1.0F);
+        }
+    }
 
-   @Override
-   public void getSubBlocks(Item var1, CreativeTabs var2, List<ItemStack> var3) {
-      var3.add(new ItemStack(var1, 1, 0));
-      var3.add(new ItemStack(var1, 1, 1));
-      var3.add(new ItemStack(var1, 1, 2));
-   }
+    @Override
+    public void getSubBlocks(Item par0, CreativeTabs par1, List<ItemStack> par2) {
+        par2.add(new ItemStack(par0, 1, 0));
+        par2.add(new ItemStack(par0, 1, 1));
+        par2.add(new ItemStack(par0, 1, 2));
+    }
 
-   @Override
-   protected void onStartFalling(EntityFallingBlock var1) {
-      var1.setHurtEntities(true);
-   }
+    @Override
+    protected void onStartFalling(EntityFallingBlock par0) {
+        par0.setHurtEntities(true);
+    }
 
-   @Override
-   public void onEndFalling(World var1, BlockPos var2) {
-      var1.playAuxSFX(1022, var2, 0);
-   }
+    @Override
+    public void onEndFalling(World par0, BlockPos par1) {
+        par0.playAuxSFX(1022, par1, 0);
+    }
 
-   @Override
-   public boolean shouldSideBeRendered(IBlockAccess var1, BlockPos var2, EnumFacing var3) {
-      return true;
-   }
+    @Override
+    public boolean shouldSideBeRendered(IBlockAccess par0, BlockPos par1, EnumFacing par2) {
+        return true;
+    }
 
-   @Override
-   public IBlockState getStateForEntityRender(IBlockState var1) {
-      return this.getDefaultState().withProperty(FACING, EnumFacing.SOUTH);
-   }
+    @Override
+    public IBlockState getStateForEntityRender(IBlockState par0) {
+        return this.getDefaultState().withProperty(FACING, EnumFacing.SOUTH);
+    }
 
-   @Override
-   public IBlockState getStateFromMeta(int var1) {
-      return this.getDefaultState().withProperty(FACING, EnumFacing.getHorizontal(var1 & 3)).withProperty(DAMAGE, (var1 & 15) >> 2);
-   }
+    @Override
+    public IBlockState getStateFromMeta(int par0) {
+        return this.getDefaultState()
+            .withProperty(FACING, EnumFacing.getHorizontal(par0 & 3))
+            .withProperty(DAMAGE, (par0 & 15) >> 2);
+    }
 
-   @Override
-   public int getMetaFromState(IBlockState var1) {
-      int var2 = 0 | var1.getValue(FACING).getHorizontalIndex();
-      return var2 | var1.getValue(DAMAGE) << 2;
-   }
+    @Override
+    public int getMetaFromState(IBlockState par0) {
+        int var2 = 0;
+        var2 |= par0.getValue(FACING).getHorizontalIndex();
+        return var2 | par0.getValue(DAMAGE) << 2;
+    }
 
-   @Override
-   protected BlockState createBlockState() {
-      return new BlockState(this, FACING, DAMAGE);
-   }
+    @Override
+    protected BlockState createBlockState() {
+        return new BlockState(this, FACING, DAMAGE);
+    }
 
-   public static class Anvil implements IInteractionObject {
-      private final World world;
-      private final BlockPos position;
+    public static class Anvil implements IInteractionObject {
+        private final World world;
+        private final BlockPos position;
 
-      public Anvil(World var1, BlockPos var2) {
-         this.world = var1;
-         this.position = var2;
-      }
+        public Anvil(World par0, BlockPos par1) {
+            this.world = par0;
+            this.position = par1;
+        }
 
-      @Override
-      public String getName() {
-         return "anvil";
-      }
+        @Override
+        public String getName() {
+            return "anvil";
+        }
 
-      @Override
-      public boolean hasCustomName() {
-         return false;
-      }
+        @Override
+        public boolean hasCustomName() {
+            return false;
+        }
 
-      @Override
-      public IChatComponent getDisplayName() {
-         return new ChatComponentTranslation(Blocks.anvil.getUnlocalizedName() + ".name");
-      }
+        @Override
+        public IChatComponent getDisplayName() {
+            return new ChatComponentTranslation(Blocks.anvil.getUnlocalizedName() + ".name");
+        }
 
-      @Override
-      public Container createContainer(InventoryPlayer var1, EntityPlayer var2) {
-         return new ContainerRepair(var1, this.world, this.position, var2);
-      }
+        @Override
+        public Container createContainer(InventoryPlayer par0, EntityPlayer par1) {
+            return new ContainerRepair(par0, this.world, this.position, par1);
+        }
 
-      @Override
-      public String getGuiID() {
-         return "minecraft:anvil";
-      }
-   }
+        @Override
+        public String getGuiID() {
+            return "minecraft:anvil";
+        }
+    }
 }

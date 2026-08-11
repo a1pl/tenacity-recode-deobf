@@ -3,27 +3,27 @@ package net.minecraft.item;
 import net.minecraft.block.BlockLeaves;
 
 public class ItemLeaves extends ItemBlock {
-   private final BlockLeaves leaves;
+    private final BlockLeaves leaves;
 
-   public ItemLeaves(BlockLeaves var1) {
-      super(var1);
-      this.leaves = var1;
-      this.setMaxDamage(0);
-      this.setHasSubtypes(true);
-   }
+    public ItemLeaves(BlockLeaves par0) {
+        super(par0);
+        this.leaves = par0;
+        this.setMaxDamage(0);
+        this.setHasSubtypes(true);
+    }
 
-   @Override
-   public int getMetadata(int var1) {
-      return var1 | 4;
-   }
+    @Override
+    public int getMetadata(int par0) {
+        return par0 | 4;
+    }
 
-   @Override
-   public int getColorFromItemStack(ItemStack var1, int var2) {
-      return this.leaves.getRenderColor(this.leaves.getStateFromMeta(var1.getMetadata()));
-   }
+    @Override
+    public int getColorFromItemStack(ItemStack par0, int par1) {
+        return this.leaves.getRenderColor(this.leaves.getStateFromMeta(par0.getMetadata()));
+    }
 
-   @Override
-   public String getUnlocalizedName(ItemStack var1) {
-      return super.getUnlocalizedName() + "." + this.leaves.getWoodType(var1.getMetadata()).getUnlocalizedName();
-   }
+    @Override
+    public String getUnlocalizedName(ItemStack par0) {
+        return super.getUnlocalizedName() + "." + this.leaves.getWoodType(par0.getMetadata()).getUnlocalizedName();
+    }
 }

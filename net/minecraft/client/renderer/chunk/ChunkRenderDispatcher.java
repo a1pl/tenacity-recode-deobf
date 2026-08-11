@@ -27,269 +27,267 @@ import org.apache.logging.log4j.Logger;
 import org.lwjgl.opengl.GL11;
 
 public class ChunkRenderDispatcher {
-   private static final Logger logger = LogManager.getLogger();
-   private static final ThreadFactory threadFactory = new ThreadFactoryBuilder().setNameFormat("Chunk Batcher %d").setDaemon(true).build();
-   private final List<ChunkRenderWorker> listThreadedWorkers = Lists.newArrayList();
-   private final BlockingQueue<ChunkCompileTaskGenerator> queueChunkUpdates = Queues.newArrayBlockingQueue(100);
-   private final BlockingQueue<RegionRenderCacheBuilder> queueFreeRenderBuilders;
-   private final WorldVertexBufferUploader worldVertexUploader = new WorldVertexBufferUploader();
-   private final VertexBufferUploader vertexUploader = new VertexBufferUploader();
-   private final Queue<ListenableFutureTask<?>> queueChunkUploads = Queues.newArrayDeque();
-   private final ChunkRenderWorker renderWorker;
-   private final int countRenderBuilders;
-   private List<RegionRenderCacheBuilder> listPausedBuilders = new ArrayList<>();
+    private static final Logger logger = LogManager.getLogger();
+    private static final ThreadFactory threadFactory = new ThreadFactoryBuilder()
+        .setNameFormat("Chunk Batcher %d")
+        .setDaemon(true)
+        .build();
+    private final List<ChunkRenderWorker> listThreadedWorkers = Lists.newArrayList();
+    private final List<Thread> workerThreads = Lists.newArrayList();
+    private final BlockingQueue<ChunkCompileTaskGenerator> queueChunkUpdates = Queues.newArrayBlockingQueue(100);
+    private final BlockingQueue<RegionRenderCacheBuilder> queueFreeRenderBuilders;
+    private final WorldVertexBufferUploader worldVertexUploader = new WorldVertexBufferUploader();
+    private final VertexBufferUploader vertexUploader = new VertexBufferUploader();
+    private final Queue<ListenableFutureTask<?>> queueChunkUploads = Queues.newArrayDeque();
+    private final ChunkRenderWorker renderWorker;
+    private final int countRenderBuilders;
+    private List<RegionRenderCacheBuilder> listPausedBuilders = new ArrayList<>();
 
-   public ChunkRenderDispatcher() {
-      this(-1);
-   }
+    public ChunkRenderDispatcher() {
+        this(-1);
+    }
 
-   public ChunkRenderDispatcher(int var1) {
-      int var2 = Math.max(1, (int)(Runtime.getRuntime().maxMemory() * 0.3) / 10485760);
-      int var3 = Math.max(1, MathHelper.clamp_int(Runtime.getRuntime().availableProcessors() - 2, 1, var2 / 5));
-      if (var1 < 0) {
-         this.countRenderBuilders = MathHelper.clamp_int(var3 * 2, 1, var2);
-      } else {
-         this.countRenderBuilders = var1;
-      }
+    public ChunkRenderDispatcher(int par0) {
+        int var2 = Math.max(1, (int)(Runtime.getRuntime().maxMemory() * 0.3) / 10485760);
+        int var3 = Math.max(1, MathHelper.clamp_int(Runtime.getRuntime().availableProcessors() - 2, 1, var2 / 5));
+        if (par0 < 0) {
+            this.countRenderBuilders = MathHelper.clamp_int(var3 * 2, 1, var2);
+        } else {
+            this.countRenderBuilders = par0;
+        }
 
-      for (int var4 = 0; var4 < var3; var4++) {
-         ChunkRenderWorker var5 = new ChunkRenderWorker(this);
-         Thread var6 = threadFactory.newThread(var5);
-         var6.start();
-         this.listThreadedWorkers.add(var5);
-      }
+        for (int var4 = 0; var4 < var3; var4++) {
+            ChunkRenderWorker var5 = new ChunkRenderWorker(this);
+            Thread var6 = threadFactory.newThread(var5);
+            var6.start();
+            this.listThreadedWorkers.add(var5);
+            this.workerThreads.add(var6);
+        }
 
-      this.queueFreeRenderBuilders = Queues.newArrayBlockingQueue(this.countRenderBuilders);
+        this.queueFreeRenderBuilders = Queues.newArrayBlockingQueue(this.countRenderBuilders);
 
-      for (int var7 = 0; var7 < this.countRenderBuilders; var7++) {
-         this.queueFreeRenderBuilders.add(new RegionRenderCacheBuilder());
-      }
+        for (int var7 = 0; var7 < this.countRenderBuilders; var7++) {
+            this.queueFreeRenderBuilders.add(new RegionRenderCacheBuilder());
+        }
 
-      this.renderWorker = new ChunkRenderWorker(this, new RegionRenderCacheBuilder());
-   }
+        this.renderWorker = new ChunkRenderWorker(this, new RegionRenderCacheBuilder());
+    }
 
-   public String getDebugInfo() {
-      return String.format("pC: %03d, pU: %1d, aB: %1d", this.queueChunkUpdates.size(), this.queueChunkUploads.size(), this.queueFreeRenderBuilders.size());
-   }
+    public String getDebugInfo() {
+        return String.format(
+            "pC: %03d, pU: %1d, aB: %1d",
+            this.queueChunkUpdates.size(),
+            this.queueChunkUploads.size(),
+            this.queueFreeRenderBuilders.size()
+        );
+    }
 
-   public boolean runChunkUploads(long var1) {
-      boolean var3 = false;
+    public boolean runChunkUploads(long par0) {
+        boolean var3 = false;
 
-      long var9;
-      do {
-         boolean var4 = false;
-         ListenableFutureTask var5;
-         synchronized (this.queueChunkUploads) {
-            var5 = this.queueChunkUploads.poll();
-         }
-
-         if (var5 != null) {
-            var5.run();
-            var4 = true;
-            var3 = true;
-         }
-
-         if (var1 == 0L || !var4) {
-            break;
-         }
-
-         var9 = var1 - System.nanoTime();
-      } while (var9 >= 0L);
-
-      return var3;
-   }
-
-   // CFNOTE: Could not verify finally blocks. A semaphore variable has been added to preserve control flow.
-   // Please report this to the Vineflower issue tracker, at https://github.com/Vineflower/vineflower/issues with a copy of the class file (if you have the rights to distribute it!)
-   public boolean updateChunkLater(RenderChunk var1) {
-      var1.getLockCompileTask().lock();
-      boolean var7 = false /* VF: Semaphore variable */;
-
-      boolean var4;
-      try {
-         var7 = true;
-         final ChunkCompileTaskGenerator var3 = var1.makeCompileTaskChunk();
-         var3.addFinishRunnable(new Runnable() {
-            @Override
-            public void run() {
-               ChunkRenderDispatcher.this.queueChunkUpdates.remove(var3);
+        long var10;
+        do {
+            boolean var4 = false;
+            ListenableFutureTask var5 = null;
+            synchronized (this.queueChunkUploads) {
+                var5 = this.queueChunkUploads.poll();
             }
-         });
-         var4 = this.queueChunkUpdates.offer(var3);
-         if (!var4) {
-            var3.finish();
-            var7 = false;
-         } else {
-            var7 = false;
-         }
-      } finally {
-         if (var7) {
-            var1.getLockCompileTask().unlock();
-         }
-      }
 
-      var1.getLockCompileTask().unlock();
-      return var4;
-   }
+            if (var5 != null) {
+                var5.run();
+                var4 = true;
+                var3 = true;
+            }
 
-   public boolean updateChunkNow(RenderChunk param1) {
-      // Corpseflower: linearized CFG fallback; structured decompilation failed
-      // Corpseflower: original error: java.lang.IndexOutOfBoundsException: Index -1 out of bounds for length 0
-      // Corpseflower: block_1 (entry):
-         // Corpseflower: 0: aload 1
-         // Corpseflower: 1: invokevirtual net/minecraft/client/renderer/chunk/RenderChunk.getLockCompileTask ()Ljava/util/concurrent/locks/ReentrantLock;
-         // Corpseflower: 4: invokevirtual java/util/concurrent/locks/ReentrantLock.lock ()V
-         // Corpseflower: targets: block_2
-      // Corpseflower: block_2:
-         // Corpseflower: 7: aload 1
-         // Corpseflower: 8: invokevirtual net/minecraft/client/renderer/chunk/RenderChunk.makeCompileTaskChunk ()Lnet/minecraft/client/renderer/chunk/ChunkCompileTaskGenerator;
-         // Corpseflower: b: astore 3
-         // Corpseflower: targets: block_3, exception -> block_12
-      // Corpseflower: block_3:
-         // Corpseflower: 0c: aload 0
-         // Corpseflower: 0d: getfield net/minecraft/client/renderer/chunk/ChunkRenderDispatcher.renderWorker Lnet/minecraft/client/renderer/chunk/ChunkRenderWorker;
-         // Corpseflower: 10: aload 3
-         // Corpseflower: 11: invokevirtual net/minecraft/client/renderer/chunk/ChunkRenderWorker.processTask (Lnet/minecraft/client/renderer/chunk/ChunkCompileTaskGenerator;)V
-         // Corpseflower: targets: block_6, exception -> block_11, exception -> block_12
-      // Corpseflower: block_6:
-         // Corpseflower: 18: aload 1
-         // Corpseflower: 19: invokevirtual net/minecraft/client/renderer/chunk/RenderChunk.getLockCompileTask ()Ljava/util/concurrent/locks/ReentrantLock;
-         // Corpseflower: 1c: invokevirtual java/util/concurrent/locks/ReentrantLock.unlock ()V
-         // Corpseflower: 1f: bipush 1
-         // Corpseflower: 2e: ireturn
-         // Corpseflower: targets: exit
-      // Corpseflower: block_11:
-         // Corpseflower: 17: pop
-         // Corpseflower: targets: block_6
-      // Corpseflower: block_12:
-         // Corpseflower: 22: astore 5
-         // Corpseflower: 24: aload 1
-         // Corpseflower: 25: invokevirtual net/minecraft/client/renderer/chunk/RenderChunk.getLockCompileTask ()Ljava/util/concurrent/locks/ReentrantLock;
-         // Corpseflower: 28: invokevirtual java/util/concurrent/locks/ReentrantLock.unlock ()V
-         // Corpseflower: 2b: aload 5
-         // Corpseflower: 2d: athrow
-         // Corpseflower: targets: exit
-      throw new IllegalStateException("Corpseflower linearized fallback");
-   }
+            if (par0 == 0L || !var4) {
+                break;
+            }
 
-   public void stopChunkUpdates() {
-      this.clearChunkUpdates();
+            var10 = par0 - System.nanoTime();
+        } while (var10 >= 0L);
 
-      while (this.runChunkUploads(0L)) {
-      }
+        return var3;
+    }
 
-      ArrayList var1 = Lists.newArrayList();
+    public boolean updateChunkLater(RenderChunk par0) {
+        par0.getLockCompileTask().lock();
 
-      while (var1.size() != this.countRenderBuilders) {
-         try {
-            var1.add(this.allocateRenderBuilder());
-         } catch (InterruptedException var2) {
-         }
-      }
-
-      this.queueFreeRenderBuilders.addAll(var1);
-   }
-
-   public void freeRenderBuilder(RegionRenderCacheBuilder var1) {
-      this.queueFreeRenderBuilders.add(var1);
-   }
-
-   public RegionRenderCacheBuilder allocateRenderBuilder() throws InterruptedException {
-      return this.queueFreeRenderBuilders.take();
-   }
-
-   public ChunkCompileTaskGenerator getNextChunkUpdate() throws InterruptedException {
-      return this.queueChunkUpdates.take();
-   }
-
-   // $VF: Removed empty exception range
-   public boolean updateTransparencyLater(RenderChunk var1) {
-      var1.getLockCompileTask().lock();
-
-      try {
-         final ChunkCompileTaskGenerator var3 = var1.makeCompileTaskTransparency();
-         if (var3 != null) {
+        boolean var2;
+        try {
+            final ChunkCompileTaskGenerator var3 = par0.makeCompileTaskChunk();
             var3.addFinishRunnable(new Runnable() {
-               @Override
-               public void run() {
-                  ChunkRenderDispatcher.this.queueChunkUpdates.remove(var3);
-               }
+                @Override
+                public void run() {
+                    ChunkRenderDispatcher.this.queueChunkUpdates.remove(var3);
+                }
             });
-            return this.queueChunkUpdates.offer(var3);
-         }
-      } finally {
-         var1.getLockCompileTask().unlock();
-      }
-
-      return true;
-   }
-
-   public ListenableFuture<Object> uploadChunk(final EnumWorldBlockLayer var1, final WorldRenderer var2, final RenderChunk var3, final CompiledChunk var4) {
-      if (Minecraft.getMinecraft().isCallingFromMinecraftThread()) {
-         if (OpenGlHelper.useVbo()) {
-            this.uploadVertexBuffer(var2, var3.getVertexBufferByLayer(var1.ordinal()));
-         } else {
-            this.uploadDisplayList(var2, ((ListedRenderChunk)var3).getDisplayList(var1, var4), var3);
-         }
-
-         var2.setTranslation(0.0, 0.0, 0.0);
-         return Futures.immediateFuture(null);
-      } else {
-         ListenableFutureTask var5 = ListenableFutureTask.create(new Runnable() {
-            @Override
-            public void run() {
-               ChunkRenderDispatcher.this.uploadChunk(var1, var2, var3, var4);
+            boolean var4 = this.queueChunkUpdates.offer(var3);
+            if (!var4) {
+                var3.finish();
             }
-         }, null);
-         synchronized (this.queueChunkUploads) {
-            this.queueChunkUploads.add(var5);
-            return var5;
-         }
-      }
-   }
 
-   private void uploadDisplayList(WorldRenderer var1, int var2, RenderChunk var3) {
-      GL11.glNewList(var2, 4864);
-      GlStateManager.pushMatrix();
-      var3.multModelviewMatrix();
-      this.worldVertexUploader.draw(var1);
-      GlStateManager.popMatrix();
-      GL11.glEndList();
-   }
+            var2 = var4;
+        } finally {
+            par0.getLockCompileTask().unlock();
+        }
 
-   private void uploadVertexBuffer(WorldRenderer var1, VertexBuffer var2) {
-      this.vertexUploader.setVertexBuffer(var2);
-      this.vertexUploader.draw(var1);
-   }
+        return var2;
+    }
 
-   public void clearChunkUpdates() {
-      while (!this.queueChunkUpdates.isEmpty()) {
-         ChunkCompileTaskGenerator var1 = this.queueChunkUpdates.poll();
-         if (var1 != null) {
-            var1.finish();
-         }
-      }
-   }
+    public boolean updateChunkNow(RenderChunk par0) {
+        par0.getLockCompileTask().lock();
 
-   public boolean hasChunkUpdates() {
-      return this.queueChunkUpdates.isEmpty() && this.queueChunkUploads.isEmpty();
-   }
+        boolean var2;
+        try {
+            ChunkCompileTaskGenerator var3 = par0.makeCompileTaskChunk();
 
-   public void pauseChunkUpdates() {
-      while (this.listPausedBuilders.size() != this.countRenderBuilders) {
-         try {
-            this.runChunkUploads(Long.MAX_VALUE);
-            RegionRenderCacheBuilder var1 = this.queueFreeRenderBuilders.poll(100L, TimeUnit.MILLISECONDS);
+            try {
+                this.renderWorker.processTask(var3);
+            } catch (InterruptedException var8) {
+            }
+
+            var2 = true;
+        } finally {
+            par0.getLockCompileTask().unlock();
+        }
+
+        return var2;
+    }
+
+    public void stopChunkUpdates() {
+        this.clearChunkUpdates();
+
+        while (this.runChunkUploads(0L)) {
+        }
+
+        ArrayList var1 = Lists.newArrayList();
+
+        while (var1.size() != this.countRenderBuilders) {
+            try {
+                var1.add(this.allocateRenderBuilder());
+            } catch (InterruptedException var3) {
+            }
+        }
+
+        this.queueFreeRenderBuilders.addAll(var1);
+    }
+
+    public void freeRenderBuilder(RegionRenderCacheBuilder par0) {
+        this.queueFreeRenderBuilders.add(par0);
+    }
+
+    public RegionRenderCacheBuilder allocateRenderBuilder() throws InterruptedException {
+        return this.queueFreeRenderBuilders.take();
+    }
+
+    public ChunkCompileTaskGenerator getNextChunkUpdate() throws InterruptedException {
+        return this.queueChunkUpdates.take();
+    }
+
+    public boolean updateTransparencyLater(RenderChunk par0) {
+        par0.getLockCompileTask().lock();
+
+        boolean var2;
+        try {
+            final ChunkCompileTaskGenerator var3 = par0.makeCompileTaskTransparency();
+            if (var3 != null) {
+                var3.addFinishRunnable(new Runnable() {
+                    @Override
+                    public void run() {
+                        ChunkRenderDispatcher.this.queueChunkUpdates.remove(var3);
+                    }
+                });
+                return this.queueChunkUpdates.offer(var3);
+            }
+
+            boolean var4 = true;
+            var2 = var4;
+        } finally {
+            par0.getLockCompileTask().unlock();
+        }
+
+        return var2;
+    }
+
+    public ListenableFuture<Object> uploadChunk(
+        EnumWorldBlockLayer par0, WorldRenderer par1, RenderChunk par2, CompiledChunk par3
+    ) {
+        if (Minecraft.getMinecraft().isCallingFromMinecraftThread()) {
+            if (OpenGlHelper.useVbo()) {
+                this.uploadVertexBuffer(par1, par2.getVertexBufferByLayer(par0.ordinal()));
+            } else {
+                this.uploadDisplayList(par1, ((ListedRenderChunk)par2).getDisplayList(par0, par3), par2);
+            }
+
+            par1.setTranslation(0.0, 0.0, 0.0);
+            return Futures.immediateFuture(null);
+        } else {
+            ListenableFutureTask var5 = ListenableFutureTask.create(new Runnable() {
+                @Override
+                public void run() {
+                    ChunkRenderDispatcher.this.uploadChunk(par0, par1, par2, par3);
+                }
+            }, null);
+            synchronized (this.queueChunkUploads) {
+                this.queueChunkUploads.add(var5);
+                return var5;
+            }
+        }
+    }
+
+    private void uploadDisplayList(WorldRenderer par0, int par1, RenderChunk par2) {
+        GL11.glNewList(par1, 4864);
+        GlStateManager.pushMatrix();
+        par2.multModelviewMatrix();
+        this.worldVertexUploader.draw(par0);
+        GlStateManager.popMatrix();
+        GL11.glEndList();
+    }
+
+    private void uploadVertexBuffer(WorldRenderer par0, VertexBuffer par1) {
+        this.vertexUploader.setVertexBuffer(par1);
+        this.vertexUploader.draw(par0);
+    }
+
+    public void clearChunkUpdates() {
+        while (!this.queueChunkUpdates.isEmpty()) {
+            ChunkCompileTaskGenerator var1 = this.queueChunkUpdates.poll();
             if (var1 != null) {
-               this.listPausedBuilders.add(var1);
+                var1.finish();
             }
-         } catch (InterruptedException var2) {
-         }
-      }
-   }
+        }
+    }
 
-   public void resumeChunkUpdates() {
-      this.queueFreeRenderBuilders.addAll(this.listPausedBuilders);
-      this.listPausedBuilders.clear();
-   }
+    public boolean hasChunkUpdates() {
+        return this.queueChunkUpdates.isEmpty() && this.queueChunkUploads.isEmpty();
+    }
+
+    public void pauseChunkUpdates() {
+        while (this.listPausedBuilders.size() != this.countRenderBuilders) {
+            try {
+                this.runChunkUploads(Long.MAX_VALUE);
+                RegionRenderCacheBuilder var1 = this.queueFreeRenderBuilders.poll(100L, TimeUnit.MILLISECONDS);
+                if (var1 != null) {
+                    this.listPausedBuilders.add(var1);
+                }
+            } catch (InterruptedException var2) {
+            }
+        }
+    }
+
+    public void resumeChunkUpdates() {
+        this.queueFreeRenderBuilders.addAll(this.listPausedBuilders);
+        this.listPausedBuilders.clear();
+    }
+
+    public void shutdown() {
+        this.stopChunkUpdates();
+
+        for (Thread var2 : this.workerThreads) {
+            var2.interrupt();
+        }
+
+        this.workerThreads.clear();
+        this.listThreadedWorkers.clear();
+    }
 }

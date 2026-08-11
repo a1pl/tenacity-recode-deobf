@@ -9,41 +9,41 @@ import net.minecraft.util.EnumFacing;
 import net.minecraft.world.World;
 
 public abstract class BlockContainer extends Block implements ITileEntityProvider {
-   protected BlockContainer(Material var1) {
-      this(var1, var1.getMaterialMapColor());
-   }
+    protected BlockContainer(Material par0) {
+        this(par0, par0.getMaterialMapColor());
+    }
 
-   protected BlockContainer(Material var1, MapColor var2) {
-      super(var1, var2);
-      this.isBlockContainer = true;
-   }
+    protected BlockContainer(Material par0, MapColor par1) {
+        super(par0, par1);
+        this.isBlockContainer = true;
+    }
 
-   protected boolean isInvalidNeighbor(World var1, BlockPos var2, EnumFacing var3) {
-      return var1.getBlockState(var2.offset(var3)).getBlock().getMaterial() == Material.cactus;
-   }
+    protected boolean isInvalidNeighbor(World par0, BlockPos par1, EnumFacing par2) {
+        return par0.getBlockState(par1.offset(par2)).getBlock().getMaterial() == Material.cactus;
+    }
 
-   protected boolean hasInvalidNeighbor(World var1, BlockPos var2) {
-      return this.isInvalidNeighbor(var1, var2, EnumFacing.NORTH)
-         || this.isInvalidNeighbor(var1, var2, EnumFacing.SOUTH)
-         || this.isInvalidNeighbor(var1, var2, EnumFacing.WEST)
-         || this.isInvalidNeighbor(var1, var2, EnumFacing.EAST);
-   }
+    protected boolean hasInvalidNeighbor(World par0, BlockPos par1) {
+        return this.isInvalidNeighbor(par0, par1, EnumFacing.NORTH)
+            || this.isInvalidNeighbor(par0, par1, EnumFacing.SOUTH)
+            || this.isInvalidNeighbor(par0, par1, EnumFacing.WEST)
+            || this.isInvalidNeighbor(par0, par1, EnumFacing.EAST);
+    }
 
-   @Override
-   public int getRenderType() {
-      return -1;
-   }
+    @Override
+    public int getRenderType() {
+        return -1;
+    }
 
-   @Override
-   public void breakBlock(World var1, BlockPos var2, IBlockState var3) {
-      super.breakBlock(var1, var2, var3);
-      var1.removeTileEntity(var2);
-   }
+    @Override
+    public void breakBlock(World par0, BlockPos par1, IBlockState par2) {
+        super.breakBlock(par0, par1, par2);
+        par0.removeTileEntity(par1);
+    }
 
-   @Override
-   public boolean onBlockEventReceived(World var1, BlockPos var2, IBlockState var3, int var4, int var5) {
-      super.onBlockEventReceived(var1, var2, var3, var4, var5);
-      TileEntity var6 = var1.getTileEntity(var2);
-      return var6 == null ? false : var6.receiveClientEvent(var4, var5);
-   }
+    @Override
+    public boolean onBlockEventReceived(World par0, BlockPos par1, IBlockState par2, int par3, int par4) {
+        super.onBlockEventReceived(par0, par1, par2, par3, par4);
+        TileEntity var6 = par0.getTileEntity(par1);
+        return var6 == null ? false : var6.receiveClientEvent(par3, par4);
+    }
 }

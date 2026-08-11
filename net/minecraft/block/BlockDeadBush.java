@@ -15,38 +15,44 @@ import net.minecraft.util.BlockPos;
 import net.minecraft.world.World;
 
 public class BlockDeadBush extends BlockBush {
-   protected BlockDeadBush() {
-      super(Material.vine);
-      this.setBlockBounds(0.099999994F, 0.0F, 0.099999994F, 0.9F, 0.8F, 0.9F);
-   }
+    protected BlockDeadBush() {
+        super(Material.vine);
+        float var1 = 0.4F;
+        this.setBlockBounds(0.5F - var1, 0.0F, 0.5F - var1, 0.5F + var1, 0.8F, 0.5F + var1);
+    }
 
-   @Override
-   public MapColor getMapColor(IBlockState var1) {
-      return MapColor.woodColor;
-   }
+    @Override
+    public MapColor getMapColor(IBlockState par0) {
+        return MapColor.woodColor;
+    }
 
-   @Override
-   protected boolean canPlaceBlockOn(Block var1) {
-      return var1 == Blocks.sand || var1 == Blocks.hardened_clay || var1 == Blocks.stained_hardened_clay || var1 == Blocks.dirt;
-   }
+    @Override
+    protected boolean canPlaceBlockOn(Block par0) {
+        return par0 == Blocks.sand
+            || par0 == Blocks.hardened_clay
+            || par0 == Blocks.stained_hardened_clay
+            || par0 == Blocks.dirt;
+    }
 
-   @Override
-   public boolean isReplaceable(World var1, BlockPos var2) {
-      return true;
-   }
+    @Override
+    public boolean isReplaceable(World par0, BlockPos par1) {
+        return true;
+    }
 
-   @Override
-   public Item getItemDropped(IBlockState var1, Random var2, int var3) {
-      return null;
-   }
+    @Override
+    public Item getItemDropped(IBlockState par0, Random par1, int par2) {
+        return null;
+    }
 
-   @Override
-   public void harvestBlock(World var1, EntityPlayer var2, BlockPos var3, IBlockState var4, TileEntity var5) {
-      if (!var1.isRemote && var2.getCurrentEquippedItem() != null && var2.getCurrentEquippedItem().getItem() == Items.shears) {
-         var2.triggerAchievement(StatList.mineBlockStatArray[Block.getIdFromBlock(this)]);
-         spawnAsEntity(var1, var3, new ItemStack(Blocks.deadbush, 1, 0));
-      } else {
-         super.harvestBlock(var1, var2, var3, var4, var5);
-      }
-   }
+    @Override
+    public void harvestBlock(World par0, EntityPlayer par1, BlockPos par2, IBlockState par3, TileEntity par4) {
+        if (!par0.isRemote
+            && par1.getCurrentEquippedItem() != null
+            && par1.getCurrentEquippedItem().getItem() == Items.shears) {
+            par1.triggerAchievement(StatList.mineBlockStatArray[Block.getIdFromBlock(this)]);
+            spawnAsEntity(par0, par2, new ItemStack(Blocks.deadbush, 1, 0));
+        } else {
+            super.harvestBlock(par0, par1, par2, par3, par4);
+        }
+    }
 }

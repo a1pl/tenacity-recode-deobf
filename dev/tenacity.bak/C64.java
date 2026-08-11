@@ -1,0 +1,35 @@
+package dev.tenacity;
+
+import java.io.Serializable;
+import java.util.Objects;
+import java.util.function.Consumer;
+import java.util.function.Function;
+
+public abstract class C64<A> implements Serializable {
+    public static <A> C64<A> of(A par0) {
+        return C143.of((A)par0);
+    }
+
+    public abstract A get();
+
+    public abstract <R> R apply(Function<? super A, ? extends R> par0);
+
+    public abstract void use(Consumer<? super A> par0);
+
+    @Override
+    public int hashCode() {
+        return Objects.hash(this.get());
+    }
+
+    @Override
+    public boolean equals(Object par0) {
+        if (this == par0) {
+            return true;
+        } else if (par0 instanceof C64) {
+            C64 var2 = (C64)par0;
+            return Objects.equals(this.get(), var2.get());
+        } else {
+            return false;
+        }
+    }
+}

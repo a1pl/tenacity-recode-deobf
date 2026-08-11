@@ -1,35 +1,35 @@
 package net.minecraft.world.gen.layer;
 
 public class GenLayerRemoveTooMuchOcean extends GenLayer {
-   public GenLayerRemoveTooMuchOcean(long var1, GenLayer var3) {
-      super(var1);
-      this.parent = var3;
-   }
+    public GenLayerRemoveTooMuchOcean(long par0, GenLayer par1) {
+        super(par0);
+        this.parent = par1;
+    }
 
-   @Override
-   public int[] getInts(int var1, int var2, int var3, int var4) {
-      int var5 = var1 - 1;
-      int var6 = var2 - 1;
-      int var7 = var3 + 2;
-      int var8 = var4 + 2;
-      int[] var9 = this.parent.getInts(var5, var6, var7, var8);
-      int[] var10 = IntCache.getIntCache(var3 * var4);
+    @Override
+    public int[] getInts(int par0, int par1, int par2, int par3) {
+        int var5 = par0 - 1;
+        int var6 = par1 - 1;
+        int var7 = par2 + 2;
+        int var8 = par3 + 2;
+        int[] var9 = this.parent.getInts(var5, var6, var7, var8);
+        int[] var10 = IntCache.getIntCache(par2 * par3);
 
-      for (int var11 = 0; var11 < var4; var11++) {
-         for (int var12 = 0; var12 < var3; var12++) {
-            int var13 = var9[var12 + 1 + (var11 + 1 - 1) * (var3 + 2)];
-            int var14 = var9[var12 + 1 + 1 + (var11 + 1) * (var3 + 2)];
-            int var15 = var9[var12 + 1 - 1 + (var11 + 1) * (var3 + 2)];
-            int var16 = var9[var12 + 1 + (var11 + 1 + 1) * (var3 + 2)];
-            int var17 = var9[var12 + 1 + (var11 + 1) * var7];
-            var10[var12 + var11 * var3] = var17;
-            this.initChunkSeed(var12 + var1, var11 + var2);
-            if (var17 == 0 && var13 == 0 && var14 == 0 && var15 == 0 && var16 == 0 && this.nextInt(2) == 0) {
-               var10[var12 + var11 * var3] = 1;
+        for (int var11 = 0; var11 < par3; var11++) {
+            for (int var12 = 0; var12 < par2; var12++) {
+                int var13 = var9[var12 + 1 + (var11 + 1 - 1) * (par2 + 2)];
+                int var14 = var9[var12 + 1 + 1 + (var11 + 1) * (par2 + 2)];
+                int var15 = var9[var12 + 1 - 1 + (var11 + 1) * (par2 + 2)];
+                int var16 = var9[var12 + 1 + (var11 + 1 + 1) * (par2 + 2)];
+                int var17 = var9[var12 + 1 + (var11 + 1) * var7];
+                var10[var12 + var11 * par2] = var17;
+                this.initChunkSeed(var12 + par0, var11 + par1);
+                if (var17 == 0 && var13 == 0 && var14 == 0 && var15 == 0 && var16 == 0 && this.nextInt(2) == 0) {
+                    var10[var12 + var11 * par2] = 1;
+                }
             }
-         }
-      }
+        }
 
-      return var10;
-   }
+        return var10;
+    }
 }

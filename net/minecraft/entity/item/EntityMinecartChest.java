@@ -13,49 +13,49 @@ import net.minecraft.util.EnumFacing;
 import net.minecraft.world.World;
 
 public class EntityMinecartChest extends EntityMinecartContainer {
-   public EntityMinecartChest(World var1) {
-      super(var1);
-   }
+    public EntityMinecartChest(World par0) {
+        super(par0);
+    }
 
-   public EntityMinecartChest(World var1, double var2, double var4, double var6) {
-      super(var1, var2, var4, var6);
-   }
+    public EntityMinecartChest(World par0, double par1, double par2, double par3) {
+        super(par0, par1, par3, par3);
+    }
 
-   @Override
-   public void killMinecart(DamageSource var1) {
-      super.killMinecart(var1);
-      if (this.worldObj.getGameRules().getBoolean("doEntityDrops")) {
-         this.dropItemWithOffset(Item.getItemFromBlock(Blocks.chest), 1, 0.0F);
-      }
-   }
+    @Override
+    public void killMinecart(DamageSource par0) {
+        super.killMinecart(par0);
+        if (this.worldObj.getGameRules().getBoolean("doEntityDrops")) {
+            this.dropItemWithOffset(Item.getItemFromBlock(Blocks.chest), 1, 0.0F);
+        }
+    }
 
-   @Override
-   public int getSizeInventory() {
-      return 27;
-   }
+    @Override
+    public int getSizeInventory() {
+        return 27;
+    }
 
-   @Override
-   public EntityMinecart.EnumMinecartType getMinecartType() {
-      return EntityMinecart.EnumMinecartType.CHEST;
-   }
+    @Override
+    public EntityMinecart.EnumMinecartType getMinecartType() {
+        return EntityMinecart.EnumMinecartType.CHEST;
+    }
 
-   @Override
-   public IBlockState getDefaultDisplayTile() {
-      return Blocks.chest.getDefaultState().withProperty(BlockChest.FACING, EnumFacing.NORTH);
-   }
+    @Override
+    public IBlockState getDefaultDisplayTile() {
+        return Blocks.chest.getDefaultState().withProperty(BlockChest.FACING, EnumFacing.NORTH);
+    }
 
-   @Override
-   public int getDefaultDisplayTileOffset() {
-      return 8;
-   }
+    @Override
+    public int getDefaultDisplayTileOffset() {
+        return 8;
+    }
 
-   @Override
-   public String getGuiID() {
-      return "minecraft:chest";
-   }
+    @Override
+    public String getGuiID() {
+        return "minecraft:chest";
+    }
 
-   @Override
-   public Container createContainer(InventoryPlayer var1, EntityPlayer var2) {
-      return new ContainerChest(var1, this, var2);
-   }
+    @Override
+    public Container createContainer(InventoryPlayer par0, EntityPlayer par1) {
+        return new ContainerChest(par0, this, par1);
+    }
 }

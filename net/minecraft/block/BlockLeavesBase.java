@@ -6,20 +6,22 @@ import net.minecraft.util.EnumFacing;
 import net.minecraft.world.IBlockAccess;
 
 public class BlockLeavesBase extends Block {
-   protected boolean fancyGraphics;
+    protected boolean fancyGraphics;
 
-   protected BlockLeavesBase(Material var1, boolean var2) {
-      super(var1);
-      this.fancyGraphics = var2;
-   }
+    protected BlockLeavesBase(Material par0, boolean par1) {
+        super(par0);
+        this.fancyGraphics = par1;
+    }
 
-   @Override
-   public boolean isOpaqueCube() {
-      return false;
-   }
+    @Override
+    public boolean isOpaqueCube() {
+        return false;
+    }
 
-   @Override
-   public boolean shouldSideBeRendered(IBlockAccess var1, BlockPos var2, EnumFacing var3) {
-      return !this.fancyGraphics && var1.getBlockState(var2).getBlock() == this ? false : super.shouldSideBeRendered(var1, var2, var3);
-   }
+    @Override
+    public boolean shouldSideBeRendered(IBlockAccess par0, BlockPos par1, EnumFacing par2) {
+        return !this.fancyGraphics && par0.getBlockState(par1).getBlock() == this
+            ? false
+            : super.shouldSideBeRendered(par0, par1, par2);
+    }
 }

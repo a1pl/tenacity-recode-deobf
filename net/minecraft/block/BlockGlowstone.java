@@ -10,28 +10,28 @@ import net.minecraft.item.Item;
 import net.minecraft.util.MathHelper;
 
 public class BlockGlowstone extends Block {
-   public BlockGlowstone(Material var1) {
-      super(var1);
-      this.setCreativeTab(CreativeTabs.tabBlock);
-   }
+    public BlockGlowstone(Material par0) {
+        super(par0);
+        this.setCreativeTab(CreativeTabs.tabBlock);
+    }
 
-   @Override
-   public int quantityDroppedWithBonus(int var1, Random var2) {
-      return MathHelper.clamp_int(this.quantityDropped(var2) + var2.nextInt(var1 + 1), 1, 4);
-   }
+    @Override
+    public int quantityDroppedWithBonus(int par0, Random par1) {
+        return MathHelper.clamp_int(this.quantityDropped(par1) + par1.nextInt(par0 + 1), 1, 4);
+    }
 
-   @Override
-   public int quantityDropped(Random var1) {
-      return 2 + var1.nextInt(3);
-   }
+    @Override
+    public int quantityDropped(Random par0) {
+        return 2 + par0.nextInt(3);
+    }
 
-   @Override
-   public Item getItemDropped(IBlockState var1, Random var2, int var3) {
-      return Items.glowstone_dust;
-   }
+    @Override
+    public Item getItemDropped(IBlockState par0, Random par1, int par2) {
+        return Items.glowstone_dust;
+    }
 
-   @Override
-   public MapColor getMapColor(IBlockState var1) {
-      return MapColor.sandColor;
-   }
+    @Override
+    public MapColor getMapColor(IBlockState par0) {
+        return MapColor.sandColor;
+    }
 }

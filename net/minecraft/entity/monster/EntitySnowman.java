@@ -22,82 +22,88 @@ import net.minecraft.util.MathHelper;
 import net.minecraft.world.World;
 
 public class EntitySnowman extends EntityGolem implements IRangedAttackMob {
-   public EntitySnowman(World var1) {
-      super(var1);
-      this.setSize(0.7F, 1.9F);
-      ((PathNavigateGround)this.getNavigator()).setAvoidsWater(true);
-      this.tasks.addTask(1, new EntityAIArrowAttack(this, 1.25, 20, 10.0F));
-      this.tasks.addTask(2, new EntityAIWander(this, 1.0));
-      this.tasks.addTask(3, new EntityAIWatchClosest(this, EntityPlayer.class, 6.0F));
-      this.tasks.addTask(4, new EntityAILookIdle(this));
-      this.targetTasks.addTask(1, new EntityAINearestAttackableTarget<>(this, EntityLiving.class, 10, true, false, IMob.mobSelector));
-   }
+    public EntitySnowman(World par0) {
+        super(par0);
+        this.setSize(0.7F, 1.9F);
+        ((PathNavigateGround)this.getNavigator()).setAvoidsWater(true);
+        this.tasks.addTask(1, new EntityAIArrowAttack(this, 1.25, 20, 10.0F));
+        this.tasks.addTask(2, new EntityAIWander(this, 1.0));
+        this.tasks.addTask(3, new EntityAIWatchClosest(this, EntityPlayer.class, 6.0F));
+        this.tasks.addTask(4, new EntityAILookIdle(this));
+        this.targetTasks
+            .addTask(
+                1, new EntityAINearestAttackableTarget<>(this, EntityLiving.class, 10, true, false, IMob.mobSelector)
+            );
+    }
 
-   @Override
-   protected void applyEntityAttributes() {
-      super.applyEntityAttributes();
-      this.getEntityAttribute(SharedMonsterAttributes.maxHealth).setBaseValue(4.0);
-      this.getEntityAttribute(SharedMonsterAttributes.movementSpeed).setBaseValue(0.2F);
-   }
+    @Override
+    protected void applyEntityAttributes() {
+        super.applyEntityAttributes();
+        this.getEntityAttribute(SharedMonsterAttributes.maxHealth).setBaseValue(4.0);
+        this.getEntityAttribute(SharedMonsterAttributes.movementSpeed).setBaseValue(0.2F);
+    }
 
-   @Override
-   public void onLivingUpdate() {
-      super.onLivingUpdate();
-      if (!this.worldObj.isRemote) {
-         int var1 = MathHelper.floor_double(this.posX);
-         int var2 = MathHelper.floor_double(this.posY);
-         int var3 = MathHelper.floor_double(this.posZ);
-         if (this.isWet()) {
-            this.attackEntityFrom(DamageSource.drown, 1.0F);
-         }
-
-         if (this.worldObj.getBiomeGenForCoords(new BlockPos(var1, 0, var3)).getFloatTemperature(new BlockPos(var1, var2, var3)) > 1.0F) {
-            this.attackEntityFrom(DamageSource.onFire, 1.0F);
-         }
-
-         for (int var4 = 0; var4 < 4; var4++) {
-            var1 = MathHelper.floor_double(this.posX + (var4 % 2 * 2 - 1) * 0.25F);
-            var2 = MathHelper.floor_double(this.posY);
-            var3 = MathHelper.floor_double(this.posZ + (var4 / 2 % 2 * 2 - 1) * 0.25F);
-            BlockPos var5 = new BlockPos(var1, var2, var3);
-            if (this.worldObj.getBlockState(var5).getBlock().getMaterial() == Material.air
-               && this.worldObj.getBiomeGenForCoords(new BlockPos(var1, 0, var3)).getFloatTemperature(var5) < 0.8F
-               && Blocks.snow_layer.canPlaceBlockAt(this.worldObj, var5)) {
-               this.worldObj.setBlockState(var5, Blocks.snow_layer.getDefaultState());
+    @Override
+    public void onLivingUpdate() {
+        super.onLivingUpdate();
+        if (!this.worldObj.isRemote) {
+            int var1 = MathHelper.floor_double(this.posX);
+            int var2 = MathHelper.floor_double(this.posY);
+            int var3 = MathHelper.floor_double(this.posZ);
+            if (this.isWet()) {
+                this.attackEntityFrom(DamageSource.drown, 1.0F);
             }
-         }
-      }
-   }
 
-   @Override
-   protected Item getDropItem() {
-      return Items.snowball;
-   }
+            if (this.worldObj
+                    .getBiomeGenForCoords(new BlockPos(var1, 0, var3))
+                    .getFloatTemperature(new BlockPos(var1, var2, var3))
+                > 1.0F) {
+                this.attackEntityFrom(DamageSource.onFire, 1.0F);
+            }
 
-   @Override
-   protected void dropFewItems(boolean var1, int var2) {
-      int var3 = this.rand.nextInt(16);
+            for (int var4 = 0; var4 < 4; var4++) {
+                var1 = MathHelper.floor_double(this.posX + (var4 % 2 * 2 - 1) * 0.25F);
+                var2 = MathHelper.floor_double(this.posY);
+                var3 = MathHelper.floor_double(this.posZ + (var4 / 2 % 2 * 2 - 1) * 0.25F);
+                BlockPos var5 = new BlockPos(var1, var2, var3);
+                if (this.worldObj.getBlockState(var5).getBlock().getMaterial() == Material.air
+                    && this.worldObj.getBiomeGenForCoords(new BlockPos(var1, 0, var3)).getFloatTemperature(var5) < 0.8F
+                    && Blocks.snow_layer.canPlaceBlockAt(this.worldObj, var5)) {
+                    this.worldObj.setBlockState(var5, Blocks.snow_layer.getDefaultState());
+                }
+            }
+        }
+    }
 
-      for (int var4 = 0; var4 < var3; var4++) {
-         this.dropItem(Items.snowball, 1);
-      }
-   }
+    @Override
+    protected Item getDropItem() {
+        return Items.snowball;
+    }
 
-   @Override
-   public void attackEntityWithRangedAttack(EntityLivingBase var1, float var2) {
-      EntitySnowball var3 = new EntitySnowball(this.worldObj, this);
-      double var4 = var1.posY + var1.getEyeHeight() - 1.1F;
-      double var6 = var1.posX - this.posX;
-      double var8 = var4 - var3.posY;
-      double var10 = var1.posZ - this.posZ;
-      float var12 = MathHelper.sqrt_double(var6 * var6 + var10 * var10) * 0.2F;
-      var3.setThrowableHeading(var6, var8 + var12, var10, 1.6F, 12.0F);
-      this.playSound("random.bow", 1.0F, 1.0F / (this.getRNG().nextFloat() * 0.4F + 0.8F));
-      this.worldObj.spawnEntityInWorld(var3);
-   }
+    @Override
+    protected void dropFewItems(boolean par0, int par1) {
+        int var3 = this.rand.nextInt(16);
 
-   @Override
-   public float getEyeHeight() {
-      return 1.7F;
-   }
+        for (int var4 = 0; var4 < var3; var4++) {
+            this.dropItem(Items.snowball, 1);
+        }
+    }
+
+    @Override
+    public void attackEntityWithRangedAttack(EntityLivingBase par0, float par1) {
+        EntitySnowball var3 = new EntitySnowball(this.worldObj, this);
+        double var4 = par0.posY + par0.getEyeHeight() - 1.1F;
+        double var6 = par0.posX - this.posX;
+        double var8 = var4 - var3.posY;
+        double var10 = par0.posZ - this.posZ;
+        float var12 = MathHelper.sqrt_double(var6 * var6 + var10 * var10) * 0.2F;
+        var3.setThrowableHeading(var6, var8 + var12, var10, 1.6F, 12.0F);
+        this.playSound("random.bow", 1.0F, 1.0F / (this.getRNG().nextFloat() * 0.4F + 0.8F));
+        this.worldObj.spawnEntityInWorld(var3);
+    }
+
+    @Override
+    public float getEyeHeight() {
+        return 1.7F;
+    }
 }

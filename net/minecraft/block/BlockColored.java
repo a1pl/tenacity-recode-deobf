@@ -12,43 +12,43 @@ import net.minecraft.item.Item;
 import net.minecraft.item.ItemStack;
 
 public class BlockColored extends Block {
-   public static final PropertyEnum<EnumDyeColor> COLOR = PropertyEnum.create("color", EnumDyeColor.class);
+    public static final PropertyEnum<EnumDyeColor> COLOR = PropertyEnum.create("color", EnumDyeColor.class);
 
-   public BlockColored(Material var1) {
-      super(var1);
-      this.setDefaultState(this.blockState.getBaseState().withProperty(COLOR, EnumDyeColor.WHITE));
-      this.setCreativeTab(CreativeTabs.tabBlock);
-   }
+    public BlockColored(Material par0) {
+        super(par0);
+        this.setDefaultState(this.blockState.getBaseState().withProperty(COLOR, EnumDyeColor.WHITE));
+        this.setCreativeTab(CreativeTabs.tabBlock);
+    }
 
-   @Override
-   public int damageDropped(IBlockState var1) {
-      return var1.getValue(COLOR).getMetadata();
-   }
+    @Override
+    public int damageDropped(IBlockState par0) {
+        return par0.getValue(COLOR).getMetadata();
+    }
 
-   @Override
-   public void getSubBlocks(Item var1, CreativeTabs var2, List<ItemStack> var3) {
-      for (EnumDyeColor var7 : EnumDyeColor.values()) {
-         var3.add(new ItemStack(var1, 1, var7.getMetadata()));
-      }
-   }
+    @Override
+    public void getSubBlocks(Item par0, CreativeTabs par1, List<ItemStack> par2) {
+        for (EnumDyeColor var7 : EnumDyeColor.values()) {
+            par2.add(new ItemStack(par0, 1, var7.getMetadata()));
+        }
+    }
 
-   @Override
-   public MapColor getMapColor(IBlockState var1) {
-      return var1.getValue(COLOR).getMapColor();
-   }
+    @Override
+    public MapColor getMapColor(IBlockState par0) {
+        return par0.getValue(COLOR).getMapColor();
+    }
 
-   @Override
-   public IBlockState getStateFromMeta(int var1) {
-      return this.getDefaultState().withProperty(COLOR, EnumDyeColor.byMetadata(var1));
-   }
+    @Override
+    public IBlockState getStateFromMeta(int par0) {
+        return this.getDefaultState().withProperty(COLOR, EnumDyeColor.byMetadata(par0));
+    }
 
-   @Override
-   public int getMetaFromState(IBlockState var1) {
-      return var1.getValue(COLOR).getMetadata();
-   }
+    @Override
+    public int getMetaFromState(IBlockState par0) {
+        return par0.getValue(COLOR).getMetadata();
+    }
 
-   @Override
-   protected BlockState createBlockState() {
-      return new BlockState(this, COLOR);
-   }
+    @Override
+    protected BlockState createBlockState() {
+        return new BlockState(this, COLOR);
+    }
 }

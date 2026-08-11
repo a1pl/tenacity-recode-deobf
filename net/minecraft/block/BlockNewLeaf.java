@@ -16,88 +16,97 @@ import net.minecraft.util.BlockPos;
 import net.minecraft.world.World;
 
 public class BlockNewLeaf extends BlockLeaves {
-   public static final PropertyEnum<BlockPlanks.EnumType> VARIANT = PropertyEnum.create(
-      "variant", BlockPlanks.EnumType.class, new Predicate<BlockPlanks.EnumType>() {
-         public boolean apply(BlockPlanks.EnumType var1) {
-            return var1.getMetadata() >= 4;
-         }
-      }
-   );
+    public static final PropertyEnum<BlockPlanks.EnumType> VARIANT = PropertyEnum.create(
+        "variant", BlockPlanks.EnumType.class, new Predicate<BlockPlanks.EnumType>() {
+            public boolean apply(BlockPlanks.EnumType par0) {
+                return par0.getMetadata() >= 4;
+            }
+        }
+    );
 
-   public BlockNewLeaf() {
-      this.setDefaultState(
-         this.blockState.getBaseState().withProperty(VARIANT, BlockPlanks.EnumType.ACACIA).withProperty(CHECK_DECAY, true).withProperty(DECAYABLE, true)
-      );
-   }
+    public BlockNewLeaf() {
+        this.setDefaultState(
+            this.blockState
+                .getBaseState()
+                .withProperty(VARIANT, BlockPlanks.EnumType.ACACIA)
+                .withProperty(CHECK_DECAY, true)
+                .withProperty(DECAYABLE, true)
+        );
+    }
 
-   @Override
-   protected void dropApple(World var1, BlockPos var2, IBlockState var3, int var4) {
-      if (var3.getValue(VARIANT) == BlockPlanks.EnumType.DARK_OAK && var1.rand.nextInt(var4) == 0) {
-         spawnAsEntity(var1, var2, new ItemStack(Items.apple, 1, 0));
-      }
-   }
+    @Override
+    protected void dropApple(World par0, BlockPos par1, IBlockState par2, int par3) {
+        if (par2.getValue(VARIANT) == BlockPlanks.EnumType.DARK_OAK && par0.rand.nextInt(par3) == 0) {
+            spawnAsEntity(par0, par1, new ItemStack(Items.apple, 1, 0));
+        }
+    }
 
-   @Override
-   public int damageDropped(IBlockState var1) {
-      return var1.getValue(VARIANT).getMetadata();
-   }
+    @Override
+    public int damageDropped(IBlockState par0) {
+        return par0.getValue(VARIANT).getMetadata();
+    }
 
-   @Override
-   public int getDamageValue(World var1, BlockPos var2) {
-      IBlockState var3 = var1.getBlockState(var2);
-      return var3.getBlock().getMetaFromState(var3) & 3;
-   }
+    @Override
+    public int getDamageValue(World par0, BlockPos par1) {
+        IBlockState var3 = par0.getBlockState(par1);
+        return var3.getBlock().getMetaFromState(var3) & 3;
+    }
 
-   @Override
-   public void getSubBlocks(Item var1, CreativeTabs var2, List<ItemStack> var3) {
-      var3.add(new ItemStack(var1, 1, 0));
-      var3.add(new ItemStack(var1, 1, 1));
-   }
+    @Override
+    public void getSubBlocks(Item par0, CreativeTabs par1, List<ItemStack> par2) {
+        par2.add(new ItemStack(par0, 1, 0));
+        par2.add(new ItemStack(par0, 1, 1));
+    }
 
-   @Override
-   protected ItemStack createStackedBlock(IBlockState var1) {
-      return new ItemStack(Item.getItemFromBlock(this), 1, var1.getValue(VARIANT).getMetadata() - 4);
-   }
+    @Override
+    protected ItemStack createStackedBlock(IBlockState par0) {
+        return new ItemStack(Item.getItemFromBlock(this), 1, par0.getValue(VARIANT).getMetadata() - 4);
+    }
 
-   @Override
-   public IBlockState getStateFromMeta(int var1) {
-      return this.getDefaultState()
-         .withProperty(VARIANT, this.getWoodType(var1))
-         .withProperty(DECAYABLE, (var1 & 4) == 0)
-         .withProperty(CHECK_DECAY, (var1 & 8) > 0);
-   }
+    @Override
+    public IBlockState getStateFromMeta(int par0) {
+        return this.getDefaultState()
+            .withProperty(VARIANT, this.getWoodType(par0))
+            .withProperty(DECAYABLE, (par0 & 4) == 0)
+            .withProperty(CHECK_DECAY, (par0 & 8) > 0);
+    }
 
-   @Override
-   public int getMetaFromState(IBlockState var1) {
-      int var2 = 0 | var1.getValue(VARIANT).getMetadata() - 4;
-      if (!var1.getValue(DECAYABLE)) {
-         var2 |= 4;
-      }
+    @Override
+    public int getMetaFromState(IBlockState par0) {
+        int var2 = 0;
+        var2 |= par0.getValue(VARIANT).getMetadata() - 4;
+        if (!par0.getValue(DECAYABLE)) {
+            var2 |= 4;
+        }
 
-      if (var1.getValue(CHECK_DECAY)) {
-         var2 |= 8;
-      }
+        if (par0.getValue(CHECK_DECAY)) {
+            var2 |= 8;
+        }
 
-      return var2;
-   }
+        return var2;
+    }
 
-   @Override
-   public BlockPlanks.EnumType getWoodType(int var1) {
-      return BlockPlanks.EnumType.byMetadata((var1 & 3) + 4);
-   }
+    @Override
+    public BlockPlanks.EnumType getWoodType(int par0) {
+        return BlockPlanks.EnumType.byMetadata((par0 & 3) + 4);
+    }
 
-   @Override
-   protected BlockState createBlockState() {
-      return new BlockState(this, VARIANT, CHECK_DECAY, DECAYABLE);
-   }
+    @Override
+    protected BlockState createBlockState() {
+        return new BlockState(this, VARIANT, CHECK_DECAY, DECAYABLE);
+    }
 
-   @Override
-   public void harvestBlock(World var1, EntityPlayer var2, BlockPos var3, IBlockState var4, TileEntity var5) {
-      if (!var1.isRemote && var2.getCurrentEquippedItem() != null && var2.getCurrentEquippedItem().getItem() == Items.shears) {
-         var2.triggerAchievement(StatList.mineBlockStatArray[Block.getIdFromBlock(this)]);
-         spawnAsEntity(var1, var3, new ItemStack(Item.getItemFromBlock(this), 1, var4.getValue(VARIANT).getMetadata() - 4));
-      } else {
-         super.harvestBlock(var1, var2, var3, var4, var5);
-      }
-   }
+    @Override
+    public void harvestBlock(World par0, EntityPlayer par1, BlockPos par2, IBlockState par3, TileEntity par4) {
+        if (!par0.isRemote
+            && par1.getCurrentEquippedItem() != null
+            && par1.getCurrentEquippedItem().getItem() == Items.shears) {
+            par1.triggerAchievement(StatList.mineBlockStatArray[Block.getIdFromBlock(this)]);
+            spawnAsEntity(
+                par0, par2, new ItemStack(Item.getItemFromBlock(this), 1, par3.getValue(VARIANT).getMetadata() - 4)
+            );
+        } else {
+            super.harvestBlock(par0, par1, par2, par3, par4);
+        }
+    }
 }

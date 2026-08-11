@@ -6,40 +6,40 @@ import net.minecraft.src.Config;
 import net.optifine.shaders.Shaders;
 
 public class GuiChatOF extends GuiChat {
-   private static final String CMD_RELOAD_SHADERS = "/reloadShaders";
-   private static final String CMD_RELOAD_CHUNKS = "/reloadChunks";
+    private static final String CMD_RELOAD_SHADERS = "/reloadShaders";
+    private static final String CMD_RELOAD_CHUNKS = "/reloadChunks";
 
-   public GuiChatOF(GuiChat var1) {
-      super(GuiVideoSettings.getGuiChatText(var1));
-   }
+    public GuiChatOF(GuiChat par0) {
+        super(GuiVideoSettings.getGuiChatText(par0));
+    }
 
-   @Override
-   public void sendChatMessage(String var1) {
-      if (this.checkCustomCommand(var1)) {
-         this.mc2.ingameGUI.getChatGUI().addToSentMessages(var1);
-      } else {
-         super.sendChatMessage(var1);
-      }
-   }
+    @Override
+    public void sendChatMessage(String par0) {
+        if (this.checkCustomCommand(par0)) {
+            this.mc2.ingameGUI.getChatGUI().addToSentMessages(par0);
+        } else {
+            super.sendChatMessage(par0);
+        }
+    }
 
-   private boolean checkCustomCommand(String var1) {
-      if (var1 == null) {
-         return false;
-      } else {
-         var1 = var1.trim();
-         if (var1.equals("/reloadShaders")) {
+    private boolean checkCustomCommand(String par0) {
+        if (par0 == null) {
+            return false;
+        }
+
+        par0 = par0.trim();
+        if (par0.equals("/reloadShaders")) {
             if (Config.isShaders()) {
-               Shaders.uninit();
-               Shaders.loadShaderPack();
+                Shaders.uninit();
+                Shaders.loadShaderPack();
             }
 
             return true;
-         } else if (var1.equals("/reloadChunks")) {
+        } else if (par0.equals("/reloadChunks")) {
             this.mc2.renderGlobal.loadRenderers();
             return true;
-         } else {
+        } else {
             return false;
-         }
-      }
-   }
+        }
+    }
 }

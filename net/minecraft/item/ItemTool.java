@@ -11,70 +11,71 @@ import net.minecraft.util.BlockPos;
 import net.minecraft.world.World;
 
 public class ItemTool extends Item {
-   private Set<Block> effectiveBlocks;
-   protected float efficiencyOnProperMaterial = 4.0F;
-   private float damageVsEntity;
-   protected Item.ToolMaterial toolMaterial;
+    private Set<Block> effectiveBlocks;
+    protected float efficiencyOnProperMaterial = 4.0F;
+    private float damageVsEntity;
+    protected Item.ToolMaterial toolMaterial;
 
-   protected ItemTool(float var1, Item.ToolMaterial var2, Set<Block> var3) {
-      this.toolMaterial = var2;
-      this.effectiveBlocks = var3;
-      this.maxStackSize = 1;
-      this.setMaxDamage(var2.getMaxUses());
-      this.efficiencyOnProperMaterial = var2.getEfficiencyOnProperMaterial();
-      this.damageVsEntity = var1 + var2.getDamageVsEntity();
-      this.setCreativeTab(CreativeTabs.tabTools);
-   }
+    protected ItemTool(float par0, Item.ToolMaterial par1, Set<Block> par2) {
+        this.toolMaterial = par1;
+        this.effectiveBlocks = par2;
+        this.maxStackSize = 1;
+        this.setMaxDamage(par1.getMaxUses());
+        this.efficiencyOnProperMaterial = par1.getEfficiencyOnProperMaterial();
+        this.damageVsEntity = par0 + par1.getDamageVsEntity();
+        this.setCreativeTab(CreativeTabs.tabTools);
+    }
 
-   @Override
-   public float getStrVsBlock(ItemStack var1, Block var2) {
-      return this.effectiveBlocks.contains(var2) ? this.efficiencyOnProperMaterial : 1.0F;
-   }
+    @Override
+    public float getStrVsBlock(ItemStack par0, Block par1) {
+        return this.effectiveBlocks.contains(par1) ? this.efficiencyOnProperMaterial : 1.0F;
+    }
 
-   @Override
-   public boolean hitEntity(ItemStack var1, EntityLivingBase var2, EntityLivingBase var3) {
-      var1.damageItem(2, var3);
-      return true;
-   }
+    @Override
+    public boolean hitEntity(ItemStack par0, EntityLivingBase par1, EntityLivingBase par2) {
+        par0.damageItem(2, par2);
+        return true;
+    }
 
-   @Override
-   public boolean onBlockDestroyed(ItemStack var1, World var2, Block var3, BlockPos var4, EntityLivingBase var5) {
-      if (var3.getBlockHardness() != 0.0) {
-         var1.damageItem(1, var5);
-      }
+    @Override
+    public boolean onBlockDestroyed(ItemStack par0, World par1, Block par2, BlockPos par3, EntityLivingBase par4) {
+        if (par2.getBlockHardness() != 0.0) {
+            par0.damageItem(1, par4);
+        }
 
-      return true;
-   }
+        return true;
+    }
 
-   @Override
-   public boolean isFull3D() {
-      return true;
-   }
+    @Override
+    public boolean isFull3D() {
+        return true;
+    }
 
-   public Item.ToolMaterial getToolMaterial() {
-      return this.toolMaterial;
-   }
+    public Item.ToolMaterial getToolMaterial() {
+        return this.toolMaterial;
+    }
 
-   @Override
-   public int getItemEnchantability() {
-      return this.toolMaterial.getEnchantability();
-   }
+    @Override
+    public int getItemEnchantability() {
+        return this.toolMaterial.getEnchantability();
+    }
 
-   public String getToolMaterialName() {
-      return this.toolMaterial.toString();
-   }
+    public String getToolMaterialName() {
+        return this.toolMaterial.toString();
+    }
 
-   @Override
-   public boolean getIsRepairable(ItemStack var1, ItemStack var2) {
-      return this.toolMaterial.getRepairItem() == var2.getItem() ? true : super.getIsRepairable(var1, var2);
-   }
+    @Override
+    public boolean getIsRepairable(ItemStack par0, ItemStack par1) {
+        return this.toolMaterial.getRepairItem() == par1.getItem() ? true : super.getIsRepairable(par0, par1);
+    }
 
-   @Override
-   public Multimap<String, AttributeModifier> getItemAttributeModifiers() {
-      Multimap var1 = super.getItemAttributeModifiers();
-      var1.put(
-         SharedMonsterAttributes.attackDamage.getAttributeUnlocalizedName(), new AttributeModifier(itemModifierUUID, "Tool modifier", this.damageVsEntity, 0)
-      );
-      return var1;
-   }
+    @Override
+    public Multimap<String, AttributeModifier> getItemAttributeModifiers() {
+        Multimap var1 = super.getItemAttributeModifiers();
+        var1.put(
+            SharedMonsterAttributes.attackDamage.getAttributeUnlocalizedName(),
+            new AttributeModifier(itemModifierUUID, "Tool modifier", this.damageVsEntity, 0)
+        );
+        return var1;
+    }
 }

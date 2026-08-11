@@ -19,323 +19,327 @@ import net.minecraft.world.biome.BiomeGenBase;
 import org.apache.commons.lang3.ObjectUtils;
 
 public class DataWatcher {
-   private final Entity owner;
-   private boolean isBlank = true;
-   private static final Map<Class<?>, Integer> dataTypes = Maps.newHashMap();
-   private final Map<Integer, DataWatcher.WatchableObject> watchedObjects = Maps.newHashMap();
-   private boolean objectChanged;
-   private ReadWriteLock lock = new ReentrantReadWriteLock();
-   public BiomeGenBase spawnBiome = BiomeGenBase.plains;
-   public BlockPos spawnPosition = BlockPos.ORIGIN;
+    private final Entity owner;
+    private boolean isBlank = true;
+    private static final Map<Class<?>, Integer> dataTypes = Maps.newHashMap();
+    private final Map<Integer, DataWatcher.WatchableObject> watchedObjects = Maps.newHashMap();
+    private boolean objectChanged;
+    private ReadWriteLock lock = new ReentrantReadWriteLock();
+    public BiomeGenBase spawnBiome = BiomeGenBase.plains;
+    public BlockPos spawnPosition = BlockPos.ORIGIN;
 
-   public DataWatcher(Entity var1) {
-      this.owner = var1;
-   }
+    public DataWatcher(Entity par0) {
+        this.owner = par0;
+    }
 
-   public <T> void addObject(int var1, T var2) {
-      Integer var3 = dataTypes.get(var2.getClass());
-      if (var3 == null) {
-         throw new IllegalArgumentException("Unknown data type: " + var2.getClass());
-      } else if (var1 > 31) {
-         throw new IllegalArgumentException("Data value id is too big with " + var1 + "! (Max is " + 31 + ")");
-      } else if (this.watchedObjects.containsKey(var1)) {
-         throw new IllegalArgumentException("Duplicate id value for " + var1 + "!");
-      } else {
-         DataWatcher.WatchableObject var4 = new DataWatcher.WatchableObject(var3, var1, var2);
-         this.lock.writeLock().lock();
-         this.watchedObjects.put(var1, var4);
-         this.lock.writeLock().unlock();
-         this.isBlank = false;
-      }
-   }
+    public <T> void addObject(int par0, T par1) {
+        Integer var3 = dataTypes.get(par1.getClass());
+        if (var3 == null) {
+            throw new IllegalArgumentException("Unknown data type: " + par1.getClass());
+        }
 
-   public void addObjectByDataType(int var1, int var2) {
-      DataWatcher.WatchableObject var3 = new DataWatcher.WatchableObject(var2, var1, null);
-      this.lock.writeLock().lock();
-      this.watchedObjects.put(var1, var3);
-      this.lock.writeLock().unlock();
-      this.isBlank = false;
-   }
+        if (par0 > 31) {
+            throw new IllegalArgumentException("Data value id is too big with " + par0 + "! (Max is " + 31 + ")");
+        }
 
-   public byte getWatchableObjectByte(int var1) {
-      return (Byte)this.getWatchedObject(var1).getObject();
-   }
+        if (this.watchedObjects.containsKey(par0)) {
+            throw new IllegalArgumentException("Duplicate id value for " + par0 + "!");
+        }
 
-   public short getWatchableObjectShort(int var1) {
-      return (Short)this.getWatchedObject(var1).getObject();
-   }
+        DataWatcher.WatchableObject var4 = new DataWatcher.WatchableObject(var3, par0, par1);
+        this.lock.writeLock().lock();
+        this.watchedObjects.put(par0, var4);
+        this.lock.writeLock().unlock();
+        this.isBlank = false;
+    }
 
-   public int getWatchableObjectInt(int var1) {
-      return (Integer)this.getWatchedObject(var1).getObject();
-   }
+    public void addObjectByDataType(int par0, int par1) {
+        DataWatcher.WatchableObject var3 = new DataWatcher.WatchableObject(par1, par0, null);
+        this.lock.writeLock().lock();
+        this.watchedObjects.put(par0, var3);
+        this.lock.writeLock().unlock();
+        this.isBlank = false;
+    }
 
-   public float getWatchableObjectFloat(int var1) {
-      return (Float)this.getWatchedObject(var1).getObject();
-   }
+    public byte getWatchableObjectByte(int par0) {
+        return (Byte)this.getWatchedObject(par0).getObject();
+    }
 
-   public String getWatchableObjectString(int var1) {
-      return (String)this.getWatchedObject(var1).getObject();
-   }
+    public short getWatchableObjectShort(int par0) {
+        return (Short)this.getWatchedObject(par0).getObject();
+    }
 
-   public ItemStack getWatchableObjectItemStack(int var1) {
-      return (ItemStack)this.getWatchedObject(var1).getObject();
-   }
+    public int getWatchableObjectInt(int par0) {
+        return (Integer)this.getWatchedObject(par0).getObject();
+    }
 
-   private DataWatcher.WatchableObject getWatchedObject(int var1) {
-      this.lock.readLock().lock();
+    public float getWatchableObjectFloat(int par0) {
+        return (Float)this.getWatchedObject(par0).getObject();
+    }
 
-      DataWatcher.WatchableObject var2;
-      try {
-         var2 = this.watchedObjects.get(var1);
-      } catch (Throwable var6) {
-         CrashReport var4 = CrashReport.makeCrashReport(var6, "Getting synched entity data");
-         CrashReportCategory var5 = var4.makeCategory("Synched entity data");
-         var5.addCrashSection("Data ID", var1);
-         throw new ReportedException(var4);
-      }
+    public String getWatchableObjectString(int par0) {
+        return (String)this.getWatchedObject(par0).getObject();
+    }
 
-      this.lock.readLock().unlock();
-      return var2;
-   }
+    public ItemStack getWatchableObjectItemStack(int par0) {
+        return (ItemStack)this.getWatchedObject(par0).getObject();
+    }
 
-   public Rotations getWatchableObjectRotations(int var1) {
-      return (Rotations)this.getWatchedObject(var1).getObject();
-   }
+    private DataWatcher.WatchableObject getWatchedObject(int par0) {
+        this.lock.readLock().lock();
 
-   public <T> void updateObject(int var1, T var2) {
-      DataWatcher.WatchableObject var3 = this.getWatchedObject(var1);
-      if (ObjectUtils.notEqual(var2, var3.getObject())) {
-         var3.setObject(var2);
-         this.owner.onDataWatcherUpdate(var1);
-         var3.setWatched(true);
-         this.objectChanged = true;
-      }
-   }
+        DataWatcher.WatchableObject var2;
+        try {
+            var2 = this.watchedObjects.get(par0);
+        } catch (Throwable var6) {
+            CrashReport var4 = CrashReport.makeCrashReport(var6, "Getting synched entity data");
+            CrashReportCategory var5 = var4.makeCategory("Synched entity data");
+            var5.addCrashSection("Data ID", par0);
+            throw new ReportedException(var4);
+        }
 
-   public void setObjectWatched(int var1) {
-      this.getWatchedObject(var1).watched = true;
-      this.objectChanged = true;
-   }
+        this.lock.readLock().unlock();
+        return var2;
+    }
 
-   public boolean hasObjectChanged() {
-      return this.objectChanged;
-   }
+    public Rotations getWatchableObjectRotations(int par0) {
+        return (Rotations)this.getWatchedObject(par0).getObject();
+    }
 
-   public static void writeWatchedListToPacketBuffer(List<DataWatcher.WatchableObject> var0, PacketBuffer var1) throws IOException {
-      if (var0 != null) {
-         for (DataWatcher.WatchableObject var3 : var0) {
-            writeWatchableObjectToPacketBuffer(var1, var3);
-         }
-      }
+    public <T> void updateObject(int par0, T par1) {
+        DataWatcher.WatchableObject var3 = this.getWatchedObject(par0);
+        if (ObjectUtils.notEqual(par1, var3.getObject())) {
+            var3.setObject(par1);
+            this.owner.onDataWatcherUpdate(par0);
+            var3.setWatched(true);
+            this.objectChanged = true;
+        }
+    }
 
-      var1.writeByte(127);
-   }
+    public void setObjectWatched(int par0) {
+        this.getWatchedObject(par0).watched = true;
+        this.objectChanged = true;
+    }
 
-   public List<DataWatcher.WatchableObject> getChanged() {
-      ArrayList var1 = null;
-      if (this.objectChanged) {
-         this.lock.readLock().lock();
+    public boolean hasObjectChanged() {
+        return this.objectChanged;
+    }
 
-         for (DataWatcher.WatchableObject var3 : this.watchedObjects.values()) {
-            if (var3.isWatched()) {
-               var3.setWatched(false);
-               if (var1 == null) {
-                  var1 = Lists.newArrayList();
-               }
-
-               var1.add(var3);
+    public static void writeWatchedListToPacketBuffer(List<DataWatcher.WatchableObject> par0, PacketBuffer par1) throws IOException {
+        if (par0 != null) {
+            for (DataWatcher.WatchableObject var3 : par0) {
+                writeWatchableObjectToPacketBuffer(par1, var3);
             }
-         }
+        }
 
-         this.lock.readLock().unlock();
-      }
+        par1.writeByte(127);
+    }
 
-      this.objectChanged = false;
-      return var1;
-   }
+    public List<DataWatcher.WatchableObject> getChanged() {
+        ArrayList var1 = null;
+        if (this.objectChanged) {
+            this.lock.readLock().lock();
 
-   public void writeTo(PacketBuffer var1) throws IOException {
-      this.lock.readLock().lock();
+            for (DataWatcher.WatchableObject var3 : this.watchedObjects.values()) {
+                if (var3.isWatched()) {
+                    var3.setWatched(false);
+                    if (var1 == null) {
+                        var1 = Lists.newArrayList();
+                    }
 
-      for (DataWatcher.WatchableObject var3 : this.watchedObjects.values()) {
-         writeWatchableObjectToPacketBuffer(var1, var3);
-      }
+                    var1.add(var3);
+                }
+            }
 
-      this.lock.readLock().unlock();
-      var1.writeByte(127);
-   }
+            this.lock.readLock().unlock();
+        }
 
-   public List<DataWatcher.WatchableObject> getAllWatched() {
-      ArrayList var1 = null;
-      this.lock.readLock().lock();
+        this.objectChanged = false;
+        return var1;
+    }
 
-      for (DataWatcher.WatchableObject var3 : this.watchedObjects.values()) {
-         if (var1 == null) {
-            var1 = Lists.newArrayList();
-         }
+    public void writeTo(PacketBuffer par0) throws IOException {
+        this.lock.readLock().lock();
 
-         var1.add(var3);
-      }
+        for (DataWatcher.WatchableObject var3 : this.watchedObjects.values()) {
+            writeWatchableObjectToPacketBuffer(par0, var3);
+        }
 
-      this.lock.readLock().unlock();
-      return var1;
-   }
+        this.lock.readLock().unlock();
+        par0.writeByte(127);
+    }
 
-   private static void writeWatchableObjectToPacketBuffer(PacketBuffer var0, DataWatcher.WatchableObject var1) throws IOException {
-      int var2 = (var1.getObjectType() << 5 | var1.getDataValueId() & 31) & 0xFF;
-      var0.writeByte(var2);
-      switch (var1.getObjectType()) {
-         case 0:
-            var0.writeByte((Byte)var1.getObject());
-            break;
-         case 1:
-            var0.writeShort((Short)var1.getObject());
-            break;
-         case 2:
-            var0.writeInt((Integer)var1.getObject());
-            break;
-         case 3:
-            var0.writeFloat((Float)var1.getObject());
-            break;
-         case 4:
-            var0.writeString((String)var1.getObject());
-            break;
-         case 5:
-            ItemStack var3 = (ItemStack)var1.getObject();
-            var0.writeItemStackToBuffer(var3);
-            break;
-         case 6:
-            BlockPos var4 = (BlockPos)var1.getObject();
-            var0.writeInt(var4.getX());
-            var0.writeInt(var4.getY());
-            var0.writeInt(var4.getZ());
-            break;
-         case 7:
-            Rotations var5 = (Rotations)var1.getObject();
-            var0.writeFloat(var5.getX());
-            var0.writeFloat(var5.getY());
-            var0.writeFloat(var5.getZ());
-      }
-   }
+    public List<DataWatcher.WatchableObject> getAllWatched() {
+        ArrayList var1 = null;
+        this.lock.readLock().lock();
 
-   public static List<DataWatcher.WatchableObject> readWatchedListFromPacketBuffer(PacketBuffer var0) throws IOException {
-      ArrayList var1 = null;
+        for (DataWatcher.WatchableObject var3 : this.watchedObjects.values()) {
+            if (var1 == null) {
+                var1 = Lists.newArrayList();
+            }
 
-      for (byte var2 = var0.readByte(); var2 != 127; var2 = var0.readByte()) {
-         if (var1 == null) {
-            var1 = Lists.newArrayList();
-         }
+            var1.add(var3);
+        }
 
-         int var3 = (var2 & 224) >> 5;
-         int var4 = var2 & 31;
-         DataWatcher.WatchableObject var5 = null;
-         switch (var3) {
+        this.lock.readLock().unlock();
+        return var1;
+    }
+
+    private static void writeWatchableObjectToPacketBuffer(PacketBuffer par0, DataWatcher.WatchableObject par1) throws IOException {
+        int var2 = (par1.getObjectType() << 5 | par1.getDataValueId() & 31) & 0xFF;
+        par0.writeByte(var2);
+        switch (par1.getObjectType()) {
             case 0:
-               var5 = new DataWatcher.WatchableObject(var3, var4, var0.readByte());
-               break;
+                par0.writeByte((Byte)par1.getObject());
+                break;
             case 1:
-               var5 = new DataWatcher.WatchableObject(var3, var4, var0.readShort());
-               break;
+                par0.writeShort((Short)par1.getObject());
+                break;
             case 2:
-               var5 = new DataWatcher.WatchableObject(var3, var4, var0.readInt());
-               break;
+                par0.writeInt((Integer)par1.getObject());
+                break;
             case 3:
-               var5 = new DataWatcher.WatchableObject(var3, var4, var0.readFloat());
-               break;
+                par0.writeFloat((Float)par1.getObject());
+                break;
             case 4:
-               var5 = new DataWatcher.WatchableObject(var3, var4, var0.readStringFromBuffer(32767));
-               break;
+                par0.writeString((String)par1.getObject());
+                break;
             case 5:
-               var5 = new DataWatcher.WatchableObject(var3, var4, var0.readItemStackFromBuffer());
-               break;
+                ItemStack var3 = (ItemStack)par1.getObject();
+                par0.writeItemStackToBuffer(var3);
+                break;
             case 6:
-               int var6 = var0.readInt();
-               int var7 = var0.readInt();
-               int var8 = var0.readInt();
-               var5 = new DataWatcher.WatchableObject(var3, var4, new BlockPos(var6, var7, var8));
-               break;
+                BlockPos var4 = (BlockPos)par1.getObject();
+                par0.writeInt(var4.getX());
+                par0.writeInt(var4.getY());
+                par0.writeInt(var4.getZ());
+                break;
             case 7:
-               float var9 = var0.readFloat();
-               float var10 = var0.readFloat();
-               float var11 = var0.readFloat();
-               var5 = new DataWatcher.WatchableObject(var3, var4, new Rotations(var9, var10, var11));
-         }
+                Rotations var5 = (Rotations)par1.getObject();
+                par0.writeFloat(var5.getX());
+                par0.writeFloat(var5.getY());
+                par0.writeFloat(var5.getZ());
+        }
+    }
 
-         var1.add(var5);
-      }
+    public static List<DataWatcher.WatchableObject> readWatchedListFromPacketBuffer(PacketBuffer par0) throws IOException {
+        ArrayList var1 = null;
 
-      return var1;
-   }
+        for (byte var2 = par0.readByte(); var2 != 127; var2 = par0.readByte()) {
+            if (var1 == null) {
+                var1 = Lists.newArrayList();
+            }
 
-   public void updateWatchedObjectsFromList(List<DataWatcher.WatchableObject> var1) {
-      this.lock.writeLock().lock();
+            int var3 = (var2 & 224) >> 5;
+            int var4 = var2 & 31;
+            DataWatcher.WatchableObject var5 = null;
+            switch (var3) {
+                case 0:
+                    var5 = new DataWatcher.WatchableObject(var3, var4, par0.readByte());
+                    break;
+                case 1:
+                    var5 = new DataWatcher.WatchableObject(var3, var4, par0.readShort());
+                    break;
+                case 2:
+                    var5 = new DataWatcher.WatchableObject(var3, var4, par0.readInt());
+                    break;
+                case 3:
+                    var5 = new DataWatcher.WatchableObject(var3, var4, par0.readFloat());
+                    break;
+                case 4:
+                    var5 = new DataWatcher.WatchableObject(var3, var4, par0.readStringFromBuffer(32767));
+                    break;
+                case 5:
+                    var5 = new DataWatcher.WatchableObject(var3, var4, par0.readItemStackFromBuffer());
+                    break;
+                case 6:
+                    int var6 = par0.readInt();
+                    int var7 = par0.readInt();
+                    int var8 = par0.readInt();
+                    var5 = new DataWatcher.WatchableObject(var3, var4, new BlockPos(var6, var7, var8));
+                    break;
+                case 7:
+                    float var9 = par0.readFloat();
+                    float var10 = par0.readFloat();
+                    float var11 = par0.readFloat();
+                    var5 = new DataWatcher.WatchableObject(var3, var4, new Rotations(var9, var10, var11));
+            }
 
-      for (DataWatcher.WatchableObject var3 : var1) {
-         DataWatcher.WatchableObject var4 = this.watchedObjects.get(var3.getDataValueId());
-         if (var4 != null) {
-            var4.setObject(var3.getObject());
-            this.owner.onDataWatcherUpdate(var3.getDataValueId());
-         }
-      }
+            var1.add(var5);
+        }
 
-      this.lock.writeLock().unlock();
-      this.objectChanged = true;
-   }
+        return var1;
+    }
 
-   public boolean getIsBlank() {
-      return this.isBlank;
-   }
+    public void updateWatchedObjectsFromList(List<DataWatcher.WatchableObject> par0) {
+        this.lock.writeLock().lock();
 
-   public void func_111144_e() {
-      this.objectChanged = false;
-   }
+        for (DataWatcher.WatchableObject var3 : par0) {
+            DataWatcher.WatchableObject var4 = this.watchedObjects.get(var3.getDataValueId());
+            if (var4 != null) {
+                var4.setObject(var3.getObject());
+                this.owner.onDataWatcherUpdate(var3.getDataValueId());
+            }
+        }
 
-   static {
-      dataTypes.put(Byte.class, 0);
-      dataTypes.put(Short.class, 1);
-      dataTypes.put(Integer.class, 2);
-      dataTypes.put(Float.class, 3);
-      dataTypes.put(String.class, 4);
-      dataTypes.put(ItemStack.class, 5);
-      dataTypes.put(BlockPos.class, 6);
-      dataTypes.put(Rotations.class, 7);
-   }
+        this.lock.writeLock().unlock();
+        this.objectChanged = true;
+    }
 
-   public static class WatchableObject {
-      private final int objectType;
-      private final int dataValueId;
-      private Object watchedObject;
-      private boolean watched;
+    public boolean getIsBlank() {
+        return this.isBlank;
+    }
 
-      public WatchableObject(int var1, int var2, Object var3) {
-         this.dataValueId = var2;
-         this.watchedObject = var3;
-         this.objectType = var1;
-         this.watched = true;
-      }
+    public void func_111144_e() {
+        this.objectChanged = false;
+    }
 
-      public int getDataValueId() {
-         return this.dataValueId;
-      }
+    static {
+        dataTypes.put(Byte.class, 0);
+        dataTypes.put(Short.class, 1);
+        dataTypes.put(Integer.class, 2);
+        dataTypes.put(Float.class, 3);
+        dataTypes.put(String.class, 4);
+        dataTypes.put(ItemStack.class, 5);
+        dataTypes.put(BlockPos.class, 6);
+        dataTypes.put(Rotations.class, 7);
+    }
 
-      public void setObject(Object var1) {
-         this.watchedObject = var1;
-      }
+    public static class WatchableObject {
+        private final int objectType;
+        private final int dataValueId;
+        private Object watchedObject;
+        private boolean watched;
 
-      public Object getObject() {
-         return this.watchedObject;
-      }
+        public WatchableObject(int par0, int par1, Object par2) {
+            this.dataValueId = par1;
+            this.watchedObject = par2;
+            this.objectType = par0;
+            this.watched = true;
+        }
 
-      public int getObjectType() {
-         return this.objectType;
-      }
+        public int getDataValueId() {
+            return this.dataValueId;
+        }
 
-      public boolean isWatched() {
-         return this.watched;
-      }
+        public void setObject(Object par0) {
+            this.watchedObject = par0;
+        }
 
-      public void setWatched(boolean var1) {
-         this.watched = var1;
-      }
-   }
+        public Object getObject() {
+            return this.watchedObject;
+        }
+
+        public int getObjectType() {
+            return this.objectType;
+        }
+
+        public boolean isWatched() {
+            return this.watched;
+        }
+
+        public void setWatched(boolean par0) {
+            this.watched = par0;
+        }
+    }
 }

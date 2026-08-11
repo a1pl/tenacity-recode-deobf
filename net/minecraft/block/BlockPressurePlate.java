@@ -12,68 +12,68 @@ import net.minecraft.util.BlockPos;
 import net.minecraft.world.World;
 
 public class BlockPressurePlate extends BlockBasePressurePlate {
-   public static final PropertyBool POWERED = PropertyBool.create("powered");
-   private final BlockPressurePlate.Sensitivity sensitivity;
+    public static final PropertyBool POWERED = PropertyBool.create("powered");
+    private final BlockPressurePlate.Sensitivity sensitivity;
 
-   protected BlockPressurePlate(Material var1, BlockPressurePlate.Sensitivity var2) {
-      super(var1);
-      this.setDefaultState(this.blockState.getBaseState().withProperty(POWERED, false));
-      this.sensitivity = var2;
-   }
+    protected BlockPressurePlate(Material par0, BlockPressurePlate.Sensitivity par1) {
+        super(par0);
+        this.setDefaultState(this.blockState.getBaseState().withProperty(POWERED, false));
+        this.sensitivity = par1;
+    }
 
-   @Override
-   protected int getRedstoneStrength(IBlockState var1) {
-      return var1.getValue(POWERED) ? 15 : 0;
-   }
+    @Override
+    protected int getRedstoneStrength(IBlockState par0) {
+        return par0.getValue(POWERED) ? 15 : 0;
+    }
 
-   @Override
-   protected IBlockState setRedstoneStrength(IBlockState var1, int var2) {
-      return var1.withProperty(POWERED, var2 > 0);
-   }
+    @Override
+    protected IBlockState setRedstoneStrength(IBlockState par0, int par1) {
+        return par0.withProperty(POWERED, par1 > 0);
+    }
 
-   @Override
-   protected int computeRedstoneStrength(World var1, BlockPos var2) {
-      AxisAlignedBB var3 = this.getSensitiveAABB(var2);
-      List var4;
-      switch (this.sensitivity) {
-         case EVERYTHING:
-            var4 = var1.getEntitiesWithinAABBExcludingEntity((Entity)null, var3);
-            break;
-         case MOBS:
-            var4 = var1.getEntitiesWithinAABB(EntityLivingBase.class, var3);
-            break;
-         default:
-            return 0;
-      }
+    @Override
+    protected int computeRedstoneStrength(World par0, BlockPos par1) {
+        AxisAlignedBB var3 = this.getSensitiveAABB(par1);
+        List var4;
+        switch (this.sensitivity) {
+            case EVERYTHING:
+                var4 = par0.getEntitiesWithinAABBExcludingEntity((Entity)null, var3);
+                break;
+            case MOBS:
+                var4 = par0.getEntitiesWithinAABB(EntityLivingBase.class, var3);
+                break;
+            default:
+                return 0;
+        }
 
-      if (!var4.isEmpty()) {
-         for (Entity var6 : var4) {
-            if (!var6.doesEntityNotTriggerPressurePlate()) {
-               return 15;
+        if (!var4.isEmpty()) {
+            for (Entity var6 : var4) {
+                if (!var6.doesEntityNotTriggerPressurePlate()) {
+                    return 15;
+                }
             }
-         }
-      }
+        }
 
-      return 0;
-   }
+        return 0;
+    }
 
-   @Override
-   public IBlockState getStateFromMeta(int var1) {
-      return this.getDefaultState().withProperty(POWERED, var1 == 1);
-   }
+    @Override
+    public IBlockState getStateFromMeta(int par0) {
+        return this.getDefaultState().withProperty(POWERED, par0 == 1);
+    }
 
-   @Override
-   public int getMetaFromState(IBlockState var1) {
-      return var1.getValue(POWERED) ? 1 : 0;
-   }
+    @Override
+    public int getMetaFromState(IBlockState par0) {
+        return par0.getValue(POWERED) ? 1 : 0;
+    }
 
-   @Override
-   protected BlockState createBlockState() {
-      return new BlockState(this, POWERED);
-   }
+    @Override
+    protected BlockState createBlockState() {
+        return new BlockState(this, POWERED);
+    }
 
-   public static enum Sensitivity {
-      EVERYTHING,
-      MOBS;
-   }
+    public enum Sensitivity {
+        EVERYTHING,
+        MOBS;
+    }
 }

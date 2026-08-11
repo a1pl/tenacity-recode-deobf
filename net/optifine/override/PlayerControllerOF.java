@@ -15,70 +15,72 @@ import net.minecraft.util.Vec3;
 import net.minecraft.world.World;
 
 public class PlayerControllerOF extends PlayerControllerMP {
-   private boolean acting = false;
-   private BlockPos lastClickBlockPos = null;
-   private Entity lastClickEntity = null;
+    private boolean acting = false;
+    private BlockPos lastClickBlockPos = null;
+    private Entity lastClickEntity = null;
 
-   public PlayerControllerOF(Minecraft var1, NetHandlerPlayClient var2) {
-      super(var1, var2);
-   }
+    public PlayerControllerOF(Minecraft par0, NetHandlerPlayClient par1) {
+        super(par0, par1);
+    }
 
-   @Override
-   public boolean clickBlock(BlockPos var1, EnumFacing var2) {
-      this.acting = true;
-      this.lastClickBlockPos = var1;
-      boolean var3 = super.clickBlock(var1, var2);
-      this.acting = false;
-      return var3;
-   }
+    @Override
+    public boolean clickBlock(BlockPos par0, EnumFacing par1) {
+        this.acting = true;
+        this.lastClickBlockPos = par0;
+        boolean var3 = super.clickBlock(par0, par1);
+        this.acting = false;
+        return var3;
+    }
 
-   @Override
-   public boolean onPlayerDamageBlock(BlockPos var1, EnumFacing var2) {
-      this.acting = true;
-      this.lastClickBlockPos = var1;
-      boolean var3 = super.onPlayerDamageBlock(var1, var2);
-      this.acting = false;
-      return var3;
-   }
+    @Override
+    public boolean onPlayerDamageBlock(BlockPos par0, EnumFacing par1) {
+        this.acting = true;
+        this.lastClickBlockPos = par0;
+        boolean var3 = super.onPlayerDamageBlock(par0, par1);
+        this.acting = false;
+        return var3;
+    }
 
-   @Override
-   public boolean sendUseItem(EntityPlayer var1, World var2, ItemStack var3) {
-      this.acting = true;
-      boolean var4 = super.sendUseItem(var1, var2, var3);
-      this.acting = false;
-      return var4;
-   }
+    @Override
+    public boolean sendUseItem(EntityPlayer par0, World par1, ItemStack par2) {
+        this.acting = true;
+        boolean var4 = super.sendUseItem(par0, par1, par2);
+        this.acting = false;
+        return var4;
+    }
 
-   @Override
-   public boolean onPlayerRightClick(EntityPlayerSP var1, WorldClient var2, ItemStack var3, BlockPos var4, EnumFacing var5, Vec3 var6) {
-      this.acting = true;
-      this.lastClickBlockPos = var4;
-      boolean var7 = super.onPlayerRightClick(var1, var2, var3, var4, var5, var6);
-      this.acting = false;
-      return var7;
-   }
+    @Override
+    public boolean onPlayerRightClick(
+        EntityPlayerSP par0, WorldClient par1, ItemStack par2, BlockPos par3, EnumFacing par4, Vec3 par5
+    ) {
+        this.acting = true;
+        this.lastClickBlockPos = par3;
+        boolean var7 = super.onPlayerRightClick(par0, par1, par2, par3, par4, par5);
+        this.acting = false;
+        return var7;
+    }
 
-   @Override
-   public boolean interactWithEntitySendPacket(EntityPlayer var1, Entity var2) {
-      this.lastClickEntity = var2;
-      return super.interactWithEntitySendPacket(var1, var2);
-   }
+    @Override
+    public boolean interactWithEntitySendPacket(EntityPlayer par0, Entity par1) {
+        this.lastClickEntity = par1;
+        return super.interactWithEntitySendPacket(par0, par1);
+    }
 
-   @Override
-   public boolean isPlayerRightClickingOnEntity(EntityPlayer var1, Entity var2, MovingObjectPosition var3) {
-      this.lastClickEntity = var2;
-      return super.isPlayerRightClickingOnEntity(var1, var2, var3);
-   }
+    @Override
+    public boolean isPlayerRightClickingOnEntity(EntityPlayer par0, Entity par1, MovingObjectPosition par2) {
+        this.lastClickEntity = par1;
+        return super.isPlayerRightClickingOnEntity(par0, par1, par2);
+    }
 
-   public boolean isActing() {
-      return this.acting;
-   }
+    public boolean isActing() {
+        return this.acting;
+    }
 
-   public BlockPos getLastClickBlockPos() {
-      return this.lastClickBlockPos;
-   }
+    public BlockPos getLastClickBlockPos() {
+        return this.lastClickBlockPos;
+    }
 
-   public Entity getLastClickEntity() {
-      return this.lastClickEntity;
-   }
+    public Entity getLastClickEntity() {
+        return this.lastClickEntity;
+    }
 }

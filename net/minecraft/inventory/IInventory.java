@@ -5,33 +5,33 @@ import net.minecraft.item.ItemStack;
 import net.minecraft.world.IWorldNameable;
 
 public interface IInventory extends IWorldNameable {
-   int getSizeInventory();
+    int getSizeInventory();
 
-   ItemStack getStackInSlot(int var1);
+    ItemStack getStackInSlot(int par0);
 
-   ItemStack decrStackSize(int var1, int var2);
+    ItemStack decrStackSize(int par0, int par1);
 
-   ItemStack removeStackFromSlot(int var1);
+    ItemStack removeStackFromSlot(int par0);
 
-   void setInventorySlotContents(int var1, ItemStack var2);
+    void setInventorySlotContents(int par0, ItemStack par1);
 
-   int getInventoryStackLimit();
+    int getInventoryStackLimit();
 
-   void markDirty();
+    void markDirty();
 
-   boolean isUseableByPlayer(EntityPlayer var1);
+    boolean isUseableByPlayer(EntityPlayer par0);
 
-   void openInventory(EntityPlayer var1);
+    void openInventory(EntityPlayer par0);
 
-   void closeInventory(EntityPlayer var1);
+    void closeInventory(EntityPlayer par0);
 
-   boolean isItemValidForSlot(int var1, ItemStack var2);
+    boolean isItemValidForSlot(int par0, ItemStack par1);
 
-   int getField(int var1);
+    int getField(int par0);
 
-   void setField(int var1, int var2);
+    void setField(int par0, int par1);
 
-   int getFieldCount();
+    int getFieldCount();
 
-   void clear();
+    void clear();
 }

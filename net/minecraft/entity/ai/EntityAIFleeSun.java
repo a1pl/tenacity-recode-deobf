@@ -7,62 +7,71 @@ import net.minecraft.util.Vec3;
 import net.minecraft.world.World;
 
 public class EntityAIFleeSun extends EntityAIBase {
-   private EntityCreature theCreature;
-   private double shelterX;
-   private double shelterY;
-   private double shelterZ;
-   private double movementSpeed;
-   private World theWorld;
+    private EntityCreature theCreature;
+    private double shelterX;
+    private double shelterY;
+    private double shelterZ;
+    private double movementSpeed;
+    private World theWorld;
 
-   public EntityAIFleeSun(EntityCreature var1, double var2) {
-      this.theCreature = var1;
-      this.movementSpeed = var2;
-      this.theWorld = var1.worldObj;
-      this.setMutexBits(1);
-   }
+    public EntityAIFleeSun(EntityCreature par0, double par1) {
+        this.theCreature = par0;
+        this.movementSpeed = par1;
+        this.theWorld = par0.worldObj;
+        this.setMutexBits(1);
+    }
 
-   @Override
-   public boolean shouldExecute() {
-      if (!this.theWorld.isDaytime()) {
-         return false;
-      } else if (!this.theCreature.isBurning()) {
-         return false;
-      } else if (!this.theWorld.canSeeSky(new BlockPos(this.theCreature.posX, this.theCreature.getEntityBoundingBox().minY, this.theCreature.posZ))) {
-         return false;
-      } else {
-         Vec3 var1 = this.findPossibleShelter();
-         if (var1 == null) {
+    @Override
+    public boolean shouldExecute() {
+        if (!this.theWorld.isDaytime()) {
             return false;
-         } else {
-            this.shelterX = var1.xCoord;
-            this.shelterY = var1.yCoord;
-            this.shelterZ = var1.zCoord;
-            return true;
-         }
-      }
-   }
+        }
 
-   @Override
-   public boolean continueExecuting() {
-      return !this.theCreature.getNavigator().noPath();
-   }
+        if (!this.theCreature.isBurning()) {
+            return false;
+        }
 
-   @Override
-   public void startExecuting() {
-      this.theCreature.getNavigator().tryMoveToXYZ(this.shelterX, this.shelterY, this.shelterZ, this.movementSpeed);
-   }
+        if (!this.theWorld
+            .canSeeSky(
+                new BlockPos(this.theCreature.posX, this.theCreature.getEntityBoundingBox().minY, this.theCreature.posZ)
+            )) {
+            return false;
+        }
 
-   private Vec3 findPossibleShelter() {
-      Random var1 = this.theCreature.getRNG();
-      BlockPos var2 = new BlockPos(this.theCreature.posX, this.theCreature.getEntityBoundingBox().minY, this.theCreature.posZ);
+        Vec3 var1 = this.findPossibleShelter();
+        if (var1 == null) {
+            return false;
+        }
 
-      for (int var3 = 0; var3 < 10; var3++) {
-         BlockPos var4 = var2.add(var1.nextInt(20) - 10, var1.nextInt(6) - 3, var1.nextInt(20) - 10);
-         if (!this.theWorld.canSeeSky(var4) && this.theCreature.getBlockPathWeight(var4) < 0.0F) {
-            return new Vec3(var4.getX(), var4.getY(), var4.getZ());
-         }
-      }
+        this.shelterX = var1.xCoord;
+        this.shelterY = var1.yCoord;
+        this.shelterZ = var1.zCoord;
+        return true;
+    }
 
-      return null;
-   }
+    @Override
+    public boolean continueExecuting() {
+        return !this.theCreature.getNavigator().noPath();
+    }
+
+    @Override
+    public void startExecuting() {
+        this.theCreature.getNavigator().tryMoveToXYZ(this.shelterX, this.shelterY, this.shelterZ, this.movementSpeed);
+    }
+
+    private Vec3 findPossibleShelter() {
+        Random var1 = this.theCreature.getRNG();
+        BlockPos var2 = new BlockPos(
+            this.theCreature.posX, this.theCreature.getEntityBoundingBox().minY, this.theCreature.posZ
+        );
+
+        for (int var3 = 0; var3 < 10; var3++) {
+            BlockPos var4 = var2.add(var1.nextInt(20) - 10, var1.nextInt(6) - 3, var1.nextInt(20) - 10);
+            if (!this.theWorld.canSeeSky(var4) && this.theCreature.getBlockPathWeight(var4) < 0.0F) {
+                return new Vec3(var4.getX(), var4.getY(), var4.getZ());
+            }
+        }
+
+        return null;
+    }
 }

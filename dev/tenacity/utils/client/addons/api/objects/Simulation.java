@@ -1,0 +1,70 @@
+package dev.tenacity.utils.client.addons.api.objects;
+
+import net.minecraft.client.Minecraft;
+import net.minecraft.util.MovementInput;
+
+public class Simulation {
+    private final SimulatedPlayer raw;
+
+    private Simulation(SimulatedPlayer raw) {
+        this.raw = raw;
+    }
+
+    public static Simulation create() {
+        Minecraft mc = Minecraft.getInstance();
+        if (mc == null || mc.player == null || mc.player.movementInput() == null) {
+            throw new IllegalStateException("Simulation requires an initialized client player");
+        }
+        MovementInput input = mc.player.movementInput();
+        SimulatedPlayer sim = SimulatedPlayer.fromClientPlayer(input);
+        return new Simulation(sim);
+    }
+
+    public void setForward(float forward) {
+        raw.movementInput.setMoveForward(forward);
+    }
+
+    public void setStrafe(float strafe) {
+        raw.movementInput.setMoveStrafe(strafe);
+    }
+
+    public void setJump(boolean jump) {
+        raw.movementInput.setJump(jump);
+    }
+
+    public void setSneak(boolean sneak) {
+        raw.movementInput.setSneak(sneak);
+    }
+
+    public void setYaw(float yaw) {
+        raw.rotationYaw = yaw;
+    }
+
+    public void setPitch(float pitch) {
+        raw.rotationPitch = pitch;
+    }
+
+    public void setSprinting(boolean sprinting) {
+        raw.setSprintRequested(sprinting);
+    }
+
+    public void resetState(double x, double y, double z, boolean onGround) {
+        raw.resetSimulationState(x, y, z, onGround);
+    }
+
+    public void tick() {
+        raw.tick();
+    }
+
+    public Vec3 getPosition() {
+        return raw.getPos();
+    }
+
+    public Vec3 getMotion() {
+        return new Vec3(raw.motionX, raw.motionY, raw.motionZ);
+    }
+
+    public boolean onGround() {
+        return raw.onGround;
+    }
+}

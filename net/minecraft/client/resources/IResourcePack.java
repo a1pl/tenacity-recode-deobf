@@ -9,15 +9,15 @@ import net.minecraft.client.resources.data.IMetadataSerializer;
 import net.minecraft.util.ResourceLocation;
 
 public interface IResourcePack {
-   InputStream getInputStream(ResourceLocation var1) throws IOException;
+    InputStream getInputStream(ResourceLocation par0) throws IOException;
 
-   boolean resourceExists(ResourceLocation var1);
+    boolean resourceExists(ResourceLocation par0);
 
-   Set<String> getResourceDomains();
+    Set<String> getResourceDomains();
 
-   <T extends IMetadataSection> T getPackMetadata(IMetadataSerializer var1, String var2) throws IOException;
+    <T extends IMetadataSection> T getPackMetadata(IMetadataSerializer par0, String par1) throws IOException;
 
-   BufferedImage getPackImage() throws IOException;
+    BufferedImage getPackImage() throws IOException;
 
-   String getPackName();
+    String getPackName();
 }

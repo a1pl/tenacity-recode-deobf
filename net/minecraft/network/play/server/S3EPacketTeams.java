@@ -10,129 +10,131 @@ import net.minecraft.scoreboard.ScorePlayerTeam;
 import net.minecraft.scoreboard.Team;
 
 public class S3EPacketTeams implements Packet<INetHandlerPlayClient> {
-   private String name = "";
-   private String displayName = "";
-   private String prefix = "";
-   private String suffix = "";
-   private String nameTagVisibility = Team.EnumVisible.ALWAYS.internalName;
-   private int color = -1;
-   private Collection<String> players = Lists.newArrayList();
-   private int action;
-   private int friendlyFlags;
+    private String name = "";
+    private String displayName = "";
+    private String prefix = "";
+    private String suffix = "";
+    private String nameTagVisibility = Team.EnumVisible.ALWAYS.internalName;
+    private int color = -1;
+    private Collection<String> players = Lists.newArrayList();
+    private int action;
+    private int friendlyFlags;
 
-   public S3EPacketTeams() {
-   }
+    public S3EPacketTeams() {
+    }
 
-   public S3EPacketTeams(ScorePlayerTeam var1, int var2) {
-      this.name = var1.getRegisteredName();
-      this.action = var2;
-      if (var2 == 0 || var2 == 2) {
-         this.displayName = var1.getTeamName();
-         this.prefix = var1.getColorPrefix();
-         this.suffix = var1.getColorSuffix();
-         this.friendlyFlags = var1.func_98299_i();
-         this.nameTagVisibility = var1.getNameTagVisibility().internalName;
-         this.color = var1.getChatFormat().getColorIndex();
-      }
+    public S3EPacketTeams(ScorePlayerTeam par0, int par1) {
+        this.name = par0.getRegisteredName();
+        this.action = par1;
+        if (par1 == 0 || par1 == 2) {
+            this.displayName = par0.getTeamName();
+            this.prefix = par0.getColorPrefix();
+            this.suffix = par0.getColorSuffix();
+            this.friendlyFlags = par0.func_98299_i();
+            this.nameTagVisibility = par0.getNameTagVisibility().internalName;
+            this.color = par0.getChatFormat().getColorIndex();
+        }
 
-      if (var2 == 0) {
-         this.players.addAll(var1.getMembershipCollection());
-      }
-   }
+        if (par1 == 0) {
+            this.players.addAll(par0.getMembershipCollection());
+        }
+    }
 
-   public S3EPacketTeams(ScorePlayerTeam var1, Collection<String> var2, int var3) {
-      if (var3 != 3 && var3 != 4) {
-         throw new IllegalArgumentException("Method must be join or leave for player constructor");
-      } else if (var2 != null && !var2.isEmpty()) {
-         this.action = var3;
-         this.name = var1.getRegisteredName();
-         this.players.addAll(var2);
-      } else {
-         throw new IllegalArgumentException("Players cannot be null/empty");
-      }
-   }
+    public S3EPacketTeams(ScorePlayerTeam par0, Collection<String> par1, int par2) {
+        if (par2 != 3 && par2 != 4) {
+            throw new IllegalArgumentException("Method must be join or leave for player constructor");
+        }
 
-   @Override
-   public void readPacketData(PacketBuffer var1) throws IOException {
-      this.name = var1.readStringFromBuffer(16);
-      this.action = var1.readByte();
-      if (this.action == 0 || this.action == 2) {
-         this.displayName = var1.readStringFromBuffer(32);
-         this.prefix = var1.readStringFromBuffer(16);
-         this.suffix = var1.readStringFromBuffer(16);
-         this.friendlyFlags = var1.readByte();
-         this.nameTagVisibility = var1.readStringFromBuffer(32);
-         this.color = var1.readByte();
-      }
+        if (par1 != null && !par1.isEmpty()) {
+            this.action = par2;
+            this.name = par0.getRegisteredName();
+            this.players.addAll(par1);
+        } else {
+            throw new IllegalArgumentException("Players cannot be null/empty");
+        }
+    }
 
-      if (this.action == 0 || this.action == 3 || this.action == 4) {
-         int var2 = var1.readVarIntFromBuffer();
+    @Override
+    public void readPacketData(PacketBuffer par0) throws IOException {
+        this.name = par0.readStringFromBuffer(16);
+        this.action = par0.readByte();
+        if (this.action == 0 || this.action == 2) {
+            this.displayName = par0.readStringFromBuffer(32);
+            this.prefix = par0.readStringFromBuffer(16);
+            this.suffix = par0.readStringFromBuffer(16);
+            this.friendlyFlags = par0.readByte();
+            this.nameTagVisibility = par0.readStringFromBuffer(32);
+            this.color = par0.readByte();
+        }
 
-         for (int var3 = 0; var3 < var2; var3++) {
-            this.players.add(var1.readStringFromBuffer(40));
-         }
-      }
-   }
+        if (this.action == 0 || this.action == 3 || this.action == 4) {
+            int var2 = par0.readVarIntFromBuffer();
 
-   @Override
-   public void writePacketData(PacketBuffer var1) throws IOException {
-      var1.writeString(this.name);
-      var1.writeByte(this.action);
-      if (this.action == 0 || this.action == 2) {
-         var1.writeString(this.displayName);
-         var1.writeString(this.prefix);
-         var1.writeString(this.suffix);
-         var1.writeByte(this.friendlyFlags);
-         var1.writeString(this.nameTagVisibility);
-         var1.writeByte(this.color);
-      }
+            for (int var3 = 0; var3 < var2; var3++) {
+                this.players.add(par0.readStringFromBuffer(40));
+            }
+        }
+    }
 
-      if (this.action == 0 || this.action == 3 || this.action == 4) {
-         var1.writeVarIntToBuffer(this.players.size());
+    @Override
+    public void writePacketData(PacketBuffer par0) throws IOException {
+        par0.writeString(this.name);
+        par0.writeByte(this.action);
+        if (this.action == 0 || this.action == 2) {
+            par0.writeString(this.displayName);
+            par0.writeString(this.prefix);
+            par0.writeString(this.suffix);
+            par0.writeByte(this.friendlyFlags);
+            par0.writeString(this.nameTagVisibility);
+            par0.writeByte(this.color);
+        }
 
-         for (String var3 : this.players) {
-            var1.writeString(var3);
-         }
-      }
-   }
+        if (this.action == 0 || this.action == 3 || this.action == 4) {
+            par0.writeVarIntToBuffer(this.players.size());
 
-   public void processPacket(INetHandlerPlayClient var1) {
-      var1.handleTeams(this);
-   }
+            for (String var3 : this.players) {
+                par0.writeString(var3);
+            }
+        }
+    }
 
-   public String getName() {
-      return this.name;
-   }
+    public void processPacket(INetHandlerPlayClient par0) {
+        par0.handleTeams(this);
+    }
 
-   public String getDisplayName() {
-      return this.displayName;
-   }
+    public String getName() {
+        return this.name;
+    }
 
-   public String getPrefix() {
-      return this.prefix;
-   }
+    public String getDisplayName() {
+        return this.displayName;
+    }
 
-   public String getSuffix() {
-      return this.suffix;
-   }
+    public String getPrefix() {
+        return this.prefix;
+    }
 
-   public Collection<String> getPlayers() {
-      return this.players;
-   }
+    public String getSuffix() {
+        return this.suffix;
+    }
 
-   public int getAction() {
-      return this.action;
-   }
+    public Collection<String> getPlayers() {
+        return this.players;
+    }
 
-   public int getFriendlyFlags() {
-      return this.friendlyFlags;
-   }
+    public int getAction() {
+        return this.action;
+    }
 
-   public int getColor() {
-      return this.color;
-   }
+    public int getFriendlyFlags() {
+        return this.friendlyFlags;
+    }
 
-   public String getNameTagVisibility() {
-      return this.nameTagVisibility;
-   }
+    public int getColor() {
+        return this.color;
+    }
+
+    public String getNameTagVisibility() {
+        return this.nameTagVisibility;
+    }
 }

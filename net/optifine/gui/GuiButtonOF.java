@@ -3,11 +3,11 @@ package net.optifine.gui;
 import net.minecraft.client.gui.GuiButton;
 
 public class GuiButtonOF extends GuiButton {
-   public GuiButtonOF(int var1, int var2, int var3, int var4, int var5, String var6) {
-      super(var1, var2, var3, var4, var5, var6);
-   }
+    public GuiButtonOF(int par0, int par1, int par2, int par3, int par4, String par5) {
+        super(par0, par1, par2, par3, par4, par5);
+    }
 
-   public GuiButtonOF(int var1, int var2, int var3, String var4) {
-      super(var1, var2, var3, var4);
-   }
+    public GuiButtonOF(int par0, int par1, int par2, String par3) {
+        super(par0, par1, par2, par3);
+    }
 }

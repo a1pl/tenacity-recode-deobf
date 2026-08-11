@@ -17,124 +17,128 @@ import net.minecraft.world.IBlockAccess;
 import net.minecraft.world.World;
 
 public class BlockDirt extends Block {
-   public static final PropertyEnum<BlockDirt.DirtType> VARIANT = PropertyEnum.create("variant", BlockDirt.DirtType.class);
-   public static final PropertyBool SNOWY = PropertyBool.create("snowy");
+    public static final PropertyEnum<BlockDirt.DirtType> VARIANT = PropertyEnum.create(
+        "variant", BlockDirt.DirtType.class
+    );
+    public static final PropertyBool SNOWY = PropertyBool.create("snowy");
 
-   protected BlockDirt() {
-      super(Material.ground);
-      this.setDefaultState(this.blockState.getBaseState().withProperty(VARIANT, BlockDirt.DirtType.DIRT).withProperty(SNOWY, false));
-      this.setCreativeTab(CreativeTabs.tabBlock);
-   }
+    protected BlockDirt() {
+        super(Material.ground);
+        this.setDefaultState(
+            this.blockState.getBaseState().withProperty(VARIANT, BlockDirt.DirtType.DIRT).withProperty(SNOWY, false)
+        );
+        this.setCreativeTab(CreativeTabs.tabBlock);
+    }
 
-   @Override
-   public MapColor getMapColor(IBlockState var1) {
-      return var1.getValue(VARIANT).func_181066_d();
-   }
+    @Override
+    public MapColor getMapColor(IBlockState par0) {
+        return par0.getValue(VARIANT).func_181066_d();
+    }
 
-   @Override
-   public IBlockState getActualState(IBlockState var1, IBlockAccess var2, BlockPos var3) {
-      if (var1.getValue(VARIANT) == BlockDirt.DirtType.PODZOL) {
-         Block var4 = var2.getBlockState(var3.up()).getBlock();
-         var1 = var1.withProperty(SNOWY, var4 == Blocks.snow || var4 == Blocks.snow_layer);
-      }
+    @Override
+    public IBlockState getActualState(IBlockState par0, IBlockAccess par1, BlockPos par2) {
+        if (par0.getValue(VARIANT) == BlockDirt.DirtType.PODZOL) {
+            Block var4 = par1.getBlockState(par2.up()).getBlock();
+            par0 = par0.withProperty(SNOWY, var4 == Blocks.snow || var4 == Blocks.snow_layer);
+        }
 
-      return var1;
-   }
+        return par0;
+    }
 
-   @Override
-   public void getSubBlocks(Item var1, CreativeTabs var2, List<ItemStack> var3) {
-      var3.add(new ItemStack(this, 1, BlockDirt.DirtType.DIRT.getMetadata()));
-      var3.add(new ItemStack(this, 1, BlockDirt.DirtType.COARSE_DIRT.getMetadata()));
-      var3.add(new ItemStack(this, 1, BlockDirt.DirtType.PODZOL.getMetadata()));
-   }
+    @Override
+    public void getSubBlocks(Item par0, CreativeTabs par1, List<ItemStack> par2) {
+        par2.add(new ItemStack(this, 1, BlockDirt.DirtType.DIRT.getMetadata()));
+        par2.add(new ItemStack(this, 1, BlockDirt.DirtType.COARSE_DIRT.getMetadata()));
+        par2.add(new ItemStack(this, 1, BlockDirt.DirtType.PODZOL.getMetadata()));
+    }
 
-   @Override
-   public int getDamageValue(World var1, BlockPos var2) {
-      IBlockState var3 = var1.getBlockState(var2);
-      return var3.getBlock() != this ? 0 : var3.getValue(VARIANT).getMetadata();
-   }
+    @Override
+    public int getDamageValue(World par0, BlockPos par1) {
+        IBlockState var3 = par0.getBlockState(par1);
+        return var3.getBlock() != this ? 0 : var3.getValue(VARIANT).getMetadata();
+    }
 
-   @Override
-   public IBlockState getStateFromMeta(int var1) {
-      return this.getDefaultState().withProperty(VARIANT, BlockDirt.DirtType.byMetadata(var1));
-   }
+    @Override
+    public IBlockState getStateFromMeta(int par0) {
+        return this.getDefaultState().withProperty(VARIANT, BlockDirt.DirtType.byMetadata(par0));
+    }
 
-   @Override
-   public int getMetaFromState(IBlockState var1) {
-      return var1.getValue(VARIANT).getMetadata();
-   }
+    @Override
+    public int getMetaFromState(IBlockState par0) {
+        return par0.getValue(VARIANT).getMetadata();
+    }
 
-   @Override
-   protected BlockState createBlockState() {
-      return new BlockState(this, VARIANT, SNOWY);
-   }
+    @Override
+    protected BlockState createBlockState() {
+        return new BlockState(this, VARIANT, SNOWY);
+    }
 
-   @Override
-   public int damageDropped(IBlockState var1) {
-      BlockDirt.DirtType var2 = var1.getValue(VARIANT);
-      if (var2 == BlockDirt.DirtType.PODZOL) {
-         var2 = BlockDirt.DirtType.DIRT;
-      }
+    @Override
+    public int damageDropped(IBlockState par0) {
+        BlockDirt.DirtType var2 = par0.getValue(VARIANT);
+        if (var2 == BlockDirt.DirtType.PODZOL) {
+            var2 = BlockDirt.DirtType.DIRT;
+        }
 
-      return var2.getMetadata();
-   }
+        return var2.getMetadata();
+    }
 
-   public static enum DirtType implements IStringSerializable {
-      DIRT(0, "dirt", "default", MapColor.dirtColor),
-      COARSE_DIRT(1, "coarse_dirt", "coarse", MapColor.dirtColor),
-      PODZOL(2, "podzol", MapColor.obsidianColor);
+    public enum DirtType implements IStringSerializable {
+        DIRT(0, "dirt", "default", MapColor.dirtColor),
+        COARSE_DIRT(1, "coarse_dirt", "coarse", MapColor.dirtColor),
+        PODZOL(2, "podzol", MapColor.obsidianColor);
 
-      private static final BlockDirt.DirtType[] METADATA_LOOKUP = new BlockDirt.DirtType[values().length];
-      private final int metadata;
-      private final String name;
-      private final String unlocalizedName;
-      private final MapColor field_181067_h;
+        private static final BlockDirt.DirtType[] METADATA_LOOKUP = new BlockDirt.DirtType[values().length];
+        private final int metadata;
+        private final String name;
+        private final String unlocalizedName;
+        private final MapColor field_181067_h;
 
-      private DirtType(int var3, String var4, MapColor var5) {
-         this(var3, var4, var4, var5);
-      }
+        DirtType(int par2, String par3, MapColor par4) {
+            this(par2, par3, par3, par4);
+        }
 
-      private DirtType(int var3, String var4, String var5, MapColor var6) {
-         this.metadata = var3;
-         this.name = var4;
-         this.unlocalizedName = var5;
-         this.field_181067_h = var6;
-      }
+        DirtType(int par2, String par3, String par4, MapColor par5) {
+            this.metadata = par2;
+            this.name = par3;
+            this.unlocalizedName = par4;
+            this.field_181067_h = par5;
+        }
 
-      public int getMetadata() {
-         return this.metadata;
-      }
+        public int getMetadata() {
+            return this.metadata;
+        }
 
-      public String getUnlocalizedName() {
-         return this.unlocalizedName;
-      }
+        public String getUnlocalizedName() {
+            return this.unlocalizedName;
+        }
 
-      public MapColor func_181066_d() {
-         return this.field_181067_h;
-      }
+        public MapColor func_181066_d() {
+            return this.field_181067_h;
+        }
 
-      @Override
-      public String toString() {
-         return this.name;
-      }
+        @Override
+        public String toString() {
+            return this.name;
+        }
 
-      public static BlockDirt.DirtType byMetadata(int var0) {
-         if (var0 < 0 || var0 >= METADATA_LOOKUP.length) {
-            var0 = 0;
-         }
+        public static BlockDirt.DirtType byMetadata(int par0) {
+            if (par0 < 0 || par0 >= METADATA_LOOKUP.length) {
+                par0 = 0;
+            }
 
-         return METADATA_LOOKUP[var0];
-      }
+            return METADATA_LOOKUP[par0];
+        }
 
-      @Override
-      public String getName() {
-         return this.name;
-      }
+        @Override
+        public String getName() {
+            return this.name;
+        }
 
-      static {
-         for (BlockDirt.DirtType var3 : values()) {
-            METADATA_LOOKUP[var3.getMetadata()] = var3;
-         }
-      }
-   }
+        static {
+            for (BlockDirt.DirtType var3 : values()) {
+                METADATA_LOOKUP[var3.getMetadata()] = var3;
+            }
+        }
+    }
 }

@@ -7,38 +7,38 @@ import net.minecraft.network.PacketBuffer;
 import net.minecraft.network.play.INetHandlerPlayClient;
 
 public class S0BPacketAnimation implements Packet<INetHandlerPlayClient> {
-   private int entityId;
-   private int type;
+    private int entityId;
+    private int type;
 
-   public S0BPacketAnimation() {
-   }
+    public S0BPacketAnimation() {
+    }
 
-   public S0BPacketAnimation(Entity var1, int var2) {
-      this.entityId = var1.getEntityId();
-      this.type = var2;
-   }
+    public S0BPacketAnimation(Entity par0, int par1) {
+        this.entityId = par0.getEntityId();
+        this.type = par1;
+    }
 
-   @Override
-   public void readPacketData(PacketBuffer var1) throws IOException {
-      this.entityId = var1.readVarIntFromBuffer();
-      this.type = var1.readUnsignedByte();
-   }
+    @Override
+    public void readPacketData(PacketBuffer par0) throws IOException {
+        this.entityId = par0.readVarIntFromBuffer();
+        this.type = par0.readUnsignedByte();
+    }
 
-   @Override
-   public void writePacketData(PacketBuffer var1) throws IOException {
-      var1.writeVarIntToBuffer(this.entityId);
-      var1.writeByte(this.type);
-   }
+    @Override
+    public void writePacketData(PacketBuffer par0) throws IOException {
+        par0.writeVarIntToBuffer(this.entityId);
+        par0.writeByte(this.type);
+    }
 
-   public void processPacket(INetHandlerPlayClient var1) {
-      var1.handleAnimation(this);
-   }
+    public void processPacket(INetHandlerPlayClient par0) {
+        par0.handleAnimation(this);
+    }
 
-   public int getEntityID() {
-      return this.entityId;
-   }
+    public int getEntityID() {
+        return this.entityId;
+    }
 
-   public int getAnimationType() {
-      return this.type;
-   }
+    public int getAnimationType() {
+        return this.type;
+    }
 }

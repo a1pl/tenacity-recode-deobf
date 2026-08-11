@@ -1,7 +1,7 @@
 package net.minecraft.client.audio;
 
 public interface ISoundEventAccessor<T> {
-   int getWeight();
+    int getWeight();
 
-   T cloneEntry();
+    T cloneEntry();
 }

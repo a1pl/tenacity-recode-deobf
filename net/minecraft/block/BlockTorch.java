@@ -19,214 +19,237 @@ import net.minecraft.util.Vec3;
 import net.minecraft.world.World;
 
 public class BlockTorch extends Block {
-   public static final PropertyDirection FACING = PropertyDirection.create("facing", new Predicate<EnumFacing>() {
-      public boolean apply(EnumFacing var1) {
-         return var1 != EnumFacing.DOWN;
-      }
-   });
+    public static final PropertyDirection FACING = PropertyDirection.create("facing", new Predicate<EnumFacing>() {
+        public boolean apply(EnumFacing par0) {
+            return par0 != EnumFacing.DOWN;
+        }
+    });
 
-   protected BlockTorch() {
-      super(Material.circuits);
-      this.setDefaultState(this.blockState.getBaseState().withProperty(FACING, EnumFacing.UP));
-      this.setTickRandomly(true);
-      this.setCreativeTab(CreativeTabs.tabDecorations);
-   }
+    protected BlockTorch() {
+        super(Material.circuits);
+        this.setDefaultState(this.blockState.getBaseState().withProperty(FACING, EnumFacing.UP));
+        this.setTickRandomly(true);
+        this.setCreativeTab(CreativeTabs.tabDecorations);
+    }
 
-   @Override
-   public AxisAlignedBB getCollisionBoundingBox(World var1, BlockPos var2, IBlockState var3) {
-      return null;
-   }
+    @Override
+    public AxisAlignedBB getCollisionBoundingBox(World par0, BlockPos par1, IBlockState par2) {
+        return null;
+    }
 
-   @Override
-   public boolean isOpaqueCube() {
-      return false;
-   }
+    @Override
+    public boolean isOpaqueCube() {
+        return false;
+    }
 
-   @Override
-   public boolean isFullCube() {
-      return false;
-   }
+    @Override
+    public boolean isFullCube() {
+        return false;
+    }
 
-   private boolean canPlaceOn(World var1, BlockPos var2) {
-      if (World.doesBlockHaveSolidTopSurface(var1, var2)) {
-         return true;
-      } else {
-         Block var3 = var1.getBlockState(var2).getBlock();
-         return var3 instanceof BlockFence || var3 == Blocks.glass || var3 == Blocks.cobblestone_wall || var3 == Blocks.stained_glass;
-      }
-   }
-
-   @Override
-   public boolean canPlaceBlockAt(World var1, BlockPos var2) {
-      for (EnumFacing var4 : FACING.getAllowedValues()) {
-         if (this.canPlaceAt(var1, var2, var4)) {
+    private boolean canPlaceOn(World par0, BlockPos par1) {
+        if (World.doesBlockHaveSolidTopSurface(par0, par1)) {
             return true;
-         }
-      }
+        }
 
-      return false;
-   }
+        Block var3 = par0.getBlockState(par1).getBlock();
+        return var3 instanceof BlockFence
+            || var3 == Blocks.glass
+            || var3 == Blocks.cobblestone_wall
+            || var3 == Blocks.stained_glass;
+    }
 
-   private boolean canPlaceAt(World var1, BlockPos var2, EnumFacing var3) {
-      BlockPos var4 = var2.offset(var3.getOpposite());
-      boolean var5 = var3.getAxis().isHorizontal();
-      return var5 && var1.isBlockNormalCube(var4, true) || var3.equals(EnumFacing.UP) && this.canPlaceOn(var1, var4);
-   }
-
-   @Override
-   public IBlockState onBlockPlaced(World var1, BlockPos var2, EnumFacing var3, float var4, float var5, float var6, int var7, EntityLivingBase var8) {
-      if (this.canPlaceAt(var1, var2, var3)) {
-         return this.getDefaultState().withProperty(FACING, var3);
-      } else {
-         for (EnumFacing var10 : EnumFacing.Plane.HORIZONTAL) {
-            if (var1.isBlockNormalCube(var2.offset(var10.getOpposite()), true)) {
-               return this.getDefaultState().withProperty(FACING, var10);
+    @Override
+    public boolean canPlaceBlockAt(World par0, BlockPos par1) {
+        for (EnumFacing var4 : FACING.getAllowedValues()) {
+            if (this.canPlaceAt(par0, par1, var4)) {
+                return true;
             }
-         }
+        }
 
-         return this.getDefaultState();
-      }
-   }
+        return false;
+    }
 
-   @Override
-   public void onBlockAdded(World var1, BlockPos var2, IBlockState var3) {
-      this.checkForDrop(var1, var2, var3);
-   }
+    private boolean canPlaceAt(World par0, BlockPos par1, EnumFacing par2) {
+        BlockPos var4 = par1.offset(par2.getOpposite());
+        boolean var5 = par2.getAxis().isHorizontal();
+        return var5 && par0.isBlockNormalCube(var4, true) || par2.equals(EnumFacing.UP) && this.canPlaceOn(par0, var4);
+    }
 
-   @Override
-   public void onNeighborBlockChange(World var1, BlockPos var2, IBlockState var3, Block var4) {
-      this.onNeighborChangeInternal(var1, var2, var3);
-   }
+    @Override
+    public IBlockState onBlockPlaced(
+        World par0, BlockPos par1, EnumFacing par2, float par3, float par4, float par5, int par6, EntityLivingBase par7
+    ) {
+        if (this.canPlaceAt(par0, par1, par2)) {
+            return this.getDefaultState().withProperty(FACING, par2);
+        }
 
-   protected boolean onNeighborChangeInternal(World var1, BlockPos var2, IBlockState var3) {
-      if (!this.checkForDrop(var1, var2, var3)) {
-         return true;
-      } else {
-         EnumFacing var4 = var3.getValue(FACING);
-         EnumFacing.Axis var5 = var4.getAxis();
-         EnumFacing var6 = var4.getOpposite();
-         boolean var7 = false;
-         if (var5.isHorizontal() && !var1.isBlockNormalCube(var2.offset(var6), true)) {
-            var7 = true;
-         } else if (var5.isVertical() && !this.canPlaceOn(var1, var2.offset(var6))) {
-            var7 = true;
-         }
+        for (EnumFacing var10 : EnumFacing.Plane.HORIZONTAL) {
+            if (par0.isBlockNormalCube(par1.offset(var10.getOpposite()), true)) {
+                return this.getDefaultState().withProperty(FACING, var10);
+            }
+        }
 
-         if (var7) {
-            this.dropBlockAsItem(var1, var2, var3, 0);
-            var1.setBlockToAir(var2);
+        return this.getDefaultState();
+    }
+
+    @Override
+    public void onBlockAdded(World par0, BlockPos par1, IBlockState par2) {
+        this.checkForDrop(par0, par1, par2);
+    }
+
+    @Override
+    public void onNeighborBlockChange(World par0, BlockPos par1, IBlockState par2, Block par3) {
+        this.onNeighborChangeInternal(par0, par1, par2);
+    }
+
+    protected boolean onNeighborChangeInternal(World par0, BlockPos par1, IBlockState par2) {
+        if (!this.checkForDrop(par0, par1, par2)) {
             return true;
-         } else {
+        }
+
+        EnumFacing var4 = par2.getValue(FACING);
+        EnumFacing.Axis var5 = var4.getAxis();
+        EnumFacing var6 = var4.getOpposite();
+        boolean var7 = false;
+        if (var5.isHorizontal() && !par0.isBlockNormalCube(par1.offset(var6), true)) {
+            var7 = true;
+        } else if (var5.isVertical() && !this.canPlaceOn(par0, par1.offset(var6))) {
+            var7 = true;
+        }
+
+        if (var7) {
+            this.dropBlockAsItem(par0, par1, par2, 0);
+            par0.setBlockToAir(par1);
+            return true;
+        } else {
             return false;
-         }
-      }
-   }
+        }
+    }
 
-   protected boolean checkForDrop(World var1, BlockPos var2, IBlockState var3) {
-      if (var3.getBlock() == this && this.canPlaceAt(var1, var2, var3.getValue(FACING))) {
-         return true;
-      } else {
-         if (var1.getBlockState(var2).getBlock() == this) {
-            this.dropBlockAsItem(var1, var2, var3, 0);
-            var1.setBlockToAir(var2);
-         }
+    protected boolean checkForDrop(World par0, BlockPos par1, IBlockState par2) {
+        if (par2.getBlock() == this && this.canPlaceAt(par0, par1, par2.getValue(FACING))) {
+            return true;
+        }
 
-         return false;
-      }
-   }
+        if (par0.getBlockState(par1).getBlock() == this) {
+            this.dropBlockAsItem(par0, par1, par2, 0);
+            par0.setBlockToAir(par1);
+        }
 
-   @Override
-   public MovingObjectPosition collisionRayTrace(World var1, BlockPos var2, Vec3 var3, Vec3 var4) {
-      EnumFacing var5 = var1.getBlockState(var2).getValue(FACING);
-      if (var5 == EnumFacing.EAST) {
-         this.setBlockBounds(0.0F, 0.2F, 0.35F, 0.3F, 0.8F, 0.65F);
-      } else if (var5 == EnumFacing.WEST) {
-         this.setBlockBounds(0.7F, 0.2F, 0.35F, 1.0F, 0.8F, 0.65F);
-      } else if (var5 == EnumFacing.SOUTH) {
-         this.setBlockBounds(0.35F, 0.2F, 0.0F, 0.65F, 0.8F, 0.3F);
-      } else if (var5 == EnumFacing.NORTH) {
-         this.setBlockBounds(0.35F, 0.2F, 0.7F, 0.65F, 0.8F, 1.0F);
-      } else {
-         this.setBlockBounds(0.4F, 0.0F, 0.4F, 0.6F, 0.6F, 0.6F);
-      }
+        return false;
+    }
 
-      return super.collisionRayTrace(var1, var2, var3, var4);
-   }
+    @Override
+    public MovingObjectPosition collisionRayTrace(World par0, BlockPos par1, Vec3 par2, Vec3 par3) {
+        EnumFacing var5 = par0.getBlockState(par1).getValue(FACING);
+        float var6 = 0.15F;
+        if (var5 == EnumFacing.EAST) {
+            this.setBlockBounds(0.0F, 0.2F, 0.5F - var6, var6 * 2.0F, 0.8F, 0.5F + var6);
+        } else if (var5 == EnumFacing.WEST) {
+            this.setBlockBounds(1.0F - var6 * 2.0F, 0.2F, 0.5F - var6, 1.0F, 0.8F, 0.5F + var6);
+        } else if (var5 == EnumFacing.SOUTH) {
+            this.setBlockBounds(0.5F - var6, 0.2F, 0.0F, 0.5F + var6, 0.8F, var6 * 2.0F);
+        } else if (var5 == EnumFacing.NORTH) {
+            this.setBlockBounds(0.5F - var6, 0.2F, 1.0F - var6 * 2.0F, 0.5F + var6, 0.8F, 1.0F);
+        } else {
+            var6 = 0.1F;
+            this.setBlockBounds(0.5F - var6, 0.0F, 0.5F - var6, 0.5F + var6, 0.6F, 0.5F + var6);
+        }
 
-   @Override
-   public void randomDisplayTick(World var1, BlockPos var2, IBlockState var3, Random var4) {
-      EnumFacing var5 = var3.getValue(FACING);
-      double var6 = var2.getX() + 0.5;
-      double var8 = var2.getY() + 0.7;
-      double var10 = var2.getZ() + 0.5;
-      if (var5.getAxis().isHorizontal()) {
-         EnumFacing var16 = var5.getOpposite();
-         var1.spawnParticle(
-            EnumParticleTypes.SMOKE_NORMAL, var6 + 0.27 * var16.getFrontOffsetX(), var8 + 0.22, var10 + 0.27 * var16.getFrontOffsetZ(), 0.0, 0.0, 0.0
-         );
-         var1.spawnParticle(EnumParticleTypes.FLAME, var6 + 0.27 * var16.getFrontOffsetX(), var8 + 0.22, var10 + 0.27 * var16.getFrontOffsetZ(), 0.0, 0.0, 0.0);
-      } else {
-         var1.spawnParticle(EnumParticleTypes.SMOKE_NORMAL, var6, var8, var10, 0.0, 0.0, 0.0);
-         var1.spawnParticle(EnumParticleTypes.FLAME, var6, var8, var10, 0.0, 0.0, 0.0);
-      }
-   }
+        return super.collisionRayTrace(par0, par1, par2, par3);
+    }
 
-   @Override
-   public EnumWorldBlockLayer getBlockLayer() {
-      return EnumWorldBlockLayer.CUTOUT;
-   }
+    @Override
+    public void randomDisplayTick(World par0, BlockPos par1, IBlockState par2, Random par3) {
+        EnumFacing var5 = par2.getValue(FACING);
+        double var6 = par1.getX() + 0.5;
+        double var8 = par1.getY() + 0.7;
+        double var10 = par1.getZ() + 0.5;
+        double var12 = 0.22;
+        double var14 = 0.27;
+        if (var5.getAxis().isHorizontal()) {
+            EnumFacing var16 = var5.getOpposite();
+            par0.spawnParticle(
+                EnumParticleTypes.SMOKE_NORMAL,
+                var6 + var14 * var16.getFrontOffsetX(),
+                var8 + var12,
+                var10 + var14 * var16.getFrontOffsetZ(),
+                0.0,
+                0.0,
+                0.0
+            );
+            par0.spawnParticle(
+                EnumParticleTypes.FLAME,
+                var6 + var14 * var16.getFrontOffsetX(),
+                var8 + var12,
+                var10 + var14 * var16.getFrontOffsetZ(),
+                0.0,
+                0.0,
+                0.0
+            );
+        } else {
+            par0.spawnParticle(EnumParticleTypes.SMOKE_NORMAL, var6, var8, var10, 0.0, 0.0, 0.0);
+            par0.spawnParticle(EnumParticleTypes.FLAME, var6, var8, var10, 0.0, 0.0, 0.0);
+        }
+    }
 
-   @Override
-   public IBlockState getStateFromMeta(int var1) {
-      IBlockState var2 = this.getDefaultState();
-      switch (var1) {
-         case 1:
-            var2 = var2.withProperty(FACING, EnumFacing.EAST);
-            break;
-         case 2:
-            var2 = var2.withProperty(FACING, EnumFacing.WEST);
-            break;
-         case 3:
-            var2 = var2.withProperty(FACING, EnumFacing.SOUTH);
-            break;
-         case 4:
-            var2 = var2.withProperty(FACING, EnumFacing.NORTH);
-            break;
-         case 5:
-         default:
-            var2 = var2.withProperty(FACING, EnumFacing.UP);
-      }
+    @Override
+    public EnumWorldBlockLayer getBlockLayer() {
+        return EnumWorldBlockLayer.CUTOUT;
+    }
 
-      return var2;
-   }
+    @Override
+    public IBlockState getStateFromMeta(int par0) {
+        IBlockState var2 = this.getDefaultState();
+        switch (par0) {
+            case 1:
+                var2 = var2.withProperty(FACING, EnumFacing.EAST);
+                break;
+            case 2:
+                var2 = var2.withProperty(FACING, EnumFacing.WEST);
+                break;
+            case 3:
+                var2 = var2.withProperty(FACING, EnumFacing.SOUTH);
+                break;
+            case 4:
+                var2 = var2.withProperty(FACING, EnumFacing.NORTH);
+                break;
+            case 5:
+            default:
+                var2 = var2.withProperty(FACING, EnumFacing.UP);
+        }
 
-   @Override
-   public int getMetaFromState(IBlockState var1) {
-      byte var2;
-      switch ((EnumFacing)var1.getValue(FACING)) {
-         case EAST:
-            var2 = 1;
-            break;
-         case WEST:
-            var2 = 2;
-            break;
-         case SOUTH:
-            var2 = 3;
-            break;
-         case NORTH:
-            var2 = 4;
-            break;
-         case DOWN:
-         case UP:
-         default:
-            var2 = 5;
-      }
+        return var2;
+    }
 
-      return var2;
-   }
+    @Override
+    public int getMetaFromState(IBlockState par0) {
+        int var2 = 0;
+        switch ((EnumFacing)par0.getValue(FACING)) {
+            case EAST:
+                var2 |= 1;
+                break;
+            case WEST:
+                var2 |= 2;
+                break;
+            case SOUTH:
+                var2 |= 3;
+                break;
+            case NORTH:
+                var2 |= 4;
+                break;
+            case DOWN:
+            case UP:
+            default:
+                var2 |= 5;
+        }
 
-   @Override
-   protected BlockState createBlockState() {
-      return new BlockState(this, FACING);
-   }
+        return var2;
+    }
+
+    @Override
+    protected BlockState createBlockState() {
+        return new BlockState(this, FACING);
+    }
 }

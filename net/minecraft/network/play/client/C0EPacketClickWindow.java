@@ -7,75 +7,75 @@ import net.minecraft.network.PacketBuffer;
 import net.minecraft.network.play.INetHandlerPlayServer;
 
 public class C0EPacketClickWindow implements Packet<INetHandlerPlayServer> {
-   private int windowId;
-   private int slotId;
-   private int usedButton;
-   private short actionNumber;
-   private ItemStack clickedItem;
-   private int mode;
+    private int windowId;
+    private int slotId;
+    private int usedButton;
+    private short actionNumber;
+    private ItemStack clickedItem;
+    private int mode;
 
-   public C0EPacketClickWindow() {
-   }
+    public C0EPacketClickWindow() {
+    }
 
-   public C0EPacketClickWindow(int var1, int var2, int var3, int var4, ItemStack var5, short var6) {
-      this.windowId = var1;
-      this.slotId = var2;
-      this.usedButton = var3;
-      this.clickedItem = var5 != null ? var5.copy() : null;
-      this.actionNumber = var6;
-      this.mode = var4;
-   }
+    public C0EPacketClickWindow(int par0, int par1, int par2, int par3, ItemStack par4, short par5) {
+        this.windowId = par0;
+        this.slotId = par1;
+        this.usedButton = par2;
+        this.clickedItem = par4 != null ? par4.copy() : null;
+        this.actionNumber = par5;
+        this.mode = par3;
+    }
 
-   public void processPacket(INetHandlerPlayServer var1) {
-      var1.processClickWindow(this);
-   }
+    public void processPacket(INetHandlerPlayServer par0) {
+        par0.processClickWindow(this);
+    }
 
-   @Override
-   public void readPacketData(PacketBuffer var1) throws IOException {
-      this.windowId = var1.readByte();
-      this.slotId = var1.readShort();
-      this.usedButton = var1.readByte();
-      this.actionNumber = var1.readShort();
-      this.mode = var1.readByte();
-      this.clickedItem = var1.readItemStackFromBuffer();
-   }
+    @Override
+    public void readPacketData(PacketBuffer par0) throws IOException {
+        this.windowId = par0.readByte();
+        this.slotId = par0.readShort();
+        this.usedButton = par0.readByte();
+        this.actionNumber = par0.readShort();
+        this.mode = par0.readByte();
+        this.clickedItem = par0.readItemStackFromBuffer();
+    }
 
-   @Override
-   public void writePacketData(PacketBuffer var1) throws IOException {
-      var1.writeByte(this.windowId);
-      var1.writeShort(this.slotId);
-      var1.writeByte(this.usedButton);
-      var1.writeShort(this.actionNumber);
-      var1.writeByte(this.mode);
-      var1.writeItemStackToBuffer(this.clickedItem);
-   }
+    @Override
+    public void writePacketData(PacketBuffer par0) throws IOException {
+        par0.writeByte(this.windowId);
+        par0.writeShort(this.slotId);
+        par0.writeByte(this.usedButton);
+        par0.writeShort(this.actionNumber);
+        par0.writeByte(this.mode);
+        par0.writeItemStackToBuffer(this.clickedItem);
+    }
 
-   public int getWindowId() {
-      return this.windowId;
-   }
+    public int getWindowId() {
+        return this.windowId;
+    }
 
-   public int getSlotId() {
-      return this.slotId;
-   }
+    public int getSlotId() {
+        return this.slotId;
+    }
 
-   public int getUsedButton() {
-      return this.usedButton;
-   }
+    public int getUsedButton() {
+        return this.usedButton;
+    }
 
-   public short getActionNumber() {
-      return this.actionNumber;
-   }
+    public short getActionNumber() {
+        return this.actionNumber;
+    }
 
-   public ItemStack getClickedItem() {
-      return this.clickedItem;
-   }
+    public ItemStack getClickedItem() {
+        return this.clickedItem;
+    }
 
-   public int getMode() {
-      return this.mode;
-   }
+    public int getMode() {
+        return this.mode;
+    }
 
-   @Override
-   public int getID() {
-      return 4;
-   }
+    @Override
+    public int getID() {
+        return 4;
+    }
 }

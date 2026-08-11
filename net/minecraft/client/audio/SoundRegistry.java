@@ -6,19 +6,19 @@ import net.minecraft.util.RegistrySimple;
 import net.minecraft.util.ResourceLocation;
 
 public class SoundRegistry extends RegistrySimple<ResourceLocation, SoundEventAccessorComposite> {
-   private Map<ResourceLocation, SoundEventAccessorComposite> soundRegistry;
+    private Map<ResourceLocation, SoundEventAccessorComposite> soundRegistry;
 
-   @Override
-   protected Map<ResourceLocation, SoundEventAccessorComposite> createUnderlyingMap() {
-      this.soundRegistry = Maps.newHashMap();
-      return this.soundRegistry;
-   }
+    @Override
+    protected Map<ResourceLocation, SoundEventAccessorComposite> createUnderlyingMap() {
+        this.soundRegistry = Maps.newHashMap();
+        return this.soundRegistry;
+    }
 
-   public void registerSound(SoundEventAccessorComposite var1) {
-      this.putObject(var1.getSoundEventLocation(), var1);
-   }
+    public void registerSound(SoundEventAccessorComposite par0) {
+        this.putObject(par0.getSoundEventLocation(), par0);
+    }
 
-   public void clearMap() {
-      this.soundRegistry.clear();
-   }
+    public void clearMap() {
+        this.soundRegistry.clear();
+    }
 }

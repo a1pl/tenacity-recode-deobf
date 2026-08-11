@@ -6,14 +6,14 @@ import net.minecraft.entity.ai.EntityMinecartMobSpawner;
 import net.minecraft.init.Blocks;
 
 public class RenderMinecartMobSpawner extends RenderMinecart<EntityMinecartMobSpawner> {
-   public RenderMinecartMobSpawner(RenderManager var1) {
-      super(var1);
-   }
+    public RenderMinecartMobSpawner(RenderManager par0) {
+        super(par0);
+    }
 
-   protected void func_180560_a(EntityMinecartMobSpawner var1, float var2, IBlockState var3) {
-      super.func_180560_a(var1, var2, var3);
-      if (var3.getBlock() == Blocks.mob_spawner) {
-         TileEntityMobSpawnerRenderer.renderMob(var1.func_98039_d(), var1.posX, var1.posY, var1.posZ, var2);
-      }
-   }
+    protected void func_180560_a(EntityMinecartMobSpawner par0, float par1, IBlockState par2) {
+        super.func_180560_a(par0, par1, par2);
+        if (par2.getBlock() == Blocks.mob_spawner) {
+            TileEntityMobSpawnerRenderer.renderMob(par0.func_98039_d(), par0.posX, par0.posY, par0.posZ, par1);
+        }
+    }
 }

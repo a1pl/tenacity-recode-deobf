@@ -8,17 +8,17 @@ import net.minecraft.util.EnumFacing;
 import net.minecraft.world.IBlockAccess;
 
 public class BlockCompressedPowered extends Block {
-   public BlockCompressedPowered(Material var1, MapColor var2) {
-      super(var1, var2);
-   }
+    public BlockCompressedPowered(Material par0, MapColor par1) {
+        super(par0, par1);
+    }
 
-   @Override
-   public boolean canProvidePower() {
-      return true;
-   }
+    @Override
+    public boolean canProvidePower() {
+        return true;
+    }
 
-   @Override
-   public int getWeakPower(IBlockAccess var1, BlockPos var2, IBlockState var3, EnumFacing var4) {
-      return 15;
-   }
+    @Override
+    public int getWeakPower(IBlockAccess par0, BlockPos par1, IBlockState par2, EnumFacing par3) {
+        return 15;
+    }
 }

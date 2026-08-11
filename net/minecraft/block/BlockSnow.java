@@ -21,135 +21,140 @@ import net.minecraft.world.IBlockAccess;
 import net.minecraft.world.World;
 
 public class BlockSnow extends Block {
-   public static final PropertyInteger LAYERS = PropertyInteger.create("layers", 1, 8);
+    public static final PropertyInteger LAYERS = PropertyInteger.create("layers", 1, 8);
 
-   protected BlockSnow() {
-      super(Material.snow);
-      this.setDefaultState(this.blockState.getBaseState().withProperty(LAYERS, 1));
-      this.setBlockBounds(0.0F, 0.0F, 0.0F, 1.0F, 0.125F, 1.0F);
-      this.setTickRandomly(true);
-      this.setCreativeTab(CreativeTabs.tabDecorations);
-      this.setBlockBoundsForItemRender();
-   }
+    protected BlockSnow() {
+        super(Material.snow);
+        this.setDefaultState(this.blockState.getBaseState().withProperty(LAYERS, 1));
+        this.setBlockBounds(0.0F, 0.0F, 0.0F, 1.0F, 0.125F, 1.0F);
+        this.setTickRandomly(true);
+        this.setCreativeTab(CreativeTabs.tabDecorations);
+        this.setBlockBoundsForItemRender();
+    }
 
-   @Override
-   public boolean isPassable(IBlockAccess var1, BlockPos var2) {
-      return var1.getBlockState(var2).getValue(LAYERS) < 5;
-   }
+    @Override
+    public boolean isPassable(IBlockAccess par0, BlockPos par1) {
+        return par0.getBlockState(par1).getValue(LAYERS) < 5;
+    }
 
-   @Override
-   public AxisAlignedBB getCollisionBoundingBox(World var1, BlockPos var2, IBlockState var3) {
-      int var4 = var3.getValue(LAYERS) - 1;
-      return new AxisAlignedBB(
-         var2.getX() + this.minX,
-         var2.getY() + this.minY,
-         var2.getZ() + this.minZ,
-         var2.getX() + this.maxX,
-         var2.getY() + var4 * 0.125F,
-         var2.getZ() + this.maxZ
-      );
-   }
+    @Override
+    public AxisAlignedBB getCollisionBoundingBox(World par0, BlockPos par1, IBlockState par2) {
+        int var4 = par2.getValue(LAYERS) - 1;
+        float var5 = 0.125F;
+        return new AxisAlignedBB(
+            par1.getX() + this.minX,
+            par1.getY() + this.minY,
+            par1.getZ() + this.minZ,
+            par1.getX() + this.maxX,
+            par1.getY() + var4 * var5,
+            par1.getZ() + this.maxZ
+        );
+    }
 
-   @Override
-   public boolean isOpaqueCube() {
-      return false;
-   }
+    @Override
+    public boolean isOpaqueCube() {
+        return false;
+    }
 
-   @Override
-   public boolean isFullCube() {
-      return false;
-   }
+    @Override
+    public boolean isFullCube() {
+        return false;
+    }
 
-   @Override
-   public void setBlockBoundsForItemRender() {
-      this.getBoundsForLayers(0);
-   }
+    @Override
+    public void setBlockBoundsForItemRender() {
+        this.getBoundsForLayers(0);
+    }
 
-   @Override
-   public void setBlockBoundsBasedOnState(IBlockAccess var1, BlockPos var2) {
-      IBlockState var3 = var1.getBlockState(var2);
-      this.getBoundsForLayers(var3.getValue(LAYERS));
-   }
+    @Override
+    public void setBlockBoundsBasedOnState(IBlockAccess par0, BlockPos par1) {
+        IBlockState var3 = par0.getBlockState(par1);
+        this.getBoundsForLayers(var3.getValue(LAYERS));
+    }
 
-   protected void getBoundsForLayers(int var1) {
-      this.setBlockBounds(0.0F, 0.0F, 0.0F, 1.0F, var1 / 8.0F, 1.0F);
-   }
+    protected void getBoundsForLayers(int par0) {
+        this.setBlockBounds(0.0F, 0.0F, 0.0F, 1.0F, par0 / 8.0F, 1.0F);
+    }
 
-   @Override
-   public boolean canPlaceBlockAt(World var1, BlockPos var2) {
-      IBlockState var3 = var1.getBlockState(var2.down());
-      Block var4 = var3.getBlock();
-      return var4 != Blocks.ice && var4 != Blocks.packed_ice
-         ? (
-            var4.getMaterial() == Material.leaves
-               ? true
-               : (var4 == this && var3.getValue(LAYERS) >= 7 ? true : var4.isOpaqueCube() && var4.blockMaterial.blocksMovement())
-         )
-         : false;
-   }
+    @Override
+    public boolean canPlaceBlockAt(World par0, BlockPos par1) {
+        IBlockState var3 = par0.getBlockState(par1.down());
+        Block var4 = var3.getBlock();
+        return var4 != Blocks.ice && var4 != Blocks.packed_ice
+            ? (
+                var4.getMaterial() == Material.leaves
+                    ? true
+                    : (
+                        var4 == this && var3.getValue(LAYERS) >= 7
+                            ? true
+                            : var4.isOpaqueCube() && var4.blockMaterial.blocksMovement()
+                    )
+            )
+            : false;
+    }
 
-   @Override
-   public void onNeighborBlockChange(World var1, BlockPos var2, IBlockState var3, Block var4) {
-      this.checkAndDropBlock(var1, var2, var3);
-   }
+    @Override
+    public void onNeighborBlockChange(World par0, BlockPos par1, IBlockState par2, Block par3) {
+        this.checkAndDropBlock(par0, par1, par2);
+    }
 
-   private boolean checkAndDropBlock(World var1, BlockPos var2, IBlockState var3) {
-      if (!this.canPlaceBlockAt(var1, var2)) {
-         this.dropBlockAsItem(var1, var2, var3, 0);
-         var1.setBlockToAir(var2);
-         return false;
-      } else {
-         return true;
-      }
-   }
+    private boolean checkAndDropBlock(World par0, BlockPos par1, IBlockState par2) {
+        if (!this.canPlaceBlockAt(par0, par1)) {
+            this.dropBlockAsItem(par0, par1, par2, 0);
+            par0.setBlockToAir(par1);
+            return false;
+        } else {
+            return true;
+        }
+    }
 
-   @Override
-   public void harvestBlock(World var1, EntityPlayer var2, BlockPos var3, IBlockState var4, TileEntity var5) {
-      spawnAsEntity(var1, var3, new ItemStack(Items.snowball, var4.getValue(LAYERS) + 1, 0));
-      var1.setBlockToAir(var3);
-      var2.triggerAchievement(StatList.mineBlockStatArray[Block.getIdFromBlock(this)]);
-   }
+    @Override
+    public void harvestBlock(World par0, EntityPlayer par1, BlockPos par2, IBlockState par3, TileEntity par4) {
+        spawnAsEntity(par0, par2, new ItemStack(Items.snowball, par3.getValue(LAYERS) + 1, 0));
+        par0.setBlockToAir(par2);
+        par1.triggerAchievement(StatList.mineBlockStatArray[Block.getIdFromBlock(this)]);
+    }
 
-   @Override
-   public Item getItemDropped(IBlockState var1, Random var2, int var3) {
-      return Items.snowball;
-   }
+    @Override
+    public Item getItemDropped(IBlockState par0, Random par1, int par2) {
+        return Items.snowball;
+    }
 
-   @Override
-   public int quantityDropped(Random var1) {
-      return 0;
-   }
+    @Override
+    public int quantityDropped(Random par0) {
+        return 0;
+    }
 
-   @Override
-   public void updateTick(World var1, BlockPos var2, IBlockState var3, Random var4) {
-      if (var1.getLightFor(EnumSkyBlock.BLOCK, var2) > 11) {
-         this.dropBlockAsItem(var1, var2, var1.getBlockState(var2), 0);
-         var1.setBlockToAir(var2);
-      }
-   }
+    @Override
+    public void updateTick(World par0, BlockPos par1, IBlockState par2, Random par3) {
+        if (par0.getLightFor(EnumSkyBlock.BLOCK, par1) > 11) {
+            this.dropBlockAsItem(par0, par1, par0.getBlockState(par1), 0);
+            par0.setBlockToAir(par1);
+        }
+    }
 
-   @Override
-   public boolean shouldSideBeRendered(IBlockAccess var1, BlockPos var2, EnumFacing var3) {
-      return var3 == EnumFacing.UP ? true : super.shouldSideBeRendered(var1, var2, var3);
-   }
+    @Override
+    public boolean shouldSideBeRendered(IBlockAccess par0, BlockPos par1, EnumFacing par2) {
+        return par2 == EnumFacing.UP ? true : super.shouldSideBeRendered(par0, par1, par2);
+    }
 
-   @Override
-   public IBlockState getStateFromMeta(int var1) {
-      return this.getDefaultState().withProperty(LAYERS, (var1 & 7) + 1);
-   }
+    @Override
+    public IBlockState getStateFromMeta(int par0) {
+        return this.getDefaultState().withProperty(LAYERS, (par0 & 7) + 1);
+    }
 
-   @Override
-   public boolean isReplaceable(World var1, BlockPos var2) {
-      return var1.getBlockState(var2).getValue(LAYERS) == 1;
-   }
+    @Override
+    public boolean isReplaceable(World par0, BlockPos par1) {
+        return par0.getBlockState(par1).getValue(LAYERS) == 1;
+    }
 
-   @Override
-   public int getMetaFromState(IBlockState var1) {
-      return var1.getValue(LAYERS) - 1;
-   }
+    @Override
+    public int getMetaFromState(IBlockState par0) {
+        return par0.getValue(LAYERS) - 1;
+    }
 
-   @Override
-   protected BlockState createBlockState() {
-      return new BlockState(this, LAYERS);
-   }
+    @Override
+    protected BlockState createBlockState() {
+        return new BlockState(this, LAYERS);
+    }
 }

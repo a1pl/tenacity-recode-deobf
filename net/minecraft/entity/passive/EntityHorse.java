@@ -41,1373 +41,1433 @@ import net.minecraft.world.DifficultyInstance;
 import net.minecraft.world.World;
 
 public class EntityHorse extends EntityAnimal implements IInvBasic {
-   private static final Predicate<Entity> horseBreedingSelector = new Predicate<Entity>() {
-      public boolean apply(Entity var1) {
-         return var1 instanceof EntityHorse && ((EntityHorse)var1).isBreeding();
-      }
-   };
-   private static final IAttribute horseJumpStrength = new RangedAttribute((IAttribute)null, "horse.jumpStrength", 0.7, 0.0, 2.0)
-      .setDescription("Jump Strength")
-      .setShouldWatch(true);
-   private static final String[] horseArmorTextures = new String[]{
-      null,
-      "textures/entity/horse/armor/horse_armor_iron.png",
-      "textures/entity/horse/armor/horse_armor_gold.png",
-      "textures/entity/horse/armor/horse_armor_diamond.png"
-   };
-   private static final String[] HORSE_ARMOR_TEXTURES_ABBR = new String[]{"", "meo", "goo", "dio"};
-   private static final int[] armorValues = new int[]{0, 5, 7, 11};
-   private static final String[] horseTextures = new String[]{
-      "textures/entity/horse/horse_white.png",
-      "textures/entity/horse/horse_creamy.png",
-      "textures/entity/horse/horse_chestnut.png",
-      "textures/entity/horse/horse_brown.png",
-      "textures/entity/horse/horse_black.png",
-      "textures/entity/horse/horse_gray.png",
-      "textures/entity/horse/horse_darkbrown.png"
-   };
-   private static final String[] HORSE_TEXTURES_ABBR = new String[]{"hwh", "hcr", "hch", "hbr", "hbl", "hgr", "hdb"};
-   private static final String[] horseMarkingTextures = new String[]{
-      null,
-      "textures/entity/horse/horse_markings_white.png",
-      "textures/entity/horse/horse_markings_whitefield.png",
-      "textures/entity/horse/horse_markings_whitedots.png",
-      "textures/entity/horse/horse_markings_blackdots.png"
-   };
-   private static final String[] HORSE_MARKING_TEXTURES_ABBR = new String[]{"", "wo_", "wmo", "wdo", "bdo"};
-   private int eatingHaystackCounter;
-   private int openMouthCounter;
-   private int jumpRearingCounter;
-   public int field_110278_bp;
-   public int field_110279_bq;
-   protected boolean horseJumping;
-   private AnimalChest horseChest;
-   private boolean hasReproduced;
-   protected int temper;
-   protected float jumpPower;
-   private boolean field_110294_bI;
-   private float headLean;
-   private float prevHeadLean;
-   private float rearingAmount;
-   private float prevRearingAmount;
-   private float mouthOpenness;
-   private float prevMouthOpenness;
-   private int gallopTime;
-   private String texturePrefix;
-   private String[] horseTexturesArray = new String[3];
-   private boolean field_175508_bO = false;
+    private static final Predicate<Entity> horseBreedingSelector = new Predicate<Entity>() {
+        public boolean apply(Entity par0) {
+            return par0 instanceof EntityHorse && ((EntityHorse)par0).isBreeding();
+        }
+    };
+    private static final IAttribute horseJumpStrength = new RangedAttribute(
+            (IAttribute)null, "horse.jumpStrength", 0.7, 0.0, 2.0
+        )
+        .setDescription("Jump Strength")
+        .setShouldWatch(true);
+    private static final String[] horseArmorTextures = new String[]{
+        null,
+        "textures/entity/horse/armor/horse_armor_iron.png",
+        "textures/entity/horse/armor/horse_armor_gold.png",
+        "textures/entity/horse/armor/horse_armor_diamond.png"
+    };
+    private static final String[] HORSE_ARMOR_TEXTURES_ABBR = new String[]{"", "meo", "goo", "dio"};
+    private static final int[] armorValues = new int[]{0, 5, 7, 11};
+    private static final String[] horseTextures = new String[]{
+        "textures/entity/horse/horse_white.png",
+        "textures/entity/horse/horse_creamy.png",
+        "textures/entity/horse/horse_chestnut.png",
+        "textures/entity/horse/horse_brown.png",
+        "textures/entity/horse/horse_black.png",
+        "textures/entity/horse/horse_gray.png",
+        "textures/entity/horse/horse_darkbrown.png"
+    };
+    private static final String[] HORSE_TEXTURES_ABBR = new String[]{"hwh", "hcr", "hch", "hbr", "hbl", "hgr", "hdb"};
+    private static final String[] horseMarkingTextures = new String[]{
+        null,
+        "textures/entity/horse/horse_markings_white.png",
+        "textures/entity/horse/horse_markings_whitefield.png",
+        "textures/entity/horse/horse_markings_whitedots.png",
+        "textures/entity/horse/horse_markings_blackdots.png"
+    };
+    private static final String[] HORSE_MARKING_TEXTURES_ABBR = new String[]{"", "wo_", "wmo", "wdo", "bdo"};
+    private int eatingHaystackCounter;
+    private int openMouthCounter;
+    private int jumpRearingCounter;
+    public int field_110278_bp;
+    public int field_110279_bq;
+    protected boolean horseJumping;
+    private AnimalChest horseChest;
+    private boolean hasReproduced;
+    protected int temper;
+    protected float jumpPower;
+    private boolean field_110294_bI;
+    private float headLean;
+    private float prevHeadLean;
+    private float rearingAmount;
+    private float prevRearingAmount;
+    private float mouthOpenness;
+    private float prevMouthOpenness;
+    private int gallopTime;
+    private String texturePrefix;
+    private String[] horseTexturesArray = new String[3];
+    private boolean field_175508_bO = false;
 
-   public EntityHorse(World var1) {
-      super(var1);
-      this.setSize(1.4F, 1.6F);
-      this.isImmuneToFire = false;
-      this.setChested(false);
-      ((PathNavigateGround)this.getNavigator()).setAvoidsWater(true);
-      this.tasks.addTask(0, new EntityAISwimming(this));
-      this.tasks.addTask(1, new EntityAIPanic(this, 1.2));
-      this.tasks.addTask(1, new EntityAIRunAroundLikeCrazy(this, 1.2));
-      this.tasks.addTask(2, new EntityAIMate(this, 1.0));
-      this.tasks.addTask(4, new EntityAIFollowParent(this, 1.0));
-      this.tasks.addTask(6, new EntityAIWander(this, 0.7));
-      this.tasks.addTask(7, new EntityAIWatchClosest(this, EntityPlayer.class, 6.0F));
-      this.tasks.addTask(8, new EntityAILookIdle(this));
-      this.initHorseChest();
-   }
+    public EntityHorse(World par0) {
+        super(par0);
+        this.setSize(1.4F, 1.6F);
+        this.isImmuneToFire = false;
+        this.setChested(false);
+        ((PathNavigateGround)this.getNavigator()).setAvoidsWater(true);
+        this.tasks.addTask(0, new EntityAISwimming(this));
+        this.tasks.addTask(1, new EntityAIPanic(this, 1.2));
+        this.tasks.addTask(1, new EntityAIRunAroundLikeCrazy(this, 1.2));
+        this.tasks.addTask(2, new EntityAIMate(this, 1.0));
+        this.tasks.addTask(4, new EntityAIFollowParent(this, 1.0));
+        this.tasks.addTask(6, new EntityAIWander(this, 0.7));
+        this.tasks.addTask(7, new EntityAIWatchClosest(this, EntityPlayer.class, 6.0F));
+        this.tasks.addTask(8, new EntityAILookIdle(this));
+        this.initHorseChest();
+    }
 
-   @Override
-   protected void entityInit() {
-      super.entityInit();
-      this.dataWatcher.addObject(16, 0);
-      this.dataWatcher.addObject(19, (byte)0);
-      this.dataWatcher.addObject(20, 0);
-      this.dataWatcher.addObject(21, String.valueOf(""));
-      this.dataWatcher.addObject(22, 0);
-   }
+    @Override
+    protected void entityInit() {
+        super.entityInit();
+        this.dataWatcher.addObject(16, 0);
+        this.dataWatcher.addObject(19, (byte)0);
+        this.dataWatcher.addObject(20, 0);
+        this.dataWatcher.addObject(21, String.valueOf(""));
+        this.dataWatcher.addObject(22, 0);
+    }
 
-   public void setHorseType(int var1) {
-      this.dataWatcher.updateObject(19, (byte)var1);
-      this.resetTexturePrefix();
-   }
+    public void setHorseType(int par0) {
+        this.dataWatcher.updateObject(19, (byte)par0);
+        this.resetTexturePrefix();
+    }
 
-   public int getHorseType() {
-      return this.dataWatcher.getWatchableObjectByte(19);
-   }
+    public int getHorseType() {
+        return this.dataWatcher.getWatchableObjectByte(19);
+    }
 
-   public void setHorseVariant(int var1) {
-      this.dataWatcher.updateObject(20, var1);
-      this.resetTexturePrefix();
-   }
+    public void setHorseVariant(int par0) {
+        this.dataWatcher.updateObject(20, par0);
+        this.resetTexturePrefix();
+    }
 
-   public int getHorseVariant() {
-      return this.dataWatcher.getWatchableObjectInt(20);
-   }
+    public int getHorseVariant() {
+        return this.dataWatcher.getWatchableObjectInt(20);
+    }
 
-   @Override
-   public String getName() {
-      if (this.hasCustomName()) {
-         return this.getCustomNameTag();
-      } else {
-         int var1 = this.getHorseType();
-         switch (var1) {
+    @Override
+    public String getName() {
+        if (this.hasCustomName()) {
+            return this.getCustomNameTag();
+        }
+
+        int var1 = this.getHorseType();
+        switch (var1) {
             case 0:
             default:
-               return StatCollector.translateToLocal("entity.horse.name");
+                return StatCollector.translateToLocal("entity.horse.name");
             case 1:
-               return StatCollector.translateToLocal("entity.donkey.name");
+                return StatCollector.translateToLocal("entity.donkey.name");
             case 2:
-               return StatCollector.translateToLocal("entity.mule.name");
+                return StatCollector.translateToLocal("entity.mule.name");
             case 3:
-               return StatCollector.translateToLocal("entity.zombiehorse.name");
+                return StatCollector.translateToLocal("entity.zombiehorse.name");
             case 4:
-               return StatCollector.translateToLocal("entity.skeletonhorse.name");
-         }
-      }
-   }
+                return StatCollector.translateToLocal("entity.skeletonhorse.name");
+        }
+    }
 
-   private boolean getHorseWatchableBoolean(int var1) {
-      return (this.dataWatcher.getWatchableObjectInt(16) & var1) != 0;
-   }
+    private boolean getHorseWatchableBoolean(int par0) {
+        return (this.dataWatcher.getWatchableObjectInt(16) & par0) != 0;
+    }
 
-   private void setHorseWatchableBoolean(int var1, boolean var2) {
-      int var3 = this.dataWatcher.getWatchableObjectInt(16);
-      if (var2) {
-         this.dataWatcher.updateObject(16, var3 | var1);
-      } else {
-         this.dataWatcher.updateObject(16, var3 & ~var1);
-      }
-   }
+    private void setHorseWatchableBoolean(int par0, boolean par1) {
+        int var3 = this.dataWatcher.getWatchableObjectInt(16);
+        if (par1) {
+            this.dataWatcher.updateObject(16, var3 | par0);
+        } else {
+            this.dataWatcher.updateObject(16, var3 & ~par0);
+        }
+    }
 
-   public boolean isAdultHorse() {
-      return !this.isChild();
-   }
+    public boolean isAdultHorse() {
+        return !this.isChild();
+    }
 
-   public boolean isTame() {
-      return this.getHorseWatchableBoolean(2);
-   }
+    public boolean isTame() {
+        return this.getHorseWatchableBoolean(2);
+    }
 
-   public boolean func_110253_bW() {
-      return this.isAdultHorse();
-   }
+    public boolean func_110253_bW() {
+        return this.isAdultHorse();
+    }
 
-   public String getOwnerId() {
-      return this.dataWatcher.getWatchableObjectString(21);
-   }
+    public String getOwnerId() {
+        return this.dataWatcher.getWatchableObjectString(21);
+    }
 
-   public void setOwnerId(String var1) {
-      this.dataWatcher.updateObject(21, var1);
-   }
+    public void setOwnerId(String par0) {
+        this.dataWatcher.updateObject(21, par0);
+    }
 
-   public float getHorseSize() {
-      return 0.5F;
-   }
+    public float getHorseSize() {
+        return 0.5F;
+    }
 
-   @Override
-   public void setScaleForAge(boolean var1) {
-      if (var1) {
-         this.setScale(this.getHorseSize());
-      } else {
-         this.setScale(1.0F);
-      }
-   }
+    @Override
+    public void setScaleForAge(boolean par0) {
+        if (par0) {
+            this.setScale(this.getHorseSize());
+        } else {
+            this.setScale(1.0F);
+        }
+    }
 
-   public boolean isHorseJumping() {
-      return this.horseJumping;
-   }
+    public boolean isHorseJumping() {
+        return this.horseJumping;
+    }
 
-   public void setHorseTamed(boolean var1) {
-      this.setHorseWatchableBoolean(2, var1);
-   }
+    public void setHorseTamed(boolean par0) {
+        this.setHorseWatchableBoolean(2, par0);
+    }
 
-   public void setHorseJumping(boolean var1) {
-      this.horseJumping = var1;
-   }
+    public void setHorseJumping(boolean par0) {
+        this.horseJumping = par0;
+    }
 
-   @Override
-   public boolean allowLeashing() {
-      return !this.isUndead() && super.allowLeashing();
-   }
+    @Override
+    public boolean allowLeashing() {
+        return !this.isUndead() && super.allowLeashing();
+    }
 
-   @Override
-   protected void func_142017_o(float var1) {
-      if (var1 > 6.0F && this.isEatingHaystack()) {
-         this.setEatingHaystack(false);
-      }
-   }
+    @Override
+    protected void func_142017_o(float par0) {
+        if (par0 > 6.0F && this.isEatingHaystack()) {
+            this.setEatingHaystack(false);
+        }
+    }
 
-   public boolean isChested() {
-      return this.getHorseWatchableBoolean(8);
-   }
+    public boolean isChested() {
+        return this.getHorseWatchableBoolean(8);
+    }
 
-   public int getHorseArmorIndexSynced() {
-      return this.dataWatcher.getWatchableObjectInt(22);
-   }
+    public int getHorseArmorIndexSynced() {
+        return this.dataWatcher.getWatchableObjectInt(22);
+    }
 
-   private int getHorseArmorIndex(ItemStack var1) {
-      if (var1 == null) {
-         return 0;
-      } else {
-         Item var2 = var1.getItem();
-         return var2 == Items.iron_horse_armor ? 1 : (var2 == Items.golden_horse_armor ? 2 : (var2 == Items.diamond_horse_armor ? 3 : 0));
-      }
-   }
+    private int getHorseArmorIndex(ItemStack par0) {
+        if (par0 == null) {
+            return 0;
+        }
 
-   public boolean isEatingHaystack() {
-      return this.getHorseWatchableBoolean(32);
-   }
+        Item var2 = par0.getItem();
+        return var2 == Items.iron_horse_armor
+            ? 1
+            : (var2 == Items.golden_horse_armor ? 2 : (var2 == Items.diamond_horse_armor ? 3 : 0));
+    }
 
-   public boolean isRearing() {
-      return this.getHorseWatchableBoolean(64);
-   }
+    public boolean isEatingHaystack() {
+        return this.getHorseWatchableBoolean(32);
+    }
 
-   public boolean isBreeding() {
-      return this.getHorseWatchableBoolean(16);
-   }
+    public boolean isRearing() {
+        return this.getHorseWatchableBoolean(64);
+    }
 
-   public boolean getHasReproduced() {
-      return this.hasReproduced;
-   }
+    public boolean isBreeding() {
+        return this.getHorseWatchableBoolean(16);
+    }
 
-   public void setHorseArmorStack(ItemStack var1) {
-      this.dataWatcher.updateObject(22, this.getHorseArmorIndex(var1));
-      this.resetTexturePrefix();
-   }
+    public boolean getHasReproduced() {
+        return this.hasReproduced;
+    }
 
-   public void setBreeding(boolean var1) {
-      this.setHorseWatchableBoolean(16, var1);
-   }
+    public void setHorseArmorStack(ItemStack par0) {
+        this.dataWatcher.updateObject(22, this.getHorseArmorIndex(par0));
+        this.resetTexturePrefix();
+    }
 
-   public void setChested(boolean var1) {
-      this.setHorseWatchableBoolean(8, var1);
-   }
+    public void setBreeding(boolean par0) {
+        this.setHorseWatchableBoolean(16, par0);
+    }
 
-   public void setHasReproduced(boolean var1) {
-      this.hasReproduced = var1;
-   }
+    public void setChested(boolean par0) {
+        this.setHorseWatchableBoolean(8, par0);
+    }
 
-   public void setHorseSaddled(boolean var1) {
-      this.setHorseWatchableBoolean(4, var1);
-   }
+    public void setHasReproduced(boolean par0) {
+        this.hasReproduced = par0;
+    }
 
-   public int getTemper() {
-      return this.temper;
-   }
+    public void setHorseSaddled(boolean par0) {
+        this.setHorseWatchableBoolean(4, par0);
+    }
 
-   public void setTemper(int var1) {
-      this.temper = var1;
-   }
+    public int getTemper() {
+        return this.temper;
+    }
 
-   public int increaseTemper(int var1) {
-      int var2 = MathHelper.clamp_int(this.getTemper() + var1, 0, this.getMaxTemper());
-      this.setTemper(var2);
-      return var2;
-   }
+    public void setTemper(int par0) {
+        this.temper = par0;
+    }
 
-   @Override
-   public boolean attackEntityFrom(DamageSource var1, float var2) {
-      Entity var3 = var1.getEntity();
-      return this.riddenByEntity != null && this.riddenByEntity.equals(var3) ? false : super.attackEntityFrom(var1, var2);
-   }
+    public int increaseTemper(int par0) {
+        int var2 = MathHelper.clamp_int(this.getTemper() + par0, 0, this.getMaxTemper());
+        this.setTemper(var2);
+        return var2;
+    }
 
-   @Override
-   public int getTotalArmorValue() {
-      return armorValues[this.getHorseArmorIndexSynced()];
-   }
+    @Override
+    public boolean attackEntityFrom(DamageSource par0, float par1) {
+        Entity var3 = par0.getEntity();
+        return this.riddenByEntity != null && this.riddenByEntity.equals(var3)
+            ? false
+            : super.attackEntityFrom(par0, par1);
+    }
 
-   @Override
-   public boolean canBePushed() {
-      return this.riddenByEntity == null;
-   }
+    @Override
+    public int getTotalArmorValue() {
+        return armorValues[this.getHorseArmorIndexSynced()];
+    }
 
-   public boolean prepareChunkForSpawn() {
-      int var1 = MathHelper.floor_double(this.posX);
-      int var2 = MathHelper.floor_double(this.posZ);
-      this.worldObj.getBiomeGenForCoords(new BlockPos(var1, 0, var2));
-      return true;
-   }
+    @Override
+    public boolean canBePushed() {
+        return this.riddenByEntity == null;
+    }
 
-   public void dropChests() {
-      if (!this.worldObj.isRemote && this.isChested()) {
-         this.dropItem(Item.getItemFromBlock(Blocks.chest), 1);
-         this.setChested(false);
-      }
-   }
+    public boolean prepareChunkForSpawn() {
+        int var1 = MathHelper.floor_double(this.posX);
+        int var2 = MathHelper.floor_double(this.posZ);
+        this.worldObj.getBiomeGenForCoords(new BlockPos(var1, 0, var2));
+        return true;
+    }
 
-   private void func_110266_cB() {
-      this.openHorseMouth();
-      if (!this.isSilent()) {
-         this.worldObj.playSoundAtEntity(this, "eating", 1.0F, 1.0F + (this.rand.nextFloat() - this.rand.nextFloat()) * 0.2F);
-      }
-   }
+    public void dropChests() {
+        if (!this.worldObj.isRemote && this.isChested()) {
+            this.dropItem(Item.getItemFromBlock(Blocks.chest), 1);
+            this.setChested(false);
+        }
+    }
 
-   @Override
-   public void fall(float var1, float var2) {
-      if (var1 > 1.0F) {
-         this.playSound("mob.horse.land", 0.4F, 1.0F);
-      }
+    private void func_110266_cB() {
+        this.openHorseMouth();
+        if (!this.isSilent()) {
+            this.worldObj
+                .playSoundAtEntity(this, "eating", 1.0F, 1.0F + (this.rand.nextFloat() - this.rand.nextFloat()) * 0.2F);
+        }
+    }
 
-      int var3 = MathHelper.ceiling_float_int((var1 * 0.5F - 3.0F) * var2);
-      if (var3 > 0) {
-         this.attackEntityFrom(DamageSource.fall, var3);
-         if (this.riddenByEntity != null) {
-            this.riddenByEntity.attackEntityFrom(DamageSource.fall, var3);
-         }
+    @Override
+    public void fall(float par0, float par1) {
+        if (par0 > 1.0F) {
+            this.playSound("mob.horse.land", 0.4F, 1.0F);
+        }
 
-         Block var4 = this.worldObj.getBlockState(new BlockPos(this.posX, this.posY - 0.2 - this.prevRotationYaw, this.posZ)).getBlock();
-         if (var4.getMaterial() != Material.air && !this.isSilent()) {
-            Block.SoundType var5 = var4.stepSound;
-            this.worldObj.playSoundAtEntity(this, var5.getStepSound(), var5.getVolume() * 0.5F, var5.getFrequency() * 0.75F);
-         }
-      }
-   }
-
-   private int getChestSize() {
-      int var1 = this.getHorseType();
-      return this.isChested() && (var1 == 1 || var1 == 2) ? 17 : 2;
-   }
-
-   private void initHorseChest() {
-      AnimalChest var1 = this.horseChest;
-      this.horseChest = new AnimalChest("HorseChest", this.getChestSize());
-      this.horseChest.setCustomName(this.getName());
-      if (var1 != null) {
-         var1.removeInventoryChangeListener(this);
-         int var2 = Math.min(var1.getSizeInventory(), this.horseChest.getSizeInventory());
-
-         for (int var3 = 0; var3 < var2; var3++) {
-            ItemStack var4 = var1.getStackInSlot(var3);
-            if (var4 != null) {
-               this.horseChest.setInventorySlotContents(var3, var4.copy());
+        int var3 = MathHelper.ceiling_float_int((par0 * 0.5F - 3.0F) * par1);
+        if (var3 > 0) {
+            this.attackEntityFrom(DamageSource.fall, var3);
+            if (this.riddenByEntity != null) {
+                this.riddenByEntity.attackEntityFrom(DamageSource.fall, var3);
             }
-         }
-      }
 
-      this.horseChest.addInventoryChangeListener(this);
-      this.updateHorseSlots();
-   }
-
-   private void updateHorseSlots() {
-      if (!this.worldObj.isRemote) {
-         this.setHorseSaddled(this.horseChest.getStackInSlot(0) != null);
-         if (this.canWearArmor()) {
-            this.setHorseArmorStack(this.horseChest.getStackInSlot(1));
-         }
-      }
-   }
-
-   @Override
-   public void onInventoryChanged(InventoryBasic var1) {
-      int var2 = this.getHorseArmorIndexSynced();
-      boolean var3 = this.isHorseSaddled();
-      this.updateHorseSlots();
-      if (this.ticksExisted > 20) {
-         if (var2 == 0 && var2 != this.getHorseArmorIndexSynced()) {
-            this.playSound("mob.horse.armor", 0.5F, 1.0F);
-         } else if (var2 != this.getHorseArmorIndexSynced()) {
-            this.playSound("mob.horse.armor", 0.5F, 1.0F);
-         }
-
-         if (!var3 && this.isHorseSaddled()) {
-            this.playSound("mob.horse.leather", 0.5F, 1.0F);
-         }
-      }
-   }
-
-   @Override
-   public boolean getCanSpawnHere() {
-      this.prepareChunkForSpawn();
-      return super.getCanSpawnHere();
-   }
-
-   protected EntityHorse getClosestHorse(Entity var1, double var2) {
-      double var4 = Double.MAX_VALUE;
-      Entity var6 = null;
-
-      for (Entity var8 : this.worldObj.getEntitiesInAABBexcluding(var1, var1.getEntityBoundingBox().addCoord(var2, var2, var2), horseBreedingSelector)) {
-         double var9 = var8.getDistanceSq(var1.posX, var1.posY, var1.posZ);
-         if (var9 < var4) {
-            var6 = var8;
-            var4 = var9;
-         }
-      }
-
-      return (EntityHorse)var6;
-   }
-
-   public double getHorseJumpStrength() {
-      return this.getEntityAttribute(horseJumpStrength).getAttributeValue();
-   }
-
-   @Override
-   protected String getDeathSound() {
-      this.openHorseMouth();
-      int var1 = this.getHorseType();
-      return var1 == 3
-         ? "mob.horse.zombie.death"
-         : (var1 == 4 ? "mob.horse.skeleton.death" : (var1 != 1 && var1 != 2 ? "mob.horse.death" : "mob.horse.donkey.death"));
-   }
-
-   @Override
-   protected Item getDropItem() {
-      boolean var1 = this.rand.nextInt(4) == 0;
-      int var2 = this.getHorseType();
-      return var2 == 4 ? Items.bone : (var2 == 3 ? (var1 ? null : Items.rotten_flesh) : Items.leather);
-   }
-
-   @Override
-   protected String getHurtSound() {
-      this.openHorseMouth();
-      if (this.rand.nextInt(3) == 0) {
-         this.makeHorseRear();
-      }
-
-      int var1 = this.getHorseType();
-      return var1 == 3 ? "mob.horse.zombie.hit" : (var1 == 4 ? "mob.horse.skeleton.hit" : (var1 != 1 && var1 != 2 ? "mob.horse.hit" : "mob.horse.donkey.hit"));
-   }
-
-   public boolean isHorseSaddled() {
-      return this.getHorseWatchableBoolean(4);
-   }
-
-   @Override
-   protected String getLivingSound() {
-      this.openHorseMouth();
-      if (this.rand.nextInt(10) == 0 && !this.isMovementBlocked()) {
-         this.makeHorseRear();
-      }
-
-      int var1 = this.getHorseType();
-      return var1 == 3
-         ? "mob.horse.zombie.idle"
-         : (var1 == 4 ? "mob.horse.skeleton.idle" : (var1 != 1 && var1 != 2 ? "mob.horse.idle" : "mob.horse.donkey.idle"));
-   }
-
-   protected String getAngrySoundName() {
-      this.openHorseMouth();
-      this.makeHorseRear();
-      int var1 = this.getHorseType();
-      return var1 != 3 && var1 != 4 ? (var1 != 1 && var1 != 2 ? "mob.horse.angry" : "mob.horse.donkey.angry") : null;
-   }
-
-   @Override
-   protected void playStepSound(BlockPos var1, Block var2) {
-      Block.SoundType var3 = var2.stepSound;
-      if (this.worldObj.getBlockState(var1.up()).getBlock() == Blocks.snow_layer) {
-         var3 = Blocks.snow_layer.stepSound;
-      }
-
-      if (!var2.getMaterial().isLiquid()) {
-         int var4 = this.getHorseType();
-         if (this.riddenByEntity != null && var4 != 1 && var4 != 2) {
-            this.gallopTime++;
-            if (this.gallopTime > 5 && this.gallopTime % 3 == 0) {
-               this.playSound("mob.horse.gallop", var3.getVolume() * 0.15F, var3.getFrequency());
-               if (var4 == 0 && this.rand.nextInt(10) == 0) {
-                  this.playSound("mob.horse.breathe", var3.getVolume() * 0.6F, var3.getFrequency());
-               }
-            } else if (this.gallopTime <= 5) {
-               this.playSound("mob.horse.wood", var3.getVolume() * 0.15F, var3.getFrequency());
+            Block var4 = this.worldObj
+                .getBlockState(new BlockPos(this.posX, this.posY - 0.2 - this.prevRotationYaw, this.posZ))
+                .getBlock();
+            if (var4.getMaterial() != Material.air && !this.isSilent()) {
+                Block.SoundType var5 = var4.stepSound;
+                this.worldObj
+                    .playSoundAtEntity(this, var5.getStepSound(), var5.getVolume() * 0.5F, var5.getFrequency() * 0.75F);
             }
-         } else if (var3 == Block.soundTypeWood) {
-            this.playSound("mob.horse.wood", var3.getVolume() * 0.15F, var3.getFrequency());
-         } else {
-            this.playSound("mob.horse.soft", var3.getVolume() * 0.15F, var3.getFrequency());
-         }
-      }
-   }
+        }
+    }
 
-   @Override
-   protected void applyEntityAttributes() {
-      super.applyEntityAttributes();
-      this.getAttributeMap().registerAttribute(horseJumpStrength);
-      this.getEntityAttribute(SharedMonsterAttributes.maxHealth).setBaseValue(53.0);
-      this.getEntityAttribute(SharedMonsterAttributes.movementSpeed).setBaseValue(0.225F);
-   }
+    private int getChestSize() {
+        int var1 = this.getHorseType();
+        return this.isChested() && (var1 == 1 || var1 == 2) ? 17 : 2;
+    }
 
-   @Override
-   public int getMaxSpawnedInChunk() {
-      return 6;
-   }
+    private void initHorseChest() {
+        AnimalChest var1 = this.horseChest;
+        this.horseChest = new AnimalChest("HorseChest", this.getChestSize());
+        this.horseChest.setCustomName(this.getName());
+        if (var1 != null) {
+            var1.removeInventoryChangeListener(this);
+            int var2 = Math.min(var1.getSizeInventory(), this.horseChest.getSizeInventory());
 
-   public int getMaxTemper() {
-      return 100;
-   }
+            for (int var3 = 0; var3 < var2; var3++) {
+                ItemStack var4 = var1.getStackInSlot(var3);
+                if (var4 != null) {
+                    this.horseChest.setInventorySlotContents(var3, var4.copy());
+                }
+            }
+        }
 
-   @Override
-   protected float getSoundVolume() {
-      return 0.8F;
-   }
+        this.horseChest.addInventoryChangeListener(this);
+        this.updateHorseSlots();
+    }
 
-   @Override
-   public int getTalkInterval() {
-      return 400;
-   }
+    private void updateHorseSlots() {
+        if (!this.worldObj.isRemote) {
+            this.setHorseSaddled(this.horseChest.getStackInSlot(0) != null);
+            if (this.canWearArmor()) {
+                this.setHorseArmorStack(this.horseChest.getStackInSlot(1));
+            }
+        }
+    }
 
-   public boolean func_110239_cn() {
-      return this.getHorseType() == 0 || this.getHorseArmorIndexSynced() > 0;
-   }
+    @Override
+    public void onInventoryChanged(InventoryBasic par0) {
+        int var2 = this.getHorseArmorIndexSynced();
+        boolean var3 = this.isHorseSaddled();
+        this.updateHorseSlots();
+        if (this.ticksExisted > 20) {
+            if (var2 == 0 && var2 != this.getHorseArmorIndexSynced()) {
+                this.playSound("mob.horse.armor", 0.5F, 1.0F);
+            } else if (var2 != this.getHorseArmorIndexSynced()) {
+                this.playSound("mob.horse.armor", 0.5F, 1.0F);
+            }
 
-   private void resetTexturePrefix() {
-      this.texturePrefix = null;
-   }
+            if (!var3 && this.isHorseSaddled()) {
+                this.playSound("mob.horse.leather", 0.5F, 1.0F);
+            }
+        }
+    }
 
-   public boolean func_175507_cI() {
-      return this.field_175508_bO;
-   }
+    @Override
+    public boolean getCanSpawnHere() {
+        this.prepareChunkForSpawn();
+        return super.getCanSpawnHere();
+    }
 
-   private void setHorseTexturePaths() {
-      this.texturePrefix = "horse/";
-      this.horseTexturesArray[0] = null;
-      this.horseTexturesArray[1] = null;
-      this.horseTexturesArray[2] = null;
-      int var1 = this.getHorseType();
-      int var2 = this.getHorseVariant();
-      if (var1 == 0) {
-         int var3 = var2 & 0xFF;
-         int var4 = (var2 & 0xFF00) >> 8;
-         if (var3 >= horseTextures.length) {
+    protected EntityHorse getClosestHorse(Entity par0, double par1) {
+        double var4 = Double.MAX_VALUE;
+        Entity var6 = null;
+
+        for (Entity var8 : this.worldObj
+            .getEntitiesInAABBexcluding(
+                par0, par0.getEntityBoundingBox().addCoord(par1, par1, par1), horseBreedingSelector
+            )) {
+            double var9 = var8.getDistanceSq(par0.posX, par0.posY, par0.posZ);
+            if (var9 < var4) {
+                var6 = var8;
+                var4 = var9;
+            }
+        }
+
+        return (EntityHorse)var6;
+    }
+
+    public double getHorseJumpStrength() {
+        return this.getEntityAttribute(horseJumpStrength).getAttributeValue();
+    }
+
+    @Override
+    protected String getDeathSound() {
+        this.openHorseMouth();
+        int var1 = this.getHorseType();
+        return var1 == 3
+            ? "mob.horse.zombie.death"
+            : (
+                var1 == 4
+                    ? "mob.horse.skeleton.death"
+                    : (var1 != 1 && var1 != 2 ? "mob.horse.death" : "mob.horse.donkey.death")
+            );
+    }
+
+    @Override
+    protected Item getDropItem() {
+        boolean var1 = this.rand.nextInt(4) == 0;
+        int var2 = this.getHorseType();
+        return var2 == 4 ? Items.bone : (var2 == 3 ? (var1 ? null : Items.rotten_flesh) : Items.leather);
+    }
+
+    @Override
+    protected String getHurtSound() {
+        this.openHorseMouth();
+        if (this.rand.nextInt(3) == 0) {
+            this.makeHorseRear();
+        }
+
+        int var1 = this.getHorseType();
+        return var1 == 3
+            ? "mob.horse.zombie.hit"
+            : (
+                var1 == 4
+                    ? "mob.horse.skeleton.hit"
+                    : (var1 != 1 && var1 != 2 ? "mob.horse.hit" : "mob.horse.donkey.hit")
+            );
+    }
+
+    public boolean isHorseSaddled() {
+        return this.getHorseWatchableBoolean(4);
+    }
+
+    @Override
+    protected String getLivingSound() {
+        this.openHorseMouth();
+        if (this.rand.nextInt(10) == 0 && !this.isMovementBlocked()) {
+            this.makeHorseRear();
+        }
+
+        int var1 = this.getHorseType();
+        return var1 == 3
+            ? "mob.horse.zombie.idle"
+            : (
+                var1 == 4
+                    ? "mob.horse.skeleton.idle"
+                    : (var1 != 1 && var1 != 2 ? "mob.horse.idle" : "mob.horse.donkey.idle")
+            );
+    }
+
+    protected String getAngrySoundName() {
+        this.openHorseMouth();
+        this.makeHorseRear();
+        int var1 = this.getHorseType();
+        return var1 != 3 && var1 != 4 ? (var1 != 1 && var1 != 2 ? "mob.horse.angry" : "mob.horse.donkey.angry") : null;
+    }
+
+    @Override
+    protected void playStepSound(BlockPos par0, Block par1) {
+        Block.SoundType var3 = par1.stepSound;
+        if (this.worldObj.getBlockState(par0.up()).getBlock() == Blocks.snow_layer) {
+            var3 = Blocks.snow_layer.stepSound;
+        }
+
+        if (!par1.getMaterial().isLiquid()) {
+            int var4 = this.getHorseType();
+            if (this.riddenByEntity != null && var4 != 1 && var4 != 2) {
+                this.gallopTime++;
+                if (this.gallopTime > 5 && this.gallopTime % 3 == 0) {
+                    this.playSound("mob.horse.gallop", var3.getVolume() * 0.15F, var3.getFrequency());
+                    if (var4 == 0 && this.rand.nextInt(10) == 0) {
+                        this.playSound("mob.horse.breathe", var3.getVolume() * 0.6F, var3.getFrequency());
+                    }
+                } else if (this.gallopTime <= 5) {
+                    this.playSound("mob.horse.wood", var3.getVolume() * 0.15F, var3.getFrequency());
+                }
+            } else if (var3 == Block.soundTypeWood) {
+                this.playSound("mob.horse.wood", var3.getVolume() * 0.15F, var3.getFrequency());
+            } else {
+                this.playSound("mob.horse.soft", var3.getVolume() * 0.15F, var3.getFrequency());
+            }
+        }
+    }
+
+    @Override
+    protected void applyEntityAttributes() {
+        super.applyEntityAttributes();
+        this.getAttributeMap().registerAttribute(horseJumpStrength);
+        this.getEntityAttribute(SharedMonsterAttributes.maxHealth).setBaseValue(53.0);
+        this.getEntityAttribute(SharedMonsterAttributes.movementSpeed).setBaseValue(0.225F);
+    }
+
+    @Override
+    public int getMaxSpawnedInChunk() {
+        return 6;
+    }
+
+    public int getMaxTemper() {
+        return 100;
+    }
+
+    @Override
+    protected float getSoundVolume() {
+        return 0.8F;
+    }
+
+    @Override
+    public int getTalkInterval() {
+        return 400;
+    }
+
+    public boolean func_110239_cn() {
+        return this.getHorseType() == 0 || this.getHorseArmorIndexSynced() > 0;
+    }
+
+    private void resetTexturePrefix() {
+        this.texturePrefix = null;
+    }
+
+    public boolean func_175507_cI() {
+        return this.field_175508_bO;
+    }
+
+    private void setHorseTexturePaths() {
+        this.texturePrefix = "horse/";
+        this.horseTexturesArray[0] = null;
+        this.horseTexturesArray[1] = null;
+        this.horseTexturesArray[2] = null;
+        int var1 = this.getHorseType();
+        int var2 = this.getHorseVariant();
+        if (var1 == 0) {
+            int var3 = var2 & 0xFF;
+            int var4 = (var2 & 0xFF00) >> 8;
+            if (var3 >= horseTextures.length) {
+                this.field_175508_bO = false;
+                return;
+            }
+
+            this.horseTexturesArray[0] = horseTextures[var3];
+            this.texturePrefix = this.texturePrefix + HORSE_TEXTURES_ABBR[var3];
+            if (var4 >= horseMarkingTextures.length) {
+                this.field_175508_bO = false;
+                return;
+            }
+
+            this.horseTexturesArray[1] = horseMarkingTextures[var4];
+            this.texturePrefix = this.texturePrefix + HORSE_MARKING_TEXTURES_ABBR[var4];
+        } else {
+            this.horseTexturesArray[0] = "";
+            this.texturePrefix = this.texturePrefix + "_" + var1 + "_";
+        }
+
+        int var5 = this.getHorseArmorIndexSynced();
+        if (var5 >= horseArmorTextures.length) {
             this.field_175508_bO = false;
-            return;
-         }
+        } else {
+            this.horseTexturesArray[2] = horseArmorTextures[var5];
+            this.texturePrefix = this.texturePrefix + HORSE_ARMOR_TEXTURES_ABBR[var5];
+            this.field_175508_bO = true;
+        }
+    }
 
-         this.horseTexturesArray[0] = horseTextures[var3];
-         this.texturePrefix = this.texturePrefix + HORSE_TEXTURES_ABBR[var3];
-         if (var4 >= horseMarkingTextures.length) {
-            this.field_175508_bO = false;
-            return;
-         }
+    public String getHorseTexture() {
+        if (this.texturePrefix == null) {
+            this.setHorseTexturePaths();
+        }
 
-         this.horseTexturesArray[1] = horseMarkingTextures[var4];
-         this.texturePrefix = this.texturePrefix + HORSE_MARKING_TEXTURES_ABBR[var4];
-      } else {
-         this.horseTexturesArray[0] = "";
-         this.texturePrefix = this.texturePrefix + "_" + var1 + "_";
-      }
+        return this.texturePrefix;
+    }
 
-      int var5 = this.getHorseArmorIndexSynced();
-      if (var5 >= horseArmorTextures.length) {
-         this.field_175508_bO = false;
-      } else {
-         this.horseTexturesArray[2] = horseArmorTextures[var5];
-         this.texturePrefix = this.texturePrefix + HORSE_ARMOR_TEXTURES_ABBR[var5];
-         this.field_175508_bO = true;
-      }
-   }
+    public String[] getVariantTexturePaths() {
+        if (this.texturePrefix == null) {
+            this.setHorseTexturePaths();
+        }
 
-   public String getHorseTexture() {
-      if (this.texturePrefix == null) {
-         this.setHorseTexturePaths();
-      }
+        return this.horseTexturesArray;
+    }
 
-      return this.texturePrefix;
-   }
+    public void openGUI(EntityPlayer par0) {
+        if (!this.worldObj.isRemote && (this.riddenByEntity == null || this.riddenByEntity == par0) && this.isTame()) {
+            this.horseChest.setCustomName(this.getName());
+            par0.displayGUIHorse(this, this.horseChest);
+        }
+    }
 
-   public String[] getVariantTexturePaths() {
-      if (this.texturePrefix == null) {
-         this.setHorseTexturePaths();
-      }
+    @Override
+    public boolean interact(EntityPlayer par0) {
+        ItemStack var2 = par0.inventory.getCurrentItem();
+        if (var2 != null && var2.getItem() == Items.spawn_egg) {
+            return super.interact(par0);
+        }
 
-      return this.horseTexturesArray;
-   }
+        if (!this.isTame() && this.isUndead()) {
+            return false;
+        }
 
-   public void openGUI(EntityPlayer var1) {
-      if (!this.worldObj.isRemote && (this.riddenByEntity == null || this.riddenByEntity == var1) && this.isTame()) {
-         this.horseChest.setCustomName(this.getName());
-         var1.displayGUIHorse(this, this.horseChest);
-      }
-   }
+        if (this.isTame() && this.isAdultHorse() && par0.isSneaking()) {
+            this.openGUI(par0);
+            return true;
+        }
 
-   @Override
-   public boolean interact(EntityPlayer var1) {
-      ItemStack var2 = var1.inventory.getCurrentItem();
-      if (var2 != null && var2.getItem() == Items.spawn_egg) {
-         return super.interact(var1);
-      } else if (!this.isTame() && this.isUndead()) {
-         return false;
-      } else if (this.isTame() && this.isAdultHorse() && var1.isSneaking()) {
-         this.openGUI(var1);
-         return true;
-      } else if (this.func_110253_bW() && this.riddenByEntity != null) {
-         return super.interact(var1);
-      } else {
-         if (var2 != null) {
+        if (this.func_110253_bW() && this.riddenByEntity != null) {
+            return super.interact(par0);
+        }
+
+        if (var2 != null) {
             boolean var3 = false;
             if (this.canWearArmor()) {
-               byte var4 = -1;
-               if (var2.getItem() == Items.iron_horse_armor) {
-                  var4 = 1;
-               } else if (var2.getItem() == Items.golden_horse_armor) {
-                  var4 = 2;
-               } else if (var2.getItem() == Items.diamond_horse_armor) {
-                  var4 = 3;
-               }
+                byte var4 = -1;
+                if (var2.getItem() == Items.iron_horse_armor) {
+                    var4 = 1;
+                } else if (var2.getItem() == Items.golden_horse_armor) {
+                    var4 = 2;
+                } else if (var2.getItem() == Items.diamond_horse_armor) {
+                    var4 = 3;
+                }
 
-               if (var4 >= 0) {
-                  if (!this.isTame()) {
-                     this.makeHorseRearWithSound();
-                     return true;
-                  }
+                if (var4 >= 0) {
+                    if (!this.isTame()) {
+                        this.makeHorseRearWithSound();
+                        return true;
+                    }
 
-                  this.openGUI(var1);
-                  return true;
-               }
+                    this.openGUI(par0);
+                    return true;
+                }
             }
 
-            if (!this.isUndead()) {
-               float var7 = 0.0F;
-               short var5 = 0;
-               byte var6 = 0;
-               if (var2.getItem() == Items.wheat) {
-                  var7 = 2.0F;
-                  var5 = 20;
-                  var6 = 3;
-               } else if (var2.getItem() == Items.sugar) {
-                  var7 = 1.0F;
-                  var5 = 30;
-                  var6 = 3;
-               } else if (Block.getBlockFromItem(var2.getItem()) == Blocks.hay_block) {
-                  var7 = 20.0F;
-                  var5 = 180;
-               } else if (var2.getItem() == Items.apple) {
-                  var7 = 3.0F;
-                  var5 = 60;
-                  var6 = 3;
-               } else if (var2.getItem() == Items.golden_carrot) {
-                  var7 = 4.0F;
-                  var5 = 60;
-                  var6 = 5;
-                  if (this.isTame() && this.getGrowingAge() == 0) {
-                     var3 = true;
-                     this.setInLove(var1);
-                  }
-               } else if (var2.getItem() == Items.golden_apple) {
-                  var7 = 10.0F;
-                  var5 = 240;
-                  var6 = 10;
-                  if (this.isTame() && this.getGrowingAge() == 0) {
-                     var3 = true;
-                     this.setInLove(var1);
-                  }
-               }
+            if (!var3 && !this.isUndead()) {
+                float var7 = 0.0F;
+                short var5 = 0;
+                byte var6 = 0;
+                if (var2.getItem() == Items.wheat) {
+                    var7 = 2.0F;
+                    var5 = 20;
+                    var6 = 3;
+                } else if (var2.getItem() == Items.sugar) {
+                    var7 = 1.0F;
+                    var5 = 30;
+                    var6 = 3;
+                } else if (Block.getBlockFromItem(var2.getItem()) == Blocks.hay_block) {
+                    var7 = 20.0F;
+                    var5 = 180;
+                } else if (var2.getItem() == Items.apple) {
+                    var7 = 3.0F;
+                    var5 = 60;
+                    var6 = 3;
+                } else if (var2.getItem() == Items.golden_carrot) {
+                    var7 = 4.0F;
+                    var5 = 60;
+                    var6 = 5;
+                    if (this.isTame() && this.getGrowingAge() == 0) {
+                        var3 = true;
+                        this.setInLove(par0);
+                    }
+                } else if (var2.getItem() == Items.golden_apple) {
+                    var7 = 10.0F;
+                    var5 = 240;
+                    var6 = 10;
+                    if (this.isTame() && this.getGrowingAge() == 0) {
+                        var3 = true;
+                        this.setInLove(par0);
+                    }
+                }
 
-               if (this.getHealth() < this.getMaxHealth() && var7 > 0.0F) {
-                  this.heal(var7);
-                  var3 = true;
-               }
+                if (this.getHealth() < this.getMaxHealth() && var7 > 0.0F) {
+                    this.heal(var7);
+                    var3 = true;
+                }
 
-               if (!this.isAdultHorse() && var5 > 0) {
-                  this.addGrowth(var5);
-                  var3 = true;
-               }
+                if (!this.isAdultHorse() && var5 > 0) {
+                    this.addGrowth(var5);
+                    var3 = true;
+                }
 
-               if (var6 > 0 && (var3 || !this.isTame()) && var6 < this.getMaxTemper()) {
-                  var3 = true;
-                  this.increaseTemper(var6);
-               }
+                if (var6 > 0 && (var3 || !this.isTame()) && var6 < this.getMaxTemper()) {
+                    var3 = true;
+                    this.increaseTemper(var6);
+                }
 
-               if (var3) {
-                  this.func_110266_cB();
-               }
+                if (var3) {
+                    this.func_110266_cB();
+                }
             }
 
             if (!this.isTame() && !var3) {
-               if (var2 != null && var2.interactWithEntity(var1, this)) {
-                  return true;
-               }
+                if (var2 != null && var2.interactWithEntity(par0, this)) {
+                    return true;
+                }
 
-               this.makeHorseRearWithSound();
-               return true;
+                this.makeHorseRearWithSound();
+                return true;
             }
 
-            if (!var3 && this.canCarryChest() && !this.isChested() && var2.getItem() == Item.getItemFromBlock(Blocks.chest)) {
-               this.setChested(true);
-               this.playSound("mob.chickenplop", 1.0F, (this.rand.nextFloat() - this.rand.nextFloat()) * 0.2F + 1.0F);
-               var3 = true;
-               this.initHorseChest();
+            if (!var3
+                && this.canCarryChest()
+                && !this.isChested()
+                && var2.getItem() == Item.getItemFromBlock(Blocks.chest)) {
+                this.setChested(true);
+                this.playSound("mob.chickenplop", 1.0F, (this.rand.nextFloat() - this.rand.nextFloat()) * 0.2F + 1.0F);
+                var3 = true;
+                this.initHorseChest();
             }
 
             if (!var3 && this.func_110253_bW() && !this.isHorseSaddled() && var2.getItem() == Items.saddle) {
-               this.openGUI(var1);
-               return true;
+                this.openGUI(par0);
+                return true;
             }
 
             if (var3) {
-               if (!var1.capabilities.isCreativeMode && --var2.stackSize == 0) {
-                  var1.inventory.setInventorySlotContents(var1.inventory.currentItem, (ItemStack)null);
-               }
+                if (!par0.capabilities.isCreativeMode && --var2.stackSize == 0) {
+                    par0.inventory.setInventorySlotContents(par0.inventory.currentItem, (ItemStack)null);
+                }
 
-               return true;
+                return true;
             }
-         }
+        }
 
-         if (!this.func_110253_bW() || this.riddenByEntity != null) {
-            return super.interact(var1);
-         } else if (var2 != null && var2.interactWithEntity(var1, this)) {
+        if (!this.func_110253_bW() || this.riddenByEntity != null) {
+            return super.interact(par0);
+        }
+
+        if (var2 != null && var2.interactWithEntity(par0, this)) {
             return true;
-         } else {
-            this.mountTo(var1);
-            return true;
-         }
-      }
-   }
+        }
 
-   private void mountTo(EntityPlayer var1) {
-      var1.rotationYaw = this.rotationYaw;
-      var1.rotationPitch = this.rotationPitch;
-      this.setEatingHaystack(false);
-      this.setRearing(false);
-      if (!this.worldObj.isRemote) {
-         var1.mountEntity(this);
-      }
-   }
+        this.mountTo(par0);
+        return true;
+    }
 
-   public boolean canWearArmor() {
-      return this.getHorseType() == 0;
-   }
+    private void mountTo(EntityPlayer par0) {
+        par0.rotationYaw = this.rotationYaw;
+        par0.rotationPitch = this.rotationPitch;
+        this.setEatingHaystack(false);
+        this.setRearing(false);
+        if (!this.worldObj.isRemote) {
+            par0.mountEntity(this);
+        }
+    }
 
-   public boolean canCarryChest() {
-      int var1 = this.getHorseType();
-      return var1 == 2 || var1 == 1;
-   }
+    public boolean canWearArmor() {
+        return this.getHorseType() == 0;
+    }
 
-   @Override
-   protected boolean isMovementBlocked() {
-      return this.riddenByEntity != null && this.isHorseSaddled() ? true : this.isEatingHaystack() || this.isRearing();
-   }
+    public boolean canCarryChest() {
+        int var1 = this.getHorseType();
+        return var1 == 2 || var1 == 1;
+    }
 
-   public boolean isUndead() {
-      int var1 = this.getHorseType();
-      return var1 == 3 || var1 == 4;
-   }
+    @Override
+    protected boolean isMovementBlocked() {
+        return this.riddenByEntity != null && this.isHorseSaddled()
+            ? true
+            : this.isEatingHaystack() || this.isRearing();
+    }
 
-   public boolean isSterile() {
-      return this.isUndead() || this.getHorseType() == 2;
-   }
+    public boolean isUndead() {
+        int var1 = this.getHorseType();
+        return var1 == 3 || var1 == 4;
+    }
 
-   @Override
-   public boolean isBreedingItem(ItemStack var1) {
-      return false;
-   }
+    public boolean isSterile() {
+        return this.isUndead() || this.getHorseType() == 2;
+    }
 
-   private void func_110210_cH() {
-      this.field_110278_bp = 1;
-   }
+    @Override
+    public boolean isBreedingItem(ItemStack par0) {
+        return false;
+    }
 
-   @Override
-   public void onDeath(DamageSource var1) {
-      super.onDeath(var1);
-      if (!this.worldObj.isRemote) {
-         this.dropChestItems();
-      }
-   }
+    private void func_110210_cH() {
+        this.field_110278_bp = 1;
+    }
 
-   @Override
-   public void onLivingUpdate() {
-      if (this.rand.nextInt(200) == 0) {
-         this.func_110210_cH();
-      }
+    @Override
+    public void onDeath(DamageSource par0) {
+        super.onDeath(par0);
+        if (!this.worldObj.isRemote) {
+            this.dropChestItems();
+        }
+    }
 
-      super.onLivingUpdate();
-      if (!this.worldObj.isRemote) {
-         if (this.rand.nextInt(900) == 0 && this.deathTime == 0) {
-            this.heal(1.0F);
-         }
+    @Override
+    public void onLivingUpdate() {
+        if (this.rand.nextInt(200) == 0) {
+            this.func_110210_cH();
+        }
 
-         if (!this.isEatingHaystack()
-            && this.riddenByEntity == null
-            && this.rand.nextInt(300) == 0
-            && this.worldObj
-                  .getBlockState(new BlockPos(MathHelper.floor_double(this.posX), MathHelper.floor_double(this.posY) - 1, MathHelper.floor_double(this.posZ)))
-                  .getBlock()
-               == Blocks.grass) {
-            this.setEatingHaystack(true);
-         }
+        super.onLivingUpdate();
+        if (!this.worldObj.isRemote) {
+            if (this.rand.nextInt(900) == 0 && this.deathTime == 0) {
+                this.heal(1.0F);
+            }
 
-         if (this.isEatingHaystack() && ++this.eatingHaystackCounter > 50) {
-            this.eatingHaystackCounter = 0;
+            if (!this.isEatingHaystack()
+                && this.riddenByEntity == null
+                && this.rand.nextInt(300) == 0
+                && this.worldObj
+                        .getBlockState(
+                            new BlockPos(
+                                MathHelper.floor_double(this.posX),
+                                MathHelper.floor_double(this.posY) - 1,
+                                MathHelper.floor_double(this.posZ)
+                            )
+                        )
+                        .getBlock()
+                    == Blocks.grass) {
+                this.setEatingHaystack(true);
+            }
+
+            if (this.isEatingHaystack() && ++this.eatingHaystackCounter > 50) {
+                this.eatingHaystackCounter = 0;
+                this.setEatingHaystack(false);
+            }
+
+            if (this.isBreeding() && !this.isAdultHorse() && !this.isEatingHaystack()) {
+                EntityHorse var1 = this.getClosestHorse(this, 16.0);
+                if (var1 != null && this.getDistanceSqToEntity(var1) > 4.0) {
+                    this.navigator.getPathToEntityLiving(var1);
+                }
+            }
+        }
+    }
+
+    @Override
+    public void onUpdate() {
+        super.onUpdate();
+        if (this.worldObj.isRemote && this.dataWatcher.hasObjectChanged()) {
+            this.dataWatcher.func_111144_e();
+            this.resetTexturePrefix();
+        }
+
+        if (this.openMouthCounter > 0 && ++this.openMouthCounter > 30) {
+            this.openMouthCounter = 0;
+            this.setHorseWatchableBoolean(128, false);
+        }
+
+        if (!this.worldObj.isRemote && this.jumpRearingCounter > 0 && ++this.jumpRearingCounter > 20) {
+            this.jumpRearingCounter = 0;
+            this.setRearing(false);
+        }
+
+        if (this.field_110278_bp > 0 && ++this.field_110278_bp > 8) {
+            this.field_110278_bp = 0;
+        }
+
+        if (this.field_110279_bq > 0) {
+            this.field_110279_bq++;
+            if (this.field_110279_bq > 300) {
+                this.field_110279_bq = 0;
+            }
+        }
+
+        this.prevHeadLean = this.headLean;
+        if (this.isEatingHaystack()) {
+            this.headLean = this.headLean + ((1.0F - this.headLean) * 0.4F + 0.05F);
+            if (this.headLean > 1.0F) {
+                this.headLean = 1.0F;
+            }
+        } else {
+            this.headLean = this.headLean + ((0.0F - this.headLean) * 0.4F - 0.05F);
+            if (this.headLean < 0.0F) {
+                this.headLean = 0.0F;
+            }
+        }
+
+        this.prevRearingAmount = this.rearingAmount;
+        if (this.isRearing()) {
+            this.prevHeadLean = this.headLean = 0.0F;
+            this.rearingAmount = this.rearingAmount + ((1.0F - this.rearingAmount) * 0.4F + 0.05F);
+            if (this.rearingAmount > 1.0F) {
+                this.rearingAmount = 1.0F;
+            }
+        } else {
+            this.field_110294_bI = false;
+            this.rearingAmount = this.rearingAmount
+                + (
+                    (0.8F * this.rearingAmount * this.rearingAmount * this.rearingAmount - this.rearingAmount) * 0.6F
+                        - 0.05F
+                );
+            if (this.rearingAmount < 0.0F) {
+                this.rearingAmount = 0.0F;
+            }
+        }
+
+        this.prevMouthOpenness = this.mouthOpenness;
+        if (this.getHorseWatchableBoolean(128)) {
+            this.mouthOpenness = this.mouthOpenness + ((1.0F - this.mouthOpenness) * 0.7F + 0.05F);
+            if (this.mouthOpenness > 1.0F) {
+                this.mouthOpenness = 1.0F;
+            }
+        } else {
+            this.mouthOpenness = this.mouthOpenness + ((0.0F - this.mouthOpenness) * 0.7F - 0.05F);
+            if (this.mouthOpenness < 0.0F) {
+                this.mouthOpenness = 0.0F;
+            }
+        }
+    }
+
+    private void openHorseMouth() {
+        if (!this.worldObj.isRemote) {
+            this.openMouthCounter = 1;
+            this.setHorseWatchableBoolean(128, true);
+        }
+    }
+
+    private boolean canMate() {
+        return this.riddenByEntity == null
+            && this.ridingEntity == null
+            && this.isTame()
+            && this.isAdultHorse()
+            && !this.isSterile()
+            && this.getHealth() >= this.getMaxHealth()
+            && this.isInLove();
+    }
+
+    @Override
+    public void setEating(boolean par0) {
+        this.setHorseWatchableBoolean(32, par0);
+    }
+
+    public void setEatingHaystack(boolean par0) {
+        this.setEating(par0);
+    }
+
+    public void setRearing(boolean par0) {
+        if (par0) {
             this.setEatingHaystack(false);
-         }
+        }
 
-         if (this.isBreeding() && !this.isAdultHorse() && !this.isEatingHaystack()) {
-            EntityHorse var1 = this.getClosestHorse(this, 16.0);
-            if (var1 != null && this.getDistanceSqToEntity(var1) > 4.0) {
-               this.navigator.getPathToEntityLiving(var1);
+        this.setHorseWatchableBoolean(64, par0);
+    }
+
+    private void makeHorseRear() {
+        if (!this.worldObj.isRemote) {
+            this.jumpRearingCounter = 1;
+            this.setRearing(true);
+        }
+    }
+
+    public void makeHorseRearWithSound() {
+        this.makeHorseRear();
+        String var1 = this.getAngrySoundName();
+        if (var1 != null) {
+            this.playSound(var1, this.getSoundVolume(), this.getSoundPitch());
+        }
+    }
+
+    public void dropChestItems() {
+        this.dropItemsInChest(this, this.horseChest);
+        this.dropChests();
+    }
+
+    private void dropItemsInChest(Entity par0, AnimalChest par1) {
+        if (par1 != null && !this.worldObj.isRemote) {
+            for (int var3 = 0; var3 < par1.getSizeInventory(); var3++) {
+                ItemStack var4 = par1.getStackInSlot(var3);
+                if (var4 != null) {
+                    this.entityDropItem(var4, 0.0F);
+                }
             }
-         }
-      }
-   }
+        }
+    }
 
-   @Override
-   public void onUpdate() {
-      super.onUpdate();
-      if (this.worldObj.isRemote && this.dataWatcher.hasObjectChanged()) {
-         this.dataWatcher.func_111144_e();
-         this.resetTexturePrefix();
-      }
+    public boolean setTamedBy(EntityPlayer par0) {
+        this.setOwnerId(par0.getUniqueID().toString());
+        this.setHorseTamed(true);
+        return true;
+    }
 
-      if (this.openMouthCounter > 0 && ++this.openMouthCounter > 30) {
-         this.openMouthCounter = 0;
-         this.setHorseWatchableBoolean(128, false);
-      }
-
-      if (!this.worldObj.isRemote && this.jumpRearingCounter > 0 && ++this.jumpRearingCounter > 20) {
-         this.jumpRearingCounter = 0;
-         this.setRearing(false);
-      }
-
-      if (this.field_110278_bp > 0 && ++this.field_110278_bp > 8) {
-         this.field_110278_bp = 0;
-      }
-
-      if (this.field_110279_bq > 0) {
-         this.field_110279_bq++;
-         if (this.field_110279_bq > 300) {
-            this.field_110279_bq = 0;
-         }
-      }
-
-      this.prevHeadLean = this.headLean;
-      if (this.isEatingHaystack()) {
-         this.headLean = this.headLean + ((1.0F - this.headLean) * 0.4F + 0.05F);
-         if (this.headLean > 1.0F) {
-            this.headLean = 1.0F;
-         }
-      } else {
-         this.headLean = this.headLean + ((0.0F - this.headLean) * 0.4F - 0.05F);
-         if (this.headLean < 0.0F) {
-            this.headLean = 0.0F;
-         }
-      }
-
-      this.prevRearingAmount = this.rearingAmount;
-      if (this.isRearing()) {
-         this.prevHeadLean = this.headLean = 0.0F;
-         this.rearingAmount = this.rearingAmount + ((1.0F - this.rearingAmount) * 0.4F + 0.05F);
-         if (this.rearingAmount > 1.0F) {
-            this.rearingAmount = 1.0F;
-         }
-      } else {
-         this.field_110294_bI = false;
-         this.rearingAmount = this.rearingAmount + ((0.8F * this.rearingAmount * this.rearingAmount * this.rearingAmount - this.rearingAmount) * 0.6F - 0.05F);
-         if (this.rearingAmount < 0.0F) {
-            this.rearingAmount = 0.0F;
-         }
-      }
-
-      this.prevMouthOpenness = this.mouthOpenness;
-      if (this.getHorseWatchableBoolean(128)) {
-         this.mouthOpenness = this.mouthOpenness + ((1.0F - this.mouthOpenness) * 0.7F + 0.05F);
-         if (this.mouthOpenness > 1.0F) {
-            this.mouthOpenness = 1.0F;
-         }
-      } else {
-         this.mouthOpenness = this.mouthOpenness + ((0.0F - this.mouthOpenness) * 0.7F - 0.05F);
-         if (this.mouthOpenness < 0.0F) {
-            this.mouthOpenness = 0.0F;
-         }
-      }
-   }
-
-   private void openHorseMouth() {
-      if (!this.worldObj.isRemote) {
-         this.openMouthCounter = 1;
-         this.setHorseWatchableBoolean(128, true);
-      }
-   }
-
-   private boolean canMate() {
-      return this.riddenByEntity == null
-         && this.ridingEntity == null
-         && this.isTame()
-         && this.isAdultHorse()
-         && !this.isSterile()
-         && this.getHealth() >= this.getMaxHealth()
-         && this.isInLove();
-   }
-
-   @Override
-   public void setEating(boolean var1) {
-      this.setHorseWatchableBoolean(32, var1);
-   }
-
-   public void setEatingHaystack(boolean var1) {
-      this.setEating(var1);
-   }
-
-   public void setRearing(boolean var1) {
-      if (var1) {
-         this.setEatingHaystack(false);
-      }
-
-      this.setHorseWatchableBoolean(64, var1);
-   }
-
-   private void makeHorseRear() {
-      if (!this.worldObj.isRemote) {
-         this.jumpRearingCounter = 1;
-         this.setRearing(true);
-      }
-   }
-
-   public void makeHorseRearWithSound() {
-      this.makeHorseRear();
-      String var1 = this.getAngrySoundName();
-      if (var1 != null) {
-         this.playSound(var1, this.getSoundVolume(), this.getSoundPitch());
-      }
-   }
-
-   public void dropChestItems() {
-      this.dropItemsInChest(this, this.horseChest);
-      this.dropChests();
-   }
-
-   private void dropItemsInChest(Entity var1, AnimalChest var2) {
-      if (var2 != null && !this.worldObj.isRemote) {
-         for (int var3 = 0; var3 < var2.getSizeInventory(); var3++) {
-            ItemStack var4 = var2.getStackInSlot(var3);
-            if (var4 != null) {
-               this.entityDropItem(var4, 0.0F);
-            }
-         }
-      }
-   }
-
-   public boolean setTamedBy(EntityPlayer var1) {
-      this.setOwnerId(var1.getUniqueID().toString());
-      this.setHorseTamed(true);
-      return true;
-   }
-
-   @Override
-   public void moveEntityWithHeading(float var1, float var2) {
-      if (this.riddenByEntity != null && this.riddenByEntity instanceof EntityLivingBase && this.isHorseSaddled()) {
-         this.prevRotationYaw = this.rotationYaw = this.riddenByEntity.rotationYaw;
-         this.rotationPitch = this.riddenByEntity.rotationPitch * 0.5F;
-         this.setRotation(this.rotationYaw, this.rotationPitch);
-         this.rotationYawHead = this.renderYawOffset = this.rotationYaw;
-         var1 = ((EntityLivingBase)this.riddenByEntity).moveStrafing * 0.5F;
-         var2 = ((EntityLivingBase)this.riddenByEntity).moveForward;
-         if (var2 <= 0.0F) {
-            var2 *= 0.25F;
-            this.gallopTime = 0;
-         }
-
-         if (this.onGround && this.jumpPower == 0.0F && this.isRearing() && !this.field_110294_bI) {
-            var1 = 0.0F;
-            var2 = 0.0F;
-         }
-
-         if (this.jumpPower > 0.0F && !this.isHorseJumping() && this.onGround) {
-            this.motionY = this.getHorseJumpStrength() * this.jumpPower;
-            if (this.isPotionActive(Potion.jump)) {
-               this.motionY = this.motionY + (this.getActivePotionEffect(Potion.jump).getAmplifier() + 1) * 0.1F;
+    @Override
+    public void moveEntityWithHeading(float par0, float par1) {
+        if (this.riddenByEntity != null && this.riddenByEntity instanceof EntityLivingBase && this.isHorseSaddled()) {
+            this.prevRotationYaw = this.rotationYaw = this.riddenByEntity.rotationYaw;
+            this.rotationPitch = this.riddenByEntity.rotationPitch * 0.5F;
+            this.setRotation(this.rotationYaw, this.rotationPitch);
+            this.rotationYawHead = this.renderYawOffset = this.rotationYaw;
+            par0 = ((EntityLivingBase)this.riddenByEntity).moveStrafing * 0.5F;
+            par1 = ((EntityLivingBase)this.riddenByEntity).moveForward;
+            if (par1 <= 0.0F) {
+                par1 *= 0.25F;
+                this.gallopTime = 0;
             }
 
-            this.setHorseJumping(true);
-            this.isAirBorne = true;
-            if (var2 > 0.0F) {
-               float var3 = MathHelper.sin(this.rotationYaw * (float) Math.PI / 180.0F);
-               float var4 = MathHelper.cos(this.rotationYaw * (float) Math.PI / 180.0F);
-               this.motionX = this.motionX + -0.4F * var3 * this.jumpPower;
-               this.motionZ = this.motionZ + 0.4F * var4 * this.jumpPower;
-               this.playSound("mob.horse.jump", 0.4F, 1.0F);
+            if (this.onGround && this.jumpPower == 0.0F && this.isRearing() && !this.field_110294_bI) {
+                par0 = 0.0F;
+                par1 = 0.0F;
             }
 
-            this.jumpPower = 0.0F;
-         }
+            if (this.jumpPower > 0.0F && !this.isHorseJumping() && this.onGround) {
+                this.motionY = this.getHorseJumpStrength() * this.jumpPower;
+                if (this.isPotionActive(Potion.jump)) {
+                    this.motionY = this.motionY + (this.getActivePotionEffect(Potion.jump).getAmplifier() + 1) * 0.1F;
+                }
 
-         this.stepHeight = 1.0F;
-         this.jumpMovementFactor = this.getAIMoveSpeed() * 0.1F;
-         if (!this.worldObj.isRemote) {
-            this.setAIMoveSpeed((float)this.getEntityAttribute(SharedMonsterAttributes.movementSpeed).getAttributeValue());
-            super.moveEntityWithHeading(var1, var2);
-         }
+                this.setHorseJumping(true);
+                this.isAirBorne = true;
+                if (par1 > 0.0F) {
+                    float var3 = MathHelper.sin(this.rotationYaw * (float) Math.PI / 180.0F);
+                    float var4 = MathHelper.cos(this.rotationYaw * (float) Math.PI / 180.0F);
+                    this.motionX = this.motionX + -0.4F * var3 * this.jumpPower;
+                    this.motionZ = this.motionZ + 0.4F * var4 * this.jumpPower;
+                    this.playSound("mob.horse.jump", 0.4F, 1.0F);
+                }
 
-         if (this.onGround) {
-            this.jumpPower = 0.0F;
-            this.setHorseJumping(false);
-         }
-
-         this.prevLimbSwingAmount = this.limbSwingAmount;
-         double var10 = this.posX - this.prevPosX;
-         double var5 = this.posZ - this.prevPosZ;
-         float var7 = MathHelper.sqrt_double(var10 * var10 + var5 * var5) * 4.0F;
-         if (var7 > 1.0F) {
-            var7 = 1.0F;
-         }
-
-         this.limbSwingAmount = this.limbSwingAmount + (var7 - this.limbSwingAmount) * 0.4F;
-         this.limbSwing = this.limbSwing + this.limbSwingAmount;
-      } else {
-         this.stepHeight = 0.5F;
-         this.jumpMovementFactor = 0.02F;
-         super.moveEntityWithHeading(var1, var2);
-      }
-   }
-
-   @Override
-   public void writeEntityToNBT(NBTTagCompound var1) {
-      super.writeEntityToNBT(var1);
-      var1.setBoolean("EatingHaystack", this.isEatingHaystack());
-      var1.setBoolean("ChestedHorse", this.isChested());
-      var1.setBoolean("HasReproduced", this.getHasReproduced());
-      var1.setBoolean("Bred", this.isBreeding());
-      var1.setInteger("Type", this.getHorseType());
-      var1.setInteger("Variant", this.getHorseVariant());
-      var1.setInteger("Temper", this.getTemper());
-      var1.setBoolean("Tame", this.isTame());
-      var1.setString("OwnerUUID", this.getOwnerId());
-      if (this.isChested()) {
-         NBTTagList var2 = new NBTTagList();
-
-         for (int var3 = 2; var3 < this.horseChest.getSizeInventory(); var3++) {
-            ItemStack var4 = this.horseChest.getStackInSlot(var3);
-            if (var4 != null) {
-               NBTTagCompound var5 = new NBTTagCompound();
-               var5.setByte("Slot", (byte)var3);
-               var4.writeToNBT(var5);
-               var2.appendTag(var5);
+                this.jumpPower = 0.0F;
             }
-         }
 
-         var1.setTag("Items", var2);
-      }
-
-      if (this.horseChest.getStackInSlot(1) != null) {
-         var1.setTag("ArmorItem", this.horseChest.getStackInSlot(1).writeToNBT(new NBTTagCompound()));
-      }
-
-      if (this.horseChest.getStackInSlot(0) != null) {
-         var1.setTag("SaddleItem", this.horseChest.getStackInSlot(0).writeToNBT(new NBTTagCompound()));
-      }
-   }
-
-   @Override
-   public void readEntityFromNBT(NBTTagCompound var1) {
-      super.readEntityFromNBT(var1);
-      this.setEatingHaystack(var1.getBoolean("EatingHaystack"));
-      this.setBreeding(var1.getBoolean("Bred"));
-      this.setChested(var1.getBoolean("ChestedHorse"));
-      this.setHasReproduced(var1.getBoolean("HasReproduced"));
-      this.setHorseType(var1.getInteger("Type"));
-      this.setHorseVariant(var1.getInteger("Variant"));
-      this.setTemper(var1.getInteger("Temper"));
-      this.setHorseTamed(var1.getBoolean("Tame"));
-      String var2;
-      if (var1.hasKey("OwnerUUID", 8)) {
-         var2 = var1.getString("OwnerUUID");
-      } else {
-         String var3 = var1.getString("Owner");
-         var2 = PreYggdrasilConverter.getStringUUIDFromName(var3);
-      }
-
-      if (var2.length() > 0) {
-         this.setOwnerId(var2);
-      }
-
-      IAttributeInstance var8 = this.getAttributeMap().getAttributeInstanceByName("Speed");
-      if (var8 != null) {
-         this.getEntityAttribute(SharedMonsterAttributes.movementSpeed).setBaseValue(var8.getBaseValue() * 0.25);
-      }
-
-      if (this.isChested()) {
-         NBTTagList var4 = var1.getTagList("Items", 10);
-         this.initHorseChest();
-
-         for (int var5 = 0; var5 < var4.tagCount(); var5++) {
-            NBTTagCompound var6 = var4.getCompoundTagAt(var5);
-            int var7 = var6.getByte("Slot") & 255;
-            if (var7 >= 2 && var7 < this.horseChest.getSizeInventory()) {
-               this.horseChest.setInventorySlotContents(var7, ItemStack.loadItemStackFromNBT(var6));
+            this.stepHeight = 1.0F;
+            this.jumpMovementFactor = this.getAIMoveSpeed() * 0.1F;
+            if (!this.worldObj.isRemote) {
+                this.setAIMoveSpeed(
+                    (float)this.getEntityAttribute(SharedMonsterAttributes.movementSpeed).getAttributeValue()
+                );
+                super.moveEntityWithHeading(par0, par1);
             }
-         }
-      }
 
-      if (var1.hasKey("ArmorItem", 10)) {
-         ItemStack var9 = ItemStack.loadItemStackFromNBT(var1.getCompoundTag("ArmorItem"));
-         if (var9 != null && isArmorItem(var9.getItem())) {
-            this.horseChest.setInventorySlotContents(1, var9);
-         }
-      }
+            if (this.onGround) {
+                this.jumpPower = 0.0F;
+                this.setHorseJumping(false);
+            }
 
-      if (var1.hasKey("SaddleItem", 10)) {
-         ItemStack var10 = ItemStack.loadItemStackFromNBT(var1.getCompoundTag("SaddleItem"));
-         if (var10 != null && var10.getItem() == Items.saddle) {
-            this.horseChest.setInventorySlotContents(0, var10);
-         }
-      } else if (var1.getBoolean("Saddle")) {
-         this.horseChest.setInventorySlotContents(0, new ItemStack(Items.saddle));
-      }
+            this.prevLimbSwingAmount = this.limbSwingAmount;
+            double var10 = this.posX - this.prevPosX;
+            double var5 = this.posZ - this.prevPosZ;
+            float var7 = MathHelper.sqrt_double(var10 * var10 + var5 * var5) * 4.0F;
+            if (var7 > 1.0F) {
+                var7 = 1.0F;
+            }
 
-      this.updateHorseSlots();
-   }
+            this.limbSwingAmount = this.limbSwingAmount + (var7 - this.limbSwingAmount) * 0.4F;
+            this.limbSwing = this.limbSwing + this.limbSwingAmount;
+        } else {
+            this.stepHeight = 0.5F;
+            this.jumpMovementFactor = 0.02F;
+            super.moveEntityWithHeading(par0, par1);
+        }
+    }
 
-   @Override
-   public boolean canMateWith(EntityAnimal var1) {
-      if (var1 == this) {
-         return false;
-      } else if (var1.getClass() != this.getClass()) {
-         return false;
-      } else {
-         EntityHorse var2 = (EntityHorse)var1;
-         if (this.canMate() && var2.canMate()) {
-            int var3 = this.getHorseType();
-            int var4 = var2.getHorseType();
-            return var3 == var4 || var3 == 0 && var4 == 1 || var3 == 1 && var4 == 0;
-         } else {
-            return false;
-         }
-      }
-   }
+    @Override
+    public void writeEntityToNBT(NBTTagCompound par0) {
+        super.writeEntityToNBT(par0);
+        par0.setBoolean("EatingHaystack", this.isEatingHaystack());
+        par0.setBoolean("ChestedHorse", this.isChested());
+        par0.setBoolean("HasReproduced", this.getHasReproduced());
+        par0.setBoolean("Bred", this.isBreeding());
+        par0.setInteger("Type", this.getHorseType());
+        par0.setInteger("Variant", this.getHorseVariant());
+        par0.setInteger("Temper", this.getTemper());
+        par0.setBoolean("Tame", this.isTame());
+        par0.setString("OwnerUUID", this.getOwnerId());
+        if (this.isChested()) {
+            NBTTagList var2 = new NBTTagList();
 
-   @Override
-   public EntityAgeable createChild(EntityAgeable var1) {
-      EntityHorse var2 = (EntityHorse)var1;
-      EntityHorse var3 = new EntityHorse(this.worldObj);
-      int var4 = this.getHorseType();
-      int var5 = var2.getHorseType();
-      int var6 = 0;
-      if (var4 == var5) {
-         var6 = var4;
-      } else if (var4 == 0 && var5 == 1 || var4 == 1 && var5 == 0) {
-         var6 = 2;
-      }
+            for (int var3 = 2; var3 < this.horseChest.getSizeInventory(); var3++) {
+                ItemStack var4 = this.horseChest.getStackInSlot(var3);
+                if (var4 != null) {
+                    NBTTagCompound var5 = new NBTTagCompound();
+                    var5.setByte("Slot", (byte)var3);
+                    var4.writeToNBT(var5);
+                    var2.appendTag(var5);
+                }
+            }
 
-      if (var6 == 0) {
-         int var7 = this.rand.nextInt(9);
-         int var8;
-         if (var7 < 4) {
-            var8 = this.getHorseVariant() & 0xFF;
-         } else if (var7 < 8) {
-            var8 = var2.getHorseVariant() & 0xFF;
-         } else {
-            var8 = this.rand.nextInt(7);
-         }
+            par0.setTag("Items", var2);
+        }
 
-         int var9 = this.rand.nextInt(5);
-         if (var9 < 2) {
-            var8 |= this.getHorseVariant() & 0xFF00;
-         } else if (var9 < 4) {
-            var8 |= var2.getHorseVariant() & 0xFF00;
-         } else {
-            var8 |= this.rand.nextInt(5) << 8 & 0xFF00;
-         }
+        if (this.horseChest.getStackInSlot(1) != null) {
+            par0.setTag("ArmorItem", this.horseChest.getStackInSlot(1).writeToNBT(new NBTTagCompound()));
+        }
 
-         var3.setHorseVariant(var8);
-      }
+        if (this.horseChest.getStackInSlot(0) != null) {
+            par0.setTag("SaddleItem", this.horseChest.getStackInSlot(0).writeToNBT(new NBTTagCompound()));
+        }
+    }
 
-      var3.setHorseType(var6);
-      double var13 = this.getEntityAttribute(SharedMonsterAttributes.maxHealth).getBaseValue()
-         + var1.getEntityAttribute(SharedMonsterAttributes.maxHealth).getBaseValue()
-         + this.getModifiedMaxHealth();
-      var3.getEntityAttribute(SharedMonsterAttributes.maxHealth).setBaseValue(var13 / 3.0);
-      double var15 = this.getEntityAttribute(horseJumpStrength).getBaseValue()
-         + var1.getEntityAttribute(horseJumpStrength).getBaseValue()
-         + this.getModifiedJumpStrength();
-      var3.getEntityAttribute(horseJumpStrength).setBaseValue(var15 / 3.0);
-      double var11 = this.getEntityAttribute(SharedMonsterAttributes.movementSpeed).getBaseValue()
-         + var1.getEntityAttribute(SharedMonsterAttributes.movementSpeed).getBaseValue()
-         + this.getModifiedMovementSpeed();
-      var3.getEntityAttribute(SharedMonsterAttributes.movementSpeed).setBaseValue(var11 / 3.0);
-      return var3;
-   }
+    @Override
+    public void readEntityFromNBT(NBTTagCompound par0) {
+        super.readEntityFromNBT(par0);
+        this.setEatingHaystack(par0.getBoolean("EatingHaystack"));
+        this.setBreeding(par0.getBoolean("Bred"));
+        this.setChested(par0.getBoolean("ChestedHorse"));
+        this.setHasReproduced(par0.getBoolean("HasReproduced"));
+        this.setHorseType(par0.getInteger("Type"));
+        this.setHorseVariant(par0.getInteger("Variant"));
+        this.setTemper(par0.getInteger("Temper"));
+        this.setHorseTamed(par0.getBoolean("Tame"));
+        String var2 = "";
+        if (par0.hasKey("OwnerUUID", 8)) {
+            var2 = par0.getString("OwnerUUID");
+        } else {
+            String var3 = par0.getString("Owner");
+            var2 = PreYggdrasilConverter.getStringUUIDFromName(var3);
+        }
 
-   @Override
-   public IEntityLivingData onInitialSpawn(DifficultyInstance var1, IEntityLivingData var2) {
-      var2 = super.onInitialSpawn(var1, var2);
-      int var4 = 0;
-      int var3;
-      if (var2 instanceof EntityHorse.GroupData) {
-         var3 = ((EntityHorse.GroupData)var2).horseType;
-         var4 = ((EntityHorse.GroupData)var2).horseVariant & 0xFF | this.rand.nextInt(5) << 8;
-      } else {
-         if (this.rand.nextInt(10) == 0) {
-            var3 = 1;
-         } else {
-            int var5 = this.rand.nextInt(7);
-            int var6 = this.rand.nextInt(5);
-            var3 = 0;
-            var4 = var5 | var6 << 8;
-         }
+        if (var2.length() > 0) {
+            this.setOwnerId(var2);
+        }
 
-         var2 = new EntityHorse.GroupData(var3, var4);
-      }
+        IAttributeInstance var9 = this.getAttributeMap().getAttributeInstanceByName("Speed");
+        if (var9 != null) {
+            this.getEntityAttribute(SharedMonsterAttributes.movementSpeed).setBaseValue(var9.getBaseValue() * 0.25);
+        }
 
-      this.setHorseType(var3);
-      this.setHorseVariant(var4);
-      if (this.rand.nextInt(5) == 0) {
-         this.setGrowingAge(-24000);
-      }
-
-      if (var3 != 4 && var3 != 3) {
-         this.getEntityAttribute(SharedMonsterAttributes.maxHealth).setBaseValue(this.getModifiedMaxHealth());
-         if (var3 == 0) {
-            this.getEntityAttribute(SharedMonsterAttributes.movementSpeed).setBaseValue(this.getModifiedMovementSpeed());
-         } else {
-            this.getEntityAttribute(SharedMonsterAttributes.movementSpeed).setBaseValue(0.175F);
-         }
-      } else {
-         this.getEntityAttribute(SharedMonsterAttributes.maxHealth).setBaseValue(15.0);
-         this.getEntityAttribute(SharedMonsterAttributes.movementSpeed).setBaseValue(0.2F);
-      }
-
-      if (var3 != 2 && var3 != 1) {
-         this.getEntityAttribute(horseJumpStrength).setBaseValue(this.getModifiedJumpStrength());
-      } else {
-         this.getEntityAttribute(horseJumpStrength).setBaseValue(0.5);
-      }
-
-      this.setHealth(this.getMaxHealth());
-      return var2;
-   }
-
-   public float getGrassEatingAmount(float var1) {
-      return this.prevHeadLean + (this.headLean - this.prevHeadLean) * var1;
-   }
-
-   public float getRearingAmount(float var1) {
-      return this.prevRearingAmount + (this.rearingAmount - this.prevRearingAmount) * var1;
-   }
-
-   public float getMouthOpennessAngle(float var1) {
-      return this.prevMouthOpenness + (this.mouthOpenness - this.prevMouthOpenness) * var1;
-   }
-
-   public void setJumpPower(int var1) {
-      if (this.isHorseSaddled()) {
-         if (var1 < 0) {
-            var1 = 0;
-         } else {
-            this.field_110294_bI = true;
-            this.makeHorseRear();
-         }
-
-         if (var1 >= 90) {
-            this.jumpPower = 1.0F;
-         } else {
-            this.jumpPower = 0.4F + 0.4F * var1 / 90.0F;
-         }
-      }
-   }
-
-   protected void spawnHorseParticles(boolean var1) {
-      EnumParticleTypes var2 = var1 ? EnumParticleTypes.HEART : EnumParticleTypes.SMOKE_NORMAL;
-
-      for (int var3 = 0; var3 < 7; var3++) {
-         double var4 = this.rand.nextGaussian() * 0.02;
-         double var6 = this.rand.nextGaussian() * 0.02;
-         double var8 = this.rand.nextGaussian() * 0.02;
-         this.worldObj
-            .spawnParticle(
-               var2,
-               this.posX + this.rand.nextFloat() * this.width * 2.0F - this.width,
-               this.posY + 0.5 + this.rand.nextFloat() * this.height,
-               this.posZ + this.rand.nextFloat() * this.width * 2.0F - this.width,
-               var4,
-               var6,
-               var8
-            );
-      }
-   }
-
-   @Override
-   public void handleStatusUpdate(byte var1) {
-      if (var1 == 7) {
-         this.spawnHorseParticles(true);
-      } else if (var1 == 6) {
-         this.spawnHorseParticles(false);
-      } else {
-         super.handleStatusUpdate(var1);
-      }
-   }
-
-   @Override
-   public void updateRiderPosition() {
-      super.updateRiderPosition();
-      if (this.prevRearingAmount > 0.0F) {
-         float var1 = MathHelper.sin(this.renderYawOffset * (float) Math.PI / 180.0F);
-         float var2 = MathHelper.cos(this.renderYawOffset * (float) Math.PI / 180.0F);
-         float var3 = 0.7F * this.prevRearingAmount;
-         float var4 = 0.15F * this.prevRearingAmount;
-         this.riddenByEntity
-            .setPosition(this.posX + var3 * var1, this.posY + this.getMountedYOffset() + this.riddenByEntity.getYOffset() + var4, this.posZ - var3 * var2);
-         if (this.riddenByEntity instanceof EntityLivingBase) {
-            ((EntityLivingBase)this.riddenByEntity).renderYawOffset = this.renderYawOffset;
-         }
-      }
-   }
-
-   private float getModifiedMaxHealth() {
-      return 15.0F + this.rand.nextInt(8) + this.rand.nextInt(9);
-   }
-
-   private double getModifiedJumpStrength() {
-      return 0.4F + this.rand.nextDouble() * 0.2 + this.rand.nextDouble() * 0.2 + this.rand.nextDouble() * 0.2;
-   }
-
-   private double getModifiedMovementSpeed() {
-      return (0.45F + this.rand.nextDouble() * 0.3 + this.rand.nextDouble() * 0.3 + this.rand.nextDouble() * 0.3) * 0.25;
-   }
-
-   public static boolean isArmorItem(Item var0) {
-      return var0 == Items.iron_horse_armor || var0 == Items.golden_horse_armor || var0 == Items.diamond_horse_armor;
-   }
-
-   @Override
-   public boolean isOnLadder() {
-      return false;
-   }
-
-   @Override
-   public float getEyeHeight() {
-      return this.height;
-   }
-
-   @Override
-   public boolean replaceItemInInventory(int var1, ItemStack var2) {
-      if (var1 == 499 && this.canCarryChest()) {
-         if (var2 == null && this.isChested()) {
-            this.setChested(false);
+        if (this.isChested()) {
+            NBTTagList var4 = par0.getTagList("Items", 10);
             this.initHorseChest();
-            return true;
-         }
 
-         if (var2 != null && var2.getItem() == Item.getItemFromBlock(Blocks.chest) && !this.isChested()) {
-            this.setChested(true);
-            this.initHorseChest();
-            return true;
-         }
-      }
+            for (int var5 = 0; var5 < var4.tagCount(); var5++) {
+                NBTTagCompound var6 = var4.getCompoundTagAt(var5);
+                int var7 = var6.getByte("Slot") & 255;
+                if (var7 >= 2 && var7 < this.horseChest.getSizeInventory()) {
+                    this.horseChest.setInventorySlotContents(var7, ItemStack.loadItemStackFromNBT(var6));
+                }
+            }
+        }
 
-      int var3 = var1 - 400;
-      if (var3 >= 0 && var3 < 2 && var3 < this.horseChest.getSizeInventory()) {
-         if (var3 == 0 && var2 != null && var2.getItem() != Items.saddle) {
+        if (par0.hasKey("ArmorItem", 10)) {
+            ItemStack var10 = ItemStack.loadItemStackFromNBT(par0.getCompoundTag("ArmorItem"));
+            if (var10 != null && isArmorItem(var10.getItem())) {
+                this.horseChest.setInventorySlotContents(1, var10);
+            }
+        }
+
+        if (par0.hasKey("SaddleItem", 10)) {
+            ItemStack var11 = ItemStack.loadItemStackFromNBT(par0.getCompoundTag("SaddleItem"));
+            if (var11 != null && var11.getItem() == Items.saddle) {
+                this.horseChest.setInventorySlotContents(0, var11);
+            }
+        } else if (par0.getBoolean("Saddle")) {
+            this.horseChest.setInventorySlotContents(0, new ItemStack(Items.saddle));
+        }
+
+        this.updateHorseSlots();
+    }
+
+    @Override
+    public boolean canMateWith(EntityAnimal par0) {
+        if (par0 == this) {
             return false;
-         } else if (var3 == 1 && (var2 != null && !isArmorItem(var2.getItem()) || !this.canWearArmor())) {
+        } else if (par0.getClass() != this.getClass()) {
             return false;
-         } else {
-            this.horseChest.setInventorySlotContents(var3, var2);
+        } else {
+            EntityHorse var2 = (EntityHorse)par0;
+            if (this.canMate() && var2.canMate()) {
+                int var3 = this.getHorseType();
+                int var4 = var2.getHorseType();
+                return var3 == var4 || var3 == 0 && var4 == 1 || var3 == 1 && var4 == 0;
+            } else {
+                return false;
+            }
+        }
+    }
+
+    @Override
+    public EntityAgeable createChild(EntityAgeable par0) {
+        EntityHorse var2 = (EntityHorse)par0;
+        EntityHorse var3 = new EntityHorse(this.worldObj);
+        int var4 = this.getHorseType();
+        int var5 = var2.getHorseType();
+        int var6 = 0;
+        if (var4 == var5) {
+            var6 = var4;
+        } else if (var4 == 0 && var5 == 1 || var4 == 1 && var5 == 0) {
+            var6 = 2;
+        }
+
+        if (var6 == 0) {
+            int var7 = this.rand.nextInt(9);
+            int var8;
+            if (var7 < 4) {
+                var8 = this.getHorseVariant() & 0xFF;
+            } else if (var7 < 8) {
+                var8 = var2.getHorseVariant() & 0xFF;
+            } else {
+                var8 = this.rand.nextInt(7);
+            }
+
+            int var9 = this.rand.nextInt(5);
+            if (var9 < 2) {
+                var8 |= this.getHorseVariant() & 0xFF00;
+            } else if (var9 < 4) {
+                var8 |= var2.getHorseVariant() & 0xFF00;
+            } else {
+                var8 |= this.rand.nextInt(5) << 8 & 0xFF00;
+            }
+
+            var3.setHorseVariant(var8);
+        }
+
+        var3.setHorseType(var6);
+        double var13 = this.getEntityAttribute(SharedMonsterAttributes.maxHealth).getBaseValue()
+            + par0.getEntityAttribute(SharedMonsterAttributes.maxHealth).getBaseValue()
+            + this.getModifiedMaxHealth();
+        var3.getEntityAttribute(SharedMonsterAttributes.maxHealth).setBaseValue(var13 / 3.0);
+        double var15 = this.getEntityAttribute(horseJumpStrength).getBaseValue()
+            + par0.getEntityAttribute(horseJumpStrength).getBaseValue()
+            + this.getModifiedJumpStrength();
+        var3.getEntityAttribute(horseJumpStrength).setBaseValue(var15 / 3.0);
+        double var11 = this.getEntityAttribute(SharedMonsterAttributes.movementSpeed).getBaseValue()
+            + par0.getEntityAttribute(SharedMonsterAttributes.movementSpeed).getBaseValue()
+            + this.getModifiedMovementSpeed();
+        var3.getEntityAttribute(SharedMonsterAttributes.movementSpeed).setBaseValue(var11 / 3.0);
+        return var3;
+    }
+
+    @Override
+    public IEntityLivingData onInitialSpawn(DifficultyInstance par0, IEntityLivingData par1) {
+        par1 = super.onInitialSpawn(par0, par1);
+        int var3 = 0;
+        int var4 = 0;
+        if (par1 instanceof EntityHorse.GroupData) {
+            var3 = ((EntityHorse.GroupData)par1).horseType;
+            var4 = ((EntityHorse.GroupData)par1).horseVariant & 0xFF | this.rand.nextInt(5) << 8;
+        } else {
+            if (this.rand.nextInt(10) == 0) {
+                var3 = 1;
+            } else {
+                int var5 = this.rand.nextInt(7);
+                int var6 = this.rand.nextInt(5);
+                var3 = 0;
+                var4 = var5 | var6 << 8;
+            }
+
+            par1 = new EntityHorse.GroupData(var3, var4);
+        }
+
+        this.setHorseType(var3);
+        this.setHorseVariant(var4);
+        if (this.rand.nextInt(5) == 0) {
+            this.setGrowingAge(-24000);
+        }
+
+        if (var3 != 4 && var3 != 3) {
+            this.getEntityAttribute(SharedMonsterAttributes.maxHealth).setBaseValue(this.getModifiedMaxHealth());
+            if (var3 == 0) {
+                this.getEntityAttribute(SharedMonsterAttributes.movementSpeed)
+                    .setBaseValue(this.getModifiedMovementSpeed());
+            } else {
+                this.getEntityAttribute(SharedMonsterAttributes.movementSpeed).setBaseValue(0.175F);
+            }
+        } else {
+            this.getEntityAttribute(SharedMonsterAttributes.maxHealth).setBaseValue(15.0);
+            this.getEntityAttribute(SharedMonsterAttributes.movementSpeed).setBaseValue(0.2F);
+        }
+
+        if (var3 != 2 && var3 != 1) {
+            this.getEntityAttribute(horseJumpStrength).setBaseValue(this.getModifiedJumpStrength());
+        } else {
+            this.getEntityAttribute(horseJumpStrength).setBaseValue(0.5);
+        }
+
+        this.setHealth(this.getMaxHealth());
+        return par1;
+    }
+
+    public float getGrassEatingAmount(float par0) {
+        return this.prevHeadLean + (this.headLean - this.prevHeadLean) * par0;
+    }
+
+    public float getRearingAmount(float par0) {
+        return this.prevRearingAmount + (this.rearingAmount - this.prevRearingAmount) * par0;
+    }
+
+    public float getMouthOpennessAngle(float par0) {
+        return this.prevMouthOpenness + (this.mouthOpenness - this.prevMouthOpenness) * par0;
+    }
+
+    public void setJumpPower(int par0) {
+        if (this.isHorseSaddled()) {
+            if (par0 < 0) {
+                par0 = 0;
+            } else {
+                this.field_110294_bI = true;
+                this.makeHorseRear();
+            }
+
+            if (par0 >= 90) {
+                this.jumpPower = 1.0F;
+            } else {
+                this.jumpPower = 0.4F + 0.4F * par0 / 90.0F;
+            }
+        }
+    }
+
+    protected void spawnHorseParticles(boolean par0) {
+        EnumParticleTypes var2 = par0 ? EnumParticleTypes.HEART : EnumParticleTypes.SMOKE_NORMAL;
+
+        for (int var3 = 0; var3 < 7; var3++) {
+            double var4 = this.rand.nextGaussian() * 0.02;
+            double var6 = this.rand.nextGaussian() * 0.02;
+            double var8 = this.rand.nextGaussian() * 0.02;
+            this.worldObj
+                .spawnParticle(
+                    var2,
+                    this.posX + this.rand.nextFloat() * this.width * 2.0F - this.width,
+                    this.posY + 0.5 + this.rand.nextFloat() * this.height,
+                    this.posZ + this.rand.nextFloat() * this.width * 2.0F - this.width,
+                    var4,
+                    var6,
+                    var8
+                );
+        }
+    }
+
+    @Override
+    public void handleStatusUpdate(byte par0) {
+        if (par0 == 7) {
+            this.spawnHorseParticles(true);
+        } else if (par0 == 6) {
+            this.spawnHorseParticles(false);
+        } else {
+            super.handleStatusUpdate(par0);
+        }
+    }
+
+    @Override
+    public void updateRiderPosition() {
+        super.updateRiderPosition();
+        if (this.prevRearingAmount > 0.0F) {
+            float var1 = MathHelper.sin(this.renderYawOffset * (float) Math.PI / 180.0F);
+            float var2 = MathHelper.cos(this.renderYawOffset * (float) Math.PI / 180.0F);
+            float var3 = 0.7F * this.prevRearingAmount;
+            float var4 = 0.15F * this.prevRearingAmount;
+            this.riddenByEntity
+                .setPosition(
+                    this.posX + var3 * var1,
+                    this.posY + this.getMountedYOffset() + this.riddenByEntity.getYOffset() + var4,
+                    this.posZ - var3 * var2
+                );
+            if (this.riddenByEntity instanceof EntityLivingBase) {
+                ((EntityLivingBase)this.riddenByEntity).renderYawOffset = this.renderYawOffset;
+            }
+        }
+    }
+
+    private float getModifiedMaxHealth() {
+        return 15.0F + this.rand.nextInt(8) + this.rand.nextInt(9);
+    }
+
+    private double getModifiedJumpStrength() {
+        return 0.4F + this.rand.nextDouble() * 0.2 + this.rand.nextDouble() * 0.2 + this.rand.nextDouble() * 0.2;
+    }
+
+    private double getModifiedMovementSpeed() {
+        return (0.45F + this.rand.nextDouble() * 0.3 + this.rand.nextDouble() * 0.3 + this.rand.nextDouble() * 0.3)
+            * 0.25;
+    }
+
+    public static boolean isArmorItem(Item par0) {
+        return par0 == Items.iron_horse_armor || par0 == Items.golden_horse_armor || par0 == Items.diamond_horse_armor;
+    }
+
+    @Override
+    public boolean isOnLadder() {
+        return false;
+    }
+
+    @Override
+    public float getEyeHeight() {
+        return this.height;
+    }
+
+    @Override
+    public boolean replaceItemInInventory(int par0, ItemStack par1) {
+        if (par0 == 499 && this.canCarryChest()) {
+            if (par1 == null && this.isChested()) {
+                this.setChested(false);
+                this.initHorseChest();
+                return true;
+            }
+
+            if (par1 != null && par1.getItem() == Item.getItemFromBlock(Blocks.chest) && !this.isChested()) {
+                this.setChested(true);
+                this.initHorseChest();
+                return true;
+            }
+        }
+
+        int var3 = par0 - 400;
+        if (var3 >= 0 && var3 < 2 && var3 < this.horseChest.getSizeInventory()) {
+            if (var3 == 0 && par1 != null && par1.getItem() != Items.saddle) {
+                return false;
+            }
+
+            if (var3 == 1 && (par1 != null && !isArmorItem(par1.getItem()) || !this.canWearArmor())) {
+                return false;
+            }
+
+            this.horseChest.setInventorySlotContents(var3, par1);
             this.updateHorseSlots();
             return true;
-         }
-      } else {
-         int var4 = var1 - 500 + 2;
-         if (var4 >= 2 && var4 < this.horseChest.getSizeInventory()) {
-            this.horseChest.setInventorySlotContents(var4, var2);
-            return true;
-         } else {
-            return false;
-         }
-      }
-   }
+        } else {
+            int var4 = par0 - 500 + 2;
+            if (var4 >= 2 && var4 < this.horseChest.getSizeInventory()) {
+                this.horseChest.setInventorySlotContents(var4, par1);
+                return true;
+            } else {
+                return false;
+            }
+        }
+    }
 
-   public static class GroupData implements IEntityLivingData {
-      public int horseType;
-      public int horseVariant;
+    public static class GroupData implements IEntityLivingData {
+        public int horseType;
+        public int horseVariant;
 
-      public GroupData(int var1, int var2) {
-         this.horseType = var1;
-         this.horseVariant = var2;
-      }
-   }
+        public GroupData(int par0, int par1) {
+            this.horseType = par0;
+            this.horseVariant = par1;
+        }
+    }
 }

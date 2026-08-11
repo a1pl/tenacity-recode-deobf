@@ -4,13 +4,13 @@ import net.minecraft.client.renderer.vertex.VertexFormat;
 import net.minecraft.util.EnumFacing;
 
 public interface IVertexConsumer {
-   VertexFormat getVertexFormat();
+    VertexFormat getVertexFormat();
 
-   void setQuadTint(int var1);
+    void setQuadTint(int par0);
 
-   void setQuadOrientation(EnumFacing var1);
+    void setQuadOrientation(EnumFacing par0);
 
-   void setQuadColored();
+    void setQuadColored();
 
-   void put(int var1, float... var2);
+    void put(int par0, float... par1);
 }

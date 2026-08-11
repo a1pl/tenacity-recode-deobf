@@ -6,14 +6,14 @@ import net.minecraft.entity.passive.EntityPig;
 import net.minecraft.util.ResourceLocation;
 
 public class RenderPig extends RenderLiving<EntityPig> {
-   private static final ResourceLocation pigTextures = new ResourceLocation("textures/entity/pig/pig.png");
+    private static final ResourceLocation pigTextures = new ResourceLocation("textures/entity/pig/pig.png");
 
-   public RenderPig(RenderManager var1, ModelBase var2, float var3) {
-      super(var1, var2, var3);
-      this.addLayer(new LayerSaddle(this));
-   }
+    public RenderPig(RenderManager par0, ModelBase par1, float par2) {
+        super(par0, par1, par2);
+        this.addLayer(new LayerSaddle(this));
+    }
 
-   protected ResourceLocation getEntityTexture(EntityPig var1) {
-      return pigTextures;
-   }
+    protected ResourceLocation getEntityTexture(EntityPig par0) {
+        return pigTextures;
+    }
 }

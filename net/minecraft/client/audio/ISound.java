@@ -3,36 +3,36 @@ package net.minecraft.client.audio;
 import net.minecraft.util.ResourceLocation;
 
 public interface ISound {
-   ResourceLocation getSoundLocation();
+    ResourceLocation getSoundLocation();
 
-   boolean canRepeat();
+    boolean canRepeat();
 
-   int getRepeatDelay();
+    int getRepeatDelay();
 
-   float getVolume();
+    float getVolume();
 
-   float getPitch();
+    float getPitch();
 
-   float getXPosF();
+    float getXPosF();
 
-   float getYPosF();
+    float getYPosF();
 
-   float getZPosF();
+    float getZPosF();
 
-   ISound.AttenuationType getAttenuationType();
+    ISound.AttenuationType getAttenuationType();
 
-   public static enum AttenuationType {
-      NONE(0),
-      LINEAR(2);
+    enum AttenuationType {
+        NONE(0),
+        LINEAR(2);
 
-      private final int type;
+        private final int type;
 
-      private AttenuationType(int var3) {
-         this.type = var3;
-      }
+        AttenuationType(int par2) {
+            this.type = par2;
+        }
 
-      public int getTypeInt() {
-         return this.type;
-      }
-   }
+        public int getTypeInt() {
+            return this.type;
+        }
+    }
 }

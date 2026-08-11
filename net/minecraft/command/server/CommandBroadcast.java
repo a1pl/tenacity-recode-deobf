@@ -11,33 +11,37 @@ import net.minecraft.util.ChatComponentTranslation;
 import net.minecraft.util.IChatComponent;
 
 public class CommandBroadcast extends CommandBase {
-   @Override
-   public String getCommandName() {
-      return "say";
-   }
+    @Override
+    public String getCommandName() {
+        return "say";
+    }
 
-   @Override
-   public int getRequiredPermissionLevel() {
-      return 1;
-   }
+    @Override
+    public int getRequiredPermissionLevel() {
+        return 1;
+    }
 
-   @Override
-   public String getCommandUsage(ICommandSender var1) {
-      return "commands.say.usage";
-   }
+    @Override
+    public String getCommandUsage(ICommandSender par0) {
+        return "commands.say.usage";
+    }
 
-   @Override
-   public void processCommand(ICommandSender var1, String[] var2) throws CommandException {
-      if (var2.length > 0 && var2[0].length() > 0) {
-         IChatComponent var3 = getChatComponentFromNthArg(var1, var2, 0, true);
-         MinecraftServer.getServer().getConfigurationManager().sendChatMsg(new ChatComponentTranslation("chat.type.announcement", var1.getDisplayName(), var3));
-      } else {
-         throw new WrongUsageException("commands.say.usage");
-      }
-   }
+    @Override
+    public void processCommand(ICommandSender par0, String[] par1) throws CommandException {
+        if (par1.length > 0 && par1[0].length() > 0) {
+            IChatComponent var3 = getChatComponentFromNthArg(par0, par1, 0, true);
+            MinecraftServer.getServer()
+                .getConfigurationManager()
+                .sendChatMsg(new ChatComponentTranslation("chat.type.announcement", par0.getDisplayName(), var3));
+        } else {
+            throw new WrongUsageException("commands.say.usage");
+        }
+    }
 
-   @Override
-   public List<String> addTabCompletionOptions(ICommandSender var1, String[] var2, BlockPos var3) {
-      return var2.length >= 1 ? getListOfStringsMatchingLastWord(var2, MinecraftServer.getServer().getAllUsernames()) : null;
-   }
+    @Override
+    public List<String> addTabCompletionOptions(ICommandSender par0, String[] par1, BlockPos par2) {
+        return par1.length >= 1
+            ? getListOfStringsMatchingLastWord(par1, MinecraftServer.getServer().getAllUsernames())
+            : null;
+    }
 }

@@ -6,13 +6,13 @@ import net.minecraft.block.properties.PropertyEnum;
 import net.minecraft.util.EnumFacing;
 
 public abstract class BlockRotatedPillar extends Block {
-   public static final PropertyEnum<EnumFacing.Axis> AXIS = PropertyEnum.create("axis", EnumFacing.Axis.class);
+    public static final PropertyEnum<EnumFacing.Axis> AXIS = PropertyEnum.create("axis", EnumFacing.Axis.class);
 
-   protected BlockRotatedPillar(Material var1) {
-      super(var1, var1.getMaterialMapColor());
-   }
+    protected BlockRotatedPillar(Material par0) {
+        super(par0, par0.getMaterialMapColor());
+    }
 
-   protected BlockRotatedPillar(Material var1, MapColor var2) {
-      super(var1, var2);
-   }
+    protected BlockRotatedPillar(Material par0, MapColor par1) {
+        super(par0, par1);
+    }
 }

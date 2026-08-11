@@ -3,30 +3,30 @@ package net.minecraft.client.model;
 import net.minecraft.entity.Entity;
 
 public class ModelLeashKnot extends ModelBase {
-   public ModelRenderer field_110723_a;
+    public ModelRenderer field_110723_a;
 
-   public ModelLeashKnot() {
-      this(0, 0, 32, 32);
-   }
+    public ModelLeashKnot() {
+        this(0, 0, 32, 32);
+    }
 
-   public ModelLeashKnot(int var1, int var2, int var3, int var4) {
-      this.textureWidth = var3;
-      this.textureHeight = var4;
-      this.field_110723_a = new ModelRenderer(this, var1, var2);
-      this.field_110723_a.addBox(-3.0F, -6.0F, -3.0F, 6, 8, 6, 0.0F);
-      this.field_110723_a.setRotationPoint(0.0F, 0.0F, 0.0F);
-   }
+    public ModelLeashKnot(int par0, int par1, int par2, int par3) {
+        this.textureWidth = par2;
+        this.textureHeight = par3;
+        this.field_110723_a = new ModelRenderer(this, par0, par1);
+        this.field_110723_dev.tenacity.addBox(-3.0F, -6.0F, -3.0F, 6, 8, 6, 0.0F);
+        this.field_110723_dev.tenacity.setRotationPoint(0.0F, 0.0F, 0.0F);
+    }
 
-   @Override
-   public void render(Entity var1, float var2, float var3, float var4, float var5, float var6, float var7) {
-      this.setRotationAngles(var2, var3, var4, var5, var6, var7, var1);
-      this.field_110723_a.render(var7);
-   }
+    @Override
+    public void render(Entity par0, float par1, float par2, float par3, float par4, float par5, float par6) {
+        this.setRotationAngles(par1, par2, par3, par4, par5, par6, par0);
+        this.field_110723_dev.tenacity.render(par6);
+    }
 
-   @Override
-   public void setRotationAngles(float var1, float var2, float var3, float var4, float var5, float var6, Entity var7) {
-      super.setRotationAngles(var1, var2, var3, var4, var5, var6, var7);
-      this.field_110723_a.rotateAngleY = var4 / (180.0F / (float)Math.PI);
-      this.field_110723_a.rotateAngleX = var5 / (180.0F / (float)Math.PI);
-   }
+    @Override
+    public void setRotationAngles(float par0, float par1, float par2, float par3, float par4, float par5, Entity par6) {
+        super.setRotationAngles(par0, par1, par2, par3, par4, par5, par6);
+        this.field_110723_dev.tenacity.rotateAngleY = par3 / (180.0F / (float)Math.PI);
+        this.field_110723_dev.tenacity.rotateAngleX = par4 / (180.0F / (float)Math.PI);
+    }
 }

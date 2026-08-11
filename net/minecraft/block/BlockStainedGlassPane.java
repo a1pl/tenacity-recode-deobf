@@ -15,70 +15,70 @@ import net.minecraft.util.EnumWorldBlockLayer;
 import net.minecraft.world.World;
 
 public class BlockStainedGlassPane extends BlockPane {
-   public static final PropertyEnum<EnumDyeColor> COLOR = PropertyEnum.create("color", EnumDyeColor.class);
+    public static final PropertyEnum<EnumDyeColor> COLOR = PropertyEnum.create("color", EnumDyeColor.class);
 
-   public BlockStainedGlassPane() {
-      super(Material.glass, false);
-      this.setDefaultState(
-         this.blockState
-            .getBaseState()
-            .withProperty(NORTH, false)
-            .withProperty(EAST, false)
-            .withProperty(SOUTH, false)
-            .withProperty(WEST, false)
-            .withProperty(COLOR, EnumDyeColor.WHITE)
-      );
-      this.setCreativeTab(CreativeTabs.tabDecorations);
-   }
+    public BlockStainedGlassPane() {
+        super(Material.glass, false);
+        this.setDefaultState(
+            this.blockState
+                .getBaseState()
+                .withProperty(NORTH, false)
+                .withProperty(EAST, false)
+                .withProperty(SOUTH, false)
+                .withProperty(WEST, false)
+                .withProperty(COLOR, EnumDyeColor.WHITE)
+        );
+        this.setCreativeTab(CreativeTabs.tabDecorations);
+    }
 
-   @Override
-   public int damageDropped(IBlockState var1) {
-      return var1.getValue(COLOR).getMetadata();
-   }
+    @Override
+    public int damageDropped(IBlockState par0) {
+        return par0.getValue(COLOR).getMetadata();
+    }
 
-   @Override
-   public void getSubBlocks(Item var1, CreativeTabs var2, List<ItemStack> var3) {
-      for (int var4 = 0; var4 < EnumDyeColor.values().length; var4++) {
-         var3.add(new ItemStack(var1, 1, var4));
-      }
-   }
+    @Override
+    public void getSubBlocks(Item par0, CreativeTabs par1, List<ItemStack> par2) {
+        for (int var4 = 0; var4 < EnumDyeColor.values().length; var4++) {
+            par2.add(new ItemStack(par0, 1, var4));
+        }
+    }
 
-   @Override
-   public MapColor getMapColor(IBlockState var1) {
-      return var1.getValue(COLOR).getMapColor();
-   }
+    @Override
+    public MapColor getMapColor(IBlockState par0) {
+        return par0.getValue(COLOR).getMapColor();
+    }
 
-   @Override
-   public EnumWorldBlockLayer getBlockLayer() {
-      return EnumWorldBlockLayer.TRANSLUCENT;
-   }
+    @Override
+    public EnumWorldBlockLayer getBlockLayer() {
+        return EnumWorldBlockLayer.TRANSLUCENT;
+    }
 
-   @Override
-   public IBlockState getStateFromMeta(int var1) {
-      return this.getDefaultState().withProperty(COLOR, EnumDyeColor.byMetadata(var1));
-   }
+    @Override
+    public IBlockState getStateFromMeta(int par0) {
+        return this.getDefaultState().withProperty(COLOR, EnumDyeColor.byMetadata(par0));
+    }
 
-   @Override
-   public int getMetaFromState(IBlockState var1) {
-      return var1.getValue(COLOR).getMetadata();
-   }
+    @Override
+    public int getMetaFromState(IBlockState par0) {
+        return par0.getValue(COLOR).getMetadata();
+    }
 
-   @Override
-   protected BlockState createBlockState() {
-      return new BlockState(this, NORTH, EAST, WEST, SOUTH, COLOR);
-   }
+    @Override
+    protected BlockState createBlockState() {
+        return new BlockState(this, NORTH, EAST, WEST, SOUTH, COLOR);
+    }
 
-   @Override
-   public void onBlockAdded(World var1, BlockPos var2, IBlockState var3) {
-      if (!var1.isRemote) {
-         BlockBeacon.updateColorAsync(var1, var2);
-      }
-   }
+    @Override
+    public void onBlockAdded(World par0, BlockPos par1, IBlockState par2) {
+        if (!par0.isRemote) {
+            BlockBeacon.updateColorAsync(par0, par1);
+        }
+    }
 
-   @Override
-   public void breakBlock(World var1, BlockPos var2, IBlockState var3) {
-      if (!var1.isRemote) {
-         BlockBeacon.updateColorAsync(var1, var2);
-      }
-   }
+    @Override
+    public void breakBlock(World par0, BlockPos par1, IBlockState par2) {
+        if (!par0.isRemote) {
+            BlockBeacon.updateColorAsync(par0, par1);
+        }
+    }
 }

@@ -10,38 +10,38 @@ import net.minecraft.util.BlockPos;
 import net.minecraft.world.World;
 
 public class S23PacketBlockChange implements Packet<INetHandlerPlayClient> {
-   private BlockPos blockPosition;
-   private IBlockState blockState;
+    private BlockPos blockPosition;
+    private IBlockState blockState;
 
-   public S23PacketBlockChange() {
-   }
+    public S23PacketBlockChange() {
+    }
 
-   public S23PacketBlockChange(World var1, BlockPos var2) {
-      this.blockPosition = var2;
-      this.blockState = var1.getBlockState(var2);
-   }
+    public S23PacketBlockChange(World par0, BlockPos par1) {
+        this.blockPosition = par1;
+        this.blockState = par0.getBlockState(par1);
+    }
 
-   @Override
-   public void readPacketData(PacketBuffer var1) throws IOException {
-      this.blockPosition = var1.readBlockPos();
-      this.blockState = Block.BLOCK_STATE_IDS.getByValue(var1.readVarIntFromBuffer());
-   }
+    @Override
+    public void readPacketData(PacketBuffer par0) throws IOException {
+        this.blockPosition = par0.readBlockPos();
+        this.blockState = Block.BLOCK_STATE_IDS.getByValue(par0.readVarIntFromBuffer());
+    }
 
-   @Override
-   public void writePacketData(PacketBuffer var1) throws IOException {
-      var1.writeBlockPos(this.blockPosition);
-      var1.writeVarIntToBuffer(Block.BLOCK_STATE_IDS.get(this.blockState));
-   }
+    @Override
+    public void writePacketData(PacketBuffer par0) throws IOException {
+        par0.writeBlockPos(this.blockPosition);
+        par0.writeVarIntToBuffer(Block.BLOCK_STATE_IDS.get(this.blockState));
+    }
 
-   public void processPacket(INetHandlerPlayClient var1) {
-      var1.handleBlockChange(this);
-   }
+    public void processPacket(INetHandlerPlayClient par0) {
+        par0.handleBlockChange(this);
+    }
 
-   public IBlockState getBlockState() {
-      return this.blockState;
-   }
+    public IBlockState getBlockState() {
+        return this.blockState;
+    }
 
-   public BlockPos getBlockPosition() {
-      return this.blockPosition;
-   }
+    public BlockPos getBlockPosition() {
+        return this.blockPosition;
+    }
 }

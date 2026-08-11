@@ -13,212 +13,193 @@ import net.minecraft.world.gen.layer.GenLayer;
 import net.minecraft.world.gen.layer.IntCache;
 
 public class WorldChunkManager {
-   private GenLayer genBiomes;
-   private GenLayer biomeIndexLayer;
-   private BiomeCache biomeCache = new BiomeCache(this);
-   private List<BiomeGenBase> biomesToSpawnIn;
-   private String generatorOptions = "";
+    private GenLayer genBiomes;
+    private GenLayer biomeIndexLayer;
+    private BiomeCache biomeCache = new BiomeCache(this);
+    private List<BiomeGenBase> biomesToSpawnIn;
+    private String generatorOptions = "";
 
-   protected WorldChunkManager() {
-      this.biomesToSpawnIn = Lists.newArrayList();
-      this.biomesToSpawnIn.add(BiomeGenBase.forest);
-      this.biomesToSpawnIn.add(BiomeGenBase.plains);
-      this.biomesToSpawnIn.add(BiomeGenBase.taiga);
-      this.biomesToSpawnIn.add(BiomeGenBase.taigaHills);
-      this.biomesToSpawnIn.add(BiomeGenBase.forestHills);
-      this.biomesToSpawnIn.add(BiomeGenBase.jungle);
-      this.biomesToSpawnIn.add(BiomeGenBase.jungleHills);
-   }
+    protected WorldChunkManager() {
+        this.biomesToSpawnIn = Lists.newArrayList();
+        this.biomesToSpawnIn.add(BiomeGenBase.forest);
+        this.biomesToSpawnIn.add(BiomeGenBase.plains);
+        this.biomesToSpawnIn.add(BiomeGenBase.taiga);
+        this.biomesToSpawnIn.add(BiomeGenBase.taigaHills);
+        this.biomesToSpawnIn.add(BiomeGenBase.forestHills);
+        this.biomesToSpawnIn.add(BiomeGenBase.jungle);
+        this.biomesToSpawnIn.add(BiomeGenBase.jungleHills);
+    }
 
-   public WorldChunkManager(long var1, WorldType var3, String var4) {
-      this();
-      this.generatorOptions = var4;
-      GenLayer[] var5 = GenLayer.initializeAllBiomeGenerators(var1, var3, var4);
-      this.genBiomes = var5[0];
-      this.biomeIndexLayer = var5[1];
-   }
+    public WorldChunkManager(long par0, WorldType par1, String par2) {
+        this();
+        this.generatorOptions = par2;
+        GenLayer[] var5 = GenLayer.initializeAllBiomeGenerators(par0, par2, par2);
+        this.genBiomes = var5[0];
+        this.biomeIndexLayer = var5[1];
+    }
 
-   public WorldChunkManager(World var1) {
-      this(var1.getSeed(), var1.getWorldInfo().getTerrainType(), var1.getWorldInfo().getGeneratorOptions());
-   }
+    public WorldChunkManager(World par0) {
+        this(par0.getSeed(), par0.getWorldInfo().getTerrainType(), par0.getWorldInfo().getGeneratorOptions());
+    }
 
-   public List<BiomeGenBase> getBiomesToSpawnIn() {
-      return this.biomesToSpawnIn;
-   }
+    public List<BiomeGenBase> getBiomesToSpawnIn() {
+        return this.biomesToSpawnIn;
+    }
 
-   public BiomeGenBase getBiomeGenerator(BlockPos var1) {
-      return this.getBiomeGenerator(var1, (BiomeGenBase)null);
-   }
+    public BiomeGenBase getBiomeGenerator(BlockPos par0) {
+        return this.getBiomeGenerator(par0, (BiomeGenBase)null);
+    }
 
-   public BiomeGenBase getBiomeGenerator(BlockPos var1, BiomeGenBase var2) {
-      return this.biomeCache.func_180284_a(var1.getX(), var1.getZ(), var2);
-   }
+    public BiomeGenBase getBiomeGenerator(BlockPos par0, BiomeGenBase par1) {
+        return this.biomeCache.func_180284_a(par0.getX(), par0.getZ(), par1);
+    }
 
-   // CFNOTE: Handled exception range with multiple entry points by splitting it
-   // CFNOTE: Duplicated exception handlers to handle obfuscated exceptions
-   public float[] getRainfall(float[] var1, int var2, int var3, int var4, int var5) {
-      IntCache.resetIntCache();
-      if (var1 == null || var1.length < var4 * var5) {
-         var1 = new float[var4 * var5];
-      }
+    public float[] getRainfall(float[] par0, int par1, int par2, int par3, int par4) {
+        IntCache.resetIntCache();
+        if (par0 == null || par0.length < par3 * par4) {
+            par0 = new float[par3 * par4];
+        }
 
-      int[] var6 = this.biomeIndexLayer.getInts(var2, var3, var4, var5);
+        int[] var6 = this.biomeIndexLayer.getInts(par1, par2, par3, par4);
 
-      for (int var7 = 0; var7 < var4 * var5; var7++) {
-         float var8;
-         label26: {
+        for (int var7 = 0; var7 < par3 * par4; var7++) {
             try {
-               var8 = BiomeGenBase.getBiomeFromBiomeList(var6[var7], BiomeGenBase.field_180279_ad).getIntRainfall() / 65536.0F;
-               if (!(var8 > 1.0F)) {
-                  break label26;
-               }
-            } catch (Throwable var12) {
-               CrashReport var9 = CrashReport.makeCrashReport(var12, "Invalid Biome id");
-               CrashReportCategory var10 = var9.makeCategory("DownfallBlock");
-               var10.addCrashSection("biome id", var7);
-               var10.addCrashSection("downfalls[] size", var1.length);
-               var10.addCrashSection("x", var2);
-               var10.addCrashSection("z", var3);
-               var10.addCrashSection("w", var4);
-               var10.addCrashSection("h", var5);
-               throw new ReportedException(var9);
+                float var8 = BiomeGenBase.getBiomeFromBiomeList(var6[var7], BiomeGenBase.field_180279_ad)
+                        .getIntRainfall()
+                    / 65536.0F;
+                if (var8 > 1.0F) {
+                    var8 = 1.0F;
+                }
+
+                par0[var7] = var8;
+            } catch (Throwable var11) {
+                CrashReport var9 = CrashReport.makeCrashReport(var11, "Invalid Biome id");
+                CrashReportCategory var10 = var9.makeCategory("DownfallBlock");
+                var10.addCrashSection("biome id", var7);
+                var10.addCrashSection("downfalls[] size", par0.length);
+                var10.addCrashSection("x", par1);
+                var10.addCrashSection("z", par2);
+                var10.addCrashSection("w", par3);
+                var10.addCrashSection("h", par4);
+                throw new ReportedException(var9);
+            }
+        }
+
+        return par0;
+    }
+
+    public float getTemperatureAtHeight(float par0, int par1) {
+        return par0;
+    }
+
+    public BiomeGenBase[] getBiomesForGeneration(BiomeGenBase[] par0, int par1, int par2, int par3, int par4) {
+        IntCache.resetIntCache();
+        if (par0 == null || par0.length < par3 * par4) {
+            par0 = new BiomeGenBase[par3 * par4];
+        }
+
+        int[] var6 = this.genBiomes.getInts(par1, par2, par3, par4);
+
+        try {
+            for (int var7 = 0; var7 < par3 * par4; var7++) {
+                par0[var7] = BiomeGenBase.getBiomeFromBiomeList(var6[var7], BiomeGenBase.field_180279_ad);
             }
 
-            var8 = 1.0F;
-         }
-
-         try {
-            var1[var7] = var8;
-         } catch (Throwable var11) {
-            CrashReport var13 = CrashReport.makeCrashReport(var11, "Invalid Biome id");
-            CrashReportCategory var14 = var13.makeCategory("DownfallBlock");
-            var14.addCrashSection("biome id", var7);
-            var14.addCrashSection("downfalls[] size", var1.length);
-            var14.addCrashSection("x", var2);
-            var14.addCrashSection("z", var3);
-            var14.addCrashSection("w", var4);
-            var14.addCrashSection("h", var5);
-            throw new ReportedException(var13);
-         }
-      }
-
-      return var1;
-   }
-
-   public float getTemperatureAtHeight(float var1, int var2) {
-      return var1;
-   }
-
-   public BiomeGenBase[] getBiomesForGeneration(BiomeGenBase[] var1, int var2, int var3, int var4, int var5) {
-      IntCache.resetIntCache();
-      if (var1 == null || var1.length < var4 * var5) {
-         var1 = new BiomeGenBase[var4 * var5];
-      }
-
-      int[] var6 = this.genBiomes.getInts(var2, var3, var4, var5);
-      int var7 = 0;
-
-      while (var7 < var4 * var5) {
-         try {
-            var1[var7] = BiomeGenBase.getBiomeFromBiomeList(var6[var7], BiomeGenBase.field_180279_ad);
-            var7++;
-         } catch (Throwable var10) {
+            return par0;
+        } catch (Throwable var10) {
             CrashReport var8 = CrashReport.makeCrashReport(var10, "Invalid Biome id");
             CrashReportCategory var9 = var8.makeCategory("RawBiomeBlock");
-            var9.addCrashSection("biomes[] size", var1.length);
-            var9.addCrashSection("x", var2);
-            var9.addCrashSection("z", var3);
-            var9.addCrashSection("w", var4);
-            var9.addCrashSection("h", var5);
+            var9.addCrashSection("biomes[] size", par0.length);
+            var9.addCrashSection("x", par1);
+            var9.addCrashSection("z", par2);
+            var9.addCrashSection("w", par3);
+            var9.addCrashSection("h", par4);
             throw new ReportedException(var8);
-         }
-      }
+        }
+    }
 
-      return var1;
-   }
+    public BiomeGenBase[] loadBlockGeneratorData(BiomeGenBase[] par0, int par1, int par2, int par3, int par4) {
+        return this.getBiomeGenAt(par0, par1, par2, par3, par4, true);
+    }
 
-   public BiomeGenBase[] loadBlockGeneratorData(BiomeGenBase[] var1, int var2, int var3, int var4, int var5) {
-      return this.getBiomeGenAt(var1, var2, var3, var4, var5, true);
-   }
+    public BiomeGenBase[] getBiomeGenAt(BiomeGenBase[] par0, int par1, int par2, int par3, int par4, boolean par5) {
+        IntCache.resetIntCache();
+        if (par0 == null || par0.length < par3 * par4) {
+            par0 = new BiomeGenBase[par3 * par4];
+        }
 
-   public BiomeGenBase[] getBiomeGenAt(BiomeGenBase[] var1, int var2, int var3, int var4, int var5, boolean var6) {
-      IntCache.resetIntCache();
-      if (var1 == null || var1.length < var4 * var5) {
-         var1 = new BiomeGenBase[var4 * var5];
-      }
+        if (par5 && par3 == 16 && par4 == 16 && (par1 & 15) == 0 && (par2 & 15) == 0) {
+            BiomeGenBase[] var9 = this.biomeCache.getCachedBiomes(par1, par2);
+            System.arraycopy(var9, 0, par0, 0, par3 * par4);
+            return par0;
+        }
 
-      if (var6 && var4 == 16 && var5 == 16 && (var2 & 15) == 0 && (var3 & 15) == 0) {
-         BiomeGenBase[] var9 = this.biomeCache.getCachedBiomes(var2, var3);
-         System.arraycopy(var9, 0, var1, 0, var4 * var5);
-         return var1;
-      } else {
-         int[] var7 = this.biomeIndexLayer.getInts(var2, var3, var4, var5);
+        int[] var7 = this.biomeIndexLayer.getInts(par1, par2, par3, par4);
 
-         for (int var8 = 0; var8 < var4 * var5; var8++) {
-            var1[var8] = BiomeGenBase.getBiomeFromBiomeList(var7[var8], BiomeGenBase.field_180279_ad);
-         }
+        for (int var8 = 0; var8 < par3 * par4; var8++) {
+            par0[var8] = BiomeGenBase.getBiomeFromBiomeList(var7[var8], BiomeGenBase.field_180279_ad);
+        }
 
-         return var1;
-      }
-   }
+        return par0;
+    }
 
-   public boolean areBiomesViable(int var1, int var2, int var3, List<BiomeGenBase> var4) {
-      IntCache.resetIntCache();
-      int var5 = var1 - var3 >> 2;
-      int var6 = var2 - var3 >> 2;
-      int var7 = var1 + var3 >> 2;
-      int var8 = var2 + var3 >> 2;
-      int var9 = var7 - var5 + 1;
-      int var10 = var8 - var6 + 1;
-      int[] var11 = this.genBiomes.getInts(var5, var6, var9, var10);
+    public boolean areBiomesViable(int par0, int par1, int par2, List<BiomeGenBase> par3) {
+        IntCache.resetIntCache();
+        int var5 = par0 - par2 >> 2;
+        int var6 = par1 - par2 >> 2;
+        int var7 = par0 + par2 >> 2;
+        int var8 = par1 + par2 >> 2;
+        int var9 = var7 - var5 + 1;
+        int var10 = var8 - var6 + 1;
+        int[] var11 = this.genBiomes.getInts(var5, var6, var9, var10);
 
-      for (int var12 = 0; var12 < var9 * var10; var12++) {
-         try {
-            BiomeGenBase var16 = BiomeGenBase.getBiome(var11[var12]);
-            if (!var4.contains(var16)) {
-               return false;
+        try {
+            for (int var12 = 0; var12 < var9 * var10; var12++) {
+                BiomeGenBase var16 = BiomeGenBase.getBiome(var11[var12]);
+                if (!par3.contains(var16)) {
+                    return false;
+                }
             }
-         } catch (Throwable var15) {
+
+            return true;
+        } catch (Throwable var15) {
             CrashReport var13 = CrashReport.makeCrashReport(var15, "Invalid Biome id");
             CrashReportCategory var14 = var13.makeCategory("Layer");
             var14.addCrashSection("Layer", this.genBiomes.toString());
-            var14.addCrashSection("x", var1);
-            var14.addCrashSection("z", var2);
-            var14.addCrashSection("radius", var3);
-            var14.addCrashSection("allowed", var4);
+            var14.addCrashSection("x", par0);
+            var14.addCrashSection("z", par1);
+            var14.addCrashSection("radius", par2);
+            var14.addCrashSection("allowed", par3);
             throw new ReportedException(var13);
-         }
-      }
+        }
+    }
 
-      return true;
-   }
+    public BlockPos findBiomePosition(int par0, int par1, int par2, List<BiomeGenBase> par3, Random par4) {
+        IntCache.resetIntCache();
+        int var6 = par0 - par2 >> 2;
+        int var7 = par1 - par2 >> 2;
+        int var8 = par0 + par2 >> 2;
+        int var9 = par1 + par2 >> 2;
+        int var10 = var8 - var6 + 1;
+        int var11 = var9 - var7 + 1;
+        int[] var12 = this.genBiomes.getInts(var6, var7, var10, var11);
+        BlockPos var13 = null;
+        int var14 = 0;
 
-   public BlockPos findBiomePosition(int var1, int var2, int var3, List<BiomeGenBase> var4, Random var5) {
-      IntCache.resetIntCache();
-      int var6 = var1 - var3 >> 2;
-      int var7 = var2 - var3 >> 2;
-      int var8 = var1 + var3 >> 2;
-      int var9 = var2 + var3 >> 2;
-      int var10 = var8 - var6 + 1;
-      int var11 = var9 - var7 + 1;
-      int[] var12 = this.genBiomes.getInts(var6, var7, var10, var11);
-      BlockPos var13 = null;
-      int var14 = 0;
+        for (int var15 = 0; var15 < var10 * var11; var15++) {
+            int var16 = var6 + var15 % var10 << 2;
+            int var17 = var7 + var15 / var10 << 2;
+            BiomeGenBase var18 = BiomeGenBase.getBiome(var12[var15]);
+            if (par3.contains(var18) && (var13 == null || par4.nextInt(var14 + 1) == 0)) {
+                var13 = new BlockPos(var16, 0, var17);
+                var14++;
+            }
+        }
 
-      for (int var15 = 0; var15 < var10 * var11; var15++) {
-         int var16 = var6 + var15 % var10 << 2;
-         int var17 = var7 + var15 / var10 << 2;
-         BiomeGenBase var18 = BiomeGenBase.getBiome(var12[var15]);
-         if (var4.contains(var18) && (var13 == null || var5.nextInt(var14 + 1) == 0)) {
-            var13 = new BlockPos(var16, 0, var17);
-            var14++;
-         }
-      }
+        return var13;
+    }
 
-      return var13;
-   }
-
-   public void cleanupCache() {
-      this.biomeCache.cleanupCache();
-   }
+    public void cleanupCache() {
+        this.biomeCache.cleanupCache();
+    }
 }

@@ -8,18 +8,18 @@ import net.minecraft.init.Items;
 import net.minecraft.item.Item;
 
 public class BlockClay extends Block {
-   public BlockClay() {
-      super(Material.clay);
-      this.setCreativeTab(CreativeTabs.tabBlock);
-   }
+    public BlockClay() {
+        super(Material.clay);
+        this.setCreativeTab(CreativeTabs.tabBlock);
+    }
 
-   @Override
-   public Item getItemDropped(IBlockState var1, Random var2, int var3) {
-      return Items.clay_ball;
-   }
+    @Override
+    public Item getItemDropped(IBlockState par0, Random par1, int par2) {
+        return Items.clay_ball;
+    }
 
-   @Override
-   public int quantityDropped(Random var1) {
-      return 4;
-   }
+    @Override
+    public int quantityDropped(Random par0) {
+        return 4;
+    }
 }

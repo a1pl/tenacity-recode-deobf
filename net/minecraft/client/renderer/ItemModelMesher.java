@@ -14,74 +14,75 @@ import net.minecraft.util.ResourceLocation;
 import net.optifine.CustomItems;
 
 public class ItemModelMesher {
-   private final Map<Integer, ModelResourceLocation> simpleShapes = Maps.newHashMap();
-   private final Map<Integer, IBakedModel> simpleShapesCache = Maps.newHashMap();
-   private final Map<Item, ItemMeshDefinition> shapers = Maps.newHashMap();
-   private final ModelManager modelManager;
+    private final Map<Integer, ModelResourceLocation> simpleShapes = Maps.newHashMap();
+    private final Map<Integer, IBakedModel> simpleShapesCache = Maps.newHashMap();
+    private final Map<Item, ItemMeshDefinition> shapers = Maps.newHashMap();
+    private final ModelManager modelManager;
 
-   public ItemModelMesher(ModelManager var1) {
-      this.modelManager = var1;
-   }
+    public ItemModelMesher(ModelManager par0) {
+        this.modelManager = par0;
+    }
 
-   public TextureAtlasSprite getParticleIcon(Item var1) {
-      return this.getParticleIcon(var1, 0);
-   }
+    public TextureAtlasSprite getParticleIcon(Item par0) {
+        return this.getParticleIcon(par0, 0);
+    }
 
-   public TextureAtlasSprite getParticleIcon(Item var1, int var2) {
-      return this.getItemModel(new ItemStack(var1, 1, var2)).getParticleTexture();
-   }
+    public TextureAtlasSprite getParticleIcon(Item par0, int par1) {
+        return this.getItemModel(new ItemStack(par0, 1, par1)).getParticleTexture();
+    }
 
-   public IBakedModel getItemModel(ItemStack var1) {
-      Item var2 = var1.getItem();
-      IBakedModel var3 = this.getItemModel(var2, this.getMetadata(var1));
-      if (var3 == null) {
-         ItemMeshDefinition var4 = this.shapers.get(var2);
-         if (var4 != null) {
-            var3 = this.modelManager.getModel(var4.getModelLocation(var1));
-         }
-      }
+    public IBakedModel getItemModel(ItemStack par0) {
+        Item var2 = par0.getItem();
+        IBakedModel var3 = this.getItemModel(var2, this.getMetadata(par0));
+        if (var3 == null) {
+            ItemMeshDefinition var4 = this.shapers.get(var2);
+            if (var4 != null) {
+                var3 = this.modelManager.getModel(var4.getModelLocation(par0));
+            }
+        }
 
-      if (var3 == null) {
-         var3 = this.modelManager.getMissingModel();
-      }
+        if (var3 == null) {
+            var3 = this.modelManager.getMissingModel();
+        }
 
-      if (Config.isCustomItems()) {
-         var3 = CustomItems.getCustomItemModel(var1, var3, (ResourceLocation)null, true);
-      }
+        if (Config.isCustomItems()) {
+            var3 = CustomItems.getCustomItemModel(par0, var3, (ResourceLocation)null, true);
+        }
 
-      return var3;
-   }
+        return var3;
+    }
 
-   protected int getMetadata(ItemStack var1) {
-      return var1.isItemStackDamageable() ? 0 : var1.getMetadata();
-   }
+    protected int getMetadata(ItemStack par0) {
+        return par0.isItemStackDamageable() ? 0 : par0.getMetadata();
+    }
 
-   protected IBakedModel getItemModel(Item var1, int var2) {
-      return this.simpleShapesCache.get(this.getIndex(var1, var2));
-   }
+    protected IBakedModel getItemModel(Item par0, int par1) {
+        return this.simpleShapesCache.get(this.getIndex(par0, par1));
+    }
 
-   private int getIndex(Item var1, int var2) {
-      return Item.getIdFromItem(var1) << 16 | var2;
-   }
+    private int getIndex(Item par0, int par1) {
+        return Item.getIdFromItem(par0) << 16 | par1;
+    }
 
-   public void register(Item var1, int var2, ModelResourceLocation var3) {
-      this.simpleShapes.put(this.getIndex(var1, var2), var3);
-      this.simpleShapesCache.put(this.getIndex(var1, var2), this.modelManager.getModel(var3));
-   }
+    public void register(Item par0, int par1, ModelResourceLocation par2) {
+        this.simpleShapes.put(this.getIndex(par0, par1), par2);
+        this.simpleShapesCache.put(this.getIndex(par0, par1), this.modelManager.getModel(par2));
+    }
 
-   public void register(Item var1, ItemMeshDefinition var2) {
-      this.shapers.put(var1, var2);
-   }
+    public void register(Item par0, ItemMeshDefinition par1) {
+        this.shapers.put(par0, par1);
+    }
 
-   public ModelManager getModelManager() {
-      return this.modelManager;
-   }
+    public ModelManager getModelManager() {
+        return this.modelManager;
+    }
 
-   public void rebuildCache() {
-      this.simpleShapesCache.clear();
+    public void rebuildCache() {
+        this.simpleShapesCache.clear();
 
-      for (Entry var2 : this.simpleShapes.entrySet()) {
-         this.simpleShapesCache.put((Integer)var2.getKey(), this.modelManager.getModel((ModelResourceLocation)var2.getValue()));
-      }
-   }
+        for (Entry var2 : this.simpleShapes.entrySet()) {
+            this.simpleShapesCache
+                .put((Integer)var2.getKey(), this.modelManager.getModel((ModelResourceLocation)var2.getValue()));
+        }
+    }
 }

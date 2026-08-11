@@ -10,118 +10,118 @@ import net.minecraft.util.BlockPos;
 import net.minecraft.util.Vec3;
 
 public class S27PacketExplosion implements Packet<INetHandlerPlayClient> {
-   private double posX;
-   private double posY;
-   private double posZ;
-   private float strength;
-   private List<BlockPos> affectedBlockPositions;
-   public float motionX;
-   public float motionY;
-   public float motionZ;
+    private double posX;
+    private double posY;
+    private double posZ;
+    private float strength;
+    private List<BlockPos> affectedBlockPositions;
+    public float motionX;
+    public float motionY;
+    public float motionZ;
 
-   public S27PacketExplosion() {
-   }
+    public S27PacketExplosion() {
+    }
 
-   public S27PacketExplosion(double var1, double var3, double var5, float var7, List<BlockPos> var8, Vec3 var9) {
-      this.posX = var1;
-      this.posY = var3;
-      this.posZ = var5;
-      this.strength = var7;
-      this.affectedBlockPositions = Lists.newArrayList(var8);
-      if (var9 != null) {
-         this.motionX = (float)var9.xCoord;
-         this.motionY = (float)var9.yCoord;
-         this.motionZ = (float)var9.zCoord;
-      }
-   }
+    public S27PacketExplosion(double par0, double par1, double par2, float par3, List<BlockPos> par4, Vec3 par5) {
+        this.posX = par0;
+        this.posY = par2;
+        this.posZ = (double)par4;
+        this.strength = par3;
+        this.affectedBlockPositions = Lists.newArrayList(par4);
+        if (par5 != null) {
+            this.motionX = (float)par5.xCoord;
+            this.motionY = (float)par5.yCoord;
+            this.motionZ = (float)par5.zCoord;
+        }
+    }
 
-   @Override
-   public void readPacketData(PacketBuffer var1) throws IOException {
-      this.posX = var1.readFloat();
-      this.posY = var1.readFloat();
-      this.posZ = var1.readFloat();
-      this.strength = var1.readFloat();
-      int var2 = var1.readInt();
-      this.affectedBlockPositions = Lists.newArrayListWithCapacity(var2);
-      int var3 = (int)this.posX;
-      int var4 = (int)this.posY;
-      int var5 = (int)this.posZ;
+    @Override
+    public void readPacketData(PacketBuffer par0) throws IOException {
+        this.posX = par0.readFloat();
+        this.posY = par0.readFloat();
+        this.posZ = par0.readFloat();
+        this.strength = par0.readFloat();
+        int var2 = par0.readInt();
+        this.affectedBlockPositions = Lists.newArrayListWithCapacity(var2);
+        int var3 = (int)this.posX;
+        int var4 = (int)this.posY;
+        int var5 = (int)this.posZ;
 
-      for (int var6 = 0; var6 < var2; var6++) {
-         int var7 = var1.readByte() + var3;
-         int var8 = var1.readByte() + var4;
-         int var9 = var1.readByte() + var5;
-         this.affectedBlockPositions.add(new BlockPos(var7, var8, var9));
-      }
+        for (int var6 = 0; var6 < var2; var6++) {
+            int var7 = par0.readByte() + var3;
+            int var8 = par0.readByte() + var4;
+            int var9 = par0.readByte() + var5;
+            this.affectedBlockPositions.add(new BlockPos(var7, var8, var9));
+        }
 
-      this.motionX = var1.readFloat();
-      this.motionY = var1.readFloat();
-      this.motionZ = var1.readFloat();
-   }
+        this.motionX = par0.readFloat();
+        this.motionY = par0.readFloat();
+        this.motionZ = par0.readFloat();
+    }
 
-   @Override
-   public void writePacketData(PacketBuffer var1) throws IOException {
-      var1.writeFloat((float)this.posX);
-      var1.writeFloat((float)this.posY);
-      var1.writeFloat((float)this.posZ);
-      var1.writeFloat(this.strength);
-      var1.writeInt(this.affectedBlockPositions.size());
-      int var2 = (int)this.posX;
-      int var3 = (int)this.posY;
-      int var4 = (int)this.posZ;
+    @Override
+    public void writePacketData(PacketBuffer par0) throws IOException {
+        par0.writeFloat((float)this.posX);
+        par0.writeFloat((float)this.posY);
+        par0.writeFloat((float)this.posZ);
+        par0.writeFloat(this.strength);
+        par0.writeInt(this.affectedBlockPositions.size());
+        int var2 = (int)this.posX;
+        int var3 = (int)this.posY;
+        int var4 = (int)this.posZ;
 
-      for (BlockPos var6 : this.affectedBlockPositions) {
-         int var7 = var6.getX() - var2;
-         int var8 = var6.getY() - var3;
-         int var9 = var6.getZ() - var4;
-         var1.writeByte(var7);
-         var1.writeByte(var8);
-         var1.writeByte(var9);
-      }
+        for (BlockPos var6 : this.affectedBlockPositions) {
+            int var7 = var6.getX() - var2;
+            int var8 = var6.getY() - var3;
+            int var9 = var6.getZ() - var4;
+            par0.writeByte(var7);
+            par0.writeByte(var8);
+            par0.writeByte(var9);
+        }
 
-      var1.writeFloat(this.motionX);
-      var1.writeFloat(this.motionY);
-      var1.writeFloat(this.motionZ);
-   }
+        par0.writeFloat(this.motionX);
+        par0.writeFloat(this.motionY);
+        par0.writeFloat(this.motionZ);
+    }
 
-   public void processPacket(INetHandlerPlayClient var1) {
-      var1.handleExplosion(this);
-   }
+    public void processPacket(INetHandlerPlayClient par0) {
+        par0.handleExplosion(this);
+    }
 
-   public float getMotionX() {
-      return this.motionX;
-   }
+    public float getMotionX() {
+        return this.motionX;
+    }
 
-   public float getMotionY() {
-      return this.motionY;
-   }
+    public float getMotionY() {
+        return this.motionY;
+    }
 
-   public float getMotionZ() {
-      return this.motionZ;
-   }
+    public float getMotionZ() {
+        return this.motionZ;
+    }
 
-   public double getX() {
-      return this.posX;
-   }
+    public double getX() {
+        return this.posX;
+    }
 
-   public double getY() {
-      return this.posY;
-   }
+    public double getY() {
+        return this.posY;
+    }
 
-   public double getZ() {
-      return this.posZ;
-   }
+    public double getZ() {
+        return this.posZ;
+    }
 
-   public float getStrength() {
-      return this.strength;
-   }
+    public float getStrength() {
+        return this.strength;
+    }
 
-   public List<BlockPos> getAffectedBlockPositions() {
-      return this.affectedBlockPositions;
-   }
+    public List<BlockPos> getAffectedBlockPositions() {
+        return this.affectedBlockPositions;
+    }
 
-   @Override
-   public int getID() {
-      return 34;
-   }
+    @Override
+    public int getID() {
+        return 34;
+    }
 }

@@ -4,12 +4,12 @@ import net.minecraft.entity.ai.attributes.AttributeModifier;
 import net.minecraft.util.ResourceLocation;
 
 public class PotionAttackDamage extends Potion {
-   protected PotionAttackDamage(int var1, ResourceLocation var2, boolean var3, int var4) {
-      super(var1, var2, var3, var4);
-   }
+    protected PotionAttackDamage(int par0, ResourceLocation par1, boolean par2, int par3) {
+        super(par0, par1, par2, par3);
+    }
 
-   @Override
-   public double getAttributeModifierAmount(int var1, AttributeModifier var2) {
-      return this.id == Potion.weakness.id ? -0.5F * (var1 + 1) : 1.3 * (var1 + 1);
-   }
+    @Override
+    public double getAttributeModifierAmount(int par0, AttributeModifier par1) {
+        return this.id == Potion.weakness.id ? -0.5F * (par0 + 1) : 1.3 * (par0 + 1);
+    }
 }

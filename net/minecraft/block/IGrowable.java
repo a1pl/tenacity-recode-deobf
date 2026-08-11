@@ -6,9 +6,9 @@ import net.minecraft.util.BlockPos;
 import net.minecraft.world.World;
 
 public interface IGrowable {
-   boolean canGrow(World var1, BlockPos var2, IBlockState var3, boolean var4);
+    boolean canGrow(World par0, BlockPos par1, IBlockState par2, boolean par3);
 
-   boolean canUseBonemeal(World var1, Random var2, BlockPos var3, IBlockState var4);
+    boolean canUseBonemeal(World par0, Random par1, BlockPos par2, IBlockState par3);
 
-   void grow(World var1, Random var2, BlockPos var3, IBlockState var4);
+    void grow(World par0, Random par1, BlockPos par2, IBlockState par3);
 }

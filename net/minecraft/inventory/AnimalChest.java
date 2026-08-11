@@ -3,11 +3,11 @@ package net.minecraft.inventory;
 import net.minecraft.util.IChatComponent;
 
 public class AnimalChest extends InventoryBasic {
-   public AnimalChest(String var1, int var2) {
-      super(var1, false, var2);
-   }
+    public AnimalChest(String par0, int par1) {
+        super(par0, false, par1);
+    }
 
-   public AnimalChest(IChatComponent var1, int var2) {
-      super(var1, var2);
-   }
+    public AnimalChest(IChatComponent par0, int par1) {
+        super(par0, par1);
+    }
 }

@@ -4,9 +4,9 @@ import net.minecraft.entity.player.EntityPlayer;
 import net.minecraft.nbt.NBTTagCompound;
 
 public interface IPlayerFileData {
-   void writePlayerData(EntityPlayer var1);
+    void writePlayerData(EntityPlayer par0);
 
-   NBTTagCompound readPlayerData(EntityPlayer var1);
+    NBTTagCompound readPlayerData(EntityPlayer par0);
 
-   String[] getAvailablePlayerDat();
+    String[] getAvailablePlayerDat();
 }

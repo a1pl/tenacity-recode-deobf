@@ -7,87 +7,88 @@ import net.minecraft.network.PacketBuffer;
 import net.minecraft.network.play.INetHandlerPlayClient;
 
 public class S12PacketEntityVelocity implements Packet<INetHandlerPlayClient> {
-   public int entityID;
-   public int motionX;
-   public int motionY;
-   public int motionZ;
+    public int entityID;
+    public int motionX;
+    public int motionY;
+    public int motionZ;
 
-   public S12PacketEntityVelocity() {
-   }
+    public S12PacketEntityVelocity() {
+    }
 
-   public S12PacketEntityVelocity(Entity var1) {
-      this(var1.getEntityId(), var1.motionX, var1.motionY, var1.motionZ);
-   }
+    public S12PacketEntityVelocity(Entity par0) {
+        this(par0.getEntityId(), par0.motionX, par0.motionY, par0.motionZ);
+    }
 
-   public S12PacketEntityVelocity(int var1, double var2, double var4, double var6) {
-      this.entityID = var1;
-      if (var2 < -3.9) {
-         var2 = -3.9;
-      }
+    public S12PacketEntityVelocity(int par0, double par1, double par2, double par3) {
+        this.entityID = par0;
+        double var8 = 3.9;
+        if (par1 < -var8) {
+            par1 = -var8;
+        }
 
-      if (var4 < -3.9) {
-         var4 = -3.9;
-      }
+        if (par3 < -var8) {
+            par3 = -var8;
+        }
 
-      if (var6 < -3.9) {
-         var6 = -3.9;
-      }
+        if (par3 < -var8) {
+            par3 = -var8;
+        }
 
-      if (var2 > 3.9) {
-         var2 = 3.9;
-      }
+        if (par1 > var8) {
+            par1 = var8;
+        }
 
-      if (var4 > 3.9) {
-         var4 = 3.9;
-      }
+        if (par3 > var8) {
+            par3 = var8;
+        }
 
-      if (var6 > 3.9) {
-         var6 = 3.9;
-      }
+        if (par3 > var8) {
+            par3 = var8;
+        }
 
-      this.motionX = (int)(var2 * 8000.0);
-      this.motionY = (int)(var4 * 8000.0);
-      this.motionZ = (int)(var6 * 8000.0);
-   }
+        this.motionX = (int)(par1 * 8000.0);
+        this.motionY = (int)(par3 * 8000.0);
+        this.motionZ = (int)(par3 * 8000.0);
+    }
 
-   @Override
-   public void readPacketData(PacketBuffer var1) throws IOException {
-      this.entityID = var1.readVarIntFromBuffer();
-      this.motionX = var1.readShort();
-      this.motionY = var1.readShort();
-      this.motionZ = var1.readShort();
-   }
+    @Override
+    public void readPacketData(PacketBuffer par0) throws IOException {
+        this.entityID = par0.readVarIntFromBuffer();
+        this.motionX = par0.readShort();
+        this.motionY = par0.readShort();
+        this.motionZ = par0.readShort();
+    }
 
-   @Override
-   public void writePacketData(PacketBuffer var1) throws IOException {
-      var1.writeVarIntToBuffer(this.entityID);
-      var1.writeShort(this.motionX);
-      var1.writeShort(this.motionY);
-      var1.writeShort(this.motionZ);
-   }
+    @Override
+    public void writePacketData(PacketBuffer par0) throws IOException {
+        par0.writeVarIntToBuffer(this.entityID);
+        par0.writeShort(this.motionX);
+        par0.writeShort(this.motionY);
+        par0.writeShort(this.motionZ);
+    }
 
-   public void processPacket(INetHandlerPlayClient var1) {
-      var1.handleEntityVelocity(this);
-   }
+    public void processPacket(INetHandlerPlayClient par0) {
+        par0.handleEntityVelocity(this);
+    }
 
-   public int getEntityID() {
-      return this.entityID;
-   }
+    public int getEntityID() {
+        return this.entityID;
+    }
 
-   public int getMotionX() {
-      return this.motionX;
-   }
+    public int getMotionX() {
+        return this.motionX;
+    }
 
-   public int getMotionY() {
-      return this.motionY;
-   }
+    public int getMotionY() {
+        return this.motionY;
+    }
 
-   public int getMotionZ() {
-      return this.motionZ;
-   }
+    public int getMotionZ() {
+        return this.motionZ;
+    }
 
-   @Override
-   public int getID() {
-      return 33;
-   }
+    @Override
+    public int getID() {
+        return 33;
+    }
 }

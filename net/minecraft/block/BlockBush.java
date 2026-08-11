@@ -1,6 +1,6 @@
 package net.minecraft.block;
 
-import a.core.enum.C124;
+import dev.tenacity.module.impl.render.XRay;
 import java.util.Random;
 import net.minecraft.block.material.MapColor;
 import net.minecraft.block.material.Material;
@@ -13,69 +13,70 @@ import net.minecraft.util.EnumWorldBlockLayer;
 import net.minecraft.world.World;
 
 public class BlockBush extends Block {
-   protected BlockBush() {
-      this(Material.plants);
-   }
+    protected BlockBush() {
+        this(Material.plants);
+    }
 
-   protected BlockBush(Material var1) {
-      this(var1, var1.getMaterialMapColor());
-   }
+    protected BlockBush(Material par0) {
+        this(par0, par0.getMaterialMapColor());
+    }
 
-   protected BlockBush(Material var1, MapColor var2) {
-      super(var1, var2);
-      this.setTickRandomly(true);
-      this.setBlockBounds(0.3F, 0.0F, 0.3F, 0.7F, 0.6F, 0.7F);
-      this.setCreativeTab(CreativeTabs.tabDecorations);
-   }
+    protected BlockBush(Material par0, MapColor par1) {
+        super(par0, par1);
+        this.setTickRandomly(true);
+        float var3 = 0.2F;
+        this.setBlockBounds(0.5F - var3, 0.0F, 0.5F - var3, 0.5F + var3, var3 * 3.0F, 0.5F + var3);
+        this.setCreativeTab(CreativeTabs.tabDecorations);
+    }
 
-   @Override
-   public boolean canPlaceBlockAt(World var1, BlockPos var2) {
-      return super.canPlaceBlockAt(var1, var2) && this.canPlaceBlockOn(var1.getBlockState(var2.down()).getBlock());
-   }
+    @Override
+    public boolean canPlaceBlockAt(World par0, BlockPos par1) {
+        return super.canPlaceBlockAt(par0, par1) && this.canPlaceBlockOn(par0.getBlockState(par1.down()).getBlock());
+    }
 
-   protected boolean canPlaceBlockOn(Block var1) {
-      return var1 == Blocks.grass || var1 == Blocks.dirt || var1 == Blocks.farmland;
-   }
+    protected boolean canPlaceBlockOn(Block par0) {
+        return par0 == Blocks.grass || par0 == Blocks.dirt || par0 == Blocks.farmland;
+    }
 
-   @Override
-   public void onNeighborBlockChange(World var1, BlockPos var2, IBlockState var3, Block var4) {
-      super.onNeighborBlockChange(var1, var2, var3, var4);
-      this.checkAndDropBlock(var1, var2, var3);
-   }
+    @Override
+    public void onNeighborBlockChange(World par0, BlockPos par1, IBlockState par2, Block par3) {
+        super.onNeighborBlockChange(par0, par1, par2, par3);
+        this.checkAndDropBlock(par0, par1, par2);
+    }
 
-   @Override
-   public void updateTick(World var1, BlockPos var2, IBlockState var3, Random var4) {
-      this.checkAndDropBlock(var1, var2, var3);
-   }
+    @Override
+    public void updateTick(World par0, BlockPos par1, IBlockState par2, Random par3) {
+        this.checkAndDropBlock(par0, par1, par2);
+    }
 
-   protected void checkAndDropBlock(World var1, BlockPos var2, IBlockState var3) {
-      if (!this.canBlockStay(var1, var2, var3)) {
-         this.dropBlockAsItem(var1, var2, var3, 0);
-         var1.setBlockState(var2, Blocks.air.getDefaultState(), 3);
-      }
-   }
+    protected void checkAndDropBlock(World par0, BlockPos par1, IBlockState par2) {
+        if (!this.canBlockStay(par0, par1, par2)) {
+            this.dropBlockAsItem(par0, par1, par2, 0);
+            par0.setBlockState(par1, Blocks.air.getDefaultState(), 3);
+        }
+    }
 
-   public boolean canBlockStay(World var1, BlockPos var2, IBlockState var3) {
-      return this.canPlaceBlockOn(var1.getBlockState(var2.down()).getBlock());
-   }
+    public boolean canBlockStay(World par0, BlockPos par1, IBlockState par2) {
+        return this.canPlaceBlockOn(par0.getBlockState(par1.down()).getBlock());
+    }
 
-   @Override
-   public AxisAlignedBB getCollisionBoundingBox(World var1, BlockPos var2, IBlockState var3) {
-      return null;
-   }
+    @Override
+    public AxisAlignedBB getCollisionBoundingBox(World par0, BlockPos par1, IBlockState par2) {
+        return null;
+    }
 
-   @Override
-   public boolean isOpaqueCube() {
-      return false;
-   }
+    @Override
+    public boolean isOpaqueCube() {
+        return false;
+    }
 
-   @Override
-   public boolean isFullCube() {
-      return false;
-   }
+    @Override
+    public boolean isFullCube() {
+        return false;
+    }
 
-   @Override
-   public EnumWorldBlockLayer getBlockLayer() {
-      return C124.enabled ? EnumWorldBlockLayer.TRANSLUCENT : EnumWorldBlockLayer.CUTOUT;
-   }
+    @Override
+    public EnumWorldBlockLayer getBlockLayer() {
+        return XRay.enabled ? EnumWorldBlockLayer.TRANSLUCENT : EnumWorldBlockLayer.CUTOUT;
+    }
 }

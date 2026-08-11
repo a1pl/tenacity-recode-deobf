@@ -6,35 +6,35 @@ import net.minecraft.network.PacketBuffer;
 import net.minecraft.network.play.INetHandlerPlayClient;
 
 public class S00PacketKeepAlive implements Packet<INetHandlerPlayClient> {
-   private int id;
+    private int id;
 
-   public S00PacketKeepAlive() {
-   }
+    public S00PacketKeepAlive() {
+    }
 
-   public S00PacketKeepAlive(int var1) {
-      this.id = var1;
-   }
+    public S00PacketKeepAlive(int par0) {
+        this.id = par0;
+    }
 
-   public void processPacket(INetHandlerPlayClient var1) {
-      var1.handleKeepAlive(this);
-   }
+    public void processPacket(INetHandlerPlayClient par0) {
+        par0.handleKeepAlive(this);
+    }
 
-   @Override
-   public void readPacketData(PacketBuffer var1) throws IOException {
-      this.id = var1.readVarIntFromBuffer();
-   }
+    @Override
+    public void readPacketData(PacketBuffer par0) throws IOException {
+        this.id = par0.readVarIntFromBuffer();
+    }
 
-   @Override
-   public void writePacketData(PacketBuffer var1) throws IOException {
-      var1.writeVarIntToBuffer(this.id);
-   }
+    @Override
+    public void writePacketData(PacketBuffer par0) throws IOException {
+        par0.writeVarIntToBuffer(this.id);
+    }
 
-   public int func_149134_c() {
-      return this.id;
-   }
+    public int func_149134_c() {
+        return this.id;
+    }
 
-   @Override
-   public int getID() {
-      return 26;
-   }
+    @Override
+    public int getID() {
+        return 26;
+    }
 }

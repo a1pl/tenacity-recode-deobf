@@ -5,8 +5,8 @@ import net.minecraft.util.BlockPos;
 import net.minecraft.world.World;
 
 public class VboChunkFactory implements IRenderChunkFactory {
-   @Override
-   public RenderChunk makeRenderChunk(World var1, RenderGlobal var2, BlockPos var3, int var4) {
-      return new RenderChunk(var1, var2, var3, var4);
-   }
+    @Override
+    public RenderChunk makeRenderChunk(World par0, RenderGlobal par1, BlockPos par2, int par3) {
+        return new RenderChunk(par0, par1, par2, par3);
+    }
 }

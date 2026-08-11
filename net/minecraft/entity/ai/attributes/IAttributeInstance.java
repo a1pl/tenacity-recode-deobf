@@ -4,25 +4,25 @@ import java.util.Collection;
 import java.util.UUID;
 
 public interface IAttributeInstance {
-   IAttribute getAttribute();
+    IAttribute getAttribute();
 
-   double getBaseValue();
+    double getBaseValue();
 
-   void setBaseValue(double var1);
+    void setBaseValue(double par0);
 
-   Collection<AttributeModifier> getModifiersByOperation(int var1);
+    Collection<AttributeModifier> getModifiersByOperation(int par0);
 
-   Collection<AttributeModifier> func_111122_c();
+    Collection<AttributeModifier> func_111122_c();
 
-   boolean hasModifier(AttributeModifier var1);
+    boolean hasModifier(AttributeModifier par0);
 
-   AttributeModifier getModifier(UUID var1);
+    AttributeModifier getModifier(UUID par0);
 
-   void applyModifier(AttributeModifier var1);
+    void applyModifier(AttributeModifier par0);
 
-   void removeModifier(AttributeModifier var1);
+    void removeModifier(AttributeModifier par0);
 
-   void removeAllModifiers();
+    void removeAllModifiers();
 
-   double getAttributeValue();
+    double getAttributeValue();
 }

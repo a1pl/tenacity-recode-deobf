@@ -6,15 +6,17 @@ import net.minecraft.util.BlockPos;
 import net.minecraft.world.World;
 
 public class WorldGenFire extends WorldGenerator {
-   @Override
-   public boolean generate(World var1, Random var2, BlockPos var3) {
-      for (int var4 = 0; var4 < 64; var4++) {
-         BlockPos var5 = var3.add(var2.nextInt(8) - var2.nextInt(8), var2.nextInt(4) - var2.nextInt(4), var2.nextInt(8) - var2.nextInt(8));
-         if (var1.isAirBlock(var5) && var1.getBlockState(var5.down()).getBlock() == Blocks.netherrack) {
-            var1.setBlockState(var5, Blocks.fire.getDefaultState(), 2);
-         }
-      }
+    @Override
+    public boolean generate(World par0, Random par1, BlockPos par2) {
+        for (int var4 = 0; var4 < 64; var4++) {
+            BlockPos var5 = par2.add(
+                par1.nextInt(8) - par1.nextInt(8), par1.nextInt(4) - par1.nextInt(4), par1.nextInt(8) - par1.nextInt(8)
+            );
+            if (par0.isAirBlock(var5) && par0.getBlockState(var5.down()).getBlock() == Blocks.netherrack) {
+                par0.setBlockState(var5, Blocks.fire.getDefaultState(), 2);
+            }
+        }
 
-      return true;
-   }
+        return true;
+    }
 }

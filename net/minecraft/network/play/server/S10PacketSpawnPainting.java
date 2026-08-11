@@ -9,54 +9,54 @@ import net.minecraft.util.BlockPos;
 import net.minecraft.util.EnumFacing;
 
 public class S10PacketSpawnPainting implements Packet<INetHandlerPlayClient> {
-   private int entityID;
-   private BlockPos position;
-   private EnumFacing facing;
-   private String title;
+    private int entityID;
+    private BlockPos position;
+    private EnumFacing facing;
+    private String title;
 
-   public S10PacketSpawnPainting() {
-   }
+    public S10PacketSpawnPainting() {
+    }
 
-   public S10PacketSpawnPainting(EntityPainting var1) {
-      this.entityID = var1.getEntityId();
-      this.position = var1.getHangingPosition();
-      this.facing = var1.facingDirection;
-      this.title = var1.art.title;
-   }
+    public S10PacketSpawnPainting(EntityPainting par0) {
+        this.entityID = par0.getEntityId();
+        this.position = par0.getHangingPosition();
+        this.facing = par0.facingDirection;
+        this.title = par0.art.title;
+    }
 
-   @Override
-   public void readPacketData(PacketBuffer var1) throws IOException {
-      this.entityID = var1.readVarIntFromBuffer();
-      this.title = var1.readStringFromBuffer(EntityPainting.EnumArt.field_180001_A);
-      this.position = var1.readBlockPos();
-      this.facing = EnumFacing.getHorizontal(var1.readUnsignedByte());
-   }
+    @Override
+    public void readPacketData(PacketBuffer par0) throws IOException {
+        this.entityID = par0.readVarIntFromBuffer();
+        this.title = par0.readStringFromBuffer(EntityPainting.EnumArt.field_180001_A);
+        this.position = par0.readBlockPos();
+        this.facing = EnumFacing.getHorizontal(par0.readUnsignedByte());
+    }
 
-   @Override
-   public void writePacketData(PacketBuffer var1) throws IOException {
-      var1.writeVarIntToBuffer(this.entityID);
-      var1.writeString(this.title);
-      var1.writeBlockPos(this.position);
-      var1.writeByte(this.facing.getHorizontalIndex());
-   }
+    @Override
+    public void writePacketData(PacketBuffer par0) throws IOException {
+        par0.writeVarIntToBuffer(this.entityID);
+        par0.writeString(this.title);
+        par0.writeBlockPos(this.position);
+        par0.writeByte(this.facing.getHorizontalIndex());
+    }
 
-   public void processPacket(INetHandlerPlayClient var1) {
-      var1.handleSpawnPainting(this);
-   }
+    public void processPacket(INetHandlerPlayClient par0) {
+        par0.handleSpawnPainting(this);
+    }
 
-   public int getEntityID() {
-      return this.entityID;
-   }
+    public int getEntityID() {
+        return this.entityID;
+    }
 
-   public BlockPos getPosition() {
-      return this.position;
-   }
+    public BlockPos getPosition() {
+        return this.position;
+    }
 
-   public EnumFacing getFacing() {
-      return this.facing;
-   }
+    public EnumFacing getFacing() {
+        return this.facing;
+    }
 
-   public String getTitle() {
-      return this.title;
-   }
+    public String getTitle() {
+        return this.title;
+    }
 }

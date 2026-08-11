@@ -5,15 +5,15 @@ import net.minecraft.entity.ai.attributes.BaseAttributeMap;
 import net.minecraft.util.ResourceLocation;
 
 public class PotionHealthBoost extends Potion {
-   public PotionHealthBoost(int var1, ResourceLocation var2, boolean var3, int var4) {
-      super(var1, var2, var3, var4);
-   }
+    public PotionHealthBoost(int par0, ResourceLocation par1, boolean par2, int par3) {
+        super(par0, par1, par2, par3);
+    }
 
-   @Override
-   public void removeAttributesModifiersFromEntity(EntityLivingBase var1, BaseAttributeMap var2, int var3) {
-      super.removeAttributesModifiersFromEntity(var1, var2, var3);
-      if (var1.getHealth() > var1.getMaxHealth()) {
-         var1.setHealth(var1.getMaxHealth());
-      }
-   }
+    @Override
+    public void removeAttributesModifiersFromEntity(EntityLivingBase par0, BaseAttributeMap par1, int par2) {
+        super.removeAttributesModifiersFromEntity(par0, par1, par2);
+        if (par0.getHealth() > par0.getMaxHealth()) {
+            par0.setHealth(par0.getMaxHealth());
+        }
+    }
 }

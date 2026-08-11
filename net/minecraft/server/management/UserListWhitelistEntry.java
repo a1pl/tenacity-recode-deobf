@@ -5,37 +5,37 @@ import com.mojang.authlib.GameProfile;
 import java.util.UUID;
 
 public class UserListWhitelistEntry extends UserListEntry<GameProfile> {
-   public UserListWhitelistEntry(GameProfile var1) {
-      super(var1);
-   }
+    public UserListWhitelistEntry(GameProfile par0) {
+        super(par0);
+    }
 
-   public UserListWhitelistEntry(JsonObject var1) {
-      super(gameProfileFromJsonObject(var1), var1);
-   }
+    public UserListWhitelistEntry(JsonObject par0) {
+        super(gameProfileFromJsonObject(par0), par0);
+    }
 
-   @Override
-   protected void onSerialization(JsonObject var1) {
-      if (this.getValue() != null) {
-         var1.addProperty("uuid", this.getValue().getId() == null ? "" : this.getValue().getId().toString());
-         var1.addProperty("name", this.getValue().getName());
-         super.onSerialization(var1);
-      }
-   }
+    @Override
+    protected void onSerialization(JsonObject par0) {
+        if (this.getValue() != null) {
+            par0.addProperty("uuid", this.getValue().getId() == null ? "" : this.getValue().getId().toString());
+            par0.addProperty("name", this.getValue().getName());
+            super.onSerialization(par0);
+        }
+    }
 
-   private static GameProfile gameProfileFromJsonObject(JsonObject var0) {
-      if (var0.has("uuid") && var0.has("name")) {
-         String var1 = var0.get("uuid").getAsString();
+    private static GameProfile gameProfileFromJsonObject(JsonObject par0) {
+        if (par0.has("uuid") && par0.has("name")) {
+            String var1 = par0.get("uuid").getAsString();
 
-         UUID var2;
-         try {
-            var2 = UUID.fromString(var1);
-         } catch (Throwable var3) {
+            UUID var2;
+            try {
+                var2 = UUID.fromString(var1);
+            } catch (Throwable var4) {
+                return null;
+            }
+
+            return new GameProfile(var2, par0.get("name").getAsString());
+        } else {
             return null;
-         }
-
-         return new GameProfile(var2, var0.get("name").getAsString());
-      } else {
-         return null;
-      }
-   }
+        }
+    }
 }

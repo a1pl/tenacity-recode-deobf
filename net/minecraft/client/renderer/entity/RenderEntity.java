@@ -5,20 +5,22 @@ import net.minecraft.entity.Entity;
 import net.minecraft.util.ResourceLocation;
 
 public class RenderEntity extends Render<Entity> {
-   public RenderEntity(RenderManager var1) {
-      super(var1);
-   }
+    public RenderEntity(RenderManager par0) {
+        super(par0);
+    }
 
-   @Override
-   public void doRender(Entity var1, double var2, double var4, double var6, float var8, float var9) {
-      GlStateManager.pushMatrix();
-      renderOffsetAABB(var1.getEntityBoundingBox(), var2 - var1.lastTickPosX, var4 - var1.lastTickPosY, var6 - var1.lastTickPosZ);
-      GlStateManager.popMatrix();
-      super.doRender(var1, var2, var4, var6, var8, var9);
-   }
+    @Override
+    public void doRender(Entity par0, double par1, double par2, double par3, float par4, float par5) {
+        GlStateManager.pushMatrix();
+        renderOffsetAABB(
+            par0.getEntityBoundingBox(), par1 - par0.lastTickPosX, par3 - par0.lastTickPosY, par5 - par0.lastTickPosZ
+        );
+        GlStateManager.popMatrix();
+        super.doRender(par0, par1, par3, (double)par5, par4, par5);
+    }
 
-   @Override
-   protected ResourceLocation getEntityTexture(Entity var1) {
-      return null;
-   }
+    @Override
+    protected ResourceLocation getEntityTexture(Entity par0) {
+        return null;
+    }
 }

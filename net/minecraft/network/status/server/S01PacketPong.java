@@ -6,26 +6,26 @@ import net.minecraft.network.PacketBuffer;
 import net.minecraft.network.status.INetHandlerStatusClient;
 
 public class S01PacketPong implements Packet<INetHandlerStatusClient> {
-   private long clientTime;
+    private long clientTime;
 
-   public S01PacketPong() {
-   }
+    public S01PacketPong() {
+    }
 
-   public S01PacketPong(long var1) {
-      this.clientTime = var1;
-   }
+    public S01PacketPong(long par0) {
+        this.clientTime = par0;
+    }
 
-   @Override
-   public void readPacketData(PacketBuffer var1) throws IOException {
-      this.clientTime = var1.readLong();
-   }
+    @Override
+    public void readPacketData(PacketBuffer par0) throws IOException {
+        this.clientTime = par0.readLong();
+    }
 
-   @Override
-   public void writePacketData(PacketBuffer var1) throws IOException {
-      var1.writeLong(this.clientTime);
-   }
+    @Override
+    public void writePacketData(PacketBuffer par0) throws IOException {
+        par0.writeLong(this.clientTime);
+    }
 
-   public void processPacket(INetHandlerStatusClient var1) {
-      var1.handlePong(this);
-   }
+    public void processPacket(INetHandlerStatusClient par0) {
+        par0.handlePong(this);
+    }
 }

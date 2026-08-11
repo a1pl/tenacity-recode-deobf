@@ -8,46 +8,46 @@ import net.minecraft.network.login.INetHandlerLoginClient;
 import net.minecraft.util.CryptManager;
 
 public class S01PacketEncryptionRequest implements Packet<INetHandlerLoginClient> {
-   private String hashedServerId;
-   private PublicKey publicKey;
-   private byte[] verifyToken;
+    private String hashedServerId;
+    private PublicKey publicKey;
+    private byte[] verifyToken;
 
-   public S01PacketEncryptionRequest() {
-   }
+    public S01PacketEncryptionRequest() {
+    }
 
-   public S01PacketEncryptionRequest(String var1, PublicKey var2, byte[] var3) {
-      this.hashedServerId = var1;
-      this.publicKey = var2;
-      this.verifyToken = var3;
-   }
+    public S01PacketEncryptionRequest(String par0, PublicKey par1, byte[] par2) {
+        this.hashedServerId = par0;
+        this.publicKey = par1;
+        this.verifyToken = par2;
+    }
 
-   @Override
-   public void readPacketData(PacketBuffer var1) throws IOException {
-      this.hashedServerId = var1.readStringFromBuffer(20);
-      this.publicKey = CryptManager.decodePublicKey(var1.readByteArray());
-      this.verifyToken = var1.readByteArray();
-   }
+    @Override
+    public void readPacketData(PacketBuffer par0) throws IOException {
+        this.hashedServerId = par0.readStringFromBuffer(20);
+        this.publicKey = CryptManager.decodePublicKey(par0.readByteArray());
+        this.verifyToken = par0.readByteArray();
+    }
 
-   @Override
-   public void writePacketData(PacketBuffer var1) throws IOException {
-      var1.writeString(this.hashedServerId);
-      var1.writeByteArray(this.publicKey.getEncoded());
-      var1.writeByteArray(this.verifyToken);
-   }
+    @Override
+    public void writePacketData(PacketBuffer par0) throws IOException {
+        par0.writeString(this.hashedServerId);
+        par0.writeByteArray(this.publicKey.getEncoded());
+        par0.writeByteArray(this.verifyToken);
+    }
 
-   public void processPacket(INetHandlerLoginClient var1) {
-      var1.handleEncryptionRequest(this);
-   }
+    public void processPacket(INetHandlerLoginClient par0) {
+        par0.handleEncryptionRequest(this);
+    }
 
-   public String getServerId() {
-      return this.hashedServerId;
-   }
+    public String getServerId() {
+        return this.hashedServerId;
+    }
 
-   public PublicKey getPublicKey() {
-      return this.publicKey;
-   }
+    public PublicKey getPublicKey() {
+        return this.publicKey;
+    }
 
-   public byte[] getVerifyToken() {
-      return this.verifyToken;
-   }
+    public byte[] getVerifyToken() {
+        return this.verifyToken;
+    }
 }

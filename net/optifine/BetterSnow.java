@@ -26,69 +26,80 @@ import net.minecraft.util.EnumFacing;
 import net.minecraft.world.IBlockAccess;
 
 public class BetterSnow {
-   private static IBakedModel modelSnowLayer = null;
+    private static IBakedModel modelSnowLayer = null;
 
-   public static void update() {
-      modelSnowLayer = Config.getMinecraft().getBlockRendererDispatcher().getBlockModelShapes().getModelForState(Blocks.snow_layer.getDefaultState());
-   }
+    public static void update() {
+        modelSnowLayer = Config.getMinecraft()
+            .getBlockRendererDispatcher()
+            .getBlockModelShapes()
+            .getModelForState(Blocks.snow_layer.getDefaultState());
+    }
 
-   public static IBakedModel getModelSnowLayer() {
-      return modelSnowLayer;
-   }
+    public static IBakedModel getModelSnowLayer() {
+        return modelSnowLayer;
+    }
 
-   public static IBlockState getStateSnowLayer() {
-      return Blocks.snow_layer.getDefaultState();
-   }
+    public static IBlockState getStateSnowLayer() {
+        return Blocks.snow_layer.getDefaultState();
+    }
 
-   public static boolean shouldRender(IBlockAccess var0, IBlockState var1, BlockPos var2) {
-      Block var3 = var1.getBlock();
-      return !checkBlock(var3, var1) ? false : hasSnowNeighbours(var0, var2);
-   }
+    public static boolean shouldRender(IBlockAccess par0, IBlockState par1, BlockPos par2) {
+        Block var3 = par1.getBlock();
+        return !checkBlock(var3, par1) ? false : hasSnowNeighbours(par0, par2);
+    }
 
-   private static boolean hasSnowNeighbours(IBlockAccess var0, BlockPos var1) {
-      Block var2 = Blocks.snow_layer;
-      return var0.getBlockState(var1.north()).getBlock() != var2
-            && var0.getBlockState(var1.south()).getBlock() != var2
-            && var0.getBlockState(var1.west()).getBlock() != var2
-            && var0.getBlockState(var1.east()).getBlock() != var2
-         ? false
-         : var0.getBlockState(var1.down()).getBlock().isOpaqueCube();
-   }
+    private static boolean hasSnowNeighbours(IBlockAccess par0, BlockPos par1) {
+        Block var2 = Blocks.snow_layer;
+        return par0.getBlockState(par1.north()).getBlock() != var2
+                && par0.getBlockState(par1.south()).getBlock() != var2
+                && par0.getBlockState(par1.west()).getBlock() != var2
+                && par0.getBlockState(par1.east()).getBlock() != var2
+            ? false
+            : par0.getBlockState(par1.down()).getBlock().isOpaqueCube();
+    }
 
-   private static boolean checkBlock(Block var0, IBlockState var1) {
-      if (var0.isFullCube()) {
-         return false;
-      } else if (var0.isOpaqueCube()) {
-         return false;
-      } else if (var0 instanceof BlockSnow) {
-         return false;
-      } else if (!(var0 instanceof BlockBush)
-         || !(var0 instanceof BlockDoublePlant)
-            && !(var0 instanceof BlockFlower)
-            && !(var0 instanceof BlockMushroom)
-            && !(var0 instanceof BlockSapling)
-            && !(var0 instanceof BlockTallGrass)) {
-         if (var0 instanceof BlockFence
-            || var0 instanceof BlockFenceGate
-            || var0 instanceof BlockFlowerPot
-            || var0 instanceof BlockPane
-            || var0 instanceof BlockReed
-            || var0 instanceof BlockWall) {
-            return true;
-         } else if (var0 instanceof BlockRedstoneTorch && var1.getValue(BlockTorch.FACING) == EnumFacing.UP) {
-            return true;
-         } else {
-            if (var0 instanceof BlockLever) {
-               Comparable var2 = var1.getValue(BlockLever.FACING);
-               if (var2 == BlockLever.EnumOrientation.UP_X || var2 == BlockLever.EnumOrientation.UP_Z) {
-                  return true;
-               }
+    private static boolean checkBlock(Block par0, IBlockState par1) {
+        if (par0.isFullCube()) {
+            return false;
+        }
+
+        if (par0.isOpaqueCube()) {
+            return false;
+        }
+
+        if (par0 instanceof BlockSnow) {
+            return false;
+        }
+
+        if (!(par0 instanceof BlockBush)
+            || !(par0 instanceof BlockDoublePlant)
+                && !(par0 instanceof BlockFlower)
+                && !(par0 instanceof BlockMushroom)
+                && !(par0 instanceof BlockSapling)
+                && !(par0 instanceof BlockTallGrass)) {
+            if (par0 instanceof BlockFence
+                || par0 instanceof BlockFenceGate
+                || par0 instanceof BlockFlowerPot
+                || par0 instanceof BlockPane
+                || par0 instanceof BlockReed
+                || par0 instanceof BlockWall) {
+                return true;
+            }
+
+            if (par0 instanceof BlockRedstoneTorch && par1.getValue(BlockTorch.FACING) == EnumFacing.UP) {
+                return true;
+            }
+
+            if (par0 instanceof BlockLever) {
+                Comparable var2 = par1.getValue(BlockLever.FACING);
+                if (var2 == BlockLever.EnumOrientation.UP_X || var2 == BlockLever.EnumOrientation.UP_Z) {
+                    return true;
+                }
             }
 
             return false;
-         }
-      } else {
-         return true;
-      }
-   }
+        } else {
+            return true;
+        }
+    }
 }

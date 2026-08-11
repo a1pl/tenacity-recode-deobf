@@ -9,21 +9,21 @@ import net.minecraft.src.Config;
 import net.optifine.reflect.Reflector;
 
 public class ModelAdapterMinecartMobSpawner extends ModelAdapterMinecart {
-   public ModelAdapterMinecartMobSpawner() {
-      super(EntityMinecartMobSpawner.class, "spawner_minecart", 0.5F);
-   }
+    public ModelAdapterMinecartMobSpawner() {
+        super(EntityMinecartMobSpawner.class, "spawner_minecart", 0.5F);
+    }
 
-   @Override
-   public IEntityRenderer makeEntityRender(ModelBase var1, float var2) {
-      RenderManager var3 = Minecraft.getMinecraft().getRenderManager();
-      RenderMinecartMobSpawner var4 = new RenderMinecartMobSpawner(var3);
-      if (!Reflector.RenderMinecart_modelMinecart.exists()) {
-         Config.warn("Field not found: RenderMinecart.modelMinecart");
-         return null;
-      } else {
-         Reflector.setFieldValue(var4, Reflector.RenderMinecart_modelMinecart, var1);
-         var4.shadowSize = var2;
-         return var4;
-      }
-   }
+    @Override
+    public IEntityRenderer makeEntityRender(ModelBase par0, float par1) {
+        RenderManager var3 = Minecraft.getMinecraft().getRenderManager();
+        RenderMinecartMobSpawner var4 = new RenderMinecartMobSpawner(var3);
+        if (!Reflector.RenderMinecart_modelMinecart.exists()) {
+            Config.warn("Field not found: RenderMinecart.modelMinecart");
+            return null;
+        } else {
+            Reflector.setFieldValue(var4, Reflector.RenderMinecart_modelMinecart, par0);
+            var4.shadowSize = par1;
+            return var4;
+        }
+    }
 }

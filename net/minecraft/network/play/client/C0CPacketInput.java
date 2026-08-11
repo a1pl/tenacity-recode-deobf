@@ -6,68 +6,68 @@ import net.minecraft.network.PacketBuffer;
 import net.minecraft.network.play.INetHandlerPlayServer;
 
 public class C0CPacketInput implements Packet<INetHandlerPlayServer> {
-   private float strafeSpeed;
-   private float forwardSpeed;
-   private boolean jumping;
-   private boolean sneaking;
+    private float strafeSpeed;
+    private float forwardSpeed;
+    private boolean jumping;
+    private boolean sneaking;
 
-   public C0CPacketInput() {
-   }
+    public C0CPacketInput() {
+    }
 
-   public C0CPacketInput(float var1, float var2, boolean var3, boolean var4) {
-      this.strafeSpeed = var1;
-      this.forwardSpeed = var2;
-      this.jumping = var3;
-      this.sneaking = var4;
-   }
+    public C0CPacketInput(float par0, float par1, boolean par2, boolean par3) {
+        this.strafeSpeed = par0;
+        this.forwardSpeed = par1;
+        this.jumping = par2;
+        this.sneaking = par3;
+    }
 
-   @Override
-   public void readPacketData(PacketBuffer var1) throws IOException {
-      this.strafeSpeed = var1.readFloat();
-      this.forwardSpeed = var1.readFloat();
-      byte var2 = var1.readByte();
-      this.jumping = (var2 & 1) > 0;
-      this.sneaking = (var2 & 2) > 0;
-   }
+    @Override
+    public void readPacketData(PacketBuffer par0) throws IOException {
+        this.strafeSpeed = par0.readFloat();
+        this.forwardSpeed = par0.readFloat();
+        byte var2 = par0.readByte();
+        this.jumping = (var2 & 1) > 0;
+        this.sneaking = (var2 & 2) > 0;
+    }
 
-   @Override
-   public void writePacketData(PacketBuffer var1) throws IOException {
-      var1.writeFloat(this.strafeSpeed);
-      var1.writeFloat(this.forwardSpeed);
-      byte var2 = 0;
-      if (this.jumping) {
-         var2 = 1;
-      }
+    @Override
+    public void writePacketData(PacketBuffer par0) throws IOException {
+        par0.writeFloat(this.strafeSpeed);
+        par0.writeFloat(this.forwardSpeed);
+        byte var2 = 0;
+        if (this.jumping) {
+            var2 = (byte)(var2 | 1);
+        }
 
-      if (this.sneaking) {
-         var2 = (byte)(var2 | 2);
-      }
+        if (this.sneaking) {
+            var2 = (byte)(var2 | 2);
+        }
 
-      var1.writeByte(var2);
-   }
+        par0.writeByte(var2);
+    }
 
-   public void processPacket(INetHandlerPlayServer var1) {
-      var1.processInput(this);
-   }
+    public void processPacket(INetHandlerPlayServer par0) {
+        par0.processInput(this);
+    }
 
-   public float getStrafeSpeed() {
-      return this.strafeSpeed;
-   }
+    public float getStrafeSpeed() {
+        return this.strafeSpeed;
+    }
 
-   public float getForwardSpeed() {
-      return this.forwardSpeed;
-   }
+    public float getForwardSpeed() {
+        return this.forwardSpeed;
+    }
 
-   public boolean isJumping() {
-      return this.jumping;
-   }
+    public boolean isJumping() {
+        return this.jumping;
+    }
 
-   public boolean isSneaking() {
-      return this.sneaking;
-   }
+    public boolean isSneaking() {
+        return this.sneaking;
+    }
 
-   @Override
-   public int getID() {
-      return 2;
-   }
+    @Override
+    public int getID() {
+        return 2;
+    }
 }

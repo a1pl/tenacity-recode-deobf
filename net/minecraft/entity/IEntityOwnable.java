@@ -1,7 +1,7 @@
 package net.minecraft.entity;
 
 public interface IEntityOwnable {
-   String getOwnerId();
+    String getOwnerId();
 
-   Entity getOwner();
+    Entity getOwner();
 }

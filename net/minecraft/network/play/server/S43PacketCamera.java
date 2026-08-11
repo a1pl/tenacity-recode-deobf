@@ -8,30 +8,30 @@ import net.minecraft.network.play.INetHandlerPlayClient;
 import net.minecraft.world.World;
 
 public class S43PacketCamera implements Packet<INetHandlerPlayClient> {
-   public int entityId;
+    public int entityId;
 
-   public S43PacketCamera() {
-   }
+    public S43PacketCamera() {
+    }
 
-   public S43PacketCamera(Entity var1) {
-      this.entityId = var1.getEntityId();
-   }
+    public S43PacketCamera(Entity par0) {
+        this.entityId = par0.getEntityId();
+    }
 
-   @Override
-   public void readPacketData(PacketBuffer var1) throws IOException {
-      this.entityId = var1.readVarIntFromBuffer();
-   }
+    @Override
+    public void readPacketData(PacketBuffer par0) throws IOException {
+        this.entityId = par0.readVarIntFromBuffer();
+    }
 
-   @Override
-   public void writePacketData(PacketBuffer var1) throws IOException {
-      var1.writeVarIntToBuffer(this.entityId);
-   }
+    @Override
+    public void writePacketData(PacketBuffer par0) throws IOException {
+        par0.writeVarIntToBuffer(this.entityId);
+    }
 
-   public void processPacket(INetHandlerPlayClient var1) {
-      var1.handleCamera(this);
-   }
+    public void processPacket(INetHandlerPlayClient par0) {
+        par0.handleCamera(this);
+    }
 
-   public Entity getEntity(World var1) {
-      return var1 == null ? null : var1.getEntityByID(this.entityId);
-   }
+    public Entity getEntity(World par0) {
+        return par0 == null ? null : par0.getEntityByID(this.entityId);
+    }
 }

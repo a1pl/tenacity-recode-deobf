@@ -25,224 +25,239 @@ import net.minecraft.world.gen.structure.MapGenVillage;
 import net.minecraft.world.gen.structure.StructureOceanMonument;
 
 public class ChunkProviderFlat implements IChunkProvider {
-   private World worldObj;
-   private Random random;
-   private final IBlockState[] cachedBlockIDs = new IBlockState[256];
-   private final FlatGeneratorInfo flatWorldGenInfo;
-   private final List<MapGenStructure> structureGenerators = Lists.newArrayList();
-   private final boolean hasDecoration;
-   private final boolean hasDungeons;
-   private WorldGenLakes waterLakeGenerator;
-   private WorldGenLakes lavaLakeGenerator;
+    private World worldObj;
+    private Random random;
+    private final IBlockState[] cachedBlockIDs = new IBlockState[256];
+    private final FlatGeneratorInfo flatWorldGenInfo;
+    private final List<MapGenStructure> structureGenerators = Lists.newArrayList();
+    private final boolean hasDecoration;
+    private final boolean hasDungeons;
+    private WorldGenLakes waterLakeGenerator;
+    private WorldGenLakes lavaLakeGenerator;
 
-   public ChunkProviderFlat(World var1, long var2, boolean var4, String var5) {
-      this.worldObj = var1;
-      this.random = new Random(var2);
-      this.flatWorldGenInfo = FlatGeneratorInfo.createFlatGeneratorFromString(var5);
-      if (var4) {
-         Map var6 = this.flatWorldGenInfo.getWorldFeatures();
-         if (var6.containsKey("village")) {
-            Map var7 = (Map)var6.get("village");
-            if (!var7.containsKey("size")) {
-               var7.put("size", "1");
+    public ChunkProviderFlat(World par0, long par1, boolean par2, String par3) {
+        this.worldObj = par0;
+        this.random = new Random(par1);
+        this.flatWorldGenInfo = FlatGeneratorInfo.createFlatGeneratorFromString(par3);
+        if (par3) {
+            Map var6 = this.flatWorldGenInfo.getWorldFeatures();
+            if (var6.containsKey("village")) {
+                Map var7 = (Map)var6.get("village");
+                if (!var7.containsKey("size")) {
+                    var7.put("size", "1");
+                }
+
+                this.structureGenerators.add(new MapGenVillage(var7));
             }
 
-            this.structureGenerators.add(new MapGenVillage(var7));
-         }
-
-         if (var6.containsKey("biome_1")) {
-            this.structureGenerators.add(new MapGenScatteredFeature((Map<String, String>)var6.get("biome_1")));
-         }
-
-         if (var6.containsKey("mineshaft")) {
-            this.structureGenerators.add(new MapGenMineshaft((Map<String, String>)var6.get("mineshaft")));
-         }
-
-         if (var6.containsKey("stronghold")) {
-            this.structureGenerators.add(new MapGenStronghold((Map<String, String>)var6.get("stronghold")));
-         }
-
-         if (var6.containsKey("oceanmonument")) {
-            this.structureGenerators.add(new StructureOceanMonument((Map<String, String>)var6.get("oceanmonument")));
-         }
-      }
-
-      if (this.flatWorldGenInfo.getWorldFeatures().containsKey("lake")) {
-         this.waterLakeGenerator = new WorldGenLakes(Blocks.water);
-      }
-
-      if (this.flatWorldGenInfo.getWorldFeatures().containsKey("lava_lake")) {
-         this.lavaLakeGenerator = new WorldGenLakes(Blocks.lava);
-      }
-
-      this.hasDungeons = this.flatWorldGenInfo.getWorldFeatures().containsKey("dungeon");
-      int var13 = 0;
-      int var14 = 0;
-      boolean var8 = true;
-
-      for (FlatLayerInfo var10 : this.flatWorldGenInfo.getFlatLayers()) {
-         for (int var11 = var10.getMinY(); var11 < var10.getMinY() + var10.getLayerCount(); var11++) {
-            IBlockState var12 = var10.getLayerMaterial();
-            if (var12.getBlock() != Blocks.air) {
-               var8 = false;
-               this.cachedBlockIDs[var11] = var12;
+            if (var6.containsKey("biome_1")) {
+                this.structureGenerators.add(new MapGenScatteredFeature((Map<String, String>)var6.get("biome_1")));
             }
-         }
 
-         if (var10.getLayerMaterial().getBlock() == Blocks.air) {
-            var14 += var10.getLayerCount();
-         } else {
-            var13 += var10.getLayerCount() + var14;
-            var14 = 0;
-         }
-      }
-
-      var1.setSeaLevel(var13);
-      this.hasDecoration = var8 ? false : this.flatWorldGenInfo.getWorldFeatures().containsKey("decoration");
-   }
-
-   @Override
-   public Chunk provideChunk(int var1, int var2) {
-      ChunkPrimer var3 = new ChunkPrimer();
-
-      for (int var4 = 0; var4 < this.cachedBlockIDs.length; var4++) {
-         IBlockState var5 = this.cachedBlockIDs[var4];
-         if (var5 != null) {
-            for (int var6 = 0; var6 < 16; var6++) {
-               for (int var7 = 0; var7 < 16; var7++) {
-                  var3.setBlockState(var6, var4, var7, var5);
-               }
+            if (var6.containsKey("mineshaft")) {
+                this.structureGenerators.add(new MapGenMineshaft((Map<String, String>)var6.get("mineshaft")));
             }
-         }
-      }
 
-      for (MapGenBase var10 : this.structureGenerators) {
-         var10.generate(this, this.worldObj, var1, var2, var3);
-      }
-
-      Chunk var9 = new Chunk(this.worldObj, var3, var1, var2);
-      BiomeGenBase[] var11 = this.worldObj.getWorldChunkManager().loadBlockGeneratorData((BiomeGenBase[])null, var1 * 16, var2 * 16, 16, 16);
-      byte[] var12 = var9.getBiomeArray();
-
-      for (int var13 = 0; var13 < var12.length; var13++) {
-         var12[var13] = (byte)var11[var13].biomeID;
-      }
-
-      var9.generateSkylightMap();
-      return var9;
-   }
-
-   @Override
-   public boolean chunkExists(int var1, int var2) {
-      return true;
-   }
-
-   @Override
-   public void populate(IChunkProvider var1, int var2, int var3) {
-      int var4 = var2 * 16;
-      int var5 = var3 * 16;
-      BlockPos var6 = new BlockPos(var4, 0, var5);
-      BiomeGenBase var7 = this.worldObj.getBiomeGenForCoords(new BlockPos(var4 + 16, 0, var5 + 16));
-      boolean var8 = false;
-      this.random.setSeed(this.worldObj.getSeed());
-      long var9 = this.random.nextLong() / 2L * 2L + 1L;
-      long var11 = this.random.nextLong() / 2L * 2L + 1L;
-      this.random.setSeed(var2 * var9 + var3 * var11 ^ this.worldObj.getSeed());
-      ChunkCoordIntPair var13 = new ChunkCoordIntPair(var2, var3);
-
-      for (MapGenStructure var15 : this.structureGenerators) {
-         boolean var16 = var15.generateStructure(this.worldObj, this.random, var13);
-         if (var15 instanceof MapGenVillage) {
-            var8 |= var16;
-         }
-      }
-
-      if (this.waterLakeGenerator != null && !var8 && this.random.nextInt(4) == 0) {
-         this.waterLakeGenerator
-            .generate(this.worldObj, this.random, var6.add(this.random.nextInt(16) + 8, this.random.nextInt(256), this.random.nextInt(16) + 8));
-      }
-
-      if (this.lavaLakeGenerator != null && !var8 && this.random.nextInt(8) == 0) {
-         BlockPos var17 = var6.add(this.random.nextInt(16) + 8, this.random.nextInt(this.random.nextInt(248) + 8), this.random.nextInt(16) + 8);
-         if (var17.getY() < this.worldObj.getSeaLevel() || this.random.nextInt(10) == 0) {
-            this.lavaLakeGenerator.generate(this.worldObj, this.random, var17);
-         }
-      }
-
-      if (this.hasDungeons) {
-         for (int var18 = 0; var18 < 8; var18++) {
-            new WorldGenDungeons()
-               .generate(this.worldObj, this.random, var6.add(this.random.nextInt(16) + 8, this.random.nextInt(256), this.random.nextInt(16) + 8));
-         }
-      }
-
-      if (this.hasDecoration) {
-         var7.decorate(this.worldObj, this.random, var6);
-      }
-   }
-
-   @Override
-   public boolean populateChunk(IChunkProvider var1, Chunk var2, int var3, int var4) {
-      return false;
-   }
-
-   @Override
-   public boolean saveChunks(boolean var1, IProgressUpdate var2) {
-      return true;
-   }
-
-   @Override
-   public void saveExtraData() {
-   }
-
-   @Override
-   public boolean unloadQueuedChunks() {
-      return false;
-   }
-
-   @Override
-   public boolean canSave() {
-      return true;
-   }
-
-   @Override
-   public String makeString() {
-      return "FlatLevelSource";
-   }
-
-   @Override
-   public List<BiomeGenBase.SpawnListEntry> getPossibleCreatures(EnumCreatureType var1, BlockPos var2) {
-      BiomeGenBase var3 = this.worldObj.getBiomeGenForCoords(var2);
-      return var3.getSpawnableList(var1);
-   }
-
-   @Override
-   public BlockPos getStrongholdGen(World var1, String var2, BlockPos var3) {
-      if ("Stronghold".equals(var2)) {
-         for (MapGenStructure var5 : this.structureGenerators) {
-            if (var5 instanceof MapGenStronghold) {
-               return var5.getClosestStrongholdPos(var1, var3);
+            if (var6.containsKey("stronghold")) {
+                this.structureGenerators.add(new MapGenStronghold((Map<String, String>)var6.get("stronghold")));
             }
-         }
-      }
 
-      return null;
-   }
+            if (var6.containsKey("oceanmonument")) {
+                this.structureGenerators
+                    .add(new StructureOceanMonument((Map<String, String>)var6.get("oceanmonument")));
+            }
+        }
 
-   @Override
-   public int getLoadedChunkCount() {
-      return 0;
-   }
+        if (this.flatWorldGenInfo.getWorldFeatures().containsKey("lake")) {
+            this.waterLakeGenerator = new WorldGenLakes(Blocks.water);
+        }
 
-   @Override
-   public void recreateStructures(Chunk var1, int var2, int var3) {
-      for (MapGenStructure var5 : this.structureGenerators) {
-         var5.generate(this, this.worldObj, var2, var3, (ChunkPrimer)null);
-      }
-   }
+        if (this.flatWorldGenInfo.getWorldFeatures().containsKey("lava_lake")) {
+            this.lavaLakeGenerator = new WorldGenLakes(Blocks.lava);
+        }
 
-   @Override
-   public Chunk provideChunk(BlockPos var1) {
-      return this.provideChunk(var1.getX() >> 4, var1.getZ() >> 4);
-   }
+        this.hasDungeons = this.flatWorldGenInfo.getWorldFeatures().containsKey("dungeon");
+        int var13 = 0;
+        int var14 = 0;
+        boolean var8 = true;
+
+        for (FlatLayerInfo var10 : this.flatWorldGenInfo.getFlatLayers()) {
+            for (int var11 = var10.getMinY(); var11 < var10.getMinY() + var10.getLayerCount(); var11++) {
+                IBlockState var12 = var10.getLayerMaterial();
+                if (var12.getBlock() != Blocks.air) {
+                    var8 = false;
+                    this.cachedBlockIDs[var11] = var12;
+                }
+            }
+
+            if (var10.getLayerMaterial().getBlock() == Blocks.air) {
+                var14 += var10.getLayerCount();
+            } else {
+                var13 += var10.getLayerCount() + var14;
+                var14 = 0;
+            }
+        }
+
+        par0.setSeaLevel(var13);
+        this.hasDecoration = var8 ? false : this.flatWorldGenInfo.getWorldFeatures().containsKey("decoration");
+    }
+
+    @Override
+    public Chunk provideChunk(int par0, int par1) {
+        ChunkPrimer var3 = new ChunkPrimer();
+
+        for (int var4 = 0; var4 < this.cachedBlockIDs.length; var4++) {
+            IBlockState var5 = this.cachedBlockIDs[var4];
+            if (var5 != null) {
+                for (int var6 = 0; var6 < 16; var6++) {
+                    for (int var7 = 0; var7 < 16; var7++) {
+                        var3.setBlockState(var6, var4, var7, var5);
+                    }
+                }
+            }
+        }
+
+        for (MapGenBase var10 : this.structureGenerators) {
+            var10.generate(this, this.worldObj, par0, par1, var3);
+        }
+
+        Chunk var9 = new Chunk(this.worldObj, var3, par0, par1);
+        BiomeGenBase[] var11 = this.worldObj
+            .getWorldChunkManager()
+            .loadBlockGeneratorData((BiomeGenBase[])null, par0 * 16, par1 * 16, 16, 16);
+        byte[] var12 = var9.getBiomeArray();
+
+        for (int var13 = 0; var13 < var12.length; var13++) {
+            var12[var13] = (byte)var11[var13].biomeID;
+        }
+
+        var9.generateSkylightMap();
+        return var9;
+    }
+
+    @Override
+    public boolean chunkExists(int par0, int par1) {
+        return true;
+    }
+
+    @Override
+    public void populate(IChunkProvider par0, int par1, int par2) {
+        int var4 = par1 * 16;
+        int var5 = par2 * 16;
+        BlockPos var6 = new BlockPos(var4, 0, var5);
+        BiomeGenBase var7 = this.worldObj.getBiomeGenForCoords(new BlockPos(var4 + 16, 0, var5 + 16));
+        boolean var8 = false;
+        this.random.setSeed(this.worldObj.getSeed());
+        long var9 = this.random.nextLong() / 2L * 2L + 1L;
+        long var11 = this.random.nextLong() / 2L * 2L + 1L;
+        this.random.setSeed(par1 * var9 + par2 * var11 ^ this.worldObj.getSeed());
+        ChunkCoordIntPair var13 = new ChunkCoordIntPair(par1, par2);
+
+        for (MapGenStructure var15 : this.structureGenerators) {
+            boolean var16 = var15.generateStructure(this.worldObj, this.random, var13);
+            if (var15 instanceof MapGenVillage) {
+                var8 |= var16;
+            }
+        }
+
+        if (this.waterLakeGenerator != null && !var8 && this.random.nextInt(4) == 0) {
+            this.waterLakeGenerator
+                .generate(
+                    this.worldObj,
+                    this.random,
+                    var6.add(this.random.nextInt(16) + 8, this.random.nextInt(256), this.random.nextInt(16) + 8)
+                );
+        }
+
+        if (this.lavaLakeGenerator != null && !var8 && this.random.nextInt(8) == 0) {
+            BlockPos var17 = var6.add(
+                this.random.nextInt(16) + 8,
+                this.random.nextInt(this.random.nextInt(248) + 8),
+                this.random.nextInt(16) + 8
+            );
+            if (var17.getY() < this.worldObj.getSeaLevel() || this.random.nextInt(10) == 0) {
+                this.lavaLakeGenerator.generate(this.worldObj, this.random, var17);
+            }
+        }
+
+        if (this.hasDungeons) {
+            for (int var18 = 0; var18 < 8; var18++) {
+                new WorldGenDungeons()
+                    .generate(
+                        this.worldObj,
+                        this.random,
+                        var6.add(this.random.nextInt(16) + 8, this.random.nextInt(256), this.random.nextInt(16) + 8)
+                    );
+            }
+        }
+
+        if (this.hasDecoration) {
+            var7.decorate(this.worldObj, this.random, var6);
+        }
+    }
+
+    @Override
+    public boolean populateChunk(IChunkProvider par0, Chunk par1, int par2, int par3) {
+        return false;
+    }
+
+    @Override
+    public boolean saveChunks(boolean par0, IProgressUpdate par1) {
+        return true;
+    }
+
+    @Override
+    public void saveExtraData() {
+    }
+
+    @Override
+    public boolean unloadQueuedChunks() {
+        return false;
+    }
+
+    @Override
+    public boolean canSave() {
+        return true;
+    }
+
+    @Override
+    public String makeString() {
+        return "FlatLevelSource";
+    }
+
+    @Override
+    public List<BiomeGenBase.SpawnListEntry> getPossibleCreatures(EnumCreatureType par0, BlockPos par1) {
+        BiomeGenBase var3 = this.worldObj.getBiomeGenForCoords(par1);
+        return var3.getSpawnableList(par0);
+    }
+
+    @Override
+    public BlockPos getStrongholdGen(World par0, String par1, BlockPos par2) {
+        if ("Stronghold".equals(par1)) {
+            for (MapGenStructure var5 : this.structureGenerators) {
+                if (var5 instanceof MapGenStronghold) {
+                    return var5.getClosestStrongholdPos(par0, par2);
+                }
+            }
+        }
+
+        return null;
+    }
+
+    @Override
+    public int getLoadedChunkCount() {
+        return 0;
+    }
+
+    @Override
+    public void recreateStructures(Chunk par0, int par1, int par2) {
+        for (MapGenStructure var5 : this.structureGenerators) {
+            var5.generate(this, this.worldObj, par1, par2, (ChunkPrimer)null);
+        }
+    }
+
+    @Override
+    public Chunk provideChunk(BlockPos par0) {
+        return this.provideChunk(par0.getX() >> 4, par0.getZ() >> 4);
+    }
 }

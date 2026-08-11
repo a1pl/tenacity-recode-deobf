@@ -6,38 +6,38 @@ import net.minecraft.network.PacketBuffer;
 import net.minecraft.network.play.INetHandlerPlayClient;
 
 public class S13PacketDestroyEntities implements Packet<INetHandlerPlayClient> {
-   private int[] entityIDs;
+    private int[] entityIDs;
 
-   public S13PacketDestroyEntities() {
-   }
+    public S13PacketDestroyEntities() {
+    }
 
-   public S13PacketDestroyEntities(int... var1) {
-      this.entityIDs = var1;
-   }
+    public S13PacketDestroyEntities(int... par0) {
+        this.entityIDs = par0;
+    }
 
-   @Override
-   public void readPacketData(PacketBuffer var1) throws IOException {
-      this.entityIDs = new int[var1.readVarIntFromBuffer()];
+    @Override
+    public void readPacketData(PacketBuffer par0) throws IOException {
+        this.entityIDs = new int[par0.readVarIntFromBuffer()];
 
-      for (int var2 = 0; var2 < this.entityIDs.length; var2++) {
-         this.entityIDs[var2] = var1.readVarIntFromBuffer();
-      }
-   }
+        for (int var2 = 0; var2 < this.entityIDs.length; var2++) {
+            this.entityIDs[var2] = par0.readVarIntFromBuffer();
+        }
+    }
 
-   @Override
-   public void writePacketData(PacketBuffer var1) throws IOException {
-      var1.writeVarIntToBuffer(this.entityIDs.length);
+    @Override
+    public void writePacketData(PacketBuffer par0) throws IOException {
+        par0.writeVarIntToBuffer(this.entityIDs.length);
 
-      for (int var2 = 0; var2 < this.entityIDs.length; var2++) {
-         var1.writeVarIntToBuffer(this.entityIDs[var2]);
-      }
-   }
+        for (int var2 = 0; var2 < this.entityIDs.length; var2++) {
+            par0.writeVarIntToBuffer(this.entityIDs[var2]);
+        }
+    }
 
-   public void processPacket(INetHandlerPlayClient var1) {
-      var1.handleDestroyEntities(this);
-   }
+    public void processPacket(INetHandlerPlayClient par0) {
+        par0.handleDestroyEntities(this);
+    }
 
-   public int[] getEntityIDs() {
-      return this.entityIDs;
-   }
+    public int[] getEntityIDs() {
+        return this.entityIDs;
+    }
 }

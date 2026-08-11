@@ -4,8 +4,8 @@ import net.minecraft.util.ResourceLocation;
 import net.optifine.util.EntityUtils;
 
 public class EntityClassLocator implements IObjectLocator {
-   @Override
-   public Object getObject(ResourceLocation var1) {
-      return EntityUtils.getEntityClassByName(var1.getResourcePath());
-   }
+    @Override
+    public Object getObject(ResourceLocation par0) {
+        return EntityUtils.getEntityClassByName(par0.getResourcePath());
+    }
 }

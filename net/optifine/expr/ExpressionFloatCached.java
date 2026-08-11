@@ -1,36 +1,36 @@
 package net.optifine.expr;
 
 public class ExpressionFloatCached implements IExpressionFloat, IExpressionCached {
-   private IExpressionFloat expression;
-   private boolean cached;
-   private float value;
+    private IExpressionFloat expression;
+    private boolean cached;
+    private float value;
 
-   public ExpressionFloatCached(IExpressionFloat var1) {
-      this.expression = var1;
-   }
+    public ExpressionFloatCached(IExpressionFloat par0) {
+        this.expression = par0;
+    }
 
-   @Override
-   public float eval() {
-      if (!this.cached) {
-         this.value = this.expression.eval();
-         this.cached = true;
-      }
+    @Override
+    public float eval() {
+        if (!this.cached) {
+            this.value = this.expression.eval();
+            this.cached = true;
+        }
 
-      return this.value;
-   }
+        return this.value;
+    }
 
-   @Override
-   public void reset() {
-      this.cached = false;
-   }
+    @Override
+    public void reset() {
+        this.cached = false;
+    }
 
-   @Override
-   public ExpressionType getExpressionType() {
-      return ExpressionType.FLOAT;
-   }
+    @Override
+    public ExpressionType getExpressionType() {
+        return ExpressionType.FLOAT;
+    }
 
-   @Override
-   public String toString() {
-      return "cached(" + this.expression + ")";
-   }
+    @Override
+    public String toString() {
+        return "cached(" + this.expression + ")";
+    }
 }

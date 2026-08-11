@@ -15,69 +15,80 @@ import net.minecraft.world.IBlockAccess;
 import net.minecraft.world.World;
 
 public class BlockSign extends BlockContainer {
-   protected BlockSign() {
-      super(Material.wood);
-      this.setBlockBounds(0.25F, 0.0F, 0.25F, 0.75F, 1.0F, 0.75F);
-   }
+    protected BlockSign() {
+        super(Material.wood);
+        float var1 = 0.25F;
+        float var2 = 1.0F;
+        this.setBlockBounds(0.5F - var1, 0.0F, 0.5F - var1, 0.5F + var1, var2, 0.5F + var1);
+    }
 
-   @Override
-   public AxisAlignedBB getCollisionBoundingBox(World var1, BlockPos var2, IBlockState var3) {
-      return null;
-   }
+    @Override
+    public AxisAlignedBB getCollisionBoundingBox(World par0, BlockPos par1, IBlockState par2) {
+        return null;
+    }
 
-   @Override
-   public AxisAlignedBB getSelectedBoundingBox(World var1, BlockPos var2) {
-      this.setBlockBoundsBasedOnState(var1, var2);
-      return super.getSelectedBoundingBox(var1, var2);
-   }
+    @Override
+    public AxisAlignedBB getSelectedBoundingBox(World par0, BlockPos par1) {
+        this.setBlockBoundsBasedOnState(par0, par1);
+        return super.getSelectedBoundingBox(par0, par1);
+    }
 
-   @Override
-   public boolean isFullCube() {
-      return false;
-   }
+    @Override
+    public boolean isFullCube() {
+        return false;
+    }
 
-   @Override
-   public boolean isPassable(IBlockAccess var1, BlockPos var2) {
-      return true;
-   }
+    @Override
+    public boolean isPassable(IBlockAccess par0, BlockPos par1) {
+        return true;
+    }
 
-   @Override
-   public boolean isOpaqueCube() {
-      return false;
-   }
+    @Override
+    public boolean isOpaqueCube() {
+        return false;
+    }
 
-   @Override
-   public boolean canSpawnInBlock() {
-      return true;
-   }
+    @Override
+    public boolean canSpawnInBlock() {
+        return true;
+    }
 
-   @Override
-   public TileEntity createNewTileEntity(World var1, int var2) {
-      return new TileEntitySign();
-   }
+    @Override
+    public TileEntity createNewTileEntity(World par0, int par1) {
+        return new TileEntitySign();
+    }
 
-   @Override
-   public Item getItemDropped(IBlockState var1, Random var2, int var3) {
-      return Items.sign;
-   }
+    @Override
+    public Item getItemDropped(IBlockState par0, Random par1, int par2) {
+        return Items.sign;
+    }
 
-   @Override
-   public Item getItem(World var1, BlockPos var2) {
-      return Items.sign;
-   }
+    @Override
+    public Item getItem(World par0, BlockPos par1) {
+        return Items.sign;
+    }
 
-   @Override
-   public boolean onBlockActivated(World var1, BlockPos var2, IBlockState var3, EntityPlayer var4, EnumFacing var5, float var6, float var7, float var8) {
-      if (var1.isRemote) {
-         return true;
-      } else {
-         TileEntity var9 = var1.getTileEntity(var2);
-         return var9 instanceof TileEntitySign ? ((TileEntitySign)var9).executeCommand(var4) : false;
-      }
-   }
+    @Override
+    public boolean onBlockActivated(
+        World par0,
+        BlockPos par1,
+        IBlockState par2,
+        EntityPlayer par3,
+        EnumFacing par4,
+        float par5,
+        float par6,
+        float par7
+    ) {
+        if (par0.isRemote) {
+            return true;
+        }
 
-   @Override
-   public boolean canPlaceBlockAt(World var1, BlockPos var2) {
-      return !this.hasInvalidNeighbor(var1, var2) && super.canPlaceBlockAt(var1, var2);
-   }
+        TileEntity var9 = par0.getTileEntity(par1);
+        return var9 instanceof TileEntitySign ? ((TileEntitySign)var9).executeCommand(par3) : false;
+    }
+
+    @Override
+    public boolean canPlaceBlockAt(World par0, BlockPos par1) {
+        return !this.hasInvalidNeighbor(par0, par1) && super.canPlaceBlockAt(par0, par1);
+    }
 }

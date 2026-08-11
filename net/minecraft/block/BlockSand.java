@@ -11,95 +11,97 @@ import net.minecraft.item.ItemStack;
 import net.minecraft.util.IStringSerializable;
 
 public class BlockSand extends BlockFalling {
-   public static final PropertyEnum<BlockSand.EnumType> VARIANT = PropertyEnum.create("variant", BlockSand.EnumType.class);
+    public static final PropertyEnum<BlockSand.EnumType> VARIANT = PropertyEnum.create(
+        "variant", BlockSand.EnumType.class
+    );
 
-   public BlockSand() {
-      this.setDefaultState(this.blockState.getBaseState().withProperty(VARIANT, BlockSand.EnumType.SAND));
-   }
+    public BlockSand() {
+        this.setDefaultState(this.blockState.getBaseState().withProperty(VARIANT, BlockSand.EnumType.SAND));
+    }
 
-   @Override
-   public int damageDropped(IBlockState var1) {
-      return var1.getValue(VARIANT).getMetadata();
-   }
+    @Override
+    public int damageDropped(IBlockState par0) {
+        return par0.getValue(VARIANT).getMetadata();
+    }
 
-   @Override
-   public void getSubBlocks(Item var1, CreativeTabs var2, List<ItemStack> var3) {
-      for (BlockSand.EnumType var7 : BlockSand.EnumType.values()) {
-         var3.add(new ItemStack(var1, 1, var7.getMetadata()));
-      }
-   }
+    @Override
+    public void getSubBlocks(Item par0, CreativeTabs par1, List<ItemStack> par2) {
+        for (BlockSand.EnumType var7 : BlockSand.EnumType.values()) {
+            par2.add(new ItemStack(par0, 1, var7.getMetadata()));
+        }
+    }
 
-   @Override
-   public MapColor getMapColor(IBlockState var1) {
-      return var1.getValue(VARIANT).getMapColor();
-   }
+    @Override
+    public MapColor getMapColor(IBlockState par0) {
+        return par0.getValue(VARIANT).getMapColor();
+    }
 
-   @Override
-   public IBlockState getStateFromMeta(int var1) {
-      return this.getDefaultState().withProperty(VARIANT, BlockSand.EnumType.byMetadata(var1));
-   }
+    @Override
+    public IBlockState getStateFromMeta(int par0) {
+        return this.getDefaultState().withProperty(VARIANT, BlockSand.EnumType.byMetadata(par0));
+    }
 
-   @Override
-   public int getMetaFromState(IBlockState var1) {
-      return var1.getValue(VARIANT).getMetadata();
-   }
+    @Override
+    public int getMetaFromState(IBlockState par0) {
+        return par0.getValue(VARIANT).getMetadata();
+    }
 
-   @Override
-   protected BlockState createBlockState() {
-      return new BlockState(this, VARIANT);
-   }
+    @Override
+    protected BlockState createBlockState() {
+        return new BlockState(this, VARIANT);
+    }
 
-   public static enum EnumType implements IStringSerializable {
-      SAND(0, "sand", "default", MapColor.sandColor),
-      RED_SAND(1, "red_sand", "red", MapColor.adobeColor);
+    public enum EnumType implements IStringSerializable {
+        SAND(0, "sand", "default", MapColor.sandColor),
+        RED_SAND(1, "red_sand", "red", MapColor.adobeColor);
 
-      private static final BlockSand.EnumType[] META_LOOKUP = new BlockSand.EnumType[values().length];
-      private final int meta;
-      private final String name;
-      private final MapColor mapColor;
-      private final String unlocalizedName;
+        private static final BlockSand.EnumType[] META_LOOKUP = new BlockSand.EnumType[values().length];
+        private final int meta;
+        private final String name;
+        private final MapColor mapColor;
+        private final String unlocalizedName;
 
-      private EnumType(int var3, String var4, String var5, MapColor var6) {
-         this.meta = var3;
-         this.name = var4;
-         this.mapColor = var6;
-         this.unlocalizedName = var5;
-      }
+        EnumType(int par2, String par3, String par4, MapColor par5) {
+            this.meta = par2;
+            this.name = par3;
+            this.mapColor = par5;
+            this.unlocalizedName = par4;
+        }
 
-      public int getMetadata() {
-         return this.meta;
-      }
+        public int getMetadata() {
+            return this.meta;
+        }
 
-      @Override
-      public String toString() {
-         return this.name;
-      }
+        @Override
+        public String toString() {
+            return this.name;
+        }
 
-      public MapColor getMapColor() {
-         return this.mapColor;
-      }
+        public MapColor getMapColor() {
+            return this.mapColor;
+        }
 
-      public static BlockSand.EnumType byMetadata(int var0) {
-         if (var0 < 0 || var0 >= META_LOOKUP.length) {
-            var0 = 0;
-         }
+        public static BlockSand.EnumType byMetadata(int par0) {
+            if (par0 < 0 || par0 >= META_LOOKUP.length) {
+                par0 = 0;
+            }
 
-         return META_LOOKUP[var0];
-      }
+            return META_LOOKUP[par0];
+        }
 
-      @Override
-      public String getName() {
-         return this.name;
-      }
+        @Override
+        public String getName() {
+            return this.name;
+        }
 
-      public String getUnlocalizedName() {
-         return this.unlocalizedName;
-      }
+        public String getUnlocalizedName() {
+            return this.unlocalizedName;
+        }
 
-      static {
-         for (BlockSand.EnumType var3 : values()) {
-            META_LOOKUP[var3.getMetadata()] = var3;
-         }
-      }
-   }
+        static {
+            for (BlockSand.EnumType var3 : values()) {
+                META_LOOKUP[var3.getMetadata()] = var3;
+            }
+        }
+    }
 }

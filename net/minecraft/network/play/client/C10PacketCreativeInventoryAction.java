@@ -7,43 +7,43 @@ import net.minecraft.network.PacketBuffer;
 import net.minecraft.network.play.INetHandlerPlayServer;
 
 public class C10PacketCreativeInventoryAction implements Packet<INetHandlerPlayServer> {
-   private int slotId;
-   private ItemStack stack;
+    private int slotId;
+    private ItemStack stack;
 
-   public C10PacketCreativeInventoryAction() {
-   }
+    public C10PacketCreativeInventoryAction() {
+    }
 
-   public C10PacketCreativeInventoryAction(int var1, ItemStack var2) {
-      this.slotId = var1;
-      this.stack = var2 != null ? var2.copy() : null;
-   }
+    public C10PacketCreativeInventoryAction(int par0, ItemStack par1) {
+        this.slotId = par0;
+        this.stack = par1 != null ? par1.copy() : null;
+    }
 
-   public void processPacket(INetHandlerPlayServer var1) {
-      var1.processCreativeInventoryAction(this);
-   }
+    public void processPacket(INetHandlerPlayServer par0) {
+        par0.processCreativeInventoryAction(this);
+    }
 
-   @Override
-   public void readPacketData(PacketBuffer var1) throws IOException {
-      this.slotId = var1.readShort();
-      this.stack = var1.readItemStackFromBuffer();
-   }
+    @Override
+    public void readPacketData(PacketBuffer par0) throws IOException {
+        this.slotId = par0.readShort();
+        this.stack = par0.readItemStackFromBuffer();
+    }
 
-   @Override
-   public void writePacketData(PacketBuffer var1) throws IOException {
-      var1.writeShort(this.slotId);
-      var1.writeItemStackToBuffer(this.stack);
-   }
+    @Override
+    public void writePacketData(PacketBuffer par0) throws IOException {
+        par0.writeShort(this.slotId);
+        par0.writeItemStackToBuffer(this.stack);
+    }
 
-   public int getSlotId() {
-      return this.slotId;
-   }
+    public int getSlotId() {
+        return this.slotId;
+    }
 
-   public ItemStack getStack() {
-      return this.stack;
-   }
+    public ItemStack getStack() {
+        return this.stack;
+    }
 
-   @Override
-   public int getID() {
-      return 16;
-   }
+    @Override
+    public int getID() {
+        return 16;
+    }
 }

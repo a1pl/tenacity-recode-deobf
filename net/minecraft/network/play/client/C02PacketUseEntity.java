@@ -9,77 +9,77 @@ import net.minecraft.util.Vec3;
 import net.minecraft.world.World;
 
 public class C02PacketUseEntity implements Packet<INetHandlerPlayServer> {
-   private int entityId;
-   private C02PacketUseEntity.Action action;
-   private Vec3 hitVec;
+    private int entityId;
+    private C02PacketUseEntity.Action action;
+    private Vec3 hitVec;
 
-   public C02PacketUseEntity() {
-   }
+    public C02PacketUseEntity() {
+    }
 
-   public C02PacketUseEntity(Entity var1, C02PacketUseEntity.Action var2) {
-      this.entityId = var1.getEntityId();
-      this.action = var2;
-   }
+    public C02PacketUseEntity(Entity par0, C02PacketUseEntity.Action par1) {
+        this.entityId = par0.getEntityId();
+        this.action = par1;
+    }
 
-   public C02PacketUseEntity(Entity var1, Vec3 var2) {
-      this(var1, C02PacketUseEntity.Action.INTERACT_AT);
-      this.hitVec = var2;
-   }
+    public C02PacketUseEntity(Entity par0, Vec3 par1) {
+        this(par0, C02PacketUseEntity.Action.INTERACT_AT);
+        this.hitVec = par1;
+    }
 
-   @Override
-   public void readPacketData(PacketBuffer var1) throws IOException {
-      this.entityId = var1.readVarIntFromBuffer();
-      this.action = var1.readEnumValue(C02PacketUseEntity.Action.class);
-      if (this.action == C02PacketUseEntity.Action.INTERACT_AT) {
-         this.hitVec = new Vec3(var1.readFloat(), var1.readFloat(), var1.readFloat());
-      }
-   }
+    @Override
+    public void readPacketData(PacketBuffer par0) throws IOException {
+        this.entityId = par0.readVarIntFromBuffer();
+        this.action = par0.readEnumValue(C02PacketUseEntity.Action.class);
+        if (this.action == C02PacketUseEntity.Action.INTERACT_AT) {
+            this.hitVec = new Vec3(par0.readFloat(), par0.readFloat(), par0.readFloat());
+        }
+    }
 
-   @Override
-   public void writePacketData(PacketBuffer var1) throws IOException {
-      var1.writeVarIntToBuffer(this.entityId);
-      var1.writeEnumValue(this.action);
-      if (this.action == C02PacketUseEntity.Action.INTERACT_AT) {
-         var1.writeFloat((float)this.hitVec.xCoord);
-         var1.writeFloat((float)this.hitVec.yCoord);
-         var1.writeFloat((float)this.hitVec.zCoord);
-      }
-   }
+    @Override
+    public void writePacketData(PacketBuffer par0) throws IOException {
+        par0.writeVarIntToBuffer(this.entityId);
+        par0.writeEnumValue(this.action);
+        if (this.action == C02PacketUseEntity.Action.INTERACT_AT) {
+            par0.writeFloat((float)this.hitVec.xCoord);
+            par0.writeFloat((float)this.hitVec.yCoord);
+            par0.writeFloat((float)this.hitVec.zCoord);
+        }
+    }
 
-   public void processPacket(INetHandlerPlayServer var1) {
-      var1.processUseEntity(this);
-   }
+    public void processPacket(INetHandlerPlayServer par0) {
+        par0.processUseEntity(this);
+    }
 
-   public Entity getEntityFromWorld(World var1) {
-      return var1.getEntityByID(this.entityId);
-   }
+    public Entity getEntityFromWorld(World par0) {
+        return par0.getEntityByID(this.entityId);
+    }
 
-   public C02PacketUseEntity.Action getAction() {
-      return this.action;
-   }
+    public C02PacketUseEntity.Action getAction() {
+        return this.action;
+    }
 
-   public Vec3 getHitVec() {
-      return this.hitVec;
-   }
+    public Vec3 getHitVec() {
+        return this.hitVec;
+    }
 
-   @Override
-   public int getID() {
-      return 8;
-   }
+    @Override
+    public int getID() {
+        return 8;
+    }
 
-   public static enum Action {
-      INTERACT(0),
-      ATTACK(1),
-      INTERACT_AT(2);
+    public enum Action {
+        INTERACT(0),
+        ATTACK(1),
+        INTERACT_AT(2);
 
-      private final int id;
+        private final int id;
 
-      private Action(int var3) {
-         this.id = var3;
-      }
+        Action(int par2) {
+            this.id = par2;
+        }
 
-      public int getId() {
-         return this.id;
-      }
-   }
+        public int getId() {
+            return this.id;
+        }
+    }
 }

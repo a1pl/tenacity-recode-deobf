@@ -5,8 +5,10 @@ import net.minecraft.block.state.IBlockState;
 import net.minecraft.client.resources.model.ModelResourceLocation;
 
 public class DefaultStateMapper extends StateMapperBase {
-   @Override
-   protected ModelResourceLocation getModelResourceLocation(IBlockState var1) {
-      return new ModelResourceLocation(Block.blockRegistry.getNameForObject(var1.getBlock()), this.getPropertyString(var1.getProperties()));
-   }
+    @Override
+    protected ModelResourceLocation getModelResourceLocation(IBlockState par0) {
+        return new ModelResourceLocation(
+            Block.blockRegistry.getNameForObject(par0.getBlock()), this.getPropertyString(par0.getProperties())
+        );
+    }
 }

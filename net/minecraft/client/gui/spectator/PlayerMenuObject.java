@@ -11,35 +11,35 @@ import net.minecraft.util.IChatComponent;
 import net.minecraft.util.ResourceLocation;
 
 public class PlayerMenuObject implements ISpectatorMenuObject {
-   private final GameProfile profile;
-   private final ResourceLocation resourceLocation;
+    private final GameProfile profile;
+    private final ResourceLocation resourceLocation;
 
-   public PlayerMenuObject(GameProfile var1) {
-      this.profile = var1;
-      this.resourceLocation = AbstractClientPlayer.getLocationSkin(var1.getName());
-      AbstractClientPlayer.getDownloadImageSkin(this.resourceLocation, var1.getName());
-   }
+    public PlayerMenuObject(GameProfile par0) {
+        this.profile = par0;
+        this.resourceLocation = AbstractClientPlayer.getLocationSkin(par0.getName());
+        AbstractClientPlayer.getDownloadImageSkin(this.resourceLocation, par0.getName());
+    }
 
-   @Override
-   public void func_178661_a(SpectatorMenu var1) {
-      Minecraft.getMinecraft().getNetHandler().addToSendQueue(new C18PacketSpectate(this.profile.getId()));
-   }
+    @Override
+    public void func_178661_a(SpectatorMenu par0) {
+        Minecraft.getMinecraft().getNetHandler().addToSendQueue(new C18PacketSpectate(this.profile.getId()));
+    }
 
-   @Override
-   public IChatComponent getSpectatorName() {
-      return new ChatComponentText(this.profile.getName());
-   }
+    @Override
+    public IChatComponent getSpectatorName() {
+        return new ChatComponentText(this.profile.getName());
+    }
 
-   @Override
-   public void func_178663_a(float var1, int var2) {
-      Minecraft.getMinecraft().getTextureManager().bindTexture(this.resourceLocation);
-      GlStateManager.color(1.0F, 1.0F, 1.0F, var2 / 255.0F);
-      Gui.drawScaledCustomSizeModalRect(2.0F, 2.0F, 8.0F, 8.0F, 8.0F, 8.0F, 12.0F, 12.0F, 64.0F, 64.0F);
-      Gui.drawScaledCustomSizeModalRect(2.0F, 2.0F, 40.0F, 8.0F, 8.0F, 8.0F, 12.0F, 12.0F, 64.0F, 64.0F);
-   }
+    @Override
+    public void func_178663_a(float par0, int par1) {
+        Minecraft.getMinecraft().getTextureManager().bindTexture(this.resourceLocation);
+        GlStateManager.color(1.0F, 1.0F, 1.0F, par1 / 255.0F);
+        Gui.drawScaledCustomSizeModalRect(2.0F, 2.0F, 8.0F, 8.0F, 8.0F, 8.0F, 12.0F, 12.0F, 64.0F, 64.0F);
+        Gui.drawScaledCustomSizeModalRect(2.0F, 2.0F, 40.0F, 8.0F, 8.0F, 8.0F, 12.0F, 12.0F, 64.0F, 64.0F);
+    }
 
-   @Override
-   public boolean func_178662_A_() {
-      return true;
-   }
+    @Override
+    public boolean func_178662_A_() {
+        return true;
+    }
 }

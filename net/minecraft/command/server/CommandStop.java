@@ -6,22 +6,22 @@ import net.minecraft.command.ICommandSender;
 import net.minecraft.server.MinecraftServer;
 
 public class CommandStop extends CommandBase {
-   @Override
-   public String getCommandName() {
-      return "stop";
-   }
+    @Override
+    public String getCommandName() {
+        return "stop";
+    }
 
-   @Override
-   public String getCommandUsage(ICommandSender var1) {
-      return "commands.stop.usage";
-   }
+    @Override
+    public String getCommandUsage(ICommandSender par0) {
+        return "commands.stop.usage";
+    }
 
-   @Override
-   public void processCommand(ICommandSender var1, String[] var2) throws CommandException {
-      if (MinecraftServer.getServer().worldServers != null) {
-         notifyOperators(var1, this, "commands.stop.start");
-      }
+    @Override
+    public void processCommand(ICommandSender par0, String[] par1) throws CommandException {
+        if (MinecraftServer.getServer().worldServers != null) {
+            notifyOperators(par0, this, "commands.stop.start");
+        }
 
-      MinecraftServer.getServer().initiateShutdown();
-   }
+        MinecraftServer.getServer().initiateShutdown();
+    }
 }

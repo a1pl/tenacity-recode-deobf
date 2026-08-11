@@ -9,46 +9,49 @@ import net.minecraft.util.BlockPos;
 import net.minecraft.world.World;
 
 public class InventoryHelper {
-   private static final Random RANDOM = new Random();
+    private static final Random RANDOM = new Random();
 
-   public static void dropInventoryItems(World var0, BlockPos var1, IInventory var2) {
-      dropInventoryItems(var0, var1.getX(), var1.getY(), var1.getZ(), var2);
-   }
+    public static void dropInventoryItems(World par0, BlockPos par1, IInventory par2) {
+        dropInventoryItems(par0, par1.getX(), par1.getY(), par1.getZ(), par2);
+    }
 
-   public static void dropInventoryItems(World var0, Entity var1, IInventory var2) {
-      dropInventoryItems(var0, var1.posX, var1.posY, var1.posZ, var2);
-   }
+    public static void dropInventoryItems(World par0, Entity par1, IInventory par2) {
+        dropInventoryItems(par0, par1.posX, par1.posY, par1.posZ, par2);
+    }
 
-   private static void dropInventoryItems(World var0, double var1, double var3, double var5, IInventory var7) {
-      for (int var8 = 0; var8 < var7.getSizeInventory(); var8++) {
-         ItemStack var9 = var7.getStackInSlot(var8);
-         if (var9 != null) {
-            spawnItemStack(var0, var1, var3, var5, var9);
-         }
-      }
-   }
+    private static void dropInventoryItems(World par0, double par1, double par2, double par3, IInventory par4) {
+        for (int var8 = 0; var8 < par4.getSizeInventory(); var8++) {
+            ItemStack var9 = par4.getStackInSlot(var8);
+            if (var9 != null) {
+                spawnItemStack(par0, par1, par3, par3, var9);
+            }
+        }
+    }
 
-   private static void spawnItemStack(World var0, double var1, double var3, double var5, ItemStack var7) {
-      float var8 = RANDOM.nextFloat() * 0.8F + 0.1F;
-      float var9 = RANDOM.nextFloat() * 0.8F + 0.1F;
-      float var10 = RANDOM.nextFloat() * 0.8F + 0.1F;
+    private static void spawnItemStack(World par0, double par1, double par2, double par3, ItemStack par4) {
+        float var8 = RANDOM.nextFloat() * 0.8F + 0.1F;
+        float var9 = RANDOM.nextFloat() * 0.8F + 0.1F;
+        float var10 = RANDOM.nextFloat() * 0.8F + 0.1F;
 
-      while (var7.stackSize > 0) {
-         int var11 = RANDOM.nextInt(21) + 10;
-         if (var11 > var7.stackSize) {
-            var11 = var7.stackSize;
-         }
+        while (par4.stackSize > 0) {
+            int var11 = RANDOM.nextInt(21) + 10;
+            if (var11 > par4.stackSize) {
+                var11 = par4.stackSize;
+            }
 
-         var7.stackSize -= var11;
-         EntityItem var12 = new EntityItem(var0, var1 + var8, var3 + var9, var5 + var10, new ItemStack(var7.getItem(), var11, var7.getMetadata()));
-         if (var7.hasTagCompound()) {
-            var12.getEntityItem().setTagCompound((NBTTagCompound)var7.getTagCompound().copy());
-         }
+            par4.stackSize -= var11;
+            EntityItem var12 = new EntityItem(
+                par0, par1 + var8, par3 + var9, par3 + var10, new ItemStack(par4.getItem(), var11, par4.getMetadata())
+            );
+            if (par4.hasTagCompound()) {
+                var12.getEntityItem().setTagCompound((NBTTagCompound)par4.getTagCompound().copy());
+            }
 
-         var12.motionX = RANDOM.nextGaussian() * 0.05F;
-         var12.motionY = RANDOM.nextGaussian() * 0.05F + 0.2F;
-         var12.motionZ = RANDOM.nextGaussian() * 0.05F;
-         var0.spawnEntityInWorld(var12);
-      }
-   }
+            float var13 = 0.05F;
+            var12.motionX = RANDOM.nextGaussian() * var13;
+            var12.motionY = RANDOM.nextGaussian() * var13 + 0.2F;
+            var12.motionZ = RANDOM.nextGaussian() * var13;
+            par0.spawnEntityInWorld(var12);
+        }
+    }
 }

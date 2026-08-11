@@ -7,38 +7,38 @@ import net.minecraft.network.play.INetHandlerPlayClient;
 import net.minecraft.potion.PotionEffect;
 
 public class S1EPacketRemoveEntityEffect implements Packet<INetHandlerPlayClient> {
-   private int entityId;
-   private int effectId;
+    private int entityId;
+    private int effectId;
 
-   public S1EPacketRemoveEntityEffect() {
-   }
+    public S1EPacketRemoveEntityEffect() {
+    }
 
-   public S1EPacketRemoveEntityEffect(int var1, PotionEffect var2) {
-      this.entityId = var1;
-      this.effectId = var2.getPotionID();
-   }
+    public S1EPacketRemoveEntityEffect(int par0, PotionEffect par1) {
+        this.entityId = par0;
+        this.effectId = par1.getPotionID();
+    }
 
-   @Override
-   public void readPacketData(PacketBuffer var1) throws IOException {
-      this.entityId = var1.readVarIntFromBuffer();
-      this.effectId = var1.readUnsignedByte();
-   }
+    @Override
+    public void readPacketData(PacketBuffer par0) throws IOException {
+        this.entityId = par0.readVarIntFromBuffer();
+        this.effectId = par0.readUnsignedByte();
+    }
 
-   @Override
-   public void writePacketData(PacketBuffer var1) throws IOException {
-      var1.writeVarIntToBuffer(this.entityId);
-      var1.writeByte(this.effectId);
-   }
+    @Override
+    public void writePacketData(PacketBuffer par0) throws IOException {
+        par0.writeVarIntToBuffer(this.entityId);
+        par0.writeByte(this.effectId);
+    }
 
-   public void processPacket(INetHandlerPlayClient var1) {
-      var1.handleRemoveEntityEffect(this);
-   }
+    public void processPacket(INetHandlerPlayClient par0) {
+        par0.handleRemoveEntityEffect(this);
+    }
 
-   public int getEntityId() {
-      return this.entityId;
-   }
+    public int getEntityId() {
+        return this.entityId;
+    }
 
-   public int getEffectId() {
-      return this.effectId;
-   }
+    public int getEffectId() {
+        return this.effectId;
+    }
 }

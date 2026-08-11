@@ -7,23 +7,23 @@ import net.minecraft.util.Vec3;
 import net.minecraft.world.World;
 
 public interface ICommandSender {
-   String getName();
+    String getName();
 
-   IChatComponent getDisplayName();
+    IChatComponent getDisplayName();
 
-   void addChatMessage(IChatComponent var1);
+    void addChatMessage(IChatComponent par0);
 
-   boolean canCommandSenderUseCommand(int var1, String var2);
+    boolean canCommandSenderUseCommand(int par0, String par1);
 
-   BlockPos getPosition();
+    BlockPos getPosition();
 
-   Vec3 getPositionVector();
+    Vec3 getPositionVector();
 
-   World getEntityWorld();
+    World getEntityWorld();
 
-   Entity getCommandSenderEntity();
+    Entity getCommandSenderEntity();
 
-   boolean sendCommandFeedback();
+    boolean sendCommandFeedback();
 
-   void setCommandStat(CommandResultStats.Type var1, int var2);
+    void setCommandStat(CommandResultStats.Type par0, int par1);
 }

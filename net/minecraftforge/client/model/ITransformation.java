@@ -1,12 +1,12 @@
 package net.minecraftforge.client.model;
 
 import net.minecraft.util.EnumFacing;
-import org.lwjgl.util.vector.Matrix4f;
+import org.lwjglx.util.vector.Matrix4f;
 
 public interface ITransformation {
-   Matrix4f getMatrix();
+    Matrix4f getMatrix();
 
-   EnumFacing rotate(EnumFacing var1);
+    EnumFacing rotate(EnumFacing par0);
 
-   int rotate(EnumFacing var1, int var2);
+    int rotate(EnumFacing par0, int par1);
 }

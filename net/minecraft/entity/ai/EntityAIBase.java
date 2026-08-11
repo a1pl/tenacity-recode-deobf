@@ -1,32 +1,32 @@
 package net.minecraft.entity.ai;
 
 public abstract class EntityAIBase {
-   private int mutexBits;
+    private int mutexBits;
 
-   public abstract boolean shouldExecute();
+    public abstract boolean shouldExecute();
 
-   public boolean continueExecuting() {
-      return this.shouldExecute();
-   }
+    public boolean continueExecuting() {
+        return this.shouldExecute();
+    }
 
-   public boolean isInterruptible() {
-      return true;
-   }
+    public boolean isInterruptible() {
+        return true;
+    }
 
-   public void startExecuting() {
-   }
+    public void startExecuting() {
+    }
 
-   public void resetTask() {
-   }
+    public void resetTask() {
+    }
 
-   public void updateTask() {
-   }
+    public void updateTask() {
+    }
 
-   public void setMutexBits(int var1) {
-      this.mutexBits = var1;
-   }
+    public void setMutexBits(int par0) {
+        this.mutexBits = par0;
+    }
 
-   public int getMutexBits() {
-      return this.mutexBits;
-   }
+    public int getMutexBits() {
+        return this.mutexBits;
+    }
 }

@@ -17,110 +17,125 @@ import net.minecraft.util.EnumFacing;
 import net.minecraft.world.World;
 
 public class BlockCommandBlock extends BlockContainer {
-   public static final PropertyBool TRIGGERED = PropertyBool.create("triggered");
+    public static final PropertyBool TRIGGERED = PropertyBool.create("triggered");
 
-   public BlockCommandBlock() {
-      super(Material.iron, MapColor.adobeColor);
-      this.setDefaultState(this.blockState.getBaseState().withProperty(TRIGGERED, false));
-   }
+    public BlockCommandBlock() {
+        super(Material.iron, MapColor.adobeColor);
+        this.setDefaultState(this.blockState.getBaseState().withProperty(TRIGGERED, false));
+    }
 
-   @Override
-   public TileEntity createNewTileEntity(World var1, int var2) {
-      return new TileEntityCommandBlock();
-   }
+    @Override
+    public TileEntity createNewTileEntity(World par0, int par1) {
+        return new TileEntityCommandBlock();
+    }
 
-   @Override
-   public void onNeighborBlockChange(World var1, BlockPos var2, IBlockState var3, Block var4) {
-      if (!var1.isRemote) {
-         boolean var5 = var1.isBlockPowered(var2);
-         boolean var6 = var3.getValue(TRIGGERED);
-         if (var5 && !var6) {
-            var1.setBlockState(var2, var3.withProperty(TRIGGERED, true), 4);
-            var1.scheduleUpdate(var2, this, this.tickRate(var1));
-         } else if (!var5 && var6) {
-            var1.setBlockState(var2, var3.withProperty(TRIGGERED, false), 4);
-         }
-      }
-   }
+    @Override
+    public void onNeighborBlockChange(World par0, BlockPos par1, IBlockState par2, Block par3) {
+        if (!par0.isRemote) {
+            boolean var5 = par0.isBlockPowered(par1);
+            boolean var6 = par2.getValue(TRIGGERED);
+            if (var5 && !var6) {
+                par0.setBlockState(par1, par2.withProperty(TRIGGERED, true), 4);
+                par0.scheduleUpdate(par1, this, this.tickRate(par0));
+            } else if (!var5 && var6) {
+                par0.setBlockState(par1, par2.withProperty(TRIGGERED, false), 4);
+            }
+        }
+    }
 
-   @Override
-   public void updateTick(World var1, BlockPos var2, IBlockState var3, Random var4) {
-      TileEntity var5 = var1.getTileEntity(var2);
-      if (var5 instanceof TileEntityCommandBlock) {
-         ((TileEntityCommandBlock)var5).getCommandBlockLogic().trigger(var1);
-         var1.updateComparatorOutputLevel(var2, this);
-      }
-   }
+    @Override
+    public void updateTick(World par0, BlockPos par1, IBlockState par2, Random par3) {
+        TileEntity var5 = par0.getTileEntity(par1);
+        if (var5 instanceof TileEntityCommandBlock) {
+            ((TileEntityCommandBlock)var5).getCommandBlockLogic().trigger(par0);
+            par0.updateComparatorOutputLevel(par1, this);
+        }
+    }
 
-   @Override
-   public int tickRate(World var1) {
-      return 1;
-   }
+    @Override
+    public int tickRate(World par0) {
+        return 1;
+    }
 
-   @Override
-   public boolean onBlockActivated(World var1, BlockPos var2, IBlockState var3, EntityPlayer var4, EnumFacing var5, float var6, float var7, float var8) {
-      TileEntity var9 = var1.getTileEntity(var2);
-      return var9 instanceof TileEntityCommandBlock ? ((TileEntityCommandBlock)var9).getCommandBlockLogic().tryOpenEditCommandBlock(var4) : false;
-   }
+    @Override
+    public boolean onBlockActivated(
+        World par0,
+        BlockPos par1,
+        IBlockState par2,
+        EntityPlayer par3,
+        EnumFacing par4,
+        float par5,
+        float par6,
+        float par7
+    ) {
+        TileEntity var9 = par0.getTileEntity(par1);
+        return var9 instanceof TileEntityCommandBlock
+            ? ((TileEntityCommandBlock)var9).getCommandBlockLogic().tryOpenEditCommandBlock(par3)
+            : false;
+    }
 
-   @Override
-   public boolean hasComparatorInputOverride() {
-      return true;
-   }
+    @Override
+    public boolean hasComparatorInputOverride() {
+        return true;
+    }
 
-   @Override
-   public int getComparatorInputOverride(World var1, BlockPos var2) {
-      TileEntity var3 = var1.getTileEntity(var2);
-      return var3 instanceof TileEntityCommandBlock ? ((TileEntityCommandBlock)var3).getCommandBlockLogic().getSuccessCount() : 0;
-   }
+    @Override
+    public int getComparatorInputOverride(World par0, BlockPos par1) {
+        TileEntity var3 = par0.getTileEntity(par1);
+        return var3 instanceof TileEntityCommandBlock
+            ? ((TileEntityCommandBlock)var3).getCommandBlockLogic().getSuccessCount()
+            : 0;
+    }
 
-   @Override
-   public void onBlockPlacedBy(World var1, BlockPos var2, IBlockState var3, EntityLivingBase var4, ItemStack var5) {
-      TileEntity var6 = var1.getTileEntity(var2);
-      if (var6 instanceof TileEntityCommandBlock) {
-         CommandBlockLogic var7 = ((TileEntityCommandBlock)var6).getCommandBlockLogic();
-         if (var5.hasDisplayName()) {
-            var7.setName(var5.getDisplayName());
-         }
+    @Override
+    public void onBlockPlacedBy(World par0, BlockPos par1, IBlockState par2, EntityLivingBase par3, ItemStack par4) {
+        TileEntity var6 = par0.getTileEntity(par1);
+        if (var6 instanceof TileEntityCommandBlock) {
+            CommandBlockLogic var7 = ((TileEntityCommandBlock)var6).getCommandBlockLogic();
+            if (par4.hasDisplayName()) {
+                var7.setName(par4.getDisplayName());
+            }
 
-         if (!var1.isRemote) {
-            var7.setTrackOutput(var1.getGameRules().getBoolean("sendCommandFeedback"));
-         }
-      }
-   }
+            if (!par0.isRemote) {
+                var7.setTrackOutput(par0.getGameRules().getBoolean("sendCommandFeedback"));
+            }
+        }
+    }
 
-   @Override
-   public int quantityDropped(Random var1) {
-      return 0;
-   }
+    @Override
+    public int quantityDropped(Random par0) {
+        return 0;
+    }
 
-   @Override
-   public int getRenderType() {
-      return 3;
-   }
+    @Override
+    public int getRenderType() {
+        return 3;
+    }
 
-   @Override
-   public IBlockState getStateFromMeta(int var1) {
-      return this.getDefaultState().withProperty(TRIGGERED, (var1 & 1) > 0);
-   }
+    @Override
+    public IBlockState getStateFromMeta(int par0) {
+        return this.getDefaultState().withProperty(TRIGGERED, (par0 & 1) > 0);
+    }
 
-   @Override
-   public int getMetaFromState(IBlockState var1) {
-      byte var2 = 0;
-      if (var1.getValue(TRIGGERED)) {
-         var2 = 1;
-      }
+    @Override
+    public int getMetaFromState(IBlockState par0) {
+        byte var2 = 0;
+        if (par0.getValue(TRIGGERED)) {
+            var2 |= 1;
+        }
 
-      return var2;
-   }
+        return var2;
+    }
 
-   @Override
-   protected BlockState createBlockState() {
-      return new BlockState(this, TRIGGERED);
-   }
+    @Override
+    protected BlockState createBlockState() {
+        return new BlockState(this, TRIGGERED);
+    }
 
-   @Override
-   public IBlockState onBlockPlaced(World var1, BlockPos var2, EnumFacing var3, float var4, float var5, float var6, int var7, EntityLivingBase var8) {
-      return this.getDefaultState().withProperty(TRIGGERED, false);
-   }
+    @Override
+    public IBlockState onBlockPlaced(
+        World par0, BlockPos par1, EnumFacing par2, float par3, float par4, float par5, int par6, EntityLivingBase par7
+    ) {
+        return this.getDefaultState().withProperty(TRIGGERED, false);
+    }
 }

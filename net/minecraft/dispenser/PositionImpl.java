@@ -1,28 +1,28 @@
 package net.minecraft.dispenser;
 
 public class PositionImpl implements IPosition {
-   protected final double x;
-   protected final double y;
-   protected final double z;
+    protected final double x;
+    protected final double y;
+    protected final double z;
 
-   public PositionImpl(double var1, double var3, double var5) {
-      this.x = var1;
-      this.y = var3;
-      this.z = var5;
-   }
+    public PositionImpl(double par0, double par1, double par2) {
+        this.x = par0;
+        this.y = par2;
+        this.z = par2;
+    }
 
-   @Override
-   public double getX() {
-      return this.x;
-   }
+    @Override
+    public double getX() {
+        return this.x;
+    }
 
-   @Override
-   public double getY() {
-      return this.y;
-   }
+    @Override
+    public double getY() {
+        return this.y;
+    }
 
-   @Override
-   public double getZ() {
-      return this.z;
-   }
+    @Override
+    public double getZ() {
+        return this.z;
+    }
 }

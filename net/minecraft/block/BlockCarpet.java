@@ -16,100 +16,101 @@ import net.minecraft.world.IBlockAccess;
 import net.minecraft.world.World;
 
 public class BlockCarpet extends Block {
-   public static final PropertyEnum<EnumDyeColor> COLOR = PropertyEnum.create("color", EnumDyeColor.class);
+    public static final PropertyEnum<EnumDyeColor> COLOR = PropertyEnum.create("color", EnumDyeColor.class);
 
-   protected BlockCarpet() {
-      super(Material.carpet);
-      this.setDefaultState(this.blockState.getBaseState().withProperty(COLOR, EnumDyeColor.WHITE));
-      this.setBlockBounds(0.0F, 0.0F, 0.0F, 1.0F, 0.0625F, 1.0F);
-      this.setTickRandomly(true);
-      this.setCreativeTab(CreativeTabs.tabDecorations);
-      this.setBlockBoundsFromMeta(0);
-   }
+    protected BlockCarpet() {
+        super(Material.carpet);
+        this.setDefaultState(this.blockState.getBaseState().withProperty(COLOR, EnumDyeColor.WHITE));
+        this.setBlockBounds(0.0F, 0.0F, 0.0F, 1.0F, 0.0625F, 1.0F);
+        this.setTickRandomly(true);
+        this.setCreativeTab(CreativeTabs.tabDecorations);
+        this.setBlockBoundsFromMeta(0);
+    }
 
-   @Override
-   public MapColor getMapColor(IBlockState var1) {
-      return var1.getValue(COLOR).getMapColor();
-   }
+    @Override
+    public MapColor getMapColor(IBlockState par0) {
+        return par0.getValue(COLOR).getMapColor();
+    }
 
-   @Override
-   public boolean isOpaqueCube() {
-      return false;
-   }
+    @Override
+    public boolean isOpaqueCube() {
+        return false;
+    }
 
-   @Override
-   public boolean isFullCube() {
-      return false;
-   }
+    @Override
+    public boolean isFullCube() {
+        return false;
+    }
 
-   @Override
-   public void setBlockBoundsForItemRender() {
-      this.setBlockBoundsFromMeta(0);
-   }
+    @Override
+    public void setBlockBoundsForItemRender() {
+        this.setBlockBoundsFromMeta(0);
+    }
 
-   @Override
-   public void setBlockBoundsBasedOnState(IBlockAccess var1, BlockPos var2) {
-      this.setBlockBoundsFromMeta(0);
-   }
+    @Override
+    public void setBlockBoundsBasedOnState(IBlockAccess par0, BlockPos par1) {
+        this.setBlockBoundsFromMeta(0);
+    }
 
-   protected void setBlockBoundsFromMeta(int var1) {
-      float var3 = 0.0625F;
-      this.setBlockBounds(0.0F, 0.0F, 0.0F, 1.0F, var3, 1.0F);
-   }
+    protected void setBlockBoundsFromMeta(int par0) {
+        byte var2 = 0;
+        float var3 = 1 * (1 + var2) / 16.0F;
+        this.setBlockBounds(0.0F, 0.0F, 0.0F, 1.0F, var3, 1.0F);
+    }
 
-   @Override
-   public boolean canPlaceBlockAt(World var1, BlockPos var2) {
-      return super.canPlaceBlockAt(var1, var2) && this.canBlockStay(var1, var2);
-   }
+    @Override
+    public boolean canPlaceBlockAt(World par0, BlockPos par1) {
+        return super.canPlaceBlockAt(par0, par1) && this.canBlockStay(par0, par1);
+    }
 
-   @Override
-   public void onNeighborBlockChange(World var1, BlockPos var2, IBlockState var3, Block var4) {
-      this.checkForDrop(var1, var2, var3);
-   }
+    @Override
+    public void onNeighborBlockChange(World par0, BlockPos par1, IBlockState par2, Block par3) {
+        this.checkForDrop(par0, par1, par2);
+    }
 
-   private boolean checkForDrop(World var1, BlockPos var2, IBlockState var3) {
-      if (!this.canBlockStay(var1, var2)) {
-         this.dropBlockAsItem(var1, var2, var3, 0);
-         var1.setBlockToAir(var2);
-         return false;
-      } else {
-         return true;
-      }
-   }
+    private boolean checkForDrop(World par0, BlockPos par1, IBlockState par2) {
+        if (!this.canBlockStay(par0, par1)) {
+            this.dropBlockAsItem(par0, par1, par2, 0);
+            par0.setBlockToAir(par1);
+            return false;
+        } else {
+            return true;
+        }
+    }
 
-   private boolean canBlockStay(World var1, BlockPos var2) {
-      return !var1.isAirBlock(var2.down());
-   }
+    private boolean canBlockStay(World par0, BlockPos par1) {
+        return !par0.isAirBlock(par1.down());
+    }
 
-   @Override
-   public boolean shouldSideBeRendered(IBlockAccess var1, BlockPos var2, EnumFacing var3) {
-      return var3 == EnumFacing.UP ? true : super.shouldSideBeRendered(var1, var2, var3);
-   }
+    @Override
+    public boolean shouldSideBeRendered(IBlockAccess par0, BlockPos par1, EnumFacing par2) {
+        return par2 == EnumFacing.UP ? true : super.shouldSideBeRendered(par0, par1, par2);
+    }
 
-   @Override
-   public int damageDropped(IBlockState var1) {
-      return var1.getValue(COLOR).getMetadata();
-   }
+    @Override
+    public int damageDropped(IBlockState par0) {
+        return par0.getValue(COLOR).getMetadata();
+    }
 
-   @Override
-   public void getSubBlocks(Item var1, CreativeTabs var2, List<ItemStack> var3) {
-      for (int var4 = 0; var4 < 16; var4++) {
-         var3.add(new ItemStack(var1, 1, var4));
-      }
-   }
+    @Override
+    public void getSubBlocks(Item par0, CreativeTabs par1, List<ItemStack> par2) {
+        for (int var4 = 0; var4 < 16; var4++) {
+            par2.add(new ItemStack(par0, 1, var4));
+        }
+    }
 
-   @Override
-   public IBlockState getStateFromMeta(int var1) {
-      return this.getDefaultState().withProperty(COLOR, EnumDyeColor.byMetadata(var1));
-   }
+    @Override
+    public IBlockState getStateFromMeta(int par0) {
+        return this.getDefaultState().withProperty(COLOR, EnumDyeColor.byMetadata(par0));
+    }
 
-   @Override
-   public int getMetaFromState(IBlockState var1) {
-      return var1.getValue(COLOR).getMetadata();
-   }
+    @Override
+    public int getMetaFromState(IBlockState par0) {
+        return par0.getValue(COLOR).getMetadata();
+    }
 
-   @Override
-   protected BlockState createBlockState() {
-      return new BlockState(this, COLOR);
-   }
+    @Override
+    protected BlockState createBlockState() {
+        return new BlockState(this, COLOR);
+    }
 }

@@ -7,186 +7,193 @@ import net.optifine.shaders.Shaders;
 import net.optifine.util.StrUtils;
 
 public abstract class ShaderOption {
-   private String name = null;
-   private String description = null;
-   private String value = null;
-   private String[] values = null;
-   private String valueDefault = null;
-   private String[] paths = null;
-   private boolean enabled = true;
-   private boolean visible = true;
-   public static final String COLOR_GREEN = "§a";
-   public static final String COLOR_RED = "§c";
-   public static final String COLOR_BLUE = "§9";
+    private String name = null;
+    private String description = null;
+    private String value = null;
+    private String[] values = null;
+    private String valueDefault = null;
+    private String[] paths = null;
+    private boolean enabled = true;
+    private boolean visible = true;
+    public static final String COLOR_GREEN = "§a";
+    public static final String COLOR_RED = "§c";
+    public static final String COLOR_BLUE = "§9";
 
-   public ShaderOption(String var1, String var2, String var3, String[] var4, String var5, String var6) {
-      this.name = var1;
-      this.description = var2;
-      this.value = var3;
-      this.values = var4;
-      this.valueDefault = var5;
-      if (var6 != null) {
-         this.paths = new String[]{var6};
-      }
-   }
+    public ShaderOption(String par0, String par1, String par2, String[] par3, String par4, String par5) {
+        this.name = par0;
+        this.description = par1;
+        this.value = par2;
+        this.values = par3;
+        this.valueDefault = par4;
+        if (par5 != null) {
+            this.paths = new String[]{par5};
+        }
+    }
 
-   public String getName() {
-      return this.name;
-   }
+    public String getName() {
+        return this.name;
+    }
 
-   public String getDescription() {
-      return this.description;
-   }
+    public String getDescription() {
+        return this.description;
+    }
 
-   public String getDescriptionText() {
-      String var1 = Config.normalize(this.description);
-      var1 = StrUtils.removePrefix(var1, "//");
-      return Shaders.translate("option." + this.getName() + ".comment", var1);
-   }
+    public String getDescriptionText() {
+        String var1 = Config.normalize(this.description);
+        var1 = StrUtils.removePrefix(var1, "//");
+        return Shaders.translate("option." + this.getName() + ".comment", var1);
+    }
 
-   public void setDescription(String var1) {
-      this.description = var1;
-   }
+    public void setDescription(String par0) {
+        this.description = par0;
+    }
 
-   public String getValue() {
-      return this.value;
-   }
+    public String getValue() {
+        return this.value;
+    }
 
-   public boolean setValue(String var1) {
-      int var2 = getIndex(var1, this.values);
-      if (var2 < 0) {
-         return false;
-      } else {
-         this.value = var1;
-         return true;
-      }
-   }
+    public boolean setValue(String par0) {
+        int var2 = getIndex(par0, this.values);
+        if (var2 < 0) {
+            return false;
+        }
 
-   public String getValueDefault() {
-      return this.valueDefault;
-   }
+        this.value = par0;
+        return true;
+    }
 
-   public void resetValue() {
-      this.value = this.valueDefault;
-   }
+    public String getValueDefault() {
+        return this.valueDefault;
+    }
 
-   public void nextValue() {
-      int var1 = getIndex(this.value, this.values);
-      if (var1 >= 0) {
-         var1 = (var1 + 1) % this.values.length;
-         this.value = this.values[var1];
-      }
-   }
+    public void resetValue() {
+        this.value = this.valueDefault;
+    }
 
-   public void prevValue() {
-      int var1 = getIndex(this.value, this.values);
-      if (var1 >= 0) {
-         var1 = (var1 - 1 + this.values.length) % this.values.length;
-         this.value = this.values[var1];
-      }
-   }
+    public void nextValue() {
+        int var1 = getIndex(this.value, this.values);
+        if (var1 >= 0) {
+            var1 = (var1 + 1) % this.values.length;
+            this.value = this.values[var1];
+        }
+    }
 
-   private static int getIndex(String var0, String[] var1) {
-      for (int var2 = 0; var2 < var1.length; var2++) {
-         String var3 = var1[var2];
-         if (var3.equals(var0)) {
-            return var2;
-         }
-      }
+    public void prevValue() {
+        int var1 = getIndex(this.value, this.values);
+        if (var1 >= 0) {
+            var1 = (var1 - 1 + this.values.length) % this.values.length;
+            this.value = this.values[var1];
+        }
+    }
 
-      return -1;
-   }
+    private static int getIndex(String par0, String[] par1) {
+        for (int var2 = 0; var2 < par1.length; var2++) {
+            String var3 = par1[var2];
+            if (var3.equals(par0)) {
+                return var2;
+            }
+        }
 
-   public String[] getPaths() {
-      return this.paths;
-   }
+        return -1;
+    }
 
-   public void addPaths(String[] var1) {
-      List var2 = Arrays.asList(this.paths);
+    public String[] getPaths() {
+        return this.paths;
+    }
 
-      for (int var3 = 0; var3 < var1.length; var3++) {
-         String var4 = var1[var3];
-         if (!var2.contains(var4)) {
-            this.paths = (String[])Config.addObjectToArray(this.paths, var4);
-         }
-      }
-   }
+    public void addPaths(String[] par0) {
+        List var2 = Arrays.asList(this.paths);
 
-   public boolean isEnabled() {
-      return this.enabled;
-   }
+        for (int var3 = 0; var3 < par0.length; var3++) {
+            String var4 = par0[var3];
+            if (!var2.contains(var4)) {
+                this.paths = (String[])Config.addObjectToArray(this.paths, var4);
+            }
+        }
+    }
 
-   public void setEnabled(boolean var1) {
-      this.enabled = var1;
-   }
+    public boolean isEnabled() {
+        return this.enabled;
+    }
 
-   public boolean isChanged() {
-      return !Config.equals(this.value, this.valueDefault);
-   }
+    public void setEnabled(boolean par0) {
+        this.enabled = par0;
+    }
 
-   public boolean isVisible() {
-      return this.visible;
-   }
+    public boolean isChanged() {
+        return !Config.equals(this.value, this.valueDefault);
+    }
 
-   public void setVisible(boolean var1) {
-      this.visible = var1;
-   }
+    public boolean isVisible() {
+        return this.visible;
+    }
 
-   public boolean isValidValue(String var1) {
-      return getIndex(var1, this.values) >= 0;
-   }
+    public void setVisible(boolean par0) {
+        this.visible = par0;
+    }
 
-   public String getNameText() {
-      return Shaders.translate("option." + this.name, this.name);
-   }
+    public boolean isValidValue(String par0) {
+        return getIndex(par0, this.values) >= 0;
+    }
 
-   public String getValueText(String var1) {
-      return Shaders.translate("value." + this.name + "." + var1, var1);
-   }
+    public String getNameText() {
+        return Shaders.translate("option." + this.name, this.name);
+    }
 
-   public String getValueColor(String var1) {
-      return "";
-   }
+    public String getValueText(String par0) {
+        return Shaders.translate("value." + this.name + "." + par0, par0);
+    }
 
-   public boolean matchesLine(String var1) {
-      return false;
-   }
+    public String getValueColor(String par0) {
+        return "";
+    }
 
-   public boolean checkUsed() {
-      return false;
-   }
+    public boolean matchesLine(String par0) {
+        return false;
+    }
 
-   public boolean isUsedInLine(String var1) {
-      return false;
-   }
+    public boolean checkUsed() {
+        return false;
+    }
 
-   public String getSourceLine() {
-      return null;
-   }
+    public boolean isUsedInLine(String par0) {
+        return false;
+    }
 
-   public String[] getValues() {
-      return (String[])this.values.clone();
-   }
+    public String getSourceLine() {
+        return null;
+    }
 
-   public float getIndexNormalized() {
-      if (this.values.length <= 1) {
-         return 0.0F;
-      } else {
-         int var1 = getIndex(this.value, this.values);
-         return var1 < 0 ? 0.0F : 1.0F * var1 / (this.values.length - 1.0F);
-      }
-   }
+    public String[] getValues() {
+        return (String[])this.values.clone();
+    }
 
-   public void setIndexNormalized(float var1) {
-      if (this.values.length > 1) {
-         var1 = Config.limit(var1, 0.0F, 1.0F);
-         int var2 = Math.round(var1 * (this.values.length - 1));
-         this.value = this.values[var2];
-      }
-   }
+    public float getIndexNormalized() {
+        if (this.values.length <= 1) {
+            return 0.0F;
+        }
 
-   @Override
-   public String toString() {
-      return "" + this.name + ", value: " + this.value + ", valueDefault: " + this.valueDefault + ", paths: " + Config.arrayToString(this.paths);
-   }
+        int var1 = getIndex(this.value, this.values);
+        return var1 < 0 ? 0.0F : 1.0F * var1 / (this.values.length - 1.0F);
+    }
+
+    public void setIndexNormalized(float par0) {
+        if (this.values.length > 1) {
+            par0 = Config.limit(par0, 0.0F, 1.0F);
+            int var2 = Math.round(par0 * (this.values.length - 1));
+            this.value = this.values[var2];
+        }
+    }
+
+    @Override
+    public String toString() {
+        return ""
+            + this.name
+            + ", value: "
+            + this.value
+            + ", valueDefault: "
+            + this.valueDefault
+            + ", paths: "
+            + Config.arrayToString(this.paths);
+    }
 }

@@ -6,38 +6,38 @@ import net.minecraft.network.PacketBuffer;
 import net.minecraft.network.play.INetHandlerPlayClient;
 
 public class S3APacketTabComplete implements Packet<INetHandlerPlayClient> {
-   private String[] matches;
+    private String[] matches;
 
-   public S3APacketTabComplete() {
-   }
+    public S3APacketTabComplete() {
+    }
 
-   public S3APacketTabComplete(String[] var1) {
-      this.matches = var1;
-   }
+    public S3APacketTabComplete(String[] par0) {
+        this.matches = par0;
+    }
 
-   @Override
-   public void readPacketData(PacketBuffer var1) throws IOException {
-      this.matches = new String[var1.readVarIntFromBuffer()];
+    @Override
+    public void readPacketData(PacketBuffer par0) throws IOException {
+        this.matches = new String[par0.readVarIntFromBuffer()];
 
-      for (int var2 = 0; var2 < this.matches.length; var2++) {
-         this.matches[var2] = var1.readStringFromBuffer(32767);
-      }
-   }
+        for (int var2 = 0; var2 < this.matches.length; var2++) {
+            this.matches[var2] = par0.readStringFromBuffer(32767);
+        }
+    }
 
-   @Override
-   public void writePacketData(PacketBuffer var1) throws IOException {
-      var1.writeVarIntToBuffer(this.matches.length);
+    @Override
+    public void writePacketData(PacketBuffer par0) throws IOException {
+        par0.writeVarIntToBuffer(this.matches.length);
 
-      for (String var5 : this.matches) {
-         var1.writeString(var5);
-      }
-   }
+        for (String var5 : this.matches) {
+            par0.writeString(var5);
+        }
+    }
 
-   public void processPacket(INetHandlerPlayClient var1) {
-      var1.handleTabComplete(this);
-   }
+    public void processPacket(INetHandlerPlayClient par0) {
+        par0.handleTabComplete(this);
+    }
 
-   public String[] func_149630_c() {
-      return this.matches;
-   }
+    public String[] func_149630_c() {
+        return this.matches;
+    }
 }

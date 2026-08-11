@@ -5,11 +5,11 @@ import net.minecraft.init.Items;
 import net.minecraft.item.ItemStack;
 
 public class RenderPotion extends RenderSnowball<EntityPotion> {
-   public RenderPotion(RenderManager var1, RenderItem var2) {
-      super(var1, Items.potionitem, var2);
-   }
+    public RenderPotion(RenderManager par0, RenderItem par1) {
+        super(par0, Items.potionitem, par1);
+    }
 
-   public ItemStack func_177082_d(EntityPotion var1) {
-      return new ItemStack(this.field_177084_a, 1, var1.getPotionDamage());
-   }
+    public ItemStack func_177082_d(EntityPotion par0) {
+        return new ItemStack(this.field_177084_a, 1, par0.getPotionDamage());
+    }
 }

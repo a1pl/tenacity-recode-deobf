@@ -74,147 +74,147 @@ import net.minecraft.network.play.server.S48PacketResourcePackSend;
 import net.minecraft.network.play.server.S49PacketUpdateEntityNBT;
 
 public interface INetHandlerPlayClient extends INetHandler {
-   void handleSpawnObject(S0EPacketSpawnObject var1);
+    void handleSpawnObject(S0EPacketSpawnObject par0);
 
-   void handleSpawnExperienceOrb(S11PacketSpawnExperienceOrb var1);
+    void handleSpawnExperienceOrb(S11PacketSpawnExperienceOrb par0);
 
-   void handleSpawnGlobalEntity(S2CPacketSpawnGlobalEntity var1);
+    void handleSpawnGlobalEntity(S2CPacketSpawnGlobalEntity par0);
 
-   void handleSpawnMob(S0FPacketSpawnMob var1);
+    void handleSpawnMob(S0FPacketSpawnMob par0);
 
-   void handleScoreboardObjective(S3BPacketScoreboardObjective var1);
+    void handleScoreboardObjective(S3BPacketScoreboardObjective par0);
 
-   void handleSpawnPainting(S10PacketSpawnPainting var1);
+    void handleSpawnPainting(S10PacketSpawnPainting par0);
 
-   void handleSpawnPlayer(S0CPacketSpawnPlayer var1);
+    void handleSpawnPlayer(S0CPacketSpawnPlayer par0);
 
-   void handleAnimation(S0BPacketAnimation var1);
+    void handleAnimation(S0BPacketAnimation par0);
 
-   void handleStatistics(S37PacketStatistics var1);
+    void handleStatistics(S37PacketStatistics par0);
 
-   void handleBlockBreakAnim(S25PacketBlockBreakAnim var1);
+    void handleBlockBreakAnim(S25PacketBlockBreakAnim par0);
 
-   void handleSignEditorOpen(S36PacketSignEditorOpen var1);
+    void handleSignEditorOpen(S36PacketSignEditorOpen par0);
 
-   void handleUpdateTileEntity(S35PacketUpdateTileEntity var1);
+    void handleUpdateTileEntity(S35PacketUpdateTileEntity par0);
 
-   void handleBlockAction(S24PacketBlockAction var1);
+    void handleBlockAction(S24PacketBlockAction par0);
 
-   void handleBlockChange(S23PacketBlockChange var1);
+    void handleBlockChange(S23PacketBlockChange par0);
 
-   void handleChat(S02PacketChat var1);
+    void handleChat(S02PacketChat par0);
 
-   void handleTabComplete(S3APacketTabComplete var1);
+    void handleTabComplete(S3APacketTabComplete par0);
 
-   void handleMultiBlockChange(S22PacketMultiBlockChange var1);
+    void handleMultiBlockChange(S22PacketMultiBlockChange par0);
 
-   void handleMaps(S34PacketMaps var1);
+    void handleMaps(S34PacketMaps par0);
 
-   void handleConfirmTransaction(S32PacketConfirmTransaction var1);
+    void handleConfirmTransaction(S32PacketConfirmTransaction par0);
 
-   void handleCloseWindow(S2EPacketCloseWindow var1);
+    void handleCloseWindow(S2EPacketCloseWindow par0);
 
-   void handleWindowItems(S30PacketWindowItems var1);
+    void handleWindowItems(S30PacketWindowItems par0);
 
-   void handleOpenWindow(S2DPacketOpenWindow var1);
+    void handleOpenWindow(S2DPacketOpenWindow par0);
 
-   void handleWindowProperty(S31PacketWindowProperty var1);
+    void handleWindowProperty(S31PacketWindowProperty par0);
 
-   void handleSetSlot(S2FPacketSetSlot var1);
+    void handleSetSlot(S2FPacketSetSlot par0);
 
-   void handleCustomPayload(S3FPacketCustomPayload var1);
+    void handleCustomPayload(S3FPacketCustomPayload par0);
 
-   void handleDisconnect(S40PacketDisconnect var1);
+    void handleDisconnect(S40PacketDisconnect par0);
 
-   void handleUseBed(S0APacketUseBed var1);
+    void handleUseBed(S0APacketUseBed par0);
 
-   void handleEntityStatus(S19PacketEntityStatus var1);
+    void handleEntityStatus(S19PacketEntityStatus par0);
 
-   void handleEntityAttach(S1BPacketEntityAttach var1);
+    void handleEntityAttach(S1BPacketEntityAttach par0);
 
-   void handleExplosion(S27PacketExplosion var1);
+    void handleExplosion(S27PacketExplosion par0);
 
-   void handleChangeGameState(S2BPacketChangeGameState var1);
+    void handleChangeGameState(S2BPacketChangeGameState par0);
 
-   void handleKeepAlive(S00PacketKeepAlive var1);
+    void handleKeepAlive(S00PacketKeepAlive par0);
 
-   void handleChunkData(S21PacketChunkData var1);
+    void handleChunkData(S21PacketChunkData par0);
 
-   void handleMapChunkBulk(S26PacketMapChunkBulk var1);
+    void handleMapChunkBulk(S26PacketMapChunkBulk par0);
 
-   void handleEffect(S28PacketEffect var1);
+    void handleEffect(S28PacketEffect par0);
 
-   void handleJoinGame(S01PacketJoinGame var1);
+    void handleJoinGame(S01PacketJoinGame par0);
 
-   void handleEntityMovement(S14PacketEntity var1);
+    void handleEntityMovement(S14PacketEntity par0);
 
-   void handlePlayerPosLook(S08PacketPlayerPosLook var1);
+    void handlePlayerPosLook(S08PacketPlayerPosLook par0);
 
-   void handlePlayerPosLookHypixel(S08PacketPlayerPosLook var1);
+    void handlePlayerPosLookHypixel(S08PacketPlayerPosLook par0);
 
-   void handleParticles(S2APacketParticles var1);
+    void handleParticles(S2APacketParticles par0);
 
-   void handlePlayerAbilities(S39PacketPlayerAbilities var1);
+    void handlePlayerAbilities(S39PacketPlayerAbilities par0);
 
-   void handlePlayerListItem(S38PacketPlayerListItem var1);
+    void handlePlayerListItem(S38PacketPlayerListItem par0);
 
-   void handleDestroyEntities(S13PacketDestroyEntities var1);
+    void handleDestroyEntities(S13PacketDestroyEntities par0);
 
-   void handleRemoveEntityEffect(S1EPacketRemoveEntityEffect var1);
+    void handleRemoveEntityEffect(S1EPacketRemoveEntityEffect par0);
 
-   void handleRespawn(S07PacketRespawn var1);
+    void handleRespawn(S07PacketRespawn par0);
 
-   void handleEntityHeadLook(S19PacketEntityHeadLook var1);
+    void handleEntityHeadLook(S19PacketEntityHeadLook par0);
 
-   void handleHeldItemChange(S09PacketHeldItemChange var1);
+    void handleHeldItemChange(S09PacketHeldItemChange par0);
 
-   void handleDisplayScoreboard(S3DPacketDisplayScoreboard var1);
+    void handleDisplayScoreboard(S3DPacketDisplayScoreboard par0);
 
-   void handleEntityMetadata(S1CPacketEntityMetadata var1);
+    void handleEntityMetadata(S1CPacketEntityMetadata par0);
 
-   void handleEntityVelocity(S12PacketEntityVelocity var1);
+    void handleEntityVelocity(S12PacketEntityVelocity par0);
 
-   void handleEntityEquipment(S04PacketEntityEquipment var1);
+    void handleEntityEquipment(S04PacketEntityEquipment par0);
 
-   void handleSetExperience(S1FPacketSetExperience var1);
+    void handleSetExperience(S1FPacketSetExperience par0);
 
-   void handleUpdateHealth(S06PacketUpdateHealth var1);
+    void handleUpdateHealth(S06PacketUpdateHealth par0);
 
-   void handleTeams(S3EPacketTeams var1);
+    void handleTeams(S3EPacketTeams par0);
 
-   void handleUpdateScore(S3CPacketUpdateScore var1);
+    void handleUpdateScore(S3CPacketUpdateScore par0);
 
-   void handleSpawnPosition(S05PacketSpawnPosition var1);
+    void handleSpawnPosition(S05PacketSpawnPosition par0);
 
-   void handleTimeUpdate(S03PacketTimeUpdate var1);
+    void handleTimeUpdate(S03PacketTimeUpdate par0);
 
-   void handleUpdateSign(S33PacketUpdateSign var1);
+    void handleUpdateSign(S33PacketUpdateSign par0);
 
-   void handleSoundEffect(S29PacketSoundEffect var1);
+    void handleSoundEffect(S29PacketSoundEffect par0);
 
-   void handleCollectItem(S0DPacketCollectItem var1);
+    void handleCollectItem(S0DPacketCollectItem par0);
 
-   void handleEntityTeleport(S18PacketEntityTeleport var1);
+    void handleEntityTeleport(S18PacketEntityTeleport par0);
 
-   void handleEntityProperties(S20PacketEntityProperties var1);
+    void handleEntityProperties(S20PacketEntityProperties par0);
 
-   void handleEntityEffect(S1DPacketEntityEffect var1);
+    void handleEntityEffect(S1DPacketEntityEffect par0);
 
-   void handleCombatEvent(S42PacketCombatEvent var1);
+    void handleCombatEvent(S42PacketCombatEvent par0);
 
-   void handleServerDifficulty(S41PacketServerDifficulty var1);
+    void handleServerDifficulty(S41PacketServerDifficulty par0);
 
-   void handleCamera(S43PacketCamera var1);
+    void handleCamera(S43PacketCamera par0);
 
-   void handleWorldBorder(S44PacketWorldBorder var1);
+    void handleWorldBorder(S44PacketWorldBorder par0);
 
-   void handleTitle(S45PacketTitle var1);
+    void handleTitle(S45PacketTitle par0);
 
-   void handleSetCompressionLevel(S46PacketSetCompressionLevel var1);
+    void handleSetCompressionLevel(S46PacketSetCompressionLevel par0);
 
-   void handlePlayerListHeaderFooter(S47PacketPlayerListHeaderFooter var1);
+    void handlePlayerListHeaderFooter(S47PacketPlayerListHeaderFooter par0);
 
-   void handleResourcePack(S48PacketResourcePackSend var1);
+    void handleResourcePack(S48PacketResourcePackSend par0);
 
-   void handleEntityNBT(S49PacketUpdateEntityNBT var1);
+    void handleEntityNBT(S49PacketUpdateEntityNBT par0);
 }

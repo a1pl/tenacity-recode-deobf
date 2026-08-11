@@ -6,30 +6,30 @@ import net.minecraft.util.BlockPos;
 import net.minecraft.world.World;
 
 public class BlockBarrier extends Block {
-   protected BlockBarrier() {
-      super(Material.barrier);
-      this.setBlockUnbreakable();
-      this.setResistance(6000001.0F);
-      this.disableStats();
-      this.translucent = true;
-   }
+    protected BlockBarrier() {
+        super(Material.barrier);
+        this.setBlockUnbreakable();
+        this.setResistance(6000001.0F);
+        this.disableStats();
+        this.translucent = true;
+    }
 
-   @Override
-   public int getRenderType() {
-      return -1;
-   }
+    @Override
+    public int getRenderType() {
+        return -1;
+    }
 
-   @Override
-   public boolean isOpaqueCube() {
-      return false;
-   }
+    @Override
+    public boolean isOpaqueCube() {
+        return false;
+    }
 
-   @Override
-   public float getAmbientOcclusionLightValue() {
-      return 1.0F;
-   }
+    @Override
+    public float getAmbientOcclusionLightValue() {
+        return 1.0F;
+    }
 
-   @Override
-   public void dropBlockAsItemWithChance(World var1, BlockPos var2, IBlockState var3, float var4, int var5) {
-   }
+    @Override
+    public void dropBlockAsItemWithChance(World par0, BlockPos par1, IBlockState par2, float par3, int par4) {
+    }
 }

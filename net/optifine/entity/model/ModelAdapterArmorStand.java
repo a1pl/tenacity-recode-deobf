@@ -10,43 +10,47 @@ import net.minecraft.entity.item.EntityArmorStand;
 import net.minecraft.src.Config;
 
 public class ModelAdapterArmorStand extends ModelAdapterBiped {
-   public ModelAdapterArmorStand() {
-      super(EntityArmorStand.class, "armor_stand", 0.0F);
-   }
+    public ModelAdapterArmorStand() {
+        super(EntityArmorStand.class, "armor_stand", 0.0F);
+    }
 
-   @Override
-   public ModelBase makeModel() {
-      return new ModelArmorStand();
-   }
+    @Override
+    public ModelBase makeModel() {
+        return new ModelArmorStand();
+    }
 
-   @Override
-   public ModelRenderer getModelRenderer(ModelBase var1, String var2) {
-      if (!(var1 instanceof ModelArmorStand)) {
-         return null;
-      } else {
-         ModelArmorStand var3 = (ModelArmorStand)var1;
-         return var2.equals("right")
+    @Override
+    public ModelRenderer getModelRenderer(ModelBase par0, String par1) {
+        if (!(par0 instanceof ModelArmorStand)) {
+            return null;
+        }
+
+        ModelArmorStand var3 = (ModelArmorStand)par0;
+        return par1.equals("right")
             ? var3.standRightSide
             : (
-               var2.equals("left")
-                  ? var3.standLeftSide
-                  : (var2.equals("waist") ? var3.standWaist : (var2.equals("base") ? var3.standBase : super.getModelRenderer(var3, var2)))
+                par1.equals("left")
+                    ? var3.standLeftSide
+                    : (
+                        par1.equals("waist")
+                            ? var3.standWaist
+                            : (par1.equals("base") ? var3.standBase : super.getModelRenderer(var3, par1))
+                    )
             );
-      }
-   }
+    }
 
-   @Override
-   public String[] getModelRendererNames() {
-      String[] var1 = super.getModelRendererNames();
-      return (String[])Config.addObjectsToArray(var1, new String[]{"right", "left", "waist", "base"});
-   }
+    @Override
+    public String[] getModelRendererNames() {
+        String[] var1 = super.getModelRendererNames();
+        return (String[])Config.addObjectsToArray(var1, new String[]{"right", "left", "waist", "base"});
+    }
 
-   @Override
-   public IEntityRenderer makeEntityRender(ModelBase var1, float var2) {
-      RenderManager var3 = Minecraft.getMinecraft().getRenderManager();
-      ArmorStandRenderer var4 = new ArmorStandRenderer(var3);
-      var4.mainModel = var1;
-      var4.shadowSize = var2;
-      return var4;
-   }
+    @Override
+    public IEntityRenderer makeEntityRender(ModelBase par0, float par1) {
+        RenderManager var3 = Minecraft.getMinecraft().getRenderManager();
+        ArmorStandRenderer var4 = new ArmorStandRenderer(var3);
+        var4.mainModel = par0;
+        var4.shadowSize = par1;
+        return var4;
+    }
 }

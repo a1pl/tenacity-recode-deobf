@@ -8,38 +8,41 @@ import net.minecraft.util.MathHelper;
 import net.minecraft.util.ResourceLocation;
 
 public class RenderBoat extends Render<EntityBoat> {
-   private static final ResourceLocation boatTextures = new ResourceLocation("textures/entity/boat.png");
-   protected ModelBase modelBoat = new ModelBoat();
+    private static final ResourceLocation boatTextures = new ResourceLocation("textures/entity/boat.png");
+    protected ModelBase modelBoat = new ModelBoat();
 
-   public RenderBoat(RenderManager var1) {
-      super(var1);
-      this.shadowSize = 0.5F;
-   }
+    public RenderBoat(RenderManager par0) {
+        super(par0);
+        this.shadowSize = 0.5F;
+    }
 
-   public void doRender(EntityBoat var1, double var2, double var4, double var6, float var8, float var9) {
-      GlStateManager.pushMatrix();
-      GlStateManager.translate((float)var2, (float)var4 + 0.25F, (float)var6);
-      GlStateManager.rotate(180.0F - var8, 0.0F, 1.0F, 0.0F);
-      float var10 = var1.getTimeSinceHit() - var9;
-      float var11 = var1.getDamageTaken() - var9;
-      if (var11 < 0.0F) {
-         var11 = 0.0F;
-      }
+    public void doRender(EntityBoat par0, double par1, double par2, double par3, float par4, float par5) {
+        GlStateManager.pushMatrix();
+        GlStateManager.translate((float)par1, (float)par3 + 0.25F, (float)par5);
+        GlStateManager.rotate(180.0F - par4, 0.0F, 1.0F, 0.0F);
+        float var10 = par0.getTimeSinceHit() - par5;
+        float var11 = par0.getDamageTaken() - par5;
+        if (var11 < 0.0F) {
+            var11 = 0.0F;
+        }
 
-      if (var10 > 0.0F) {
-         GlStateManager.rotate(MathHelper.sin(var10) * var10 * var11 / 10.0F * var1.getForwardDirection(), 1.0F, 0.0F, 0.0F);
-      }
+        if (var10 > 0.0F) {
+            GlStateManager.rotate(
+                MathHelper.sin(var10) * var10 * var11 / 10.0F * par0.getForwardDirection(), 1.0F, 0.0F, 0.0F
+            );
+        }
 
-      GlStateManager.scale(0.75F, 0.75F, 0.75F);
-      GlStateManager.scale(1.3333334F, 1.3333334F, 1.3333334F);
-      this.bindEntityTexture(var1);
-      GlStateManager.scale(-1.0F, -1.0F, 1.0F);
-      this.modelBoat.render(var1, 0.0F, 0.0F, -0.1F, 0.0F, 0.0F, 0.0625F);
-      GlStateManager.popMatrix();
-      super.doRender(var1, var2, var4, var6, var8, var9);
-   }
+        float var12 = 0.75F;
+        GlStateManager.scale(var12, var12, var12);
+        GlStateManager.scale(1.0F / var12, 1.0F / var12, 1.0F / var12);
+        this.bindEntityTexture(par0);
+        GlStateManager.scale(-1.0F, -1.0F, 1.0F);
+        this.modelBoat.render(par0, 0.0F, 0.0F, -0.1F, 0.0F, 0.0F, 0.0625F);
+        GlStateManager.popMatrix();
+        super.doRender(par0, par1, par3, (double)par5, par4, par5);
+    }
 
-   protected ResourceLocation getEntityTexture(EntityBoat var1) {
-      return boatTextures;
-   }
+    protected ResourceLocation getEntityTexture(EntityBoat par0) {
+        return boatTextures;
+    }
 }

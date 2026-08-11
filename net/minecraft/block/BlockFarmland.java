@@ -17,121 +17,126 @@ import net.minecraft.world.IBlockAccess;
 import net.minecraft.world.World;
 
 public class BlockFarmland extends Block {
-   public static final PropertyInteger MOISTURE = PropertyInteger.create("moisture", 0, 7);
+    public static final PropertyInteger MOISTURE = PropertyInteger.create("moisture", 0, 7);
 
-   protected BlockFarmland() {
-      super(Material.ground);
-      this.setDefaultState(this.blockState.getBaseState().withProperty(MOISTURE, 0));
-      this.setTickRandomly(true);
-      this.setBlockBounds(0.0F, 0.0F, 0.0F, 1.0F, 0.9375F, 1.0F);
-      this.setLightOpacity(255);
-   }
+    protected BlockFarmland() {
+        super(Material.ground);
+        this.setDefaultState(this.blockState.getBaseState().withProperty(MOISTURE, 0));
+        this.setTickRandomly(true);
+        this.setBlockBounds(0.0F, 0.0F, 0.0F, 1.0F, 0.9375F, 1.0F);
+        this.setLightOpacity(255);
+    }
 
-   @Override
-   public AxisAlignedBB getCollisionBoundingBox(World var1, BlockPos var2, IBlockState var3) {
-      return new AxisAlignedBB(var2.getX(), var2.getY(), var2.getZ(), var2.getX() + 1, var2.getY() + 1, var2.getZ() + 1);
-   }
+    @Override
+    public AxisAlignedBB getCollisionBoundingBox(World par0, BlockPos par1, IBlockState par2) {
+        return new AxisAlignedBB(
+            par1.getX(), par1.getY(), par1.getZ(), par1.getX() + 1, par1.getY() + 1, par1.getZ() + 1
+        );
+    }
 
-   @Override
-   public boolean isOpaqueCube() {
-      return false;
-   }
+    @Override
+    public boolean isOpaqueCube() {
+        return false;
+    }
 
-   @Override
-   public boolean isFullCube() {
-      return false;
-   }
+    @Override
+    public boolean isFullCube() {
+        return false;
+    }
 
-   @Override
-   public void updateTick(World var1, BlockPos var2, IBlockState var3, Random var4) {
-      int var5 = var3.getValue(MOISTURE);
-      if (!this.hasWater(var1, var2) && !var1.isRainingAt(var2.up())) {
-         if (var5 > 0) {
-            var1.setBlockState(var2, var3.withProperty(MOISTURE, var5 - 1), 2);
-         } else if (!this.hasCrops(var1, var2)) {
-            var1.setBlockState(var2, Blocks.dirt.getDefaultState());
-         }
-      } else if (var5 < 7) {
-         var1.setBlockState(var2, var3.withProperty(MOISTURE, 7), 2);
-      }
-   }
+    @Override
+    public void updateTick(World par0, BlockPos par1, IBlockState par2, Random par3) {
+        int var5 = par2.getValue(MOISTURE);
+        if (!this.hasWater(par0, par1) && !par0.isRainingAt(par1.up())) {
+            if (var5 > 0) {
+                par0.setBlockState(par1, par2.withProperty(MOISTURE, var5 - 1), 2);
+            } else if (!this.hasCrops(par0, par1)) {
+                par0.setBlockState(par1, Blocks.dirt.getDefaultState());
+            }
+        } else if (var5 < 7) {
+            par0.setBlockState(par1, par2.withProperty(MOISTURE, 7), 2);
+        }
+    }
 
-   @Override
-   public void onFallenUpon(World var1, BlockPos var2, Entity var3, float var4) {
-      if (var3 instanceof EntityLivingBase) {
-         if (!var1.isRemote && var1.rand.nextFloat() < var4 - 0.5F) {
-            if (!(var3 instanceof EntityPlayer) && !var1.getGameRules().getBoolean("mobGriefing")) {
-               return;
+    @Override
+    public void onFallenUpon(World par0, BlockPos par1, Entity par2, float par3) {
+        if (par2 instanceof EntityLivingBase) {
+            if (!par0.isRemote && par0.rand.nextFloat() < par3 - 0.5F) {
+                if (!(par2 instanceof EntityPlayer) && !par0.getGameRules().getBoolean("mobGriefing")) {
+                    return;
+                }
+
+                par0.setBlockState(par1, Blocks.dirt.getDefaultState());
             }
 
-            var1.setBlockState(var2, Blocks.dirt.getDefaultState());
-         }
+            super.onFallenUpon(par0, par1, par2, par3);
+        }
+    }
 
-         super.onFallenUpon(var1, var2, var3, var4);
-      }
-   }
+    private boolean hasCrops(World par0, BlockPos par1) {
+        Block var3 = par0.getBlockState(par1.up()).getBlock();
+        return var3 instanceof BlockCrops || var3 instanceof BlockStem;
+    }
 
-   private boolean hasCrops(World var1, BlockPos var2) {
-      Block var3 = var1.getBlockState(var2.up()).getBlock();
-      return var3 instanceof BlockCrops || var3 instanceof BlockStem;
-   }
+    private boolean hasWater(World par0, BlockPos par1) {
+        for (BlockPos.MutableBlockPos var4 : BlockPos.getAllInBoxMutable(par1.add(-4, 0, -4), par1.add(4, 1, 4))) {
+            if (par0.getBlockState(var4).getBlock().getMaterial() == Material.water) {
+                return true;
+            }
+        }
 
-   private boolean hasWater(World var1, BlockPos var2) {
-      for (BlockPos.MutableBlockPos var4 : BlockPos.getAllInBoxMutable(var2.add(-4, 0, -4), var2.add(4, 1, 4))) {
-         if (var1.getBlockState(var4).getBlock().getMaterial() == Material.water) {
-            return true;
-         }
-      }
+        return false;
+    }
 
-      return false;
-   }
+    @Override
+    public void onNeighborBlockChange(World par0, BlockPos par1, IBlockState par2, Block par3) {
+        super.onNeighborBlockChange(par0, par1, par2, par3);
+        if (par0.getBlockState(par1.up()).getBlock().getMaterial().isSolid()) {
+            par0.setBlockState(par1, Blocks.dirt.getDefaultState());
+        }
+    }
 
-   @Override
-   public void onNeighborBlockChange(World var1, BlockPos var2, IBlockState var3, Block var4) {
-      super.onNeighborBlockChange(var1, var2, var3, var4);
-      if (var1.getBlockState(var2.up()).getBlock().getMaterial().isSolid()) {
-         var1.setBlockState(var2, Blocks.dirt.getDefaultState());
-      }
-   }
+    @Override
+    public boolean shouldSideBeRendered(IBlockAccess par0, BlockPos par1, EnumFacing par2) {
+        switch (par2) {
+            case UP:
+                return true;
+            case NORTH:
+            case SOUTH:
+            case WEST:
+            case EAST:
+                Block var4 = par0.getBlockState(par1).getBlock();
+                return !var4.isOpaqueCube() && var4 != Blocks.farmland;
+            default:
+                return super.shouldSideBeRendered(par0, par1, par2);
+        }
+    }
 
-   @Override
-   public boolean shouldSideBeRendered(IBlockAccess var1, BlockPos var2, EnumFacing var3) {
-      switch (var3) {
-         case UP:
-            return true;
-         case NORTH:
-         case SOUTH:
-         case WEST:
-         case EAST:
-            Block var4 = var1.getBlockState(var2).getBlock();
-            return !var4.isOpaqueCube() && var4 != Blocks.farmland;
-         default:
-            return super.shouldSideBeRendered(var1, var2, var3);
-      }
-   }
+    @Override
+    public Item getItemDropped(IBlockState par0, Random par1, int par2) {
+        return Blocks.dirt
+            .getItemDropped(
+                Blocks.dirt.getDefaultState().withProperty(BlockDirt.VARIANT, BlockDirt.DirtType.DIRT), par1, par2
+            );
+    }
 
-   @Override
-   public Item getItemDropped(IBlockState var1, Random var2, int var3) {
-      return Blocks.dirt.getItemDropped(Blocks.dirt.getDefaultState().withProperty(BlockDirt.VARIANT, BlockDirt.DirtType.DIRT), var2, var3);
-   }
+    @Override
+    public Item getItem(World par0, BlockPos par1) {
+        return Item.getItemFromBlock(Blocks.dirt);
+    }
 
-   @Override
-   public Item getItem(World var1, BlockPos var2) {
-      return Item.getItemFromBlock(Blocks.dirt);
-   }
+    @Override
+    public IBlockState getStateFromMeta(int par0) {
+        return this.getDefaultState().withProperty(MOISTURE, par0 & 7);
+    }
 
-   @Override
-   public IBlockState getStateFromMeta(int var1) {
-      return this.getDefaultState().withProperty(MOISTURE, var1 & 7);
-   }
+    @Override
+    public int getMetaFromState(IBlockState par0) {
+        return par0.getValue(MOISTURE);
+    }
 
-   @Override
-   public int getMetaFromState(IBlockState var1) {
-      return var1.getValue(MOISTURE);
-   }
-
-   @Override
-   protected BlockState createBlockState() {
-      return new BlockState(this, MOISTURE);
-   }
+    @Override
+    protected BlockState createBlockState() {
+        return new BlockState(this, MOISTURE);
+    }
 }

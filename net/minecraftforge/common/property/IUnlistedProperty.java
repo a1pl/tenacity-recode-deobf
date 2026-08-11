@@ -1,11 +1,11 @@
 package net.minecraftforge.common.property;
 
 public interface IUnlistedProperty<V> {
-   String getName();
+    String getName();
 
-   boolean isValid(V var1);
+    boolean isValid(V par0);
 
-   Class<V> getType();
+    Class<V> getType();
 
-   String valueToString(V var1);
+    String valueToString(V par0);
 }

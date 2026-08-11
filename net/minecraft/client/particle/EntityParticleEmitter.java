@@ -6,45 +6,57 @@ import net.minecraft.util.EnumParticleTypes;
 import net.minecraft.world.World;
 
 public class EntityParticleEmitter extends EntityFX {
-   private Entity attachedEntity;
-   private int age;
-   private int lifetime;
-   private EnumParticleTypes particleTypes;
+    private Entity attachedEntity;
+    private int age;
+    private int lifetime;
+    private EnumParticleTypes particleTypes;
 
-   public EntityParticleEmitter(World var1, Entity var2, EnumParticleTypes var3) {
-      super(var1, var2.posX, var2.getEntityBoundingBox().minY + var2.height / 2.0F, var2.posZ, var2.motionX, var2.motionY, var2.motionZ);
-      this.attachedEntity = var2;
-      this.lifetime = 3;
-      this.particleTypes = var3;
-      this.onUpdate();
-   }
+    public EntityParticleEmitter(World par0, Entity par1, EnumParticleTypes par2) {
+        super(
+            par0,
+            par1.posX,
+            par1.getEntityBoundingBox().minY + par1.height / 2.0F,
+            par1.posZ,
+            par1.motionX,
+            par1.motionY,
+            par1.motionZ
+        );
+        this.attachedEntity = par1;
+        this.lifetime = 3;
+        this.particleTypes = par2;
+        this.onUpdate();
+    }
 
-   @Override
-   public void renderParticle(WorldRenderer var1, Entity var2, float var3, float var4, float var5, float var6, float var7, float var8) {
-   }
+    @Override
+    public void renderParticle(
+        WorldRenderer par0, Entity par1, float par2, float par3, float par4, float par5, float par6, float par7
+    ) {
+    }
 
-   @Override
-   public void onUpdate() {
-      for (int var1 = 0; var1 < 16; var1++) {
-         double var2 = this.rand.nextFloat() * 2.0F - 1.0F;
-         double var4 = this.rand.nextFloat() * 2.0F - 1.0F;
-         double var6 = this.rand.nextFloat() * 2.0F - 1.0F;
-         if (var2 * var2 + var4 * var4 + var6 * var6 <= 1.0) {
-            double var8 = this.attachedEntity.posX + var2 * this.attachedEntity.width / 4.0;
-            double var10 = this.attachedEntity.getEntityBoundingBox().minY + this.attachedEntity.height / 2.0F + var4 * this.attachedEntity.height / 4.0;
-            double var12 = this.attachedEntity.posZ + var6 * this.attachedEntity.width / 4.0;
-            this.worldObj.spawnParticle(this.particleTypes, false, var8, var10, var12, var2, var4 + 0.2, var6);
-         }
-      }
+    @Override
+    public void onUpdate() {
+        for (int var1 = 0; var1 < 16; var1++) {
+            double var2 = this.rand.nextFloat() * 2.0F - 1.0F;
+            double var4 = this.rand.nextFloat() * 2.0F - 1.0F;
+            double var6 = this.rand.nextFloat() * 2.0F - 1.0F;
+            if (var2 * var2 + var4 * var4 + var6 * var6 <= 1.0) {
+                double var8 = this.attachedEntity.posX + var2 * this.attachedEntity.width / 4.0;
+                double var10 = this.attachedEntity.getEntityBoundingBox().minY
+                    + this.attachedEntity.height / 2.0F
+                    + var4 * this.attachedEntity.height / 4.0;
+                double var12 = this.attachedEntity.posZ + var6 * this.attachedEntity.width / 4.0;
+                this.worldObj.spawnParticle(this.particleTypes, false, var8, var10, var12, var2, var4 + 0.2, var6);
+            }
+        }
 
-      this.age++;
-      if (this.age >= this.lifetime) {
-         this.setDead();
-      }
-   }
+        this.age++;
+        if (this.age >= this.lifetime) {
+            this.setDead();
+        }
+    }
 
-   @Override
-   public int getFXLayer() {
-      return 3;
-   }
+    @Override
+    public int getFXLayer() {
+        return 3;
+    }
 }

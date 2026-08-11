@@ -9,85 +9,85 @@ import net.minecraft.util.EnumFacing;
 import net.minecraft.util.EnumWorldBlockLayer;
 
 public class CompiledChunk {
-   public static final CompiledChunk DUMMY = new CompiledChunk() {
-      @Override
-      protected void setLayerUsed(EnumWorldBlockLayer var1) {
-         throw new UnsupportedOperationException();
-      }
+    public static final CompiledChunk DUMMY = new CompiledChunk() {
+        @Override
+        protected void setLayerUsed(EnumWorldBlockLayer par0) {
+            throw new UnsupportedOperationException();
+        }
 
-      @Override
-      public void setLayerStarted(EnumWorldBlockLayer var1) {
-         throw new UnsupportedOperationException();
-      }
+        @Override
+        public void setLayerStarted(EnumWorldBlockLayer par0) {
+            throw new UnsupportedOperationException();
+        }
 
-      @Override
-      public boolean isVisible(EnumFacing var1, EnumFacing var2) {
-         return false;
-      }
+        @Override
+        public boolean isVisible(EnumFacing par0, EnumFacing par1) {
+            return false;
+        }
 
-      @Override
-      public void setAnimatedSprites(EnumWorldBlockLayer var1, BitSet var2) {
-         throw new UnsupportedOperationException();
-      }
-   };
-   private final boolean[] layersUsed = new boolean[RenderChunk.ENUM_WORLD_BLOCK_LAYERS.length];
-   private final boolean[] layersStarted = new boolean[RenderChunk.ENUM_WORLD_BLOCK_LAYERS.length];
-   private boolean empty = true;
-   private final List<TileEntity> tileEntities = Lists.newArrayList();
-   private SetVisibility setVisibility = new SetVisibility();
-   private WorldRenderer.State state;
-   private BitSet[] animatedSprites = new BitSet[RenderChunk.ENUM_WORLD_BLOCK_LAYERS.length];
+        @Override
+        public void setAnimatedSprites(EnumWorldBlockLayer par0, BitSet par1) {
+            throw new UnsupportedOperationException();
+        }
+    };
+    private final boolean[] layersUsed = new boolean[RenderChunk.ENUM_WORLD_BLOCK_LAYERS.length];
+    private final boolean[] layersStarted = new boolean[RenderChunk.ENUM_WORLD_BLOCK_LAYERS.length];
+    private boolean empty = true;
+    private final List<TileEntity> tileEntities = Lists.newArrayList();
+    private SetVisibility setVisibility = new SetVisibility();
+    private WorldRenderer.State state;
+    private BitSet[] animatedSprites = new BitSet[RenderChunk.ENUM_WORLD_BLOCK_LAYERS.length];
 
-   public boolean isEmpty() {
-      return this.empty;
-   }
+    public boolean isEmpty() {
+        return this.empty;
+    }
 
-   protected void setLayerUsed(EnumWorldBlockLayer var1) {
-      this.empty = false;
-      this.layersUsed[var1.ordinal()] = true;
-   }
+    protected void setLayerUsed(EnumWorldBlockLayer par0) {
+        this.empty = false;
+        this.layersUsed[par0.ordinal()] = true;
+    }
 
-   public boolean isLayerEmpty(EnumWorldBlockLayer var1) {
-      return !this.layersUsed[var1.ordinal()];
-   }
+    public boolean isLayerEmpty(EnumWorldBlockLayer par0) {
+        return !this.layersUsed[par0.ordinal()];
+    }
 
-   public void setLayerStarted(EnumWorldBlockLayer var1) {
-      this.layersStarted[var1.ordinal()] = true;
-   }
+    public void setLayerStarted(EnumWorldBlockLayer par0) {
+        this.layersStarted[par0.ordinal()] = true;
+    }
 
-   public boolean isLayerStarted(EnumWorldBlockLayer var1) {
-      return this.layersStarted[var1.ordinal()];
-   }
+    public boolean isLayerStarted(EnumWorldBlockLayer par0) {
+        return this.layersStarted[par0.ordinal()];
+    }
 
-   public List<TileEntity> getTileEntities() {
-      return this.tileEntities;
-   }
+    public List<TileEntity> getTileEntities() {
+        return this.tileEntities;
+    }
 
-   public void addTileEntity(TileEntity var1) {
-      this.tileEntities.add(var1);
-   }
+    public void addTileEntity(TileEntity par0) {
+        this.tileEntities.add(par0);
+    }
 
-   public boolean isVisible(EnumFacing var1, EnumFacing var2) {
-      return this.setVisibility.isVisible(var1, var2);
-   }
+    public boolean isVisible(EnumFacing par0, EnumFacing par1) {
+        return this.setVisibility.isVisible(par0, par1);
+    }
 
-   public void setVisibility(SetVisibility var1) {
-      this.setVisibility = var1;
-   }
+    public void setVisibility(SetVisibility par0) {
+        this.setVisibility = par0;
+    }
 
-   public WorldRenderer.State getState() {
-      return this.state;
-   }
+    public WorldRenderer.State getState() {
+        return this.state;
+    }
 
-   public void setState(WorldRenderer.State var1) {
-      this.state = var1;
-   }
+    public void setState(WorldRenderer.State par0) {
+        this.state = par0;
+    }
 
-   public BitSet getAnimatedSprites(EnumWorldBlockLayer var1) {
-      return this.animatedSprites[var1.ordinal()];
-   }
+    public BitSet getAnimatedSprites(EnumWorldBlockLayer par0) {
+        return this.animatedSprites[par0.ordinal()];
+    }
 
-   public void setAnimatedSprites(EnumWorldBlockLayer var1, BitSet var2) {
-      this.animatedSprites[var1.ordinal()] = var2;
-   }
+    public void setAnimatedSprites(EnumWorldBlockLayer par0, BitSet par1) {
+        this.animatedSprites[par0.ordinal()] = par1;
+    }
 }

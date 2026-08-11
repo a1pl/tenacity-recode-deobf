@@ -6,18 +6,27 @@ import net.minecraft.block.Block;
 import net.minecraft.init.Blocks;
 
 public class ItemSpade extends ItemTool {
-   private static final Set<Block> EFFECTIVE_ON = Sets.newHashSet(
-      new Block[]{
-         Blocks.clay, Blocks.dirt, Blocks.farmland, Blocks.grass, Blocks.gravel, Blocks.mycelium, Blocks.sand, Blocks.snow, Blocks.snow_layer, Blocks.soul_sand
-      }
-   );
+    private static final Set<Block> EFFECTIVE_ON = Sets.newHashSet(
+        new Block[]{
+            Blocks.clay,
+            Blocks.dirt,
+            Blocks.farmland,
+            Blocks.grass,
+            Blocks.gravel,
+            Blocks.mycelium,
+            Blocks.sand,
+            Blocks.snow,
+            Blocks.snow_layer,
+            Blocks.soul_sand
+        }
+    );
 
-   public ItemSpade(Item.ToolMaterial var1) {
-      super(1.0F, var1, EFFECTIVE_ON);
-   }
+    public ItemSpade(Item.ToolMaterial par0) {
+        super(1.0F, par0, EFFECTIVE_ON);
+    }
 
-   @Override
-   public boolean canHarvestBlock(Block var1) {
-      return var1 == Blocks.snow_layer ? true : var1 == Blocks.snow;
-   }
+    @Override
+    public boolean canHarvestBlock(Block par0) {
+        return par0 == Blocks.snow_layer ? true : par0 == Blocks.snow;
+    }
 }

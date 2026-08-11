@@ -6,22 +6,22 @@ import net.minecraft.entity.EntityLivingBase;
 import net.minecraft.entity.player.EntityPlayer;
 
 public class ItemNameTag extends Item {
-   public ItemNameTag() {
-      this.setCreativeTab(CreativeTabs.tabTools);
-   }
+    public ItemNameTag() {
+        this.setCreativeTab(CreativeTabs.tabTools);
+    }
 
-   @Override
-   public boolean itemInteractionForEntity(ItemStack var1, EntityPlayer var2, EntityLivingBase var3) {
-      if (!var1.hasDisplayName()) {
-         return false;
-      } else if (var3 instanceof EntityLiving) {
-         EntityLiving var4 = (EntityLiving)var3;
-         var4.setCustomNameTag(var1.getDisplayName());
-         var4.enablePersistence();
-         var1.stackSize--;
-         return true;
-      } else {
-         return super.itemInteractionForEntity(var1, var2, var3);
-      }
-   }
+    @Override
+    public boolean itemInteractionForEntity(ItemStack par0, EntityPlayer par1, EntityLivingBase par2) {
+        if (!par0.hasDisplayName()) {
+            return false;
+        } else if (par2 instanceof EntityLiving) {
+            EntityLiving var4 = (EntityLiving)par2;
+            var4.setCustomNameTag(par0.getDisplayName());
+            var4.enablePersistence();
+            par0.stackSize--;
+            return true;
+        } else {
+            return super.itemInteractionForEntity(par0, par1, par2);
+        }
+    }
 }

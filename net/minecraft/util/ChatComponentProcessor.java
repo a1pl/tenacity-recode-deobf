@@ -8,58 +8,58 @@ import net.minecraft.command.PlayerSelector;
 import net.minecraft.entity.Entity;
 
 public class ChatComponentProcessor {
-   public static IChatComponent processComponent(ICommandSender var0, IChatComponent var1, Entity var2) throws CommandException {
-      Object var3;
-      if (var1 instanceof ChatComponentScore) {
-         ChatComponentScore var4 = (ChatComponentScore)var1;
-         String var5 = var4.getName();
-         if (PlayerSelector.hasArguments(var5)) {
-            List var6 = PlayerSelector.matchEntities(var0, var5, Entity.class);
-            if (var6.size() != 1) {
-               throw new EntityNotFoundException();
+    public static IChatComponent processComponent(ICommandSender par0, IChatComponent par1, Entity par2) throws CommandException {
+        ChatComponentScore var3 = null;
+        if (par1 instanceof ChatComponentScore) {
+            ChatComponentScore var4 = (ChatComponentScore)par1;
+            String var5 = var4.getName();
+            if (PlayerSelector.hasArguments(var5)) {
+                List var6 = PlayerSelector.matchEntities(par0, var5, Entity.class);
+                if (var6.size() != 1) {
+                    throw new EntityNotFoundException();
+                }
+
+                var5 = ((Entity)var6.get(0)).getName();
             }
 
-            var5 = ((Entity)var6.get(0)).getName();
-         }
-
-         var3 = var2 != null && var5.equals("*")
-            ? new ChatComponentScore(var2.getName(), var4.getObjective())
-            : new ChatComponentScore(var5, var4.getObjective());
-         ((ChatComponentScore)var3).setValue(var4.getUnformattedTextForChat());
-      } else if (var1 instanceof ChatComponentSelector) {
-         String var7 = ((ChatComponentSelector)var1).getSelector();
-         var3 = PlayerSelector.matchEntitiesToChatComponent(var0, var7);
-         if (var3 == null) {
-            var3 = new ChatComponentText("");
-         }
-      } else if (var1 instanceof ChatComponentText) {
-         var3 = new ChatComponentText(((ChatComponentText)var1).getChatComponentText_TextValue());
-      } else {
-         if (!(var1 instanceof ChatComponentTranslation)) {
-            return var1;
-         }
-
-         Object[] var8 = ((ChatComponentTranslation)var1).getFormatArgs();
-
-         for (int var10 = 0; var10 < var8.length; var10++) {
-            Object var12 = var8[var10];
-            if (var12 instanceof IChatComponent) {
-               var8[var10] = processComponent(var0, (IChatComponent)var12, var2);
+            var3 = par2 != null && var5.equals("*")
+                ? new ChatComponentScore(par2.getName(), var4.getObjective())
+                : new ChatComponentScore(var5, var4.getObjective());
+            var3.setValue(var4.getUnformattedTextForChat());
+        } else if (par1 instanceof ChatComponentSelector) {
+            String var8 = ((ChatComponentSelector)par1).getSelector();
+            var3 = PlayerSelector.matchEntitiesToChatComponent(par0, var8);
+            if (var3 == null) {
+                var3 = new ChatComponentText("");
             }
-         }
+        } else if (par1 instanceof ChatComponentText) {
+            var3 = new ChatComponentText(((ChatComponentText)par1).getChatComponentText_TextValue());
+        } else {
+            if (!(par1 instanceof ChatComponentTranslation)) {
+                return par1;
+            }
 
-         var3 = new ChatComponentTranslation(((ChatComponentTranslation)var1).getKey(), var8);
-      }
+            Object[] var9 = ((ChatComponentTranslation)par1).getFormatArgs();
 
-      ChatStyle var9 = var1.getChatStyle();
-      if (var9 != null) {
-         ((IChatComponent)var3).setChatStyle(var9.createShallowCopy());
-      }
+            for (int var11 = 0; var11 < var9.length; var11++) {
+                Object var13 = var9[var11];
+                if (var13 instanceof IChatComponent) {
+                    var9[var11] = processComponent(par0, (IChatComponent)var13, par2);
+                }
+            }
 
-      for (IChatComponent var13 : var1.getSiblings()) {
-         ((IChatComponent)var3).appendSibling(processComponent(var0, var13, var2));
-      }
+            var3 = new ChatComponentTranslation(((ChatComponentTranslation)par1).getKey(), var9);
+        }
 
-      return (IChatComponent)var3;
-   }
+        ChatStyle var10 = par1.getChatStyle();
+        if (var10 != null) {
+            var3.setChatStyle(var10.createShallowCopy());
+        }
+
+        for (IChatComponent var14 : par1.getSiblings()) {
+            var3.appendSibling(processComponent(par0, var14, par2));
+        }
+
+        return var3;
+    }
 }

@@ -5,28 +5,28 @@ import net.minecraft.item.ItemStack;
 import net.minecraft.util.ResourceLocation;
 
 public class EnchantmentDigging extends Enchantment {
-   protected EnchantmentDigging(int var1, ResourceLocation var2, int var3) {
-      super(var1, var2, var3, EnumEnchantmentType.DIGGER);
-      this.setName("digging");
-   }
+    protected EnchantmentDigging(int par0, ResourceLocation par1, int par2) {
+        super(par0, par1, par2, EnumEnchantmentType.DIGGER);
+        this.setName("digging");
+    }
 
-   @Override
-   public int getMinEnchantability(int var1) {
-      return 1 + 10 * (var1 - 1);
-   }
+    @Override
+    public int getMinEnchantability(int par0) {
+        return 1 + 10 * (par0 - 1);
+    }
 
-   @Override
-   public int getMaxEnchantability(int var1) {
-      return super.getMinEnchantability(var1) + 50;
-   }
+    @Override
+    public int getMaxEnchantability(int par0) {
+        return super.getMinEnchantability(par0) + 50;
+    }
 
-   @Override
-   public int getMaxLevel() {
-      return 5;
-   }
+    @Override
+    public int getMaxLevel() {
+        return 5;
+    }
 
-   @Override
-   public boolean canApply(ItemStack var1) {
-      return var1.getItem() == Items.shears ? true : super.canApply(var1);
-   }
+    @Override
+    public boolean canApply(ItemStack par0) {
+        return par0.getItem() == Items.shears ? true : super.canApply(par0);
+    }
 }

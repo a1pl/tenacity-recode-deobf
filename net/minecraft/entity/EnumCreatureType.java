@@ -8,38 +8,38 @@ import net.minecraft.entity.passive.EntityWaterMob;
 import net.minecraft.entity.passive.IAnimals;
 
 public enum EnumCreatureType {
-   MONSTER(IMob.class, 70, Material.air, false, false),
-   CREATURE(EntityAnimal.class, 10, Material.air, true, true),
-   AMBIENT(EntityAmbientCreature.class, 15, Material.air, true, false),
-   WATER_CREATURE(EntityWaterMob.class, 5, Material.water, true, false);
+    MONSTER(IMob.class, 70, Material.air, false, false),
+    CREATURE(EntityAnimal.class, 10, Material.air, true, true),
+    AMBIENT(EntityAmbientCreature.class, 15, Material.air, true, false),
+    WATER_CREATURE(EntityWaterMob.class, 5, Material.water, true, false);
 
-   private final Class<? extends IAnimals> creatureClass;
-   private final int maxNumberOfCreature;
-   private final Material creatureMaterial;
-   private final boolean isPeacefulCreature;
-   private final boolean isAnimal;
+    private final Class<? extends IAnimals> creatureClass;
+    private final int maxNumberOfCreature;
+    private final Material creatureMaterial;
+    private final boolean isPeacefulCreature;
+    private final boolean isAnimal;
 
-   private EnumCreatureType(Class<? extends IAnimals> var3, int var4, Material var5, boolean var6, boolean var7) {
-      this.creatureClass = var3;
-      this.maxNumberOfCreature = var4;
-      this.creatureMaterial = var5;
-      this.isPeacefulCreature = var6;
-      this.isAnimal = var7;
-   }
+    EnumCreatureType(Class<? extends IAnimals> par2, int par3, Material par4, boolean par5, boolean par6) {
+        this.creatureClass = par2;
+        this.maxNumberOfCreature = par3;
+        this.creatureMaterial = par4;
+        this.isPeacefulCreature = par5;
+        this.isAnimal = par6;
+    }
 
-   public Class<? extends IAnimals> getCreatureClass() {
-      return this.creatureClass;
-   }
+    public Class<? extends IAnimals> getCreatureClass() {
+        return this.creatureClass;
+    }
 
-   public int getMaxNumberOfCreature() {
-      return this.maxNumberOfCreature;
-   }
+    public int getMaxNumberOfCreature() {
+        return this.maxNumberOfCreature;
+    }
 
-   public boolean getPeacefulCreature() {
-      return this.isPeacefulCreature;
-   }
+    public boolean getPeacefulCreature() {
+        return this.isPeacefulCreature;
+    }
 
-   public boolean getAnimal() {
-      return this.isAnimal;
-   }
+    public boolean getAnimal() {
+        return this.isAnimal;
+    }
 }

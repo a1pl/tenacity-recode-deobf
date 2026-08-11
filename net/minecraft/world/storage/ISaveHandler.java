@@ -7,23 +7,23 @@ import net.minecraft.world.WorldProvider;
 import net.minecraft.world.chunk.storage.IChunkLoader;
 
 public interface ISaveHandler {
-   WorldInfo loadWorldInfo();
+    WorldInfo loadWorldInfo();
 
-   void checkSessionLock() throws MinecraftException;
+    void checkSessionLock() throws MinecraftException;
 
-   IChunkLoader getChunkLoader(WorldProvider var1);
+    IChunkLoader getChunkLoader(WorldProvider par0);
 
-   void saveWorldInfoWithPlayer(WorldInfo var1, NBTTagCompound var2);
+    void saveWorldInfoWithPlayer(WorldInfo par0, NBTTagCompound par1);
 
-   void saveWorldInfo(WorldInfo var1);
+    void saveWorldInfo(WorldInfo par0);
 
-   IPlayerFileData getPlayerNBTManager();
+    IPlayerFileData getPlayerNBTManager();
 
-   void flush();
+    void flush();
 
-   File getWorldDirectory();
+    File getWorldDirectory();
 
-   File getMapFileFromName(String var1);
+    File getMapFileFromName(String par0);
 
-   String getWorldDirectoryName();
+    String getWorldDirectoryName();
 }

@@ -8,21 +8,21 @@ import net.minecraft.util.BlockPos;
 import net.minecraft.world.World;
 
 public class BlockPotato extends BlockCrops {
-   @Override
-   protected Item getSeed() {
-      return Items.potato;
-   }
+    @Override
+    protected Item getSeed() {
+        return Items.potato;
+    }
 
-   @Override
-   protected Item getCrop() {
-      return Items.potato;
-   }
+    @Override
+    protected Item getCrop() {
+        return Items.potato;
+    }
 
-   @Override
-   public void dropBlockAsItemWithChance(World var1, BlockPos var2, IBlockState var3, float var4, int var5) {
-      super.dropBlockAsItemWithChance(var1, var2, var3, var4, var5);
-      if (!var1.isRemote && var3.getValue(AGE) >= 7 && var1.rand.nextInt(50) == 0) {
-         spawnAsEntity(var1, var2, new ItemStack(Items.poisonous_potato));
-      }
-   }
+    @Override
+    public void dropBlockAsItemWithChance(World par0, BlockPos par1, IBlockState par2, float par3, int par4) {
+        super.dropBlockAsItemWithChance(par0, par1, par2, par3, par4);
+        if (!par0.isRemote && par2.getValue(AGE) >= 7 && par0.rand.nextInt(50) == 0) {
+            spawnAsEntity(par0, par1, new ItemStack(Items.poisonous_potato));
+        }
+    }
 }

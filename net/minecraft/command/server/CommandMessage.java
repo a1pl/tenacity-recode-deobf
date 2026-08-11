@@ -16,53 +16,57 @@ import net.minecraft.util.EnumChatFormatting;
 import net.minecraft.util.IChatComponent;
 
 public class CommandMessage extends CommandBase {
-   @Override
-   public List<String> getCommandAliases() {
-      return Arrays.asList("w", "msg");
-   }
+    @Override
+    public List<String> getCommandAliases() {
+        return Arrays.asList("w", "msg");
+    }
 
-   @Override
-   public String getCommandName() {
-      return "tell";
-   }
+    @Override
+    public String getCommandName() {
+        return "tell";
+    }
 
-   @Override
-   public int getRequiredPermissionLevel() {
-      return 0;
-   }
+    @Override
+    public int getRequiredPermissionLevel() {
+        return 0;
+    }
 
-   @Override
-   public String getCommandUsage(ICommandSender var1) {
-      return "commands.message.usage";
-   }
+    @Override
+    public String getCommandUsage(ICommandSender par0) {
+        return "commands.message.usage";
+    }
 
-   @Override
-   public void processCommand(ICommandSender var1, String[] var2) throws CommandException {
-      if (var2.length < 2) {
-         throw new WrongUsageException("commands.message.usage");
-      } else {
-         EntityPlayerMP var3 = getPlayer(var1, var2[0]);
-         if (var3 == var1) {
+    @Override
+    public void processCommand(ICommandSender par0, String[] par1) throws CommandException {
+        if (par1.length < 2) {
+            throw new WrongUsageException("commands.message.usage");
+        }
+
+        EntityPlayerMP var3 = getPlayer(par0, par1[0]);
+        if (var3 == par0) {
             throw new PlayerNotFoundException("commands.message.sameTarget");
-         } else {
-            IChatComponent var4 = getChatComponentFromNthArg(var1, var2, 1, !(var1 instanceof EntityPlayer));
-            ChatComponentTranslation var5 = new ChatComponentTranslation("commands.message.display.incoming", var1.getDisplayName(), var4.createCopy());
-            ChatComponentTranslation var6 = new ChatComponentTranslation("commands.message.display.outgoing", var3.getDisplayName(), var4.createCopy());
-            var5.getChatStyle().setColor(EnumChatFormatting.GRAY).setItalic(true);
-            var6.getChatStyle().setColor(EnumChatFormatting.GRAY).setItalic(true);
-            var3.addChatMessage(var5);
-            var1.addChatMessage(var6);
-         }
-      }
-   }
+        }
 
-   @Override
-   public List<String> addTabCompletionOptions(ICommandSender var1, String[] var2, BlockPos var3) {
-      return getListOfStringsMatchingLastWord(var2, MinecraftServer.getServer().getAllUsernames());
-   }
+        IChatComponent var4 = getChatComponentFromNthArg(par0, par1, 1, !(par0 instanceof EntityPlayer));
+        ChatComponentTranslation var5 = new ChatComponentTranslation(
+            "commands.message.display.incoming", par0.getDisplayName(), var4.createCopy()
+        );
+        ChatComponentTranslation var6 = new ChatComponentTranslation(
+            "commands.message.display.outgoing", var3.getDisplayName(), var4.createCopy()
+        );
+        var5.getChatStyle().setColor(EnumChatFormatting.GRAY).setItalic(true);
+        var6.getChatStyle().setColor(EnumChatFormatting.GRAY).setItalic(true);
+        var3.addChatMessage(var5);
+        par0.addChatMessage(var6);
+    }
 
-   @Override
-   public boolean isUsernameIndex(String[] var1, int var2) {
-      return var2 == 0;
-   }
+    @Override
+    public List<String> addTabCompletionOptions(ICommandSender par0, String[] par1, BlockPos par2) {
+        return getListOfStringsMatchingLastWord(par1, MinecraftServer.getServer().getAllUsernames());
+    }
+
+    @Override
+    public boolean isUsernameIndex(String[] par0, int par1) {
+        return par1 == 0;
+    }
 }

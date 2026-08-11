@@ -8,96 +8,96 @@ import net.minecraft.world.World;
 import net.minecraft.world.WorldServer;
 
 public class CommandParticle extends CommandBase {
-   @Override
-   public String getCommandName() {
-      return "particle";
-   }
+    @Override
+    public String getCommandName() {
+        return "particle";
+    }
 
-   @Override
-   public int getRequiredPermissionLevel() {
-      return 2;
-   }
+    @Override
+    public int getRequiredPermissionLevel() {
+        return 2;
+    }
 
-   @Override
-   public String getCommandUsage(ICommandSender var1) {
-      return "commands.particle.usage";
-   }
+    @Override
+    public String getCommandUsage(ICommandSender par0) {
+        return "commands.particle.usage";
+    }
 
-   @Override
-   public void processCommand(ICommandSender var1, String[] var2) throws CommandException {
-      if (var2.length < 8) {
-         throw new WrongUsageException("commands.particle.usage");
-      } else {
-         boolean var3 = false;
-         EnumParticleTypes var4 = null;
+    @Override
+    public void processCommand(ICommandSender par0, String[] par1) throws CommandException {
+        if (par1.length < 8) {
+            throw new WrongUsageException("commands.particle.usage");
+        }
 
-         for (EnumParticleTypes var8 : EnumParticleTypes.values()) {
+        boolean var3 = false;
+        EnumParticleTypes var4 = null;
+
+        for (EnumParticleTypes var8 : EnumParticleTypes.values()) {
             if (var8.hasArguments()) {
-               if (var2[0].startsWith(var8.getParticleName())) {
-                  var3 = true;
-                  var4 = var8;
-                  break;
-               }
-            } else if (var2[0].equals(var8.getParticleName())) {
-               var3 = true;
-               var4 = var8;
-               break;
+                if (par1[0].startsWith(var8.getParticleName())) {
+                    var3 = true;
+                    var4 = var8;
+                    break;
+                }
+            } else if (par1[0].equals(var8.getParticleName())) {
+                var3 = true;
+                var4 = var8;
+                break;
             }
-         }
+        }
 
-         if (!var3) {
-            throw new CommandException("commands.particle.notFound", var2[0]);
-         } else {
-            String var29 = var2[0];
-            Vec3 var30 = var1.getPositionVector();
-            double var31 = (float)parseDouble(var30.xCoord, var2[1], true);
-            double var9 = (float)parseDouble(var30.yCoord, var2[2], true);
-            double var11 = (float)parseDouble(var30.zCoord, var2[3], true);
-            double var13 = (float)parseDouble(var2[4]);
-            double var15 = (float)parseDouble(var2[5]);
-            double var17 = (float)parseDouble(var2[6]);
-            double var19 = (float)parseDouble(var2[7]);
-            int var21 = 0;
-            if (var2.length > 8) {
-               var21 = parseInt(var2[8], 0);
-            }
+        if (!var3) {
+            throw new CommandException("commands.particle.notFound", par1[0]);
+        }
 
-            boolean var22 = false;
-            if (var2.length > 9 && "force".equals(var2[9])) {
-               var22 = true;
-            }
+        String var30 = par1[0];
+        Vec3 var31 = par0.getPositionVector();
+        double var32 = (float)parseDouble(var31.xCoord, par1[1], true);
+        double var9 = (float)parseDouble(var31.yCoord, par1[2], true);
+        double var11 = (float)parseDouble(var31.zCoord, par1[3], true);
+        double var13 = (float)parseDouble(par1[4]);
+        double var15 = (float)parseDouble(par1[5]);
+        double var17 = (float)parseDouble(par1[6]);
+        double var19 = (float)parseDouble(par1[7]);
+        int var21 = 0;
+        if (par1.length > 8) {
+            var21 = parseInt(par1[8], 0);
+        }
 
-            World var23 = var1.getEntityWorld();
-            if (var23 instanceof WorldServer) {
-               WorldServer var24 = (WorldServer)var23;
-               int[] var25 = new int[var4.getArgumentCount()];
-               if (var4.hasArguments()) {
-                  String[] var26 = var2[0].split("_", 3);
+        boolean var22 = false;
+        if (par1.length > 9 && "force".equals(par1[9])) {
+            var22 = true;
+        }
 
-                  for (int var27 = 1; var27 < var26.length; var27++) {
-                     try {
+        World var23 = par0.getEntityWorld();
+        if (var23 instanceof WorldServer) {
+            WorldServer var24 = (WorldServer)var23;
+            int[] var25 = new int[var4.getArgumentCount()];
+            if (var4.hasArguments()) {
+                String[] var26 = par1[0].split("_", 3);
+
+                for (int var27 = 1; var27 < var26.length; var27++) {
+                    try {
                         var25[var27 - 1] = Integer.parseInt(var26[var27]);
-                     } catch (NumberFormatException var28) {
-                        throw new CommandException("commands.particle.notFound", var2[0]);
-                     }
-                  }
-               }
-
-               var24.spawnParticle(var4, var22, var31, var9, var11, var21, var13, var15, var17, var19, var25);
-               notifyOperators(var1, this, "commands.particle.success", var29, Math.max(var21, 1));
+                    } catch (NumberFormatException var29) {
+                        throw new CommandException("commands.particle.notFound", par1[0]);
+                    }
+                }
             }
-         }
-      }
-   }
 
-   @Override
-   public List<String> addTabCompletionOptions(ICommandSender var1, String[] var2, BlockPos var3) {
-      return var2.length == 1
-         ? getListOfStringsMatchingLastWord(var2, EnumParticleTypes.getParticleNames())
-         : (
-            var2.length > 1 && var2.length <= 4
-               ? func_175771_a(var2, 1, var3)
-               : (var2.length == 10 ? getListOfStringsMatchingLastWord(var2, "normal", "force") : null)
-         );
-   }
+            var24.spawnParticle(var4, var22, var32, var9, var11, var21, var13, var15, var17, var19, var25);
+            notifyOperators(par0, this, "commands.particle.success", var30, Math.max(var21, 1));
+        }
+    }
+
+    @Override
+    public List<String> addTabCompletionOptions(ICommandSender par0, String[] par1, BlockPos par2) {
+        return par1.length == 1
+            ? getListOfStringsMatchingLastWord(par1, EnumParticleTypes.getParticleNames())
+            : (
+                par1.length > 1 && par1.length <= 4
+                    ? func_175771_a(par1, 1, par2)
+                    : (par1.length == 10 ? getListOfStringsMatchingLastWord(par1, "normal", "force") : null)
+            );
+    }
 }

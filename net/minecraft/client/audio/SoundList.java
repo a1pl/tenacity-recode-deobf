@@ -4,105 +4,84 @@ import com.google.common.collect.Lists;
 import java.util.List;
 
 public class SoundList {
-   private final List<SoundList.SoundEntry> soundList = Lists.newArrayList();
-   private boolean replaceExisting;
-   private SoundCategory category;
+    private final List<SoundList.SoundEntry> soundList = Lists.newArrayList();
+    private boolean replaceExisting;
+    private SoundCategory category;
 
-   public List<SoundList.SoundEntry> getSoundList() {
-      return this.soundList;
-   }
+    public List<SoundList.SoundEntry> getSoundList() {
+        return this.soundList;
+    }
 
-   public boolean canReplaceExisting() {
-      return this.replaceExisting;
-   }
+    public boolean canReplaceExisting() {
+        return this.replaceExisting;
+    }
 
-   public void setReplaceExisting(boolean var1) {
-      this.replaceExisting = var1;
-   }
+    public void setReplaceExisting(boolean par0) {
+        this.replaceExisting = par0;
+    }
 
-   public SoundCategory getSoundCategory() {
-      return this.category;
-   }
+    public SoundCategory getSoundCategory() {
+        return this.category;
+    }
 
-   public void setSoundCategory(SoundCategory var1) {
-      this.category = var1;
-   }
+    public void setSoundCategory(SoundCategory par0) {
+        this.category = par0;
+    }
 
-   public static class SoundEntry {
-      private String name;
-      private float volume = 1.0F;
-      private float pitch = 1.0F;
-      private int weight = 1;
-      private SoundList.SoundEntry.Type type = SoundList.SoundEntry.Type.FILE;
-      private boolean streaming = false;
+    public static class SoundEntry {
+        private String name;
+        private float volume = 1.0F;
+        private float pitch = 1.0F;
+        private int weight = 1;
+        private SoundList$SoundEntry$Type type = SoundList$SoundEntry$Type.FILE;
+        private boolean streaming = false;
 
-      public String getSoundEntryName() {
-         return this.name;
-      }
+        public String getSoundEntryName() {
+            return this.name;
+        }
 
-      public void setSoundEntryName(String var1) {
-         this.name = var1;
-      }
+        public void setSoundEntryName(String par0) {
+            this.name = par0;
+        }
 
-      public float getSoundEntryVolume() {
-         return this.volume;
-      }
+        public float getSoundEntryVolume() {
+            return this.volume;
+        }
 
-      public void setSoundEntryVolume(float var1) {
-         this.volume = var1;
-      }
+        public void setSoundEntryVolume(float par0) {
+            this.volume = par0;
+        }
 
-      public float getSoundEntryPitch() {
-         return this.pitch;
-      }
+        public float getSoundEntryPitch() {
+            return this.pitch;
+        }
 
-      public void setSoundEntryPitch(float var1) {
-         this.pitch = var1;
-      }
+        public void setSoundEntryPitch(float par0) {
+            this.pitch = par0;
+        }
 
-      public int getSoundEntryWeight() {
-         return this.weight;
-      }
+        public int getSoundEntryWeight() {
+            return this.weight;
+        }
 
-      public void setSoundEntryWeight(int var1) {
-         this.weight = var1;
-      }
+        public void setSoundEntryWeight(int par0) {
+            this.weight = par0;
+        }
 
-      public SoundList.SoundEntry.Type getSoundEntryType() {
-         return this.type;
-      }
+        public SoundList$SoundEntry$Type getSoundEntryType() {
+            return this.type;
+        }
 
-      public void setSoundEntryType(SoundList.SoundEntry.Type var1) {
-         this.type = var1;
-      }
+        public void setSoundEntryType(SoundList$SoundEntry$Type par0) {
+            this.type = par0;
+        }
 
-      public boolean isStreaming() {
-         return this.streaming;
-      }
+        public boolean isStreaming() {
+            return this.streaming;
+        }
 
-      public void setStreaming(boolean var1) {
-         this.streaming = var1;
-      }
-
-      public static enum Type {
-         FILE("file"),
-         SOUND_EVENT("event");
-
-         private final String field_148583_c;
-
-         private Type(String var3) {
-            this.field_148583_c = var3;
-         }
-
-         public static SoundList.SoundEntry.Type getType(String var0) {
-            for (SoundList.SoundEntry.Type var4 : values()) {
-               if (var4.field_148583_c.equals(var0)) {
-                  return var4;
-               }
-            }
-
-            return null;
-         }
-      }
-   }
+        public void setStreaming(boolean par0) {
+            this.streaming = par0;
+        }
+    }
 }

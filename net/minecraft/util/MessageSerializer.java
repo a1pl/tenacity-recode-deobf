@@ -15,35 +15,40 @@ import org.apache.logging.log4j.Marker;
 import org.apache.logging.log4j.MarkerManager;
 
 public class MessageSerializer extends MessageToByteEncoder<Packet> {
-   private static final Logger logger = LogManager.getLogger();
-   private static final Marker RECEIVED_PACKET_MARKER = MarkerManager.getMarker("PACKET_SENT", NetworkManager.logMarkerPackets);
-   private final EnumPacketDirection direction;
+    private static final Logger logger = LogManager.getLogger();
+    private static final Marker RECEIVED_PACKET_MARKER = MarkerManager.getMarker(
+        "PACKET_SENT", NetworkManager.logMarkerPackets
+    );
+    private final EnumPacketDirection direction;
 
-   public MessageSerializer(EnumPacketDirection var1) {
-      this.direction = var1;
-   }
+    public MessageSerializer(EnumPacketDirection par0) {
+        this.direction = par0;
+    }
 
-   protected void encode(ChannelHandlerContext var1, Packet var2, ByteBuf var3) throws IOException, Exception {
-      Integer var4 = ((EnumConnectionState)var1.channel().attr(NetworkManager.attrKeyConnectionState).get()).getPacketId(this.direction, var2);
-      if (logger.isDebugEnabled()) {
-         logger.debug(
-            RECEIVED_PACKET_MARKER,
-            "OUT: [{}:{}] {}",
-            new Object[]{var1.channel().attr(NetworkManager.attrKeyConnectionState).get(), var4, var2.getClass().getName()}
-         );
-      }
+    protected void encode(ChannelHandlerContext par0, Packet par1, ByteBuf par2) throws IOException, Exception {
+        Integer var4 = ((EnumConnectionState)par0.channel().attr(NetworkManager.attrKeyConnectionState).get())
+            .getPacketId(this.direction, par1);
+        if (logger.isDebugEnabled()) {
+            logger.debug(
+                RECEIVED_PACKET_MARKER,
+                "OUT: [{}:{}] {}",
+                new Object[]{
+                    par0.channel().attr(NetworkManager.attrKeyConnectionState).get(), var4, par1.getClass().getName()
+                }
+            );
+        }
 
-      if (var4 == null) {
-         throw new IOException("Can't serialize unregistered packet");
-      } else {
-         PacketBuffer var5 = new PacketBuffer(var3);
-         var5.writeVarIntToBuffer(var4);
+        if (var4 == null) {
+            throw new IOException("Can't serialize unregistered packet");
+        }
 
-         try {
-            var2.writePacketData(var5);
-         } catch (Throwable var7) {
+        PacketBuffer var5 = new PacketBuffer(par2);
+        var5.writeVarIntToBuffer(var4);
+
+        try {
+            par1.writePacketData(var5);
+        } catch (Throwable var7) {
             logger.error(var7);
-         }
-      }
-   }
+        }
+    }
 }

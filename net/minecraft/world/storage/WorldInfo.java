@@ -11,627 +11,624 @@ import net.minecraft.world.WorldSettings;
 import net.minecraft.world.WorldType;
 
 public class WorldInfo {
-   public static final EnumDifficulty DEFAULT_DIFFICULTY = EnumDifficulty.NORMAL;
-   private long randomSeed;
-   private WorldType terrainType = WorldType.DEFAULT;
-   private String generatorOptions = "";
-   private int spawnX;
-   private int spawnY;
-   private int spawnZ;
-   private long totalTime;
-   private long worldTime;
-   private long lastTimePlayed;
-   private long sizeOnDisk;
-   private NBTTagCompound playerTag;
-   private int dimension;
-   private String levelName;
-   private int saveVersion;
-   private int cleanWeatherTime;
-   private boolean raining;
-   private int rainTime;
-   private boolean thundering;
-   private int thunderTime;
-   private WorldSettings.GameType theGameType;
-   private boolean mapFeaturesEnabled;
-   private boolean hardcore;
-   private boolean allowCommands;
-   private boolean initialized;
-   private EnumDifficulty difficulty;
-   private boolean difficultyLocked;
-   private double borderCenterX = 0.0;
-   private double borderCenterZ = 0.0;
-   private double borderSize = 6.0E7;
-   private long borderSizeLerpTime = 0L;
-   private double borderSizeLerpTarget = 0.0;
-   private double borderSafeZone = 5.0;
-   private double borderDamagePerBlock = 0.2;
-   private int borderWarningDistance = 5;
-   private int borderWarningTime = 15;
-   private GameRules theGameRules = new GameRules();
+    public static final EnumDifficulty DEFAULT_DIFFICULTY = EnumDifficulty.NORMAL;
+    private long randomSeed;
+    private WorldType terrainType = WorldType.DEFAULT;
+    private String generatorOptions = "";
+    private int spawnX;
+    private int spawnY;
+    private int spawnZ;
+    private long totalTime;
+    private long worldTime;
+    private long lastTimePlayed;
+    private long sizeOnDisk;
+    private NBTTagCompound playerTag;
+    private int dimension;
+    private String levelName;
+    private int saveVersion;
+    private int cleanWeatherTime;
+    private boolean raining;
+    private int rainTime;
+    private boolean thundering;
+    private int thunderTime;
+    private WorldSettings.GameType theGameType;
+    private boolean mapFeaturesEnabled;
+    private boolean hardcore;
+    private boolean allowCommands;
+    private boolean initialized;
+    private EnumDifficulty difficulty;
+    private boolean difficultyLocked;
+    private double borderCenterX = 0.0;
+    private double borderCenterZ = 0.0;
+    private double borderSize = 6.0E7;
+    private long borderSizeLerpTime = 0L;
+    private double borderSizeLerpTarget = 0.0;
+    private double borderSafeZone = 5.0;
+    private double borderDamagePerBlock = 0.2;
+    private int borderWarningDistance = 5;
+    private int borderWarningTime = 15;
+    private GameRules theGameRules = new GameRules();
 
-   protected WorldInfo() {
-   }
+    protected WorldInfo() {
+    }
 
-   public WorldInfo(NBTTagCompound var1) {
-      this.randomSeed = var1.getLong("RandomSeed");
-      if (var1.hasKey("generatorName", 8)) {
-         String var2 = var1.getString("generatorName");
-         this.terrainType = WorldType.parseWorldType(var2);
-         if (this.terrainType == null) {
-            this.terrainType = WorldType.DEFAULT;
-         } else if (this.terrainType.isVersioned()) {
-            int var3 = 0;
-            if (var1.hasKey("generatorVersion", 99)) {
-               var3 = var1.getInteger("generatorVersion");
+    public WorldInfo(NBTTagCompound par0) {
+        this.randomSeed = par0.getLong("RandomSeed");
+        if (par0.hasKey("generatorName", 8)) {
+            String var2 = par0.getString("generatorName");
+            this.terrainType = WorldType.parseWorldType(var2);
+            if (this.terrainType == null) {
+                this.terrainType = WorldType.DEFAULT;
+            } else if (this.terrainType.isVersioned()) {
+                int var3 = 0;
+                if (par0.hasKey("generatorVersion", 99)) {
+                    var3 = par0.getInteger("generatorVersion");
+                }
+
+                this.terrainType = this.terrainType.getWorldTypeForGeneratorVersion(var3);
             }
 
-            this.terrainType = this.terrainType.getWorldTypeForGeneratorVersion(var3);
-         }
-
-         if (var1.hasKey("generatorOptions", 8)) {
-            this.generatorOptions = var1.getString("generatorOptions");
-         }
-      }
-
-      this.theGameType = WorldSettings.GameType.getByID(var1.getInteger("GameType"));
-      if (var1.hasKey("MapFeatures", 99)) {
-         this.mapFeaturesEnabled = var1.getBoolean("MapFeatures");
-      } else {
-         this.mapFeaturesEnabled = true;
-      }
-
-      this.spawnX = var1.getInteger("SpawnX");
-      this.spawnY = var1.getInteger("SpawnY");
-      this.spawnZ = var1.getInteger("SpawnZ");
-      this.totalTime = var1.getLong("Time");
-      if (var1.hasKey("DayTime", 99)) {
-         this.worldTime = var1.getLong("DayTime");
-      } else {
-         this.worldTime = this.totalTime;
-      }
-
-      this.lastTimePlayed = var1.getLong("LastPlayed");
-      this.sizeOnDisk = var1.getLong("SizeOnDisk");
-      this.levelName = var1.getString("LevelName");
-      this.saveVersion = var1.getInteger("version");
-      this.cleanWeatherTime = var1.getInteger("clearWeatherTime");
-      this.rainTime = var1.getInteger("rainTime");
-      this.raining = var1.getBoolean("raining");
-      this.thunderTime = var1.getInteger("thunderTime");
-      this.thundering = var1.getBoolean("thundering");
-      this.hardcore = var1.getBoolean("hardcore");
-      if (var1.hasKey("initialized", 99)) {
-         this.initialized = var1.getBoolean("initialized");
-      } else {
-         this.initialized = true;
-      }
-
-      if (var1.hasKey("allowCommands", 99)) {
-         this.allowCommands = var1.getBoolean("allowCommands");
-      } else {
-         this.allowCommands = this.theGameType == WorldSettings.GameType.CREATIVE;
-      }
-
-      if (var1.hasKey("Player", 10)) {
-         this.playerTag = var1.getCompoundTag("Player");
-         this.dimension = this.playerTag.getInteger("Dimension");
-      }
-
-      if (var1.hasKey("GameRules", 10)) {
-         this.theGameRules.readFromNBT(var1.getCompoundTag("GameRules"));
-      }
-
-      if (var1.hasKey("Difficulty", 99)) {
-         this.difficulty = EnumDifficulty.getDifficultyEnum(var1.getByte("Difficulty"));
-      }
-
-      if (var1.hasKey("DifficultyLocked", 1)) {
-         this.difficultyLocked = var1.getBoolean("DifficultyLocked");
-      }
-
-      if (var1.hasKey("BorderCenterX", 99)) {
-         this.borderCenterX = var1.getDouble("BorderCenterX");
-      }
-
-      if (var1.hasKey("BorderCenterZ", 99)) {
-         this.borderCenterZ = var1.getDouble("BorderCenterZ");
-      }
-
-      if (var1.hasKey("BorderSize", 99)) {
-         this.borderSize = var1.getDouble("BorderSize");
-      }
-
-      if (var1.hasKey("BorderSizeLerpTime", 99)) {
-         this.borderSizeLerpTime = var1.getLong("BorderSizeLerpTime");
-      }
-
-      if (var1.hasKey("BorderSizeLerpTarget", 99)) {
-         this.borderSizeLerpTarget = var1.getDouble("BorderSizeLerpTarget");
-      }
-
-      if (var1.hasKey("BorderSafeZone", 99)) {
-         this.borderSafeZone = var1.getDouble("BorderSafeZone");
-      }
-
-      if (var1.hasKey("BorderDamagePerBlock", 99)) {
-         this.borderDamagePerBlock = var1.getDouble("BorderDamagePerBlock");
-      }
-
-      if (var1.hasKey("BorderWarningBlocks", 99)) {
-         this.borderWarningDistance = var1.getInteger("BorderWarningBlocks");
-      }
-
-      if (var1.hasKey("BorderWarningTime", 99)) {
-         this.borderWarningTime = var1.getInteger("BorderWarningTime");
-      }
-   }
-
-   public WorldInfo(WorldSettings var1, String var2) {
-      this.populateFromWorldSettings(var1);
-      this.levelName = var2;
-      this.difficulty = DEFAULT_DIFFICULTY;
-      this.initialized = false;
-   }
-
-   public void populateFromWorldSettings(WorldSettings var1) {
-      this.randomSeed = var1.getSeed();
-      this.theGameType = var1.getGameType();
-      this.mapFeaturesEnabled = var1.isMapFeaturesEnabled();
-      this.hardcore = var1.getHardcoreEnabled();
-      this.terrainType = var1.getTerrainType();
-      this.generatorOptions = var1.getWorldName();
-      this.allowCommands = var1.areCommandsAllowed();
-   }
-
-   public WorldInfo(WorldInfo var1) {
-      this.randomSeed = var1.randomSeed;
-      this.terrainType = var1.terrainType;
-      this.generatorOptions = var1.generatorOptions;
-      this.theGameType = var1.theGameType;
-      this.mapFeaturesEnabled = var1.mapFeaturesEnabled;
-      this.spawnX = var1.spawnX;
-      this.spawnY = var1.spawnY;
-      this.spawnZ = var1.spawnZ;
-      this.totalTime = var1.totalTime;
-      this.worldTime = var1.worldTime;
-      this.lastTimePlayed = var1.lastTimePlayed;
-      this.sizeOnDisk = var1.sizeOnDisk;
-      this.playerTag = var1.playerTag;
-      this.dimension = var1.dimension;
-      this.levelName = var1.levelName;
-      this.saveVersion = var1.saveVersion;
-      this.rainTime = var1.rainTime;
-      this.raining = var1.raining;
-      this.thunderTime = var1.thunderTime;
-      this.thundering = var1.thundering;
-      this.hardcore = var1.hardcore;
-      this.allowCommands = var1.allowCommands;
-      this.initialized = var1.initialized;
-      this.theGameRules = var1.theGameRules;
-      this.difficulty = var1.difficulty;
-      this.difficultyLocked = var1.difficultyLocked;
-      this.borderCenterX = var1.borderCenterX;
-      this.borderCenterZ = var1.borderCenterZ;
-      this.borderSize = var1.borderSize;
-      this.borderSizeLerpTime = var1.borderSizeLerpTime;
-      this.borderSizeLerpTarget = var1.borderSizeLerpTarget;
-      this.borderSafeZone = var1.borderSafeZone;
-      this.borderDamagePerBlock = var1.borderDamagePerBlock;
-      this.borderWarningTime = var1.borderWarningTime;
-      this.borderWarningDistance = var1.borderWarningDistance;
-   }
-
-   public NBTTagCompound getNBTTagCompound() {
-      NBTTagCompound var1 = new NBTTagCompound();
-      this.updateTagCompound(var1, this.playerTag);
-      return var1;
-   }
-
-   public NBTTagCompound cloneNBTCompound(NBTTagCompound var1) {
-      NBTTagCompound var2 = new NBTTagCompound();
-      this.updateTagCompound(var2, var1);
-      return var2;
-   }
-
-   private void updateTagCompound(NBTTagCompound var1, NBTTagCompound var2) {
-      var1.setLong("RandomSeed", this.randomSeed);
-      var1.setString("generatorName", this.terrainType.getWorldTypeName());
-      var1.setInteger("generatorVersion", this.terrainType.getGeneratorVersion());
-      var1.setString("generatorOptions", this.generatorOptions);
-      var1.setInteger("GameType", this.theGameType.getID());
-      var1.setBoolean("MapFeatures", this.mapFeaturesEnabled);
-      var1.setInteger("SpawnX", this.spawnX);
-      var1.setInteger("SpawnY", this.spawnY);
-      var1.setInteger("SpawnZ", this.spawnZ);
-      var1.setLong("Time", this.totalTime);
-      var1.setLong("DayTime", this.worldTime);
-      var1.setLong("SizeOnDisk", this.sizeOnDisk);
-      var1.setLong("LastPlayed", MinecraftServer.getCurrentTimeMillis());
-      var1.setString("LevelName", this.levelName);
-      var1.setInteger("version", this.saveVersion);
-      var1.setInteger("clearWeatherTime", this.cleanWeatherTime);
-      var1.setInteger("rainTime", this.rainTime);
-      var1.setBoolean("raining", this.raining);
-      var1.setInteger("thunderTime", this.thunderTime);
-      var1.setBoolean("thundering", this.thundering);
-      var1.setBoolean("hardcore", this.hardcore);
-      var1.setBoolean("allowCommands", this.allowCommands);
-      var1.setBoolean("initialized", this.initialized);
-      var1.setDouble("BorderCenterX", this.borderCenterX);
-      var1.setDouble("BorderCenterZ", this.borderCenterZ);
-      var1.setDouble("BorderSize", this.borderSize);
-      var1.setLong("BorderSizeLerpTime", this.borderSizeLerpTime);
-      var1.setDouble("BorderSafeZone", this.borderSafeZone);
-      var1.setDouble("BorderDamagePerBlock", this.borderDamagePerBlock);
-      var1.setDouble("BorderSizeLerpTarget", this.borderSizeLerpTarget);
-      var1.setDouble("BorderWarningBlocks", this.borderWarningDistance);
-      var1.setDouble("BorderWarningTime", this.borderWarningTime);
-      if (this.difficulty != null) {
-         var1.setByte("Difficulty", (byte)this.difficulty.getDifficultyId());
-      }
-
-      var1.setBoolean("DifficultyLocked", this.difficultyLocked);
-      var1.setTag("GameRules", this.theGameRules.writeToNBT());
-      if (var2 != null) {
-         var1.setTag("Player", var2);
-      }
-   }
-
-   public long getSeed() {
-      return this.randomSeed;
-   }
-
-   public int getSpawnX() {
-      return this.spawnX;
-   }
-
-   public int getSpawnY() {
-      return this.spawnY;
-   }
-
-   public int getSpawnZ() {
-      return this.spawnZ;
-   }
-
-   public long getWorldTotalTime() {
-      return this.totalTime;
-   }
-
-   public long getWorldTime() {
-      return this.worldTime;
-   }
-
-   public long getSizeOnDisk() {
-      return this.sizeOnDisk;
-   }
-
-   public NBTTagCompound getPlayerNBTTagCompound() {
-      return this.playerTag;
-   }
-
-   public void setSpawnX(int var1) {
-      this.spawnX = var1;
-   }
-
-   public void setSpawnY(int var1) {
-      this.spawnY = var1;
-   }
-
-   public void setSpawnZ(int var1) {
-      this.spawnZ = var1;
-   }
-
-   public void setWorldTotalTime(long var1) {
-      this.totalTime = var1;
-   }
-
-   public void setWorldTime(long var1) {
-      this.worldTime = var1;
-   }
-
-   public void setSpawn(BlockPos var1) {
-      this.spawnX = var1.getX();
-      this.spawnY = var1.getY();
-      this.spawnZ = var1.getZ();
-   }
-
-   public String getWorldName() {
-      return this.levelName;
-   }
-
-   public void setWorldName(String var1) {
-      this.levelName = var1;
-   }
-
-   public int getSaveVersion() {
-      return this.saveVersion;
-   }
-
-   public void setSaveVersion(int var1) {
-      this.saveVersion = var1;
-   }
-
-   public long getLastTimePlayed() {
-      return this.lastTimePlayed;
-   }
-
-   public int getCleanWeatherTime() {
-      return this.cleanWeatherTime;
-   }
-
-   public void setCleanWeatherTime(int var1) {
-      this.cleanWeatherTime = var1;
-   }
-
-   public boolean isThundering() {
-      return this.thundering;
-   }
-
-   public void setThundering(boolean var1) {
-      this.thundering = var1;
-   }
-
-   public int getThunderTime() {
-      return this.thunderTime;
-   }
-
-   public void setThunderTime(int var1) {
-      this.thunderTime = var1;
-   }
-
-   public boolean isRaining() {
-      return this.raining;
-   }
-
-   public void setRaining(boolean var1) {
-      this.raining = var1;
-   }
-
-   public int getRainTime() {
-      return this.rainTime;
-   }
-
-   public void setRainTime(int var1) {
-      this.rainTime = var1;
-   }
-
-   public WorldSettings.GameType getGameType() {
-      return this.theGameType;
-   }
-
-   public boolean isMapFeaturesEnabled() {
-      return this.mapFeaturesEnabled;
-   }
-
-   public void setMapFeaturesEnabled(boolean var1) {
-      this.mapFeaturesEnabled = var1;
-   }
-
-   public void setGameType(WorldSettings.GameType var1) {
-      this.theGameType = var1;
-   }
-
-   public boolean isHardcoreModeEnabled() {
-      return this.hardcore;
-   }
-
-   public void setHardcore(boolean var1) {
-      this.hardcore = var1;
-   }
-
-   public WorldType getTerrainType() {
-      return this.terrainType;
-   }
-
-   public void setTerrainType(WorldType var1) {
-      this.terrainType = var1;
-   }
-
-   public String getGeneratorOptions() {
-      return this.generatorOptions;
-   }
-
-   public boolean areCommandsAllowed() {
-      return this.allowCommands;
-   }
-
-   public void setAllowCommands(boolean var1) {
-      this.allowCommands = var1;
-   }
-
-   public boolean isInitialized() {
-      return this.initialized;
-   }
-
-   public void setServerInitialized(boolean var1) {
-      this.initialized = var1;
-   }
-
-   public GameRules getGameRulesInstance() {
-      return this.theGameRules;
-   }
-
-   public double getBorderCenterX() {
-      return this.borderCenterX;
-   }
-
-   public double getBorderCenterZ() {
-      return this.borderCenterZ;
-   }
-
-   public double getBorderSize() {
-      return this.borderSize;
-   }
-
-   public void setBorderSize(double var1) {
-      this.borderSize = var1;
-   }
-
-   public long getBorderLerpTime() {
-      return this.borderSizeLerpTime;
-   }
-
-   public void setBorderLerpTime(long var1) {
-      this.borderSizeLerpTime = var1;
-   }
-
-   public double getBorderLerpTarget() {
-      return this.borderSizeLerpTarget;
-   }
-
-   public void setBorderLerpTarget(double var1) {
-      this.borderSizeLerpTarget = var1;
-   }
-
-   public void getBorderCenterZ(double var1) {
-      this.borderCenterZ = var1;
-   }
-
-   public void getBorderCenterX(double var1) {
-      this.borderCenterX = var1;
-   }
-
-   public double getBorderSafeZone() {
-      return this.borderSafeZone;
-   }
-
-   public void setBorderSafeZone(double var1) {
-      this.borderSafeZone = var1;
-   }
-
-   public double getBorderDamagePerBlock() {
-      return this.borderDamagePerBlock;
-   }
-
-   public void setBorderDamagePerBlock(double var1) {
-      this.borderDamagePerBlock = var1;
-   }
-
-   public int getBorderWarningDistance() {
-      return this.borderWarningDistance;
-   }
-
-   public int getBorderWarningTime() {
-      return this.borderWarningTime;
-   }
-
-   public void setBorderWarningDistance(int var1) {
-      this.borderWarningDistance = var1;
-   }
-
-   public void setBorderWarningTime(int var1) {
-      this.borderWarningTime = var1;
-   }
-
-   public EnumDifficulty getDifficulty() {
-      return this.difficulty;
-   }
-
-   public void setDifficulty(EnumDifficulty var1) {
-      this.difficulty = var1;
-   }
-
-   public boolean isDifficultyLocked() {
-      return this.difficultyLocked;
-   }
-
-   public void setDifficultyLocked(boolean var1) {
-      this.difficultyLocked = var1;
-   }
-
-   public void addToCrashReport(CrashReportCategory var1) {
-      var1.addCrashSectionCallable("Level seed", new Callable<String>() {
-         public String call() throws Exception {
-            return String.valueOf(WorldInfo.this.getSeed());
-         }
-      });
-      var1.addCrashSectionCallable(
-         "Level generator",
-         new Callable<String>() {
+            if (par0.hasKey("generatorOptions", 8)) {
+                this.generatorOptions = par0.getString("generatorOptions");
+            }
+        }
+
+        this.theGameType = WorldSettings.GameType.getByID(par0.getInteger("GameType"));
+        if (par0.hasKey("MapFeatures", 99)) {
+            this.mapFeaturesEnabled = par0.getBoolean("MapFeatures");
+        } else {
+            this.mapFeaturesEnabled = true;
+        }
+
+        this.spawnX = par0.getInteger("SpawnX");
+        this.spawnY = par0.getInteger("SpawnY");
+        this.spawnZ = par0.getInteger("SpawnZ");
+        this.totalTime = par0.getLong("Time");
+        if (par0.hasKey("DayTime", 99)) {
+            this.worldTime = par0.getLong("DayTime");
+        } else {
+            this.worldTime = this.totalTime;
+        }
+
+        this.lastTimePlayed = par0.getLong("LastPlayed");
+        this.sizeOnDisk = par0.getLong("SizeOnDisk");
+        this.levelName = par0.getString("LevelName");
+        this.saveVersion = par0.getInteger("version");
+        this.cleanWeatherTime = par0.getInteger("clearWeatherTime");
+        this.rainTime = par0.getInteger("rainTime");
+        this.raining = par0.getBoolean("raining");
+        this.thunderTime = par0.getInteger("thunderTime");
+        this.thundering = par0.getBoolean("thundering");
+        this.hardcore = par0.getBoolean("hardcore");
+        if (par0.hasKey("initialized", 99)) {
+            this.initialized = par0.getBoolean("initialized");
+        } else {
+            this.initialized = true;
+        }
+
+        if (par0.hasKey("allowCommands", 99)) {
+            this.allowCommands = par0.getBoolean("allowCommands");
+        } else {
+            this.allowCommands = this.theGameType == WorldSettings.GameType.CREATIVE;
+        }
+
+        if (par0.hasKey("Player", 10)) {
+            this.playerTag = par0.getCompoundTag("Player");
+            this.dimension = this.playerTag.getInteger("Dimension");
+        }
+
+        if (par0.hasKey("GameRules", 10)) {
+            this.theGameRules.readFromNBT(par0.getCompoundTag("GameRules"));
+        }
+
+        if (par0.hasKey("Difficulty", 99)) {
+            this.difficulty = EnumDifficulty.getDifficultyEnum(par0.getByte("Difficulty"));
+        }
+
+        if (par0.hasKey("DifficultyLocked", 1)) {
+            this.difficultyLocked = par0.getBoolean("DifficultyLocked");
+        }
+
+        if (par0.hasKey("BorderCenterX", 99)) {
+            this.borderCenterX = par0.getDouble("BorderCenterX");
+        }
+
+        if (par0.hasKey("BorderCenterZ", 99)) {
+            this.borderCenterZ = par0.getDouble("BorderCenterZ");
+        }
+
+        if (par0.hasKey("BorderSize", 99)) {
+            this.borderSize = par0.getDouble("BorderSize");
+        }
+
+        if (par0.hasKey("BorderSizeLerpTime", 99)) {
+            this.borderSizeLerpTime = par0.getLong("BorderSizeLerpTime");
+        }
+
+        if (par0.hasKey("BorderSizeLerpTarget", 99)) {
+            this.borderSizeLerpTarget = par0.getDouble("BorderSizeLerpTarget");
+        }
+
+        if (par0.hasKey("BorderSafeZone", 99)) {
+            this.borderSafeZone = par0.getDouble("BorderSafeZone");
+        }
+
+        if (par0.hasKey("BorderDamagePerBlock", 99)) {
+            this.borderDamagePerBlock = par0.getDouble("BorderDamagePerBlock");
+        }
+
+        if (par0.hasKey("BorderWarningBlocks", 99)) {
+            this.borderWarningDistance = par0.getInteger("BorderWarningBlocks");
+        }
+
+        if (par0.hasKey("BorderWarningTime", 99)) {
+            this.borderWarningTime = par0.getInteger("BorderWarningTime");
+        }
+    }
+
+    public WorldInfo(WorldSettings par0, String par1) {
+        this.populateFromWorldSettings(par0);
+        this.levelName = par1;
+        this.difficulty = DEFAULT_DIFFICULTY;
+        this.initialized = false;
+    }
+
+    public void populateFromWorldSettings(WorldSettings par0) {
+        this.randomSeed = par0.getSeed();
+        this.theGameType = par0.getGameType();
+        this.mapFeaturesEnabled = par0.isMapFeaturesEnabled();
+        this.hardcore = par0.getHardcoreEnabled();
+        this.terrainType = par0.getTerrainType();
+        this.generatorOptions = par0.getWorldName();
+        this.allowCommands = par0.areCommandsAllowed();
+    }
+
+    public WorldInfo(WorldInfo par0) {
+        this.randomSeed = par0.randomSeed;
+        this.terrainType = par0.terrainType;
+        this.generatorOptions = par0.generatorOptions;
+        this.theGameType = par0.theGameType;
+        this.mapFeaturesEnabled = par0.mapFeaturesEnabled;
+        this.spawnX = par0.spawnX;
+        this.spawnY = par0.spawnY;
+        this.spawnZ = par0.spawnZ;
+        this.totalTime = par0.totalTime;
+        this.worldTime = par0.worldTime;
+        this.lastTimePlayed = par0.lastTimePlayed;
+        this.sizeOnDisk = par0.sizeOnDisk;
+        this.playerTag = par0.playerTag;
+        this.dimension = par0.dimension;
+        this.levelName = par0.levelName;
+        this.saveVersion = par0.saveVersion;
+        this.rainTime = par0.rainTime;
+        this.raining = par0.raining;
+        this.thunderTime = par0.thunderTime;
+        this.thundering = par0.thundering;
+        this.hardcore = par0.hardcore;
+        this.allowCommands = par0.allowCommands;
+        this.initialized = par0.initialized;
+        this.theGameRules = par0.theGameRules;
+        this.difficulty = par0.difficulty;
+        this.difficultyLocked = par0.difficultyLocked;
+        this.borderCenterX = par0.borderCenterX;
+        this.borderCenterZ = par0.borderCenterZ;
+        this.borderSize = par0.borderSize;
+        this.borderSizeLerpTime = par0.borderSizeLerpTime;
+        this.borderSizeLerpTarget = par0.borderSizeLerpTarget;
+        this.borderSafeZone = par0.borderSafeZone;
+        this.borderDamagePerBlock = par0.borderDamagePerBlock;
+        this.borderWarningTime = par0.borderWarningTime;
+        this.borderWarningDistance = par0.borderWarningDistance;
+    }
+
+    public NBTTagCompound getNBTTagCompound() {
+        NBTTagCompound var1 = new NBTTagCompound();
+        this.updateTagCompound(var1, this.playerTag);
+        return var1;
+    }
+
+    public NBTTagCompound cloneNBTCompound(NBTTagCompound par0) {
+        NBTTagCompound var2 = new NBTTagCompound();
+        this.updateTagCompound(var2, par0);
+        return var2;
+    }
+
+    private void updateTagCompound(NBTTagCompound par0, NBTTagCompound par1) {
+        par0.setLong("RandomSeed", this.randomSeed);
+        par0.setString("generatorName", this.terrainType.getWorldTypeName());
+        par0.setInteger("generatorVersion", this.terrainType.getGeneratorVersion());
+        par0.setString("generatorOptions", this.generatorOptions);
+        par0.setInteger("GameType", this.theGameType.getID());
+        par0.setBoolean("MapFeatures", this.mapFeaturesEnabled);
+        par0.setInteger("SpawnX", this.spawnX);
+        par0.setInteger("SpawnY", this.spawnY);
+        par0.setInteger("SpawnZ", this.spawnZ);
+        par0.setLong("Time", this.totalTime);
+        par0.setLong("DayTime", this.worldTime);
+        par0.setLong("SizeOnDisk", this.sizeOnDisk);
+        par0.setLong("LastPlayed", MinecraftServer.getCurrentTimeMillis());
+        par0.setString("LevelName", this.levelName);
+        par0.setInteger("version", this.saveVersion);
+        par0.setInteger("clearWeatherTime", this.cleanWeatherTime);
+        par0.setInteger("rainTime", this.rainTime);
+        par0.setBoolean("raining", this.raining);
+        par0.setInteger("thunderTime", this.thunderTime);
+        par0.setBoolean("thundering", this.thundering);
+        par0.setBoolean("hardcore", this.hardcore);
+        par0.setBoolean("allowCommands", this.allowCommands);
+        par0.setBoolean("initialized", this.initialized);
+        par0.setDouble("BorderCenterX", this.borderCenterX);
+        par0.setDouble("BorderCenterZ", this.borderCenterZ);
+        par0.setDouble("BorderSize", this.borderSize);
+        par0.setLong("BorderSizeLerpTime", this.borderSizeLerpTime);
+        par0.setDouble("BorderSafeZone", this.borderSafeZone);
+        par0.setDouble("BorderDamagePerBlock", this.borderDamagePerBlock);
+        par0.setDouble("BorderSizeLerpTarget", this.borderSizeLerpTarget);
+        par0.setDouble("BorderWarningBlocks", this.borderWarningDistance);
+        par0.setDouble("BorderWarningTime", this.borderWarningTime);
+        if (this.difficulty != null) {
+            par0.setByte("Difficulty", (byte)this.difficulty.getDifficultyId());
+        }
+
+        par0.setBoolean("DifficultyLocked", this.difficultyLocked);
+        par0.setTag("GameRules", this.theGameRules.writeToNBT());
+        if (par1 != null) {
+            par0.setTag("Player", par1);
+        }
+    }
+
+    public long getSeed() {
+        return this.randomSeed;
+    }
+
+    public int getSpawnX() {
+        return this.spawnX;
+    }
+
+    public int getSpawnY() {
+        return this.spawnY;
+    }
+
+    public int getSpawnZ() {
+        return this.spawnZ;
+    }
+
+    public long getWorldTotalTime() {
+        return this.totalTime;
+    }
+
+    public long getWorldTime() {
+        return this.worldTime;
+    }
+
+    public long getSizeOnDisk() {
+        return this.sizeOnDisk;
+    }
+
+    public NBTTagCompound getPlayerNBTTagCompound() {
+        return this.playerTag;
+    }
+
+    public void setSpawnX(int par0) {
+        this.spawnX = par0;
+    }
+
+    public void setSpawnY(int par0) {
+        this.spawnY = par0;
+    }
+
+    public void setSpawnZ(int par0) {
+        this.spawnZ = par0;
+    }
+
+    public void setWorldTotalTime(long par0) {
+        this.totalTime = par0;
+    }
+
+    public void setWorldTime(long par0) {
+        this.worldTime = par0;
+    }
+
+    public void setSpawn(BlockPos par0) {
+        this.spawnX = par0.getX();
+        this.spawnY = par0.getY();
+        this.spawnZ = par0.getZ();
+    }
+
+    public String getWorldName() {
+        return this.levelName;
+    }
+
+    public void setWorldName(String par0) {
+        this.levelName = par0;
+    }
+
+    public int getSaveVersion() {
+        return this.saveVersion;
+    }
+
+    public void setSaveVersion(int par0) {
+        this.saveVersion = par0;
+    }
+
+    public long getLastTimePlayed() {
+        return this.lastTimePlayed;
+    }
+
+    public int getCleanWeatherTime() {
+        return this.cleanWeatherTime;
+    }
+
+    public void setCleanWeatherTime(int par0) {
+        this.cleanWeatherTime = par0;
+    }
+
+    public boolean isThundering() {
+        return this.thundering;
+    }
+
+    public void setThundering(boolean par0) {
+        this.thundering = par0;
+    }
+
+    public int getThunderTime() {
+        return this.thunderTime;
+    }
+
+    public void setThunderTime(int par0) {
+        this.thunderTime = par0;
+    }
+
+    public boolean isRaining() {
+        return this.raining;
+    }
+
+    public void setRaining(boolean par0) {
+        this.raining = par0;
+    }
+
+    public int getRainTime() {
+        return this.rainTime;
+    }
+
+    public void setRainTime(int par0) {
+        this.rainTime = par0;
+    }
+
+    public WorldSettings.GameType getGameType() {
+        return this.theGameType;
+    }
+
+    public boolean isMapFeaturesEnabled() {
+        return this.mapFeaturesEnabled;
+    }
+
+    public void setMapFeaturesEnabled(boolean par0) {
+        this.mapFeaturesEnabled = par0;
+    }
+
+    public void setGameType(WorldSettings.GameType par0) {
+        this.theGameType = par0;
+    }
+
+    public boolean isHardcoreModeEnabled() {
+        return this.hardcore;
+    }
+
+    public void setHardcore(boolean par0) {
+        this.hardcore = par0;
+    }
+
+    public WorldType getTerrainType() {
+        return this.terrainType;
+    }
+
+    public void setTerrainType(WorldType par0) {
+        this.terrainType = par0;
+    }
+
+    public String getGeneratorOptions() {
+        return this.generatorOptions;
+    }
+
+    public boolean areCommandsAllowed() {
+        return this.allowCommands;
+    }
+
+    public void setAllowCommands(boolean par0) {
+        this.allowCommands = par0;
+    }
+
+    public boolean isInitialized() {
+        return this.initialized;
+    }
+
+    public void setServerInitialized(boolean par0) {
+        this.initialized = par0;
+    }
+
+    public GameRules getGameRulesInstance() {
+        return this.theGameRules;
+    }
+
+    public double getBorderCenterX() {
+        return this.borderCenterX;
+    }
+
+    public double getBorderCenterZ() {
+        return this.borderCenterZ;
+    }
+
+    public double getBorderSize() {
+        return this.borderSize;
+    }
+
+    public void setBorderSize(double par0) {
+        this.borderSize = par0;
+    }
+
+    public long getBorderLerpTime() {
+        return this.borderSizeLerpTime;
+    }
+
+    public void setBorderLerpTime(long par0) {
+        this.borderSizeLerpTime = par0;
+    }
+
+    public double getBorderLerpTarget() {
+        return this.borderSizeLerpTarget;
+    }
+
+    public void setBorderLerpTarget(double par0) {
+        this.borderSizeLerpTarget = par0;
+    }
+
+    public void getBorderCenterZ(double par0) {
+        this.borderCenterZ = par0;
+    }
+
+    public void getBorderCenterX(double par0) {
+        this.borderCenterX = par0;
+    }
+
+    public double getBorderSafeZone() {
+        return this.borderSafeZone;
+    }
+
+    public void setBorderSafeZone(double par0) {
+        this.borderSafeZone = par0;
+    }
+
+    public double getBorderDamagePerBlock() {
+        return this.borderDamagePerBlock;
+    }
+
+    public void setBorderDamagePerBlock(double par0) {
+        this.borderDamagePerBlock = par0;
+    }
+
+    public int getBorderWarningDistance() {
+        return this.borderWarningDistance;
+    }
+
+    public int getBorderWarningTime() {
+        return this.borderWarningTime;
+    }
+
+    public void setBorderWarningDistance(int par0) {
+        this.borderWarningDistance = par0;
+    }
+
+    public void setBorderWarningTime(int par0) {
+        this.borderWarningTime = par0;
+    }
+
+    public EnumDifficulty getDifficulty() {
+        return this.difficulty;
+    }
+
+    public void setDifficulty(EnumDifficulty par0) {
+        this.difficulty = par0;
+    }
+
+    public boolean isDifficultyLocked() {
+        return this.difficultyLocked;
+    }
+
+    public void setDifficultyLocked(boolean par0) {
+        this.difficultyLocked = par0;
+    }
+
+    public void addToCrashReport(CrashReportCategory par0) {
+        par0.addCrashSectionCallable("Level seed", new Callable<String>() {
             public String call() throws Exception {
-               return String.format(
-                  "ID %02d - %s, ver %d. Features enabled: %b",
-                  WorldInfo.this.terrainType.getWorldTypeID(),
-                  WorldInfo.this.terrainType.getWorldTypeName(),
-                  WorldInfo.this.terrainType.getGeneratorVersion(),
-                  WorldInfo.this.mapFeaturesEnabled
-               );
+                return String.valueOf(WorldInfo.this.getSeed());
             }
-         }
-      );
-      var1.addCrashSectionCallable("Level generator options", new Callable<String>() {
-         public String call() throws Exception {
-            return WorldInfo.this.generatorOptions;
-         }
-      });
-      var1.addCrashSectionCallable("Level spawn location", new Callable<String>() {
-         public String call() throws Exception {
-            return CrashReportCategory.getCoordinateInfo(WorldInfo.this.spawnX, WorldInfo.this.spawnY, WorldInfo.this.spawnZ);
-         }
-      });
-      var1.addCrashSectionCallable("Level time", new Callable<String>() {
-         public String call() throws Exception {
-            return String.format("%d game time, %d day time", WorldInfo.this.totalTime, WorldInfo.this.worldTime);
-         }
-      });
-      var1.addCrashSectionCallable("Level dimension", new Callable<String>() {
-         public String call() throws Exception {
-            return String.valueOf(WorldInfo.this.dimension);
-         }
-      });
-      var1.addCrashSectionCallable("Level storage version", new Callable<String>() {
-         public String call() throws Exception {
-            String var1 = "Unknown?";
-
-            label33: {
-               try {
-                  switch (WorldInfo.this.saveVersion) {
-                     case 19132:
-                        break label33;
-                     case 19133:
-                        break;
-                     default:
-                        return String.format("0x%05X - %s", WorldInfo.this.saveVersion, var1);
-                  }
-               } catch (Throwable var2) {
-                  return String.format("0x%05X - %s", WorldInfo.this.saveVersion, var1);
-               }
-
-               var1 = "Anvil";
-               return String.format("0x%05X - %s", WorldInfo.this.saveVersion, var1);
+        });
+        par0.addCrashSectionCallable(
+            "Level generator",
+            new Callable<String>() {
+                public String call() throws Exception {
+                    return String.format(
+                        "ID %02d - %s, ver %d. Features enabled: %b",
+                        WorldInfo.this.terrainType.getWorldTypeID(),
+                        WorldInfo.this.terrainType.getWorldTypeName(),
+                        WorldInfo.this.terrainType.getGeneratorVersion(),
+                        WorldInfo.this.mapFeaturesEnabled
+                    );
+                }
             }
-
-            var1 = "McRegion";
-            return String.format("0x%05X - %s", WorldInfo.this.saveVersion, var1);
-         }
-      });
-      var1.addCrashSectionCallable(
-         "Level weather",
-         new Callable<String>() {
+        );
+        par0.addCrashSectionCallable("Level generator options", new Callable<String>() {
             public String call() throws Exception {
-               return String.format(
-                  "Rain time: %d (now: %b), thunder time: %d (now: %b)",
-                  WorldInfo.this.rainTime,
-                  WorldInfo.this.raining,
-                  WorldInfo.this.thunderTime,
-                  WorldInfo.this.thundering
-               );
+                return WorldInfo.this.generatorOptions;
             }
-         }
-      );
-      var1.addCrashSectionCallable(
-         "Level game mode",
-         new Callable<String>() {
+        });
+        par0.addCrashSectionCallable(
+            "Level spawn location",
+            new Callable<String>() {
+                public String call() throws Exception {
+                    return CrashReportCategory.getCoordinateInfo(
+                        WorldInfo.this.spawnX, WorldInfo.this.spawnY, WorldInfo.this.spawnZ
+                    );
+                }
+            }
+        );
+        par0.addCrashSectionCallable("Level time", new Callable<String>() {
             public String call() throws Exception {
-               return String.format(
-                  "Game mode: %s (ID %d). Hardcore: %b. Cheats: %b",
-                  WorldInfo.this.theGameType.getName(),
-                  WorldInfo.this.theGameType.getID(),
-                  WorldInfo.this.hardcore,
-                  WorldInfo.this.allowCommands
-               );
+                return String.format("%d game time, %d day time", WorldInfo.this.totalTime, WorldInfo.this.worldTime);
             }
-         }
-      );
-   }
+        });
+        par0.addCrashSectionCallable("Level dimension", new Callable<String>() {
+            public String call() throws Exception {
+                return String.valueOf(WorldInfo.this.dimension);
+            }
+        });
+        par0.addCrashSectionCallable("Level storage version", new Callable<String>() {
+            public String call() throws Exception {
+                String var1 = "Unknown?";
+
+                try {
+                    switch (WorldInfo.this.saveVersion) {
+                        case 19132:
+                            var1 = "McRegion";
+                            break;
+                        case 19133:
+                            var1 = "Anvil";
+                    }
+                } catch (Throwable var3) {
+                }
+
+                return String.format("0x%05X - %s", WorldInfo.this.saveVersion, var1);
+            }
+        });
+        par0.addCrashSectionCallable(
+            "Level weather",
+            new Callable<String>() {
+                public String call() throws Exception {
+                    return String.format(
+                        "Rain time: %d (now: %b), thunder time: %d (now: %b)",
+                        WorldInfo.this.rainTime,
+                        WorldInfo.this.raining,
+                        WorldInfo.this.thunderTime,
+                        WorldInfo.this.thundering
+                    );
+                }
+            }
+        );
+        par0.addCrashSectionCallable(
+            "Level game mode",
+            new Callable<String>() {
+                public String call() throws Exception {
+                    return String.format(
+                        "Game mode: %s (ID %d). Hardcore: %b. Cheats: %b",
+                        WorldInfo.this.theGameType.getName(),
+                        WorldInfo.this.theGameType.getID(),
+                        WorldInfo.this.hardcore,
+                        WorldInfo.this.allowCommands
+                    );
+                }
+            }
+        );
+    }
 }

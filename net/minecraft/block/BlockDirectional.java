@@ -6,13 +6,13 @@ import net.minecraft.block.properties.PropertyDirection;
 import net.minecraft.util.EnumFacing;
 
 public abstract class BlockDirectional extends Block {
-   public static final PropertyDirection FACING = PropertyDirection.create("facing", EnumFacing.Plane.HORIZONTAL);
+    public static final PropertyDirection FACING = PropertyDirection.create("facing", EnumFacing.Plane.HORIZONTAL);
 
-   protected BlockDirectional(Material var1) {
-      super(var1);
-   }
+    protected BlockDirectional(Material par0) {
+        super(par0);
+    }
 
-   protected BlockDirectional(Material var1, MapColor var2) {
-      super(var1, var2);
-   }
+    protected BlockDirectional(Material par0, MapColor par1) {
+        super(par0, par1);
+    }
 }

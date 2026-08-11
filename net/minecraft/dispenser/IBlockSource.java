@@ -4,18 +4,18 @@ import net.minecraft.tileentity.TileEntity;
 import net.minecraft.util.BlockPos;
 
 public interface IBlockSource extends ILocatableSource {
-   @Override
-   double getX();
+    @Override
+    double getX();
 
-   @Override
-   double getY();
+    @Override
+    double getY();
 
-   @Override
-   double getZ();
+    @Override
+    double getZ();
 
-   BlockPos getBlockPos();
+    BlockPos getBlockPos();
 
-   int getBlockMetadata();
+    int getBlockMetadata();
 
-   <T extends TileEntity> T getBlockTileEntity();
+    <T extends TileEntity> T getBlockTileEntity();
 }

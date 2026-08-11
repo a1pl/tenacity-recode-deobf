@@ -6,23 +6,23 @@ import net.minecraft.network.PacketBuffer;
 import net.minecraft.network.play.INetHandlerPlayClient;
 
 public class S46PacketSetCompressionLevel implements Packet<INetHandlerPlayClient> {
-   private int threshold;
+    private int threshold;
 
-   @Override
-   public void readPacketData(PacketBuffer var1) throws IOException {
-      this.threshold = var1.readVarIntFromBuffer();
-   }
+    @Override
+    public void readPacketData(PacketBuffer par0) throws IOException {
+        this.threshold = par0.readVarIntFromBuffer();
+    }
 
-   @Override
-   public void writePacketData(PacketBuffer var1) throws IOException {
-      var1.writeVarIntToBuffer(this.threshold);
-   }
+    @Override
+    public void writePacketData(PacketBuffer par0) throws IOException {
+        par0.writeVarIntToBuffer(this.threshold);
+    }
 
-   public void processPacket(INetHandlerPlayClient var1) {
-      var1.handleSetCompressionLevel(this);
-   }
+    public void processPacket(INetHandlerPlayClient par0) {
+        par0.handleSetCompressionLevel(this);
+    }
 
-   public int getThreshold() {
-      return this.threshold;
-   }
+    public int getThreshold() {
+        return this.threshold;
+    }
 }

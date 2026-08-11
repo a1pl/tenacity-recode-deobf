@@ -7,23 +7,25 @@ import net.minecraft.world.World;
 import net.minecraft.world.gen.feature.WorldGenerator;
 
 public class GeneratorBushFeature extends WorldGenerator {
-   private BlockBush field_175908_a;
+    private BlockBush field_175908_a;
 
-   public GeneratorBushFeature(BlockBush var1) {
-      this.field_175908_a = var1;
-   }
+    public GeneratorBushFeature(BlockBush par0) {
+        this.field_175908_a = par0;
+    }
 
-   @Override
-   public boolean generate(World var1, Random var2, BlockPos var3) {
-      for (int var4 = 0; var4 < 64; var4++) {
-         BlockPos var5 = var3.add(var2.nextInt(8) - var2.nextInt(8), var2.nextInt(4) - var2.nextInt(4), var2.nextInt(8) - var2.nextInt(8));
-         if (var1.isAirBlock(var5)
-            && (!var1.provider.getHasNoSky() || var5.getY() < 255)
-            && this.field_175908_a.canBlockStay(var1, var5, this.field_175908_a.getDefaultState())) {
-            var1.setBlockState(var5, this.field_175908_a.getDefaultState(), 2);
-         }
-      }
+    @Override
+    public boolean generate(World par0, Random par1, BlockPos par2) {
+        for (int var4 = 0; var4 < 64; var4++) {
+            BlockPos var5 = par2.add(
+                par1.nextInt(8) - par1.nextInt(8), par1.nextInt(4) - par1.nextInt(4), par1.nextInt(8) - par1.nextInt(8)
+            );
+            if (par0.isAirBlock(var5)
+                && (!par0.provider.getHasNoSky() || var5.getY() < 255)
+                && this.field_175908_dev.tenacity.canBlockStay(par0, var5, this.field_175908_dev.tenacity.getDefaultState())) {
+                par0.setBlockState(var5, this.field_175908_dev.tenacity.getDefaultState(), 2);
+            }
+        }
 
-      return true;
-   }
+        return true;
+    }
 }

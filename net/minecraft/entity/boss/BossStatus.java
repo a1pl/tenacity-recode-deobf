@@ -1,15 +1,15 @@
 package net.minecraft.entity.boss;
 
 public final class BossStatus {
-   public static float healthScale;
-   public static int statusBarTime;
-   public static String bossName;
-   public static boolean hasColorModifier;
+    public static float healthScale;
+    public static int statusBarTime;
+    public static String bossName;
+    public static boolean hasColorModifier;
 
-   public static void setBossStatus(IBossDisplayData var0, boolean var1) {
-      healthScale = var0.getHealth() / var0.getMaxHealth();
-      statusBarTime = 100;
-      bossName = var0.getDisplayName().getFormattedText();
-      hasColorModifier = var1;
-   }
+    public static void setBossStatus(IBossDisplayData par0, boolean par1) {
+        healthScale = par0.getHealth() / par0.getMaxHealth();
+        statusBarTime = 100;
+        bossName = par0.getDisplayName().getFormattedText();
+        hasColorModifier = par1;
+    }
 }

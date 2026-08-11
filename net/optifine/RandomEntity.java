@@ -7,55 +7,55 @@ import net.minecraft.util.BlockPos;
 import net.minecraft.world.biome.BiomeGenBase;
 
 public class RandomEntity implements IRandomEntity {
-   private Entity entity;
+    private Entity entity;
 
-   @Override
-   public int getId() {
-      UUID var1 = this.entity.getUniqueID();
-      long var2 = var1.getLeastSignificantBits();
-      return (int)(var2 & 2147483647L);
-   }
+    @Override
+    public int getId() {
+        UUID var1 = this.entity.getUniqueID();
+        long var2 = var1.getLeastSignificantBits();
+        return (int)(var2 & 2147483647L);
+    }
 
-   @Override
-   public BlockPos getSpawnPosition() {
-      return this.entity.getDataWatcher().spawnPosition;
-   }
+    @Override
+    public BlockPos getSpawnPosition() {
+        return this.entity.getDataWatcher().spawnPosition;
+    }
 
-   @Override
-   public BiomeGenBase getSpawnBiome() {
-      return this.entity.getDataWatcher().spawnBiome;
-   }
+    @Override
+    public BiomeGenBase getSpawnBiome() {
+        return this.entity.getDataWatcher().spawnBiome;
+    }
 
-   @Override
-   public String getName() {
-      return this.entity.hasCustomName() ? this.entity.getCustomNameTag() : null;
-   }
+    @Override
+    public String getName() {
+        return this.entity.hasCustomName() ? this.entity.getCustomNameTag() : null;
+    }
 
-   @Override
-   public int getHealth() {
-      if (!(this.entity instanceof EntityLiving)) {
-         return 0;
-      } else {
-         EntityLiving var1 = (EntityLiving)this.entity;
-         return (int)var1.getHealth();
-      }
-   }
+    @Override
+    public int getHealth() {
+        if (!(this.entity instanceof EntityLiving)) {
+            return 0;
+        }
 
-   @Override
-   public int getMaxHealth() {
-      if (!(this.entity instanceof EntityLiving)) {
-         return 0;
-      } else {
-         EntityLiving var1 = (EntityLiving)this.entity;
-         return (int)var1.getMaxHealth();
-      }
-   }
+        EntityLiving var1 = (EntityLiving)this.entity;
+        return (int)var1.getHealth();
+    }
 
-   public Entity getEntity() {
-      return this.entity;
-   }
+    @Override
+    public int getMaxHealth() {
+        if (!(this.entity instanceof EntityLiving)) {
+            return 0;
+        }
 
-   public void setEntity(Entity var1) {
-      this.entity = var1;
-   }
+        EntityLiving var1 = (EntityLiving)this.entity;
+        return (int)var1.getMaxHealth();
+    }
+
+    public Entity getEntity() {
+        return this.entity;
+    }
+
+    public void setEntity(Entity par0) {
+        this.entity = par0;
+    }
 }

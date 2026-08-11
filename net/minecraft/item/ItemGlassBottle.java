@@ -10,40 +10,40 @@ import net.minecraft.util.MovingObjectPosition;
 import net.minecraft.world.World;
 
 public class ItemGlassBottle extends Item {
-   public ItemGlassBottle() {
-      this.setCreativeTab(CreativeTabs.tabBrewing);
-   }
+    public ItemGlassBottle() {
+        this.setCreativeTab(CreativeTabs.tabBrewing);
+    }
 
-   @Override
-   public ItemStack onItemRightClick(ItemStack var1, World var2, EntityPlayer var3) {
-      MovingObjectPosition var4 = this.getMovingObjectPositionFromPlayer(var2, var3, true);
-      if (var4 == null) {
-         return var1;
-      } else {
-         if (var4.typeOfHit == MovingObjectPosition.MovingObjectType.BLOCK) {
+    @Override
+    public ItemStack onItemRightClick(ItemStack par0, World par1, EntityPlayer par2) {
+        MovingObjectPosition var4 = this.getMovingObjectPositionFromPlayer(par1, par2, true);
+        if (var4 == null) {
+            return par0;
+        }
+
+        if (var4.typeOfHit == MovingObjectPosition.MovingObjectType.BLOCK) {
             BlockPos var5 = var4.getBlockPos();
-            if (!var2.isBlockModifiable(var3, var5)) {
-               return var1;
+            if (!par1.isBlockModifiable(par2, var5)) {
+                return par0;
             }
 
-            if (!var3.canPlayerEdit(var5.offset(var4.sideHit), var4.sideHit, var1)) {
-               return var1;
+            if (!par2.canPlayerEdit(var5.offset(var4.sideHit), var4.sideHit, par0)) {
+                return par0;
             }
 
-            if (var2.getBlockState(var5).getBlock().getMaterial() == Material.water) {
-               var1.stackSize--;
-               var3.triggerAchievement(StatList.objectUseStats[Item.getIdFromItem(this)]);
-               if (var1.stackSize <= 0) {
-                  return new ItemStack(Items.potionitem);
-               }
+            if (par1.getBlockState(var5).getBlock().getMaterial() == Material.water) {
+                par0.stackSize--;
+                par2.triggerAchievement(StatList.objectUseStats[Item.getIdFromItem(this)]);
+                if (par0.stackSize <= 0) {
+                    return new ItemStack(Items.potionitem);
+                }
 
-               if (!var3.inventory.addItemStackToInventory(new ItemStack(Items.potionitem))) {
-                  var3.dropPlayerItemWithRandomChoice(new ItemStack(Items.potionitem, 1, 0), false);
-               }
+                if (!par2.inventory.addItemStackToInventory(new ItemStack(Items.potionitem))) {
+                    par2.dropPlayerItemWithRandomChoice(new ItemStack(Items.potionitem, 1, 0), false);
+                }
             }
-         }
+        }
 
-         return var1;
-      }
-   }
+        return par0;
+    }
 }

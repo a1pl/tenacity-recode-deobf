@@ -6,13 +6,13 @@ import net.minecraft.util.ResourceLocation;
 import net.minecraft.world.ColorizerFoliage;
 
 public class FoliageColorReloadListener implements IResourceManagerReloadListener {
-   private static final ResourceLocation LOC_FOLIAGE_PNG = new ResourceLocation("textures/colormap/foliage.png");
+    private static final ResourceLocation LOC_FOLIAGE_PNG = new ResourceLocation("textures/colormap/foliage.png");
 
-   @Override
-   public void onResourceManagerReload(IResourceManager var1) {
-      try {
-         ColorizerFoliage.setFoliageBiomeColorizer(TextureUtil.readImageData(var1, LOC_FOLIAGE_PNG));
-      } catch (IOException var2) {
-      }
-   }
+    @Override
+    public void onResourceManagerReload(IResourceManager par0) {
+        try {
+            ColorizerFoliage.setFoliageBiomeColorizer(TextureUtil.readImageData(par0, LOC_FOLIAGE_PNG));
+        } catch (IOException var3) {
+        }
+    }
 }

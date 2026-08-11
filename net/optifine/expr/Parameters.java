@@ -1,14 +1,14 @@
 package net.optifine.expr;
 
 public class Parameters implements IParameters {
-   private ExpressionType[] parameterTypes;
+    private ExpressionType[] parameterTypes;
 
-   public Parameters(ExpressionType[] var1) {
-      this.parameterTypes = var1;
-   }
+    public Parameters(ExpressionType[] par0) {
+        this.parameterTypes = par0;
+    }
 
-   @Override
-   public ExpressionType[] getParameterTypes(IExpression[] var1) {
-      return this.parameterTypes;
-   }
+    @Override
+    public ExpressionType[] getParameterTypes(IExpression[] par0) {
+        return this.parameterTypes;
+    }
 }

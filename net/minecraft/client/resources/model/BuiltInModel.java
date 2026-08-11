@@ -7,44 +7,44 @@ import net.minecraft.client.renderer.texture.TextureAtlasSprite;
 import net.minecraft.util.EnumFacing;
 
 public class BuiltInModel implements IBakedModel {
-   private ItemCameraTransforms cameraTransforms;
+    private ItemCameraTransforms cameraTransforms;
 
-   public BuiltInModel(ItemCameraTransforms var1) {
-      this.cameraTransforms = var1;
-   }
+    public BuiltInModel(ItemCameraTransforms par0) {
+        this.cameraTransforms = par0;
+    }
 
-   @Override
-   public List<BakedQuad> getFaceQuads(EnumFacing var1) {
-      return null;
-   }
+    @Override
+    public List<BakedQuad> getFaceQuads(EnumFacing par0) {
+        return null;
+    }
 
-   @Override
-   public List<BakedQuad> getGeneralQuads() {
-      return null;
-   }
+    @Override
+    public List<BakedQuad> getGeneralQuads() {
+        return null;
+    }
 
-   @Override
-   public boolean isAmbientOcclusion() {
-      return false;
-   }
+    @Override
+    public boolean isAmbientOcclusion() {
+        return false;
+    }
 
-   @Override
-   public boolean isGui3d() {
-      return true;
-   }
+    @Override
+    public boolean isGui3d() {
+        return true;
+    }
 
-   @Override
-   public boolean isBuiltInRenderer() {
-      return true;
-   }
+    @Override
+    public boolean isBuiltInRenderer() {
+        return true;
+    }
 
-   @Override
-   public TextureAtlasSprite getParticleTexture() {
-      return null;
-   }
+    @Override
+    public TextureAtlasSprite getParticleTexture() {
+        return null;
+    }
 
-   @Override
-   public ItemCameraTransforms getItemCameraTransforms() {
-      return this.cameraTransforms;
-   }
+    @Override
+    public ItemCameraTransforms getItemCameraTransforms() {
+        return this.cameraTransforms;
+    }
 }

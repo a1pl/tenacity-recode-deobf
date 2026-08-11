@@ -1,11 +1,11 @@
 package net.minecraft.command;
 
 public class EntityNotFoundException extends CommandException {
-   public EntityNotFoundException() {
-      this("commands.generic.entity.notFound");
-   }
+    public EntityNotFoundException() {
+        this("commands.generic.entity.notFound");
+    }
 
-   public EntityNotFoundException(String var1, Object... var2) {
-      super(var1, var2);
-   }
+    public EntityNotFoundException(String par0, Object... par1) {
+        super(par0, par1);
+    }
 }

@@ -7,125 +7,135 @@ import net.minecraft.network.play.INetHandlerPlayClient;
 import net.minecraft.util.EnumParticleTypes;
 
 public class S2APacketParticles implements Packet<INetHandlerPlayClient> {
-   private EnumParticleTypes particleType;
-   private float xCoord;
-   private float yCoord;
-   private float zCoord;
-   private float xOffset;
-   private float yOffset;
-   private float zOffset;
-   private float particleSpeed;
-   private int particleCount;
-   private boolean longDistance;
-   private int[] particleArguments;
+    private EnumParticleTypes particleType;
+    private float xCoord;
+    private float yCoord;
+    private float zCoord;
+    private float xOffset;
+    private float yOffset;
+    private float zOffset;
+    private float particleSpeed;
+    private int particleCount;
+    private boolean longDistance;
+    private int[] particleArguments;
 
-   public S2APacketParticles() {
-   }
+    public S2APacketParticles() {
+    }
 
-   public S2APacketParticles(
-      EnumParticleTypes var1, boolean var2, float var3, float var4, float var5, float var6, float var7, float var8, float var9, int var10, int... var11
-   ) {
-      this.particleType = var1;
-      this.longDistance = var2;
-      this.xCoord = var3;
-      this.yCoord = var4;
-      this.zCoord = var5;
-      this.xOffset = var6;
-      this.yOffset = var7;
-      this.zOffset = var8;
-      this.particleSpeed = var9;
-      this.particleCount = var10;
-      this.particleArguments = var11;
-   }
+    public S2APacketParticles(
+        EnumParticleTypes par0,
+        boolean par1,
+        float par2,
+        float par3,
+        float par4,
+        float par5,
+        float par6,
+        float par7,
+        float par8,
+        int par9,
+        int... par10
+    ) {
+        this.particleType = par0;
+        this.longDistance = par1;
+        this.xCoord = par2;
+        this.yCoord = par3;
+        this.zCoord = par4;
+        this.xOffset = par5;
+        this.yOffset = par6;
+        this.zOffset = par7;
+        this.particleSpeed = par8;
+        this.particleCount = par9;
+        this.particleArguments = par10;
+    }
 
-   @Override
-   public void readPacketData(PacketBuffer var1) throws IOException {
-      this.particleType = EnumParticleTypes.getParticleFromId(var1.readInt());
-      if (this.particleType == null) {
-         this.particleType = EnumParticleTypes.BARRIER;
-      }
+    @Override
+    public void readPacketData(PacketBuffer par0) throws IOException {
+        this.particleType = EnumParticleTypes.getParticleFromId(par0.readInt());
+        if (this.particleType == null) {
+            this.particleType = EnumParticleTypes.BARRIER;
+        }
 
-      this.longDistance = var1.readBoolean();
-      this.xCoord = var1.readFloat();
-      this.yCoord = var1.readFloat();
-      this.zCoord = var1.readFloat();
-      this.xOffset = var1.readFloat();
-      this.yOffset = var1.readFloat();
-      this.zOffset = var1.readFloat();
-      this.particleSpeed = var1.readFloat();
-      this.particleCount = var1.readInt();
-      int var2 = this.particleType.getArgumentCount();
-      this.particleArguments = new int[var2];
+        this.longDistance = par0.readBoolean();
+        this.xCoord = par0.readFloat();
+        this.yCoord = par0.readFloat();
+        this.zCoord = par0.readFloat();
+        this.xOffset = par0.readFloat();
+        this.yOffset = par0.readFloat();
+        this.zOffset = par0.readFloat();
+        this.particleSpeed = par0.readFloat();
+        this.particleCount = par0.readInt();
+        int var2 = this.particleType.getArgumentCount();
+        this.particleArguments = new int[var2];
 
-      for (int var3 = 0; var3 < var2; var3++) {
-         this.particleArguments[var3] = var1.readVarIntFromBuffer();
-      }
-   }
+        for (int var3 = 0; var3 < var2; var3++) {
+            this.particleArguments[var3] = par0.readVarIntFromBuffer();
+        }
+    }
 
-   @Override
-   public void writePacketData(PacketBuffer var1) throws IOException {
-      var1.writeInt(this.particleType.getParticleID());
-      var1.writeBoolean(this.longDistance);
-      var1.writeFloat(this.xCoord);
-      var1.writeFloat(this.yCoord);
-      var1.writeFloat(this.zCoord);
-      var1.writeFloat(this.xOffset);
-      var1.writeFloat(this.yOffset);
-      var1.writeFloat(this.zOffset);
-      var1.writeFloat(this.particleSpeed);
-      var1.writeInt(this.particleCount);
-      int var2 = this.particleType.getArgumentCount();
+    @Override
+    public void writePacketData(PacketBuffer par0) throws IOException {
+        par0.writeInt(this.particleType.getParticleID());
+        par0.writeBoolean(this.longDistance);
+        par0.writeFloat(this.xCoord);
+        par0.writeFloat(this.yCoord);
+        par0.writeFloat(this.zCoord);
+        par0.writeFloat(this.xOffset);
+        par0.writeFloat(this.yOffset);
+        par0.writeFloat(this.zOffset);
+        par0.writeFloat(this.particleSpeed);
+        par0.writeInt(this.particleCount);
+        int var2 = this.particleType.getArgumentCount();
 
-      for (int var3 = 0; var3 < var2; var3++) {
-         var1.writeVarIntToBuffer(this.particleArguments[var3]);
-      }
-   }
+        for (int var3 = 0; var3 < var2; var3++) {
+            par0.writeVarIntToBuffer(this.particleArguments[var3]);
+        }
+    }
 
-   public EnumParticleTypes getParticleType() {
-      return this.particleType;
-   }
+    public EnumParticleTypes getParticleType() {
+        return this.particleType;
+    }
 
-   public boolean isLongDistance() {
-      return this.longDistance;
-   }
+    public boolean isLongDistance() {
+        return this.longDistance;
+    }
 
-   public double getXCoordinate() {
-      return this.xCoord;
-   }
+    public double getXCoordinate() {
+        return this.xCoord;
+    }
 
-   public double getYCoordinate() {
-      return this.yCoord;
-   }
+    public double getYCoordinate() {
+        return this.yCoord;
+    }
 
-   public double getZCoordinate() {
-      return this.zCoord;
-   }
+    public double getZCoordinate() {
+        return this.zCoord;
+    }
 
-   public float getXOffset() {
-      return this.xOffset;
-   }
+    public float getXOffset() {
+        return this.xOffset;
+    }
 
-   public float getYOffset() {
-      return this.yOffset;
-   }
+    public float getYOffset() {
+        return this.yOffset;
+    }
 
-   public float getZOffset() {
-      return this.zOffset;
-   }
+    public float getZOffset() {
+        return this.zOffset;
+    }
 
-   public float getParticleSpeed() {
-      return this.particleSpeed;
-   }
+    public float getParticleSpeed() {
+        return this.particleSpeed;
+    }
 
-   public int getParticleCount() {
-      return this.particleCount;
-   }
+    public int getParticleCount() {
+        return this.particleCount;
+    }
 
-   public int[] getParticleArgs() {
-      return this.particleArguments;
-   }
+    public int[] getParticleArgs() {
+        return this.particleArguments;
+    }
 
-   public void processPacket(INetHandlerPlayClient var1) {
-      var1.handleParticles(this);
-   }
+    public void processPacket(INetHandlerPlayClient par0) {
+        par0.handleParticles(this);
+    }
 }

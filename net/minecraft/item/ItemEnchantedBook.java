@@ -12,90 +12,92 @@ import net.minecraft.nbt.NBTTagList;
 import net.minecraft.util.WeightedRandomChestContent;
 
 public class ItemEnchantedBook extends Item {
-   @Override
-   public boolean hasEffect(ItemStack var1) {
-      return true;
-   }
+    @Override
+    public boolean hasEffect(ItemStack par0) {
+        return true;
+    }
 
-   @Override
-   public boolean isItemTool(ItemStack var1) {
-      return false;
-   }
+    @Override
+    public boolean isItemTool(ItemStack par0) {
+        return false;
+    }
 
-   @Override
-   public EnumRarity getRarity(ItemStack var1) {
-      return this.getEnchantments(var1).tagCount() > 0 ? EnumRarity.UNCOMMON : super.getRarity(var1);
-   }
+    @Override
+    public EnumRarity getRarity(ItemStack par0) {
+        return this.getEnchantments(par0).tagCount() > 0 ? EnumRarity.UNCOMMON : super.getRarity(par0);
+    }
 
-   public NBTTagList getEnchantments(ItemStack var1) {
-      NBTTagCompound var2 = var1.getTagCompound();
-      return var2 != null && var2.hasKey("StoredEnchantments", 9) ? (NBTTagList)var2.getTag("StoredEnchantments") : new NBTTagList();
-   }
+    public NBTTagList getEnchantments(ItemStack par0) {
+        NBTTagCompound var2 = par0.getTagCompound();
+        return var2 != null && var2.hasKey("StoredEnchantments", 9)
+            ? (NBTTagList)var2.getTag("StoredEnchantments")
+            : new NBTTagList();
+    }
 
-   @Override
-   public void addInformation(ItemStack var1, EntityPlayer var2, List<String> var3, boolean var4) {
-      super.addInformation(var1, var2, var3, var4);
-      NBTTagList var5 = this.getEnchantments(var1);
-      if (var5 != null) {
-         for (int var6 = 0; var6 < var5.tagCount(); var6++) {
-            short var7 = var5.getCompoundTagAt(var6).getShort("id");
-            short var8 = var5.getCompoundTagAt(var6).getShort("lvl");
-            if (Enchantment.getEnchantmentById(var7) != null) {
-               var3.add(Enchantment.getEnchantmentById(var7).getTranslatedName(var8));
+    @Override
+    public void addInformation(ItemStack par0, EntityPlayer par1, List<String> par2, boolean par3) {
+        super.addInformation(par0, par1, par2, par3);
+        NBTTagList var5 = this.getEnchantments(par0);
+        if (var5 != null) {
+            for (int var6 = 0; var6 < var5.tagCount(); var6++) {
+                short var7 = var5.getCompoundTagAt(var6).getShort("id");
+                short var8 = var5.getCompoundTagAt(var6).getShort("lvl");
+                if (Enchantment.getEnchantmentById(var7) != null) {
+                    par2.add(Enchantment.getEnchantmentById(var7).getTranslatedName(var8));
+                }
             }
-         }
-      }
-   }
+        }
+    }
 
-   public void addEnchantment(ItemStack var1, EnchantmentData var2) {
-      NBTTagList var3 = this.getEnchantments(var1);
-      boolean var4 = true;
+    public void addEnchantment(ItemStack par0, EnchantmentData par1) {
+        NBTTagList var3 = this.getEnchantments(par0);
+        boolean var4 = true;
 
-      for (int var5 = 0; var5 < var3.tagCount(); var5++) {
-         NBTTagCompound var6 = var3.getCompoundTagAt(var5);
-         if (var6.getShort("id") == var2.enchantmentobj.effectId) {
-            if (var6.getShort("lvl") < var2.enchantmentLevel) {
-               var6.setShort("lvl", (short)var2.enchantmentLevel);
+        for (int var5 = 0; var5 < var3.tagCount(); var5++) {
+            NBTTagCompound var6 = var3.getCompoundTagAt(var5);
+            if (var6.getShort("id") == par1.enchantmentobj.effectId) {
+                if (var6.getShort("lvl") < par1.enchantmentLevel) {
+                    var6.setShort("lvl", (short)par1.enchantmentLevel);
+                }
+
+                var4 = false;
+                break;
             }
+        }
 
-            var4 = false;
-            break;
-         }
-      }
+        if (var4) {
+            NBTTagCompound var7 = new NBTTagCompound();
+            var7.setShort("id", (short)par1.enchantmentobj.effectId);
+            var7.setShort("lvl", (short)par1.enchantmentLevel);
+            var3.appendTag(var7);
+        }
 
-      if (var4) {
-         NBTTagCompound var7 = new NBTTagCompound();
-         var7.setShort("id", (short)var2.enchantmentobj.effectId);
-         var7.setShort("lvl", (short)var2.enchantmentLevel);
-         var3.appendTag(var7);
-      }
+        if (!par0.hasTagCompound()) {
+            par0.setTagCompound(new NBTTagCompound());
+        }
 
-      if (!var1.hasTagCompound()) {
-         var1.setTagCompound(new NBTTagCompound());
-      }
+        par0.getTagCompound().setTag("StoredEnchantments", var3);
+    }
 
-      var1.getTagCompound().setTag("StoredEnchantments", var3);
-   }
+    public ItemStack getEnchantedItemStack(EnchantmentData par0) {
+        ItemStack var2 = new ItemStack(this);
+        this.addEnchantment(var2, par0);
+        return var2;
+    }
 
-   public ItemStack getEnchantedItemStack(EnchantmentData var1) {
-      ItemStack var2 = new ItemStack(this);
-      this.addEnchantment(var2, var1);
-      return var2;
-   }
+    public void getAll(Enchantment par0, List<ItemStack> par1) {
+        for (int var3 = par0.getMinLevel(); var3 <= par0.getMaxLevel(); var3++) {
+            par1.add(this.getEnchantedItemStack(new EnchantmentData(par0, var3)));
+        }
+    }
 
-   public void getAll(Enchantment var1, List<ItemStack> var2) {
-      for (int var3 = var1.getMinLevel(); var3 <= var1.getMaxLevel(); var3++) {
-         var2.add(this.getEnchantedItemStack(new EnchantmentData(var1, var3)));
-      }
-   }
+    public WeightedRandomChestContent getRandom(Random par0) {
+        return this.getRandom(par0, 1, 1, 1);
+    }
 
-   public WeightedRandomChestContent getRandom(Random var1) {
-      return this.getRandom(var1, 1, 1, 1);
-   }
-
-   public WeightedRandomChestContent getRandom(Random var1, int var2, int var3, int var4) {
-      ItemStack var5 = new ItemStack(Items.book, 1, 0);
-      EnchantmentHelper.addRandomEnchantment(var1, var5, 30);
-      return new WeightedRandomChestContent(var5, var2, var3, var4);
-   }
+    public WeightedRandomChestContent getRandom(Random par0, int par1, int par2, int par3) {
+        ItemStack var5 = new ItemStack(Items.book, 1, 0);
+        EnchantmentHelper.addRandomEnchantment(par0, var5, 30);
+        return new WeightedRandomChestContent(var5, par1, par2, par3);
+    }
 }

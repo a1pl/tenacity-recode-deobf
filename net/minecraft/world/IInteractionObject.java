@@ -5,7 +5,7 @@ import net.minecraft.entity.player.InventoryPlayer;
 import net.minecraft.inventory.Container;
 
 public interface IInteractionObject extends IWorldNameable {
-   Container createContainer(InventoryPlayer var1, EntityPlayer var2);
+    Container createContainer(InventoryPlayer par0, EntityPlayer par1);
 
-   String getGuiID();
+    String getGuiID();
 }

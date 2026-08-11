@@ -9,73 +9,81 @@ import net.minecraft.stats.AchievementList;
 import net.minecraft.util.MathHelper;
 
 public class SlotFurnaceOutput extends Slot {
-   private EntityPlayer thePlayer;
-   private int field_75228_b;
+    private EntityPlayer thePlayer;
+    private int field_75228_b;
 
-   public SlotFurnaceOutput(EntityPlayer var1, IInventory var2, int var3, int var4, int var5) {
-      super(var2, var3, var4, var5);
-      this.thePlayer = var1;
-   }
+    public SlotFurnaceOutput(EntityPlayer par0, IInventory par1, int par2, int par3, int par4) {
+        super(par1, par2, par3, par4);
+        this.thePlayer = par0;
+    }
 
-   @Override
-   public boolean isItemValid(ItemStack var1) {
-      return false;
-   }
+    @Override
+    public boolean isItemValid(ItemStack par0) {
+        return false;
+    }
 
-   @Override
-   public ItemStack decrStackSize(int var1) {
-      if (this.getHasStack()) {
-         this.field_75228_b = this.field_75228_b + Math.min(var1, this.getStack().stackSize);
-      }
+    @Override
+    public ItemStack decrStackSize(int par0) {
+        if (this.getHasStack()) {
+            this.field_75228_b = this.field_75228_b + Math.min(par0, this.getStack().stackSize);
+        }
 
-      return super.decrStackSize(var1);
-   }
+        return super.decrStackSize(par0);
+    }
 
-   @Override
-   public void onPickupFromSlot(EntityPlayer var1, ItemStack var2) {
-      this.onCrafting(var2);
-      super.onPickupFromSlot(var1, var2);
-   }
+    @Override
+    public void onPickupFromSlot(EntityPlayer par0, ItemStack par1) {
+        this.onCrafting(par1);
+        super.onPickupFromSlot(par0, par1);
+    }
 
-   @Override
-   protected void onCrafting(ItemStack var1, int var2) {
-      this.field_75228_b += var2;
-      this.onCrafting(var1);
-   }
+    @Override
+    protected void onCrafting(ItemStack par0, int par1) {
+        this.field_75228_b += par1;
+        this.onCrafting(par0);
+    }
 
-   @Override
-   protected void onCrafting(ItemStack var1) {
-      var1.onCrafting(this.thePlayer.worldObj, this.thePlayer, this.field_75228_b);
-      if (!this.thePlayer.worldObj.isRemote) {
-         int var2 = this.field_75228_b;
-         float var3 = FurnaceRecipes.instance().getSmeltingExperience(var1);
-         if (var3 == 0.0F) {
-            var2 = 0;
-         } else if (var3 < 1.0F) {
-            int var4 = MathHelper.floor_float(var2 * var3);
-            if (var4 < MathHelper.ceiling_float_int(var2 * var3) && Math.random() < var2 * var3 - var4) {
-               var4++;
+    @Override
+    protected void onCrafting(ItemStack par0) {
+        par0.onCrafting(this.thePlayer.worldObj, this.thePlayer, this.field_75228_b);
+        if (!this.thePlayer.worldObj.isRemote) {
+            int var2 = this.field_75228_b;
+            float var3 = FurnaceRecipes.instance().getSmeltingExperience(par0);
+            if (var3 == 0.0F) {
+                var2 = 0;
+            } else if (var3 < 1.0F) {
+                int var4 = MathHelper.floor_float(var2 * var3);
+                if (var4 < MathHelper.ceiling_float_int(var2 * var3) && Math.random() < var2 * var3 - var4) {
+                    var4++;
+                }
+
+                var2 = var4;
             }
 
-            var2 = var4;
-         }
+            while (var2 > 0) {
+                int var5 = EntityXPOrb.getXPSplit(var2);
+                var2 -= var5;
+                this.thePlayer
+                    .worldObj
+                    .spawnEntityInWorld(
+                        new EntityXPOrb(
+                            this.thePlayer.worldObj,
+                            this.thePlayer.posX,
+                            this.thePlayer.posY + 0.5,
+                            this.thePlayer.posZ + 0.5,
+                            var5
+                        )
+                    );
+            }
+        }
 
-         while (var2 > 0) {
-            int var5 = EntityXPOrb.getXPSplit(var2);
-            var2 -= var5;
-            this.thePlayer
-               .worldObj
-               .spawnEntityInWorld(new EntityXPOrb(this.thePlayer.worldObj, this.thePlayer.posX, this.thePlayer.posY + 0.5, this.thePlayer.posZ + 0.5, var5));
-         }
-      }
+        this.field_75228_b = 0;
+        if (par0.getItem() == Items.iron_ingot) {
+            this.thePlayer.triggerAchievement(AchievementList.acquireIron);
+        }
 
-      this.field_75228_b = 0;
-      if (var1.getItem() == Items.iron_ingot) {
-         this.thePlayer.triggerAchievement(AchievementList.acquireIron);
-      }
-
-      if (var1.getItem() == Items.cooked_fish) {
-         this.thePlayer.triggerAchievement(AchievementList.cookFish);
-      }
-   }
+        if (par0.getItem() == Items.cooked_fish) {
+            this.thePlayer.triggerAchievement(AchievementList.cookFish);
+        }
+    }
 }

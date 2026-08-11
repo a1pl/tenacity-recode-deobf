@@ -10,54 +10,56 @@ import net.minecraft.util.MovingObjectPosition;
 import net.minecraft.world.World;
 
 public class EntityEgg extends EntityThrowable {
-   public EntityEgg(World var1) {
-      super(var1);
-   }
+    public EntityEgg(World par0) {
+        super(par0);
+    }
 
-   public EntityEgg(World var1, EntityLivingBase var2) {
-      super(var1, var2);
-   }
+    public EntityEgg(World par0, EntityLivingBase par1) {
+        super(par0, par1);
+    }
 
-   public EntityEgg(World var1, double var2, double var4, double var6) {
-      super(var1, var2, var4, var6);
-   }
+    public EntityEgg(World par0, double par1, double par2, double par3) {
+        super(par0, par1, par3, par3);
+    }
 
-   @Override
-   protected void onImpact(MovingObjectPosition var1) {
-      if (var1.entityHit != null) {
-         var1.entityHit.attackEntityFrom(DamageSource.causeThrownDamage(this, this.getThrower()), 0.0F);
-      }
+    @Override
+    protected void onImpact(MovingObjectPosition par0) {
+        if (par0.entityHit != null) {
+            par0.entityHit.attackEntityFrom(DamageSource.causeThrownDamage(this, this.getThrower()), 0.0F);
+        }
 
-      if (!this.worldObj.isRemote && this.rand.nextInt(8) == 0) {
-         byte var2 = 1;
-         if (this.rand.nextInt(32) == 0) {
-            var2 = 4;
-         }
+        if (!this.worldObj.isRemote && this.rand.nextInt(8) == 0) {
+            byte var2 = 1;
+            if (this.rand.nextInt(32) == 0) {
+                var2 = 4;
+            }
 
-         for (int var3 = 0; var3 < var2; var3++) {
-            EntityChicken var4 = new EntityChicken(this.worldObj);
-            var4.setGrowingAge(-24000);
-            var4.setLocationAndAngles(this.posX, this.posY, this.posZ, this.rotationYaw, 0.0F);
-            this.worldObj.spawnEntityInWorld(var4);
-         }
-      }
+            for (int var3 = 0; var3 < var2; var3++) {
+                EntityChicken var4 = new EntityChicken(this.worldObj);
+                var4.setGrowingAge(-24000);
+                var4.setLocationAndAngles(this.posX, this.posY, this.posZ, this.rotationYaw, 0.0F);
+                this.worldObj.spawnEntityInWorld(var4);
+            }
+        }
 
-      for (int var5 = 0; var5 < 8; var5++) {
-         this.worldObj
-            .spawnParticle(
-               EnumParticleTypes.ITEM_CRACK,
-               this.posX,
-               this.posY,
-               this.posZ,
-               (this.rand.nextFloat() - 0.5) * 0.08,
-               (this.rand.nextFloat() - 0.5) * 0.08,
-               (this.rand.nextFloat() - 0.5) * 0.08,
-               Item.getIdFromItem(Items.egg)
-            );
-      }
+        double var5 = 0.08;
 
-      if (!this.worldObj.isRemote) {
-         this.setDead();
-      }
-   }
+        for (int var6 = 0; var6 < 8; var6++) {
+            this.worldObj
+                .spawnParticle(
+                    EnumParticleTypes.ITEM_CRACK,
+                    this.posX,
+                    this.posY,
+                    this.posZ,
+                    (this.rand.nextFloat() - 0.5) * 0.08,
+                    (this.rand.nextFloat() - 0.5) * 0.08,
+                    (this.rand.nextFloat() - 0.5) * 0.08,
+                    Item.getIdFromItem(Items.egg)
+                );
+        }
+
+        if (!this.worldObj.isRemote) {
+            this.setDead();
+        }
+    }
 }

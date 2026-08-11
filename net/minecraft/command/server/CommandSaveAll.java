@@ -10,80 +10,55 @@ import net.minecraft.world.MinecraftException;
 import net.minecraft.world.WorldServer;
 
 public class CommandSaveAll extends CommandBase {
-   @Override
-   public String getCommandName() {
-      return "save-all";
-   }
+    @Override
+    public String getCommandName() {
+        return "save-all";
+    }
 
-   @Override
-   public String getCommandUsage(ICommandSender var1) {
-      return "commands.save.usage";
-   }
+    @Override
+    public String getCommandUsage(ICommandSender par0) {
+        return "commands.save.usage";
+    }
 
-   // CFNOTE: Handled exception range with multiple entry points by splitting it
-   // CFNOTE: Duplicated exception handlers to handle obfuscated exceptions
-   @Override
-   public void processCommand(ICommandSender var1, String[] var2) throws CommandException {
-      MinecraftServer var3 = MinecraftServer.getServer();
-      var1.addChatMessage(new ChatComponentTranslation("commands.save.start"));
-      if (var3.getConfigurationManager() != null) {
-         var3.getConfigurationManager().saveAllPlayerData();
-      }
+    @Override
+    public void processCommand(ICommandSender par0, String[] par1) throws CommandException {
+        MinecraftServer var3 = MinecraftServer.getServer();
+        par0.addChatMessage(new ChatComponentTranslation("commands.save.start"));
+        if (var3.getConfigurationManager() != null) {
+            var3.getConfigurationManager().saveAllPlayerData();
+        }
 
-      int var4 = 0;
-
-      label50:
-      while (true) {
-         label48: {
-            try {
-               if (var4 < var3.worldServers.length) {
-                  if (var3.worldServers[var4] != null) {
-                     WorldServer var10 = var3.worldServers[var4];
-                     boolean var11 = var10.disableLevelSaving;
-                     var10.disableLevelSaving = false;
-                     var10.saveAllChunks(true, (IProgressUpdate)null);
-                     var10.disableLevelSaving = var11;
-                  }
-                  break label48;
-               }
-
-               if (var2.length <= 0 || !"flush".equals(var2[0])) {
-                  break;
-               }
-
-               var1.addChatMessage(new ChatComponentTranslation("commands.save.flushStart"));
-               var4 = 0;
-            } catch (MinecraftException var8) {
-               notifyOperators(var1, this, "commands.save.failed", var8.getMessage());
-               return;
+        try {
+            for (int var4 = 0; var4 < var3.worldServers.length; var4++) {
+                if (var3.worldServers[var4] != null) {
+                    WorldServer var5 = var3.worldServers[var4];
+                    boolean var6 = var5.disableLevelSaving;
+                    var5.disableLevelSaving = false;
+                    var5.saveAllChunks(true, (IProgressUpdate)null);
+                    var5.disableLevelSaving = var6;
+                }
             }
 
-            while (true) {
-               try {
-                  if (var4 >= var3.worldServers.length) {
-                     var1.addChatMessage(new ChatComponentTranslation("commands.save.flushEnd"));
-                     break label50;
-                  }
+            if (par1.length > 0 && "flush".equals(par1[0])) {
+                par0.addChatMessage(new ChatComponentTranslation("commands.save.flushStart"));
 
-                  if (var3.worldServers[var4] != null) {
-                     WorldServer var5 = var3.worldServers[var4];
-                     boolean var6 = var5.disableLevelSaving;
-                     var5.disableLevelSaving = false;
-                     var5.saveChunkData();
-                     var5.disableLevelSaving = var6;
-                  }
-               } catch (MinecraftException var7) {
-                  notifyOperators(var1, this, "commands.save.failed", var7.getMessage());
-                  return;
-               }
+                for (int var8 = 0; var8 < var3.worldServers.length; var8++) {
+                    if (var3.worldServers[var8] != null) {
+                        WorldServer var9 = var3.worldServers[var8];
+                        boolean var10 = var9.disableLevelSaving;
+                        var9.disableLevelSaving = false;
+                        var9.saveChunkData();
+                        var9.disableLevelSaving = var10;
+                    }
+                }
 
-               var4++;
+                par0.addChatMessage(new ChatComponentTranslation("commands.save.flushEnd"));
             }
-         }
+        } catch (MinecraftException var7) {
+            notifyOperators(par0, this, "commands.save.failed", var7.getMessage());
+            return;
+        }
 
-         var4++;
-      }
-
-      notifyOperators(var1, this, "commands.save.success");
-   }
+        notifyOperators(par0, this, "commands.save.success");
+    }
 }

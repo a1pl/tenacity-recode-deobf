@@ -11,45 +11,51 @@ import java.util.Map;
 import net.minecraft.util.IStringSerializable;
 
 public class PropertyEnum<T extends Enum<T> & IStringSerializable> extends PropertyHelper<T> {
-   private final ImmutableSet<T> allowedValues;
-   private final Map<String, T> nameToValue = Maps.newHashMap();
+    private final ImmutableSet<T> allowedValues;
+    private final Map<String, T> nameToValue = Maps.newHashMap();
 
-   protected PropertyEnum(String var1, Class<T> var2, Collection<T> var3) {
-      super(var1, var2);
-      this.allowedValues = ImmutableSet.copyOf(var3);
+    protected PropertyEnum(String par0, Class<T> par1, Collection<T> par2) {
+        super(par0, par1);
+        this.allowedValues = ImmutableSet.copyOf(par2);
 
-      for (Enum var5 : var3) {
-         String var6 = ((IStringSerializable)var5).getName();
-         if (this.nameToValue.containsKey(var6)) {
-            throw new IllegalArgumentException("Multiple values have the same name '" + var6 + "'");
-         }
+        for (Enum var5 : par2) {
+            String var6 = ((IStringSerializable)var5).getName();
+            if (this.nameToValue.containsKey(var6)) {
+                throw new IllegalArgumentException("Multiple values have the same name '" + var6 + "'");
+            }
 
-         this.nameToValue.put(var6, (T)var5);
-      }
-   }
+            this.nameToValue.put(var6, (T)var5);
+        }
+    }
 
-   @Override
-   public Collection<T> getAllowedValues() {
-      return this.allowedValues;
-   }
+    @Override
+    public Collection<T> getAllowedValues() {
+        return this.allowedValues;
+    }
 
-   public String getName(T var1) {
-      return ((IStringSerializable)var1).getName();
-   }
+    public String getName(T par0) {
+        return ((IStringSerializable)par0).getName();
+    }
 
-   public static <T extends Enum<T> & IStringSerializable> PropertyEnum<T> create(String var0, Class<T> var1) {
-      return create(var0, var1, Predicates.alwaysTrue());
-   }
+    public static <T extends Enum<T> & IStringSerializable> PropertyEnum<T> create(String par0, Class<T> par1) {
+        return create(par0, par1, Predicates.alwaysTrue());
+    }
 
-   public static <T extends Enum<T> & IStringSerializable> PropertyEnum<T> create(String var0, Class<T> var1, Predicate<T> var2) {
-      return create(var0, var1, Collections2.filter(Lists.newArrayList(var1.getEnumConstants()), var2));
-   }
+    public static <T extends Enum<T> & IStringSerializable> PropertyEnum<T> create(
+        String par0, Class<T> par1, Predicate<T> par2
+    ) {
+        return create(par0, par1, Collections2.filter(Lists.newArrayList(par1.getEnumConstants()), par2));
+    }
 
-   public static <T extends Enum<T> & IStringSerializable> PropertyEnum<T> create(String var0, Class<T> var1, T... var2) {
-      return create(var0, var1, Lists.newArrayList(var2));
-   }
+    public static <T extends Enum<T> & IStringSerializable> PropertyEnum<T> create(
+        String par0, Class<T> par1, T... par2
+    ) {
+        return create(par0, par1, Lists.newArrayList(par2));
+    }
 
-   public static <T extends Enum<T> & IStringSerializable> PropertyEnum<T> create(String var0, Class<T> var1, Collection<T> var2) {
-      return new PropertyEnum<>(var0, var1, var2);
-   }
+    public static <T extends Enum<T> & IStringSerializable> PropertyEnum<T> create(
+        String par0, Class<T> par1, Collection<T> par2
+    ) {
+        return new PropertyEnum<>(par0, par1, par2);
+    }
 }

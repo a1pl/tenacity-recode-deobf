@@ -6,26 +6,26 @@ import net.minecraft.util.BlockPos;
 import net.minecraft.world.World;
 
 public abstract class WorldGenerator {
-   private final boolean doBlockNotify;
+    private final boolean doBlockNotify;
 
-   public WorldGenerator() {
-      this(false);
-   }
+    public WorldGenerator() {
+        this(false);
+    }
 
-   public WorldGenerator(boolean var1) {
-      this.doBlockNotify = var1;
-   }
+    public WorldGenerator(boolean par0) {
+        this.doBlockNotify = par0;
+    }
 
-   public abstract boolean generate(World var1, Random var2, BlockPos var3);
+    public abstract boolean generate(World par0, Random par1, BlockPos par2);
 
-   public void func_175904_e() {
-   }
+    public void func_175904_e() {
+    }
 
-   protected void setBlockAndNotifyAdequately(World var1, BlockPos var2, IBlockState var3) {
-      if (this.doBlockNotify) {
-         var1.setBlockState(var2, var3, 3);
-      } else {
-         var1.setBlockState(var2, var3, 2);
-      }
-   }
+    protected void setBlockAndNotifyAdequately(World par0, BlockPos par1, IBlockState par2) {
+        if (this.doBlockNotify) {
+            par0.setBlockState(par1, par2, 3);
+        } else {
+            par0.setBlockState(par1, par2, 2);
+        }
+    }
 }

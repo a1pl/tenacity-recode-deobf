@@ -8,75 +8,75 @@ import net.minecraft.world.chunk.ChunkPrimer;
 import net.minecraft.world.gen.feature.WorldGenAbstractTree;
 
 public class BiomeGenMutated extends BiomeGenBase {
-   protected BiomeGenBase baseBiome;
+    protected BiomeGenBase baseBiome;
 
-   public BiomeGenMutated(int var1, BiomeGenBase var2) {
-      super(var1);
-      this.baseBiome = var2;
-      this.func_150557_a(var2.color, true);
-      this.biomeName = var2.biomeName + " M";
-      this.topBlock = var2.topBlock;
-      this.fillerBlock = var2.fillerBlock;
-      this.fillerBlockMetadata = var2.fillerBlockMetadata;
-      this.minHeight = var2.minHeight;
-      this.maxHeight = var2.maxHeight;
-      this.temperature = var2.temperature;
-      this.rainfall = var2.rainfall;
-      this.waterColorMultiplier = var2.waterColorMultiplier;
-      this.enableSnow = var2.enableSnow;
-      this.enableRain = var2.enableRain;
-      this.spawnableCreatureList = Lists.newArrayList(var2.spawnableCreatureList);
-      this.spawnableMonsterList = Lists.newArrayList(var2.spawnableMonsterList);
-      this.spawnableCaveCreatureList = Lists.newArrayList(var2.spawnableCaveCreatureList);
-      this.spawnableWaterCreatureList = Lists.newArrayList(var2.spawnableWaterCreatureList);
-      this.temperature = var2.temperature;
-      this.rainfall = var2.rainfall;
-      this.minHeight = var2.minHeight + 0.1F;
-      this.maxHeight = var2.maxHeight + 0.2F;
-   }
+    public BiomeGenMutated(int par0, BiomeGenBase par1) {
+        super(par0);
+        this.baseBiome = par1;
+        this.func_150557_a(par1.color, true);
+        this.biomeName = par1.biomeName + " M";
+        this.topBlock = par1.topBlock;
+        this.fillerBlock = par1.fillerBlock;
+        this.fillerBlockMetadata = par1.fillerBlockMetadata;
+        this.minHeight = par1.minHeight;
+        this.maxHeight = par1.maxHeight;
+        this.temperature = par1.temperature;
+        this.rainfall = par1.rainfall;
+        this.waterColorMultiplier = par1.waterColorMultiplier;
+        this.enableSnow = par1.enableSnow;
+        this.enableRain = par1.enableRain;
+        this.spawnableCreatureList = Lists.newArrayList(par1.spawnableCreatureList);
+        this.spawnableMonsterList = Lists.newArrayList(par1.spawnableMonsterList);
+        this.spawnableCaveCreatureList = Lists.newArrayList(par1.spawnableCaveCreatureList);
+        this.spawnableWaterCreatureList = Lists.newArrayList(par1.spawnableWaterCreatureList);
+        this.temperature = par1.temperature;
+        this.rainfall = par1.rainfall;
+        this.minHeight = par1.minHeight + 0.1F;
+        this.maxHeight = par1.maxHeight + 0.2F;
+    }
 
-   @Override
-   public void decorate(World var1, Random var2, BlockPos var3) {
-      this.baseBiome.theBiomeDecorator.decorate(var1, var2, this, var3);
-   }
+    @Override
+    public void decorate(World par0, Random par1, BlockPos par2) {
+        this.baseBiome.theBiomeDecorator.decorate(par0, par1, this, par2);
+    }
 
-   @Override
-   public void genTerrainBlocks(World var1, Random var2, ChunkPrimer var3, int var4, int var5, double var6) {
-      this.baseBiome.genTerrainBlocks(var1, var2, var3, var4, var5, var6);
-   }
+    @Override
+    public void genTerrainBlocks(World par0, Random par1, ChunkPrimer par2, int par3, int par4, double par5) {
+        this.baseBiome.genTerrainBlocks(par0, par1, par2, par3, par4, par5);
+    }
 
-   @Override
-   public float getSpawningChance() {
-      return this.baseBiome.getSpawningChance();
-   }
+    @Override
+    public float getSpawningChance() {
+        return this.baseBiome.getSpawningChance();
+    }
 
-   @Override
-   public WorldGenAbstractTree genBigTreeChance(Random var1) {
-      return this.baseBiome.genBigTreeChance(var1);
-   }
+    @Override
+    public WorldGenAbstractTree genBigTreeChance(Random par0) {
+        return this.baseBiome.genBigTreeChance(par0);
+    }
 
-   @Override
-   public int getFoliageColorAtPos(BlockPos var1) {
-      return this.baseBiome.getFoliageColorAtPos(var1);
-   }
+    @Override
+    public int getFoliageColorAtPos(BlockPos par0) {
+        return this.baseBiome.getFoliageColorAtPos(par0);
+    }
 
-   @Override
-   public int getGrassColorAtPos(BlockPos var1) {
-      return this.baseBiome.getGrassColorAtPos(var1);
-   }
+    @Override
+    public int getGrassColorAtPos(BlockPos par0) {
+        return this.baseBiome.getGrassColorAtPos(par0);
+    }
 
-   @Override
-   public Class<? extends BiomeGenBase> getBiomeClass() {
-      return this.baseBiome.getBiomeClass();
-   }
+    @Override
+    public Class<? extends BiomeGenBase> getBiomeClass() {
+        return this.baseBiome.getBiomeClass();
+    }
 
-   @Override
-   public boolean isEqualTo(BiomeGenBase var1) {
-      return this.baseBiome.isEqualTo(var1);
-   }
+    @Override
+    public boolean isEqualTo(BiomeGenBase par0) {
+        return this.baseBiome.isEqualTo(par0);
+    }
 
-   @Override
-   public BiomeGenBase.TempCategory getTempCategory() {
-      return this.baseBiome.getTempCategory();
-   }
+    @Override
+    public BiomeGenBase.TempCategory getTempCategory() {
+        return this.baseBiome.getTempCategory();
+    }
 }

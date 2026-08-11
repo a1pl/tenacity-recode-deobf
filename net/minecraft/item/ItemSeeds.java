@@ -8,27 +8,36 @@ import net.minecraft.util.EnumFacing;
 import net.minecraft.world.World;
 
 public class ItemSeeds extends Item {
-   private Block crops;
-   private Block soilBlockID;
+    private Block crops;
+    private Block soilBlockID;
 
-   public ItemSeeds(Block var1, Block var2) {
-      this.crops = var1;
-      this.soilBlockID = var2;
-      this.setCreativeTab(CreativeTabs.tabMaterials);
-   }
+    public ItemSeeds(Block par0, Block par1) {
+        this.crops = par0;
+        this.soilBlockID = par1;
+        this.setCreativeTab(CreativeTabs.tabMaterials);
+    }
 
-   @Override
-   public boolean onItemUse(ItemStack var1, EntityPlayer var2, World var3, BlockPos var4, EnumFacing var5, float var6, float var7, float var8) {
-      if (var5 != EnumFacing.UP) {
-         return false;
-      } else if (!var2.canPlayerEdit(var4.offset(var5), var5, var1)) {
-         return false;
-      } else if (var3.getBlockState(var4).getBlock() == this.soilBlockID && var3.isAirBlock(var4.up())) {
-         var3.setBlockState(var4.up(), this.crops.getDefaultState());
-         var1.stackSize--;
-         return true;
-      } else {
-         return false;
-      }
-   }
+    @Override
+    public boolean onItemUse(
+        ItemStack par0,
+        EntityPlayer par1,
+        World par2,
+        BlockPos par3,
+        EnumFacing par4,
+        float par5,
+        float par6,
+        float par7
+    ) {
+        if (par4 != EnumFacing.UP) {
+            return false;
+        } else if (!par1.canPlayerEdit(par3.offset(par4), par4, par0)) {
+            return false;
+        } else if (par2.getBlockState(par3).getBlock() == this.soilBlockID && par2.isAirBlock(par3.up())) {
+            par2.setBlockState(par3.up(), this.crops.getDefaultState());
+            par0.stackSize--;
+            return true;
+        } else {
+            return false;
+        }
+    }
 }

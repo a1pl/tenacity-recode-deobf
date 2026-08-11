@@ -8,88 +8,88 @@ import net.minecraft.network.play.INetHandlerPlayClient;
 import net.minecraft.util.MathHelper;
 
 public class S18PacketEntityTeleport implements Packet<INetHandlerPlayClient> {
-   private int entityId;
-   private int posX;
-   private int posY;
-   private int posZ;
-   private byte yaw;
-   private byte pitch;
-   private boolean onGround;
+    private int entityId;
+    private int posX;
+    private int posY;
+    private int posZ;
+    private byte yaw;
+    private byte pitch;
+    private boolean onGround;
 
-   public S18PacketEntityTeleport() {
-   }
+    public S18PacketEntityTeleport() {
+    }
 
-   public S18PacketEntityTeleport(Entity var1) {
-      this.entityId = var1.getEntityId();
-      this.posX = MathHelper.floor_double(var1.posX * 32.0);
-      this.posY = MathHelper.floor_double(var1.posY * 32.0);
-      this.posZ = MathHelper.floor_double(var1.posZ * 32.0);
-      this.yaw = (byte)(var1.rotationYaw * 256.0F / 360.0F);
-      this.pitch = (byte)(var1.rotationPitch * 256.0F / 360.0F);
-      this.onGround = var1.onGround;
-   }
+    public S18PacketEntityTeleport(Entity par0) {
+        this.entityId = par0.getEntityId();
+        this.posX = MathHelper.floor_double(par0.posX * 32.0);
+        this.posY = MathHelper.floor_double(par0.posY * 32.0);
+        this.posZ = MathHelper.floor_double(par0.posZ * 32.0);
+        this.yaw = (byte)(par0.rotationYaw * 256.0F / 360.0F);
+        this.pitch = (byte)(par0.rotationPitch * 256.0F / 360.0F);
+        this.onGround = par0.onGround;
+    }
 
-   public S18PacketEntityTeleport(int var1, int var2, int var3, int var4, byte var5, byte var6, boolean var7) {
-      this.entityId = var1;
-      this.posX = var2;
-      this.posY = var3;
-      this.posZ = var4;
-      this.yaw = var5;
-      this.pitch = var6;
-      this.onGround = var7;
-   }
+    public S18PacketEntityTeleport(int par0, int par1, int par2, int par3, byte par4, byte par5, boolean par6) {
+        this.entityId = par0;
+        this.posX = par1;
+        this.posY = par2;
+        this.posZ = par3;
+        this.yaw = par4;
+        this.pitch = par5;
+        this.onGround = par6;
+    }
 
-   @Override
-   public void readPacketData(PacketBuffer var1) throws IOException {
-      this.entityId = var1.readVarIntFromBuffer();
-      this.posX = var1.readInt();
-      this.posY = var1.readInt();
-      this.posZ = var1.readInt();
-      this.yaw = var1.readByte();
-      this.pitch = var1.readByte();
-      this.onGround = var1.readBoolean();
-   }
+    @Override
+    public void readPacketData(PacketBuffer par0) throws IOException {
+        this.entityId = par0.readVarIntFromBuffer();
+        this.posX = par0.readInt();
+        this.posY = par0.readInt();
+        this.posZ = par0.readInt();
+        this.yaw = par0.readByte();
+        this.pitch = par0.readByte();
+        this.onGround = par0.readBoolean();
+    }
 
-   @Override
-   public void writePacketData(PacketBuffer var1) throws IOException {
-      var1.writeVarIntToBuffer(this.entityId);
-      var1.writeInt(this.posX);
-      var1.writeInt(this.posY);
-      var1.writeInt(this.posZ);
-      var1.writeByte(this.yaw);
-      var1.writeByte(this.pitch);
-      var1.writeBoolean(this.onGround);
-   }
+    @Override
+    public void writePacketData(PacketBuffer par0) throws IOException {
+        par0.writeVarIntToBuffer(this.entityId);
+        par0.writeInt(this.posX);
+        par0.writeInt(this.posY);
+        par0.writeInt(this.posZ);
+        par0.writeByte(this.yaw);
+        par0.writeByte(this.pitch);
+        par0.writeBoolean(this.onGround);
+    }
 
-   public void processPacket(INetHandlerPlayClient var1) {
-      var1.handleEntityTeleport(this);
-   }
+    public void processPacket(INetHandlerPlayClient par0) {
+        par0.handleEntityTeleport(this);
+    }
 
-   public int getEntityId() {
-      return this.entityId;
-   }
+    public int getEntityId() {
+        return this.entityId;
+    }
 
-   public int getX() {
-      return this.posX;
-   }
+    public int getX() {
+        return this.posX;
+    }
 
-   public int getY() {
-      return this.posY;
-   }
+    public int getY() {
+        return this.posY;
+    }
 
-   public int getZ() {
-      return this.posZ;
-   }
+    public int getZ() {
+        return this.posZ;
+    }
 
-   public byte getYaw() {
-      return this.yaw;
-   }
+    public byte getYaw() {
+        return this.yaw;
+    }
 
-   public byte getPitch() {
-      return this.pitch;
-   }
+    public byte getPitch() {
+        return this.pitch;
+    }
 
-   public boolean getOnGround() {
-      return this.onGround;
-   }
+    public boolean getOnGround() {
+        return this.onGround;
+    }
 }

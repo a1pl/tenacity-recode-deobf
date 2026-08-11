@@ -5,13 +5,13 @@ import net.minecraft.entity.passive.EntityCow;
 import net.minecraft.util.ResourceLocation;
 
 public class RenderCow extends RenderLiving<EntityCow> {
-   private static final ResourceLocation cowTextures = new ResourceLocation("textures/entity/cow/cow.png");
+    private static final ResourceLocation cowTextures = new ResourceLocation("textures/entity/cow/cow.png");
 
-   public RenderCow(RenderManager var1, ModelBase var2, float var3) {
-      super(var1, var2, var3);
-   }
+    public RenderCow(RenderManager par0, ModelBase par1, float par2) {
+        super(par0, par1, par2);
+    }
 
-   protected ResourceLocation getEntityTexture(EntityCow var1) {
-      return cowTextures;
-   }
+    protected ResourceLocation getEntityTexture(EntityCow par0) {
+        return cowTextures;
+    }
 }

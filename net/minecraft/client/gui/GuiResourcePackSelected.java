@@ -6,12 +6,12 @@ import net.minecraft.client.resources.I18n;
 import net.minecraft.client.resources.ResourcePackListEntry;
 
 public class GuiResourcePackSelected extends GuiResourcePackList {
-   public GuiResourcePackSelected(Minecraft var1, int var2, int var3, List<ResourcePackListEntry> var4) {
-      super(var1, var2, var3, var4);
-   }
+    public GuiResourcePackSelected(Minecraft par0, int par1, int par2, List<ResourcePackListEntry> par3) {
+        super(par0, par1, par2, par3);
+    }
 
-   @Override
-   protected String getListHeader() {
-      return I18n.format("resourcePack.selected.title");
-   }
+    @Override
+    protected String getListHeader() {
+        return I18n.format("resourcePack.selected.title");
+    }
 }

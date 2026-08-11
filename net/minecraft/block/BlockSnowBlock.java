@@ -11,27 +11,27 @@ import net.minecraft.world.EnumSkyBlock;
 import net.minecraft.world.World;
 
 public class BlockSnowBlock extends Block {
-   protected BlockSnowBlock() {
-      super(Material.craftedSnow);
-      this.setTickRandomly(true);
-      this.setCreativeTab(CreativeTabs.tabBlock);
-   }
+    protected BlockSnowBlock() {
+        super(Material.craftedSnow);
+        this.setTickRandomly(true);
+        this.setCreativeTab(CreativeTabs.tabBlock);
+    }
 
-   @Override
-   public Item getItemDropped(IBlockState var1, Random var2, int var3) {
-      return Items.snowball;
-   }
+    @Override
+    public Item getItemDropped(IBlockState par0, Random par1, int par2) {
+        return Items.snowball;
+    }
 
-   @Override
-   public int quantityDropped(Random var1) {
-      return 4;
-   }
+    @Override
+    public int quantityDropped(Random par0) {
+        return 4;
+    }
 
-   @Override
-   public void updateTick(World var1, BlockPos var2, IBlockState var3, Random var4) {
-      if (var1.getLightFor(EnumSkyBlock.BLOCK, var2) > 11) {
-         this.dropBlockAsItem(var1, var2, var1.getBlockState(var2), 0);
-         var1.setBlockToAir(var2);
-      }
-   }
+    @Override
+    public void updateTick(World par0, BlockPos par1, IBlockState par2, Random par3) {
+        if (par0.getLightFor(EnumSkyBlock.BLOCK, par1) > 11) {
+            this.dropBlockAsItem(par0, par1, par0.getBlockState(par1), 0);
+            par0.setBlockToAir(par1);
+        }
+    }
 }

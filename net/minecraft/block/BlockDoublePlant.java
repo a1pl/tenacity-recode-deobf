@@ -23,308 +23,331 @@ import net.minecraft.world.World;
 import net.minecraft.world.biome.BiomeColorHelper;
 
 public class BlockDoublePlant extends BlockBush implements IGrowable {
-   public static final PropertyEnum<BlockDoublePlant.EnumPlantType> VARIANT = PropertyEnum.create("variant", BlockDoublePlant.EnumPlantType.class);
-   public static final PropertyEnum<BlockDoublePlant.EnumBlockHalf> HALF = PropertyEnum.create("half", BlockDoublePlant.EnumBlockHalf.class);
-   public static final PropertyEnum<EnumFacing> FACING = BlockDirectional.FACING;
+    public static final PropertyEnum<BlockDoublePlant.EnumPlantType> VARIANT = PropertyEnum.create(
+        "variant", BlockDoublePlant.EnumPlantType.class
+    );
+    public static final PropertyEnum<BlockDoublePlant.EnumBlockHalf> HALF = PropertyEnum.create(
+        "half", BlockDoublePlant.EnumBlockHalf.class
+    );
+    public static final PropertyEnum<EnumFacing> FACING = BlockDirectional.FACING;
 
-   public BlockDoublePlant() {
-      super(Material.vine);
-      this.setDefaultState(
-         this.blockState
-            .getBaseState()
-            .withProperty(VARIANT, BlockDoublePlant.EnumPlantType.SUNFLOWER)
-            .withProperty(HALF, BlockDoublePlant.EnumBlockHalf.LOWER)
-            .withProperty(FACING, EnumFacing.NORTH)
-      );
-      this.setHardness(0.0F);
-      this.setStepSound(soundTypeGrass);
-      this.setUnlocalizedName("doublePlant");
-   }
+    public BlockDoublePlant() {
+        super(Material.vine);
+        this.setDefaultState(
+            this.blockState
+                .getBaseState()
+                .withProperty(VARIANT, BlockDoublePlant.EnumPlantType.SUNFLOWER)
+                .withProperty(HALF, BlockDoublePlant.EnumBlockHalf.LOWER)
+                .withProperty(FACING, EnumFacing.NORTH)
+        );
+        this.setHardness(0.0F);
+        this.setStepSound(soundTypeGrass);
+        this.setUnlocalizedName("doublePlant");
+    }
 
-   @Override
-   public void setBlockBoundsBasedOnState(IBlockAccess var1, BlockPos var2) {
-      this.setBlockBounds(0.0F, 0.0F, 0.0F, 1.0F, 1.0F, 1.0F);
-   }
+    @Override
+    public void setBlockBoundsBasedOnState(IBlockAccess par0, BlockPos par1) {
+        this.setBlockBounds(0.0F, 0.0F, 0.0F, 1.0F, 1.0F, 1.0F);
+    }
 
-   public BlockDoublePlant.EnumPlantType getVariant(IBlockAccess var1, BlockPos var2) {
-      IBlockState var3 = var1.getBlockState(var2);
-      if (var3.getBlock() == this) {
-         var3 = this.getActualState(var3, var1, var2);
-         return var3.getValue(VARIANT);
-      } else {
-         return BlockDoublePlant.EnumPlantType.FERN;
-      }
-   }
+    public BlockDoublePlant.EnumPlantType getVariant(IBlockAccess par0, BlockPos par1) {
+        IBlockState var3 = par0.getBlockState(par1);
+        if (var3.getBlock() == this) {
+            var3 = this.getActualState(var3, par0, par1);
+            return var3.getValue(VARIANT);
+        } else {
+            return BlockDoublePlant.EnumPlantType.FERN;
+        }
+    }
 
-   @Override
-   public boolean canPlaceBlockAt(World var1, BlockPos var2) {
-      return super.canPlaceBlockAt(var1, var2) && var1.isAirBlock(var2.up());
-   }
+    @Override
+    public boolean canPlaceBlockAt(World par0, BlockPos par1) {
+        return super.canPlaceBlockAt(par0, par1) && par0.isAirBlock(par1.up());
+    }
 
-   @Override
-   public boolean isReplaceable(World var1, BlockPos var2) {
-      IBlockState var3 = var1.getBlockState(var2);
-      if (var3.getBlock() != this) {
-         return true;
-      } else {
-         BlockDoublePlant.EnumPlantType var4 = this.getActualState(var3, var1, var2).getValue(VARIANT);
-         return var4 == BlockDoublePlant.EnumPlantType.FERN || var4 == BlockDoublePlant.EnumPlantType.GRASS;
-      }
-   }
+    @Override
+    public boolean isReplaceable(World par0, BlockPos par1) {
+        IBlockState var3 = par0.getBlockState(par1);
+        if (var3.getBlock() != this) {
+            return true;
+        }
 
-   @Override
-   protected void checkAndDropBlock(World var1, BlockPos var2, IBlockState var3) {
-      if (!this.canBlockStay(var1, var2, var3)) {
-         boolean var4 = var3.getValue(HALF) == BlockDoublePlant.EnumBlockHalf.UPPER;
-         BlockPos var5 = var4 ? var2 : var2.up();
-         BlockPos var6 = var4 ? var2.down() : var2;
-         Object var7 = var4 ? this : var1.getBlockState(var5).getBlock();
-         Object var8 = var4 ? var1.getBlockState(var6).getBlock() : this;
-         if (var7 == this) {
-            var1.setBlockState(var5, Blocks.air.getDefaultState(), 2);
-         }
+        BlockDoublePlant.EnumPlantType var4 = this.getActualState(var3, par0, par1).getValue(VARIANT);
+        return var4 == BlockDoublePlant.EnumPlantType.FERN || var4 == BlockDoublePlant.EnumPlantType.GRASS;
+    }
 
-         if (var8 == this) {
-            var1.setBlockState(var6, Blocks.air.getDefaultState(), 3);
-            if (!var4) {
-               this.dropBlockAsItem(var1, var6, var3, 0);
+    @Override
+    protected void checkAndDropBlock(World par0, BlockPos par1, IBlockState par2) {
+        if (!this.canBlockStay(par0, par1, par2)) {
+            boolean var4 = par2.getValue(HALF) == BlockDoublePlant.EnumBlockHalf.UPPER;
+            BlockPos var5 = var4 ? par1 : par1.up();
+            BlockPos var6 = var4 ? par1.down() : par1;
+            Block var7 = var4 ? this : par0.getBlockState(var5).getBlock();
+            Block var8 = var4 ? par0.getBlockState(var6).getBlock() : this;
+            if (var7 == this) {
+                par0.setBlockState(var5, Blocks.air.getDefaultState(), 2);
             }
-         }
-      }
-   }
 
-   @Override
-   public boolean canBlockStay(World var1, BlockPos var2, IBlockState var3) {
-      if (var3.getValue(HALF) == BlockDoublePlant.EnumBlockHalf.UPPER) {
-         return var1.getBlockState(var2.down()).getBlock() == this;
-      } else {
-         IBlockState var4 = var1.getBlockState(var2.up());
-         return var4.getBlock() == this && super.canBlockStay(var1, var2, var4);
-      }
-   }
+            if (var8 == this) {
+                par0.setBlockState(var6, Blocks.air.getDefaultState(), 3);
+                if (!var4) {
+                    this.dropBlockAsItem(par0, var6, par2, 0);
+                }
+            }
+        }
+    }
 
-   @Override
-   public Item getItemDropped(IBlockState var1, Random var2, int var3) {
-      if (var1.getValue(HALF) == BlockDoublePlant.EnumBlockHalf.UPPER) {
-         return null;
-      } else {
-         BlockDoublePlant.EnumPlantType var4 = var1.getValue(VARIANT);
-         return var4 == BlockDoublePlant.EnumPlantType.FERN
+    @Override
+    public boolean canBlockStay(World par0, BlockPos par1, IBlockState par2) {
+        if (par2.getValue(HALF) == BlockDoublePlant.EnumBlockHalf.UPPER) {
+            return par0.getBlockState(par1.down()).getBlock() == this;
+        }
+
+        IBlockState var4 = par0.getBlockState(par1.up());
+        return var4.getBlock() == this && super.canBlockStay(par0, par1, var4);
+    }
+
+    @Override
+    public Item getItemDropped(IBlockState par0, Random par1, int par2) {
+        if (par0.getValue(HALF) == BlockDoublePlant.EnumBlockHalf.UPPER) {
+            return null;
+        }
+
+        BlockDoublePlant.EnumPlantType var4 = par0.getValue(VARIANT);
+        return var4 == BlockDoublePlant.EnumPlantType.FERN
             ? null
-            : (var4 == BlockDoublePlant.EnumPlantType.GRASS ? (var2.nextInt(8) == 0 ? Items.wheat_seeds : null) : Item.getItemFromBlock(this));
-      }
-   }
+            : (
+                var4 == BlockDoublePlant.EnumPlantType.GRASS
+                    ? (par1.nextInt(8) == 0 ? Items.wheat_seeds : null)
+                    : Item.getItemFromBlock(this)
+            );
+    }
 
-   @Override
-   public int damageDropped(IBlockState var1) {
-      return var1.getValue(HALF) != BlockDoublePlant.EnumBlockHalf.UPPER && var1.getValue(VARIANT) != BlockDoublePlant.EnumPlantType.GRASS
-         ? var1.getValue(VARIANT).getMeta()
-         : 0;
-   }
+    @Override
+    public int damageDropped(IBlockState par0) {
+        return par0.getValue(HALF) != BlockDoublePlant.EnumBlockHalf.UPPER
+                && par0.getValue(VARIANT) != BlockDoublePlant.EnumPlantType.GRASS
+            ? par0.getValue(VARIANT).getMeta()
+            : 0;
+    }
 
-   @Override
-   public int colorMultiplier(IBlockAccess var1, BlockPos var2, int var3) {
-      BlockDoublePlant.EnumPlantType var4 = this.getVariant(var1, var2);
-      return var4 != BlockDoublePlant.EnumPlantType.GRASS && var4 != BlockDoublePlant.EnumPlantType.FERN
-         ? 16777215
-         : BiomeColorHelper.getGrassColorAtPos(var1, var2);
-   }
+    @Override
+    public int colorMultiplier(IBlockAccess par0, BlockPos par1, int par2) {
+        BlockDoublePlant.EnumPlantType var4 = this.getVariant(par0, par1);
+        return var4 != BlockDoublePlant.EnumPlantType.GRASS && var4 != BlockDoublePlant.EnumPlantType.FERN
+            ? 16777215
+            : BiomeColorHelper.getGrassColorAtPos(par0, par1);
+    }
 
-   public void placeAt(World var1, BlockPos var2, BlockDoublePlant.EnumPlantType var3, int var4) {
-      var1.setBlockState(var2, this.getDefaultState().withProperty(HALF, BlockDoublePlant.EnumBlockHalf.LOWER).withProperty(VARIANT, var3), var4);
-      var1.setBlockState(var2.up(), this.getDefaultState().withProperty(HALF, BlockDoublePlant.EnumBlockHalf.UPPER), var4);
-   }
+    public void placeAt(World par0, BlockPos par1, BlockDoublePlant.EnumPlantType par2, int par3) {
+        par0.setBlockState(
+            par1,
+            this.getDefaultState().withProperty(HALF, BlockDoublePlant.EnumBlockHalf.LOWER).withProperty(VARIANT, par2),
+            par3
+        );
+        par0.setBlockState(
+            par1.up(), this.getDefaultState().withProperty(HALF, BlockDoublePlant.EnumBlockHalf.UPPER), par3
+        );
+    }
 
-   @Override
-   public void onBlockPlacedBy(World var1, BlockPos var2, IBlockState var3, EntityLivingBase var4, ItemStack var5) {
-      var1.setBlockState(var2.up(), this.getDefaultState().withProperty(HALF, BlockDoublePlant.EnumBlockHalf.UPPER), 2);
-   }
+    @Override
+    public void onBlockPlacedBy(World par0, BlockPos par1, IBlockState par2, EntityLivingBase par3, ItemStack par4) {
+        par0.setBlockState(
+            par1.up(), this.getDefaultState().withProperty(HALF, BlockDoublePlant.EnumBlockHalf.UPPER), 2
+        );
+    }
 
-   @Override
-   public void harvestBlock(World var1, EntityPlayer var2, BlockPos var3, IBlockState var4, TileEntity var5) {
-      if (var1.isRemote
-         || var2.getCurrentEquippedItem() == null
-         || var2.getCurrentEquippedItem().getItem() != Items.shears
-         || var4.getValue(HALF) != BlockDoublePlant.EnumBlockHalf.LOWER
-         || !this.onHarvest(var1, var3, var4, var2)) {
-         super.harvestBlock(var1, var2, var3, var4, var5);
-      }
-   }
+    @Override
+    public void harvestBlock(World par0, EntityPlayer par1, BlockPos par2, IBlockState par3, TileEntity par4) {
+        if (par0.isRemote
+            || par1.getCurrentEquippedItem() == null
+            || par1.getCurrentEquippedItem().getItem() != Items.shears
+            || par3.getValue(HALF) != BlockDoublePlant.EnumBlockHalf.LOWER
+            || !this.onHarvest(par0, par2, par3, par1)) {
+            super.harvestBlock(par0, par1, par2, par3, par4);
+        }
+    }
 
-   @Override
-   public void onBlockHarvested(World var1, BlockPos var2, IBlockState var3, EntityPlayer var4) {
-      if (var3.getValue(HALF) == BlockDoublePlant.EnumBlockHalf.UPPER) {
-         if (var1.getBlockState(var2.down()).getBlock() == this) {
-            if (!var4.capabilities.isCreativeMode) {
-               IBlockState var5 = var1.getBlockState(var2.down());
-               BlockDoublePlant.EnumPlantType var6 = var5.getValue(VARIANT);
-               if (var6 != BlockDoublePlant.EnumPlantType.FERN && var6 != BlockDoublePlant.EnumPlantType.GRASS) {
-                  var1.destroyBlock(var2.down(), true);
-               } else if (!var1.isRemote) {
-                  if (var4.getCurrentEquippedItem() != null && var4.getCurrentEquippedItem().getItem() == Items.shears) {
-                     this.onHarvest(var1, var2, var5, var4);
-                     var1.setBlockToAir(var2.down());
-                  } else {
-                     var1.destroyBlock(var2.down(), true);
-                  }
-               } else {
-                  var1.setBlockToAir(var2.down());
-               }
-            } else {
-               var1.setBlockToAir(var2.down());
+    @Override
+    public void onBlockHarvested(World par0, BlockPos par1, IBlockState par2, EntityPlayer par3) {
+        if (par2.getValue(HALF) == BlockDoublePlant.EnumBlockHalf.UPPER) {
+            if (par0.getBlockState(par1.down()).getBlock() == this) {
+                if (!par3.capabilities.isCreativeMode) {
+                    IBlockState var5 = par0.getBlockState(par1.down());
+                    BlockDoublePlant.EnumPlantType var6 = var5.getValue(VARIANT);
+                    if (var6 != BlockDoublePlant.EnumPlantType.FERN && var6 != BlockDoublePlant.EnumPlantType.GRASS) {
+                        par0.destroyBlock(par1.down(), true);
+                    } else if (!par0.isRemote) {
+                        if (par3.getCurrentEquippedItem() != null
+                            && par3.getCurrentEquippedItem().getItem() == Items.shears) {
+                            this.onHarvest(par0, par1, var5, par3);
+                            par0.setBlockToAir(par1.down());
+                        } else {
+                            par0.destroyBlock(par1.down(), true);
+                        }
+                    } else {
+                        par0.setBlockToAir(par1.down());
+                    }
+                } else {
+                    par0.setBlockToAir(par1.down());
+                }
             }
-         }
-      } else if (var4.capabilities.isCreativeMode && var1.getBlockState(var2.up()).getBlock() == this) {
-         var1.setBlockState(var2.up(), Blocks.air.getDefaultState(), 2);
-      }
+        } else if (par3.capabilities.isCreativeMode && par0.getBlockState(par1.up()).getBlock() == this) {
+            par0.setBlockState(par1.up(), Blocks.air.getDefaultState(), 2);
+        }
 
-      super.onBlockHarvested(var1, var2, var3, var4);
-   }
+        super.onBlockHarvested(par0, par1, par2, par3);
+    }
 
-   private boolean onHarvest(World var1, BlockPos var2, IBlockState var3, EntityPlayer var4) {
-      BlockDoublePlant.EnumPlantType var5 = var3.getValue(VARIANT);
-      if (var5 != BlockDoublePlant.EnumPlantType.FERN && var5 != BlockDoublePlant.EnumPlantType.GRASS) {
-         return false;
-      } else {
-         var4.triggerAchievement(StatList.mineBlockStatArray[Block.getIdFromBlock(this)]);
-         int var6 = (var5 == BlockDoublePlant.EnumPlantType.GRASS ? BlockTallGrass.EnumType.GRASS : BlockTallGrass.EnumType.FERN).getMeta();
-         spawnAsEntity(var1, var2, new ItemStack(Blocks.tallgrass, 2, var6));
-         return true;
-      }
-   }
+    private boolean onHarvest(World par0, BlockPos par1, IBlockState par2, EntityPlayer par3) {
+        BlockDoublePlant.EnumPlantType var5 = par2.getValue(VARIANT);
+        if (var5 != BlockDoublePlant.EnumPlantType.FERN && var5 != BlockDoublePlant.EnumPlantType.GRASS) {
+            return false;
+        }
 
-   @Override
-   public void getSubBlocks(Item var1, CreativeTabs var2, List<ItemStack> var3) {
-      for (BlockDoublePlant.EnumPlantType var7 : BlockDoublePlant.EnumPlantType.values()) {
-         var3.add(new ItemStack(var1, 1, var7.getMeta()));
-      }
-   }
+        par3.triggerAchievement(StatList.mineBlockStatArray[Block.getIdFromBlock(this)]);
+        int var6 = (var5 == BlockDoublePlant.EnumPlantType.GRASS
+                ? BlockTallGrass.EnumType.GRASS
+                : BlockTallGrass.EnumType.FERN)
+            .getMeta();
+        spawnAsEntity(par0, par1, new ItemStack(Blocks.tallgrass, 2, var6));
+        return true;
+    }
 
-   @Override
-   public int getDamageValue(World var1, BlockPos var2) {
-      return this.getVariant(var1, var2).getMeta();
-   }
+    @Override
+    public void getSubBlocks(Item par0, CreativeTabs par1, List<ItemStack> par2) {
+        for (BlockDoublePlant.EnumPlantType var7 : BlockDoublePlant.EnumPlantType.values()) {
+            par2.add(new ItemStack(par0, 1, var7.getMeta()));
+        }
+    }
 
-   @Override
-   public boolean canGrow(World var1, BlockPos var2, IBlockState var3, boolean var4) {
-      BlockDoublePlant.EnumPlantType var5 = this.getVariant(var1, var2);
-      return var5 != BlockDoublePlant.EnumPlantType.GRASS && var5 != BlockDoublePlant.EnumPlantType.FERN;
-   }
+    @Override
+    public int getDamageValue(World par0, BlockPos par1) {
+        return this.getVariant(par0, par1).getMeta();
+    }
 
-   @Override
-   public boolean canUseBonemeal(World var1, Random var2, BlockPos var3, IBlockState var4) {
-      return true;
-   }
+    @Override
+    public boolean canGrow(World par0, BlockPos par1, IBlockState par2, boolean par3) {
+        BlockDoublePlant.EnumPlantType var5 = this.getVariant(par0, par1);
+        return var5 != BlockDoublePlant.EnumPlantType.GRASS && var5 != BlockDoublePlant.EnumPlantType.FERN;
+    }
 
-   @Override
-   public void grow(World var1, Random var2, BlockPos var3, IBlockState var4) {
-      spawnAsEntity(var1, var3, new ItemStack(this, 1, this.getVariant(var1, var3).getMeta()));
-   }
+    @Override
+    public boolean canUseBonemeal(World par0, Random par1, BlockPos par2, IBlockState par3) {
+        return true;
+    }
 
-   @Override
-   public IBlockState getStateFromMeta(int var1) {
-      return (var1 & 8) > 0
-         ? this.getDefaultState().withProperty(HALF, BlockDoublePlant.EnumBlockHalf.UPPER)
-         : this.getDefaultState()
-            .withProperty(HALF, BlockDoublePlant.EnumBlockHalf.LOWER)
-            .withProperty(VARIANT, BlockDoublePlant.EnumPlantType.byMetadata(var1 & 7));
-   }
+    @Override
+    public void grow(World par0, Random par1, BlockPos par2, IBlockState par3) {
+        spawnAsEntity(par0, par2, new ItemStack(this, 1, this.getVariant(par0, par2).getMeta()));
+    }
 
-   @Override
-   public IBlockState getActualState(IBlockState var1, IBlockAccess var2, BlockPos var3) {
-      if (var1.getValue(HALF) == BlockDoublePlant.EnumBlockHalf.UPPER) {
-         IBlockState var4 = var2.getBlockState(var3.down());
-         if (var4.getBlock() == this) {
-            var1 = var1.withProperty(VARIANT, var4.getValue(VARIANT));
-         }
-      }
+    @Override
+    public IBlockState getStateFromMeta(int par0) {
+        return (par0 & 8) > 0
+            ? this.getDefaultState().withProperty(HALF, BlockDoublePlant.EnumBlockHalf.UPPER)
+            : this.getDefaultState()
+                .withProperty(HALF, BlockDoublePlant.EnumBlockHalf.LOWER)
+                .withProperty(VARIANT, BlockDoublePlant.EnumPlantType.byMetadata(par0 & 7));
+    }
 
-      return var1;
-   }
+    @Override
+    public IBlockState getActualState(IBlockState par0, IBlockAccess par1, BlockPos par2) {
+        if (par0.getValue(HALF) == BlockDoublePlant.EnumBlockHalf.UPPER) {
+            IBlockState var4 = par1.getBlockState(par2.down());
+            if (var4.getBlock() == this) {
+                par0 = par0.withProperty(VARIANT, var4.getValue(VARIANT));
+            }
+        }
 
-   @Override
-   public int getMetaFromState(IBlockState var1) {
-      return var1.getValue(HALF) == BlockDoublePlant.EnumBlockHalf.UPPER ? 8 | var1.getValue(FACING).getHorizontalIndex() : var1.getValue(VARIANT).getMeta();
-   }
+        return par0;
+    }
 
-   @Override
-   protected BlockState createBlockState() {
-      return new BlockState(this, HALF, VARIANT, FACING);
-   }
+    @Override
+    public int getMetaFromState(IBlockState par0) {
+        return par0.getValue(HALF) == BlockDoublePlant.EnumBlockHalf.UPPER
+            ? 8 | par0.getValue(FACING).getHorizontalIndex()
+            : par0.getValue(VARIANT).getMeta();
+    }
 
-   @Override
-   public Block.EnumOffsetType getOffsetType() {
-      return Block.EnumOffsetType.XZ;
-   }
+    @Override
+    protected BlockState createBlockState() {
+        return new BlockState(this, HALF, VARIANT, FACING);
+    }
 
-   public static enum EnumBlockHalf implements IStringSerializable {
-      UPPER,
-      LOWER;
+    @Override
+    public Block.EnumOffsetType getOffsetType() {
+        return Block.EnumOffsetType.XZ;
+    }
 
-      @Override
-      public String toString() {
-         return this.getName();
-      }
+    public enum EnumBlockHalf implements IStringSerializable {
+        UPPER,
+        LOWER;
 
-      @Override
-      public String getName() {
-         return this == UPPER ? "upper" : "lower";
-      }
-   }
+        @Override
+        public String toString() {
+            return this.getName();
+        }
 
-   public static enum EnumPlantType implements IStringSerializable {
-      SUNFLOWER(0, "sunflower"),
-      SYRINGA(1, "syringa"),
-      GRASS(2, "double_grass", "grass"),
-      FERN(3, "double_fern", "fern"),
-      ROSE(4, "double_rose", "rose"),
-      PAEONIA(5, "paeonia");
+        @Override
+        public String getName() {
+            return this == UPPER ? "upper" : "lower";
+        }
+    }
 
-      private static final BlockDoublePlant.EnumPlantType[] META_LOOKUP = new BlockDoublePlant.EnumPlantType[values().length];
-      private final int meta;
-      private final String name;
-      private final String unlocalizedName;
+    public enum EnumPlantType implements IStringSerializable {
+        SUNFLOWER(0, "sunflower"),
+        SYRINGA(1, "syringa"),
+        GRASS(2, "double_grass", "grass"),
+        FERN(3, "double_fern", "fern"),
+        ROSE(4, "double_rose", "rose"),
+        PAEONIA(5, "paeonia");
 
-      private EnumPlantType(int var3, String var4) {
-         this(var3, var4, var4);
-      }
+        private static final BlockDoublePlant.EnumPlantType[] META_LOOKUP = new BlockDoublePlant.EnumPlantType[values().length];
+        private final int meta;
+        private final String name;
+        private final String unlocalizedName;
 
-      private EnumPlantType(int var3, String var4, String var5) {
-         this.meta = var3;
-         this.name = var4;
-         this.unlocalizedName = var5;
-      }
+        EnumPlantType(int par2, String par3) {
+            this(par2, par3, par3);
+        }
 
-      public int getMeta() {
-         return this.meta;
-      }
+        EnumPlantType(int par2, String par3, String par4) {
+            this.meta = par2;
+            this.name = par3;
+            this.unlocalizedName = par4;
+        }
 
-      @Override
-      public String toString() {
-         return this.name;
-      }
+        public int getMeta() {
+            return this.meta;
+        }
 
-      public static BlockDoublePlant.EnumPlantType byMetadata(int var0) {
-         if (var0 < 0 || var0 >= META_LOOKUP.length) {
-            var0 = 0;
-         }
+        @Override
+        public String toString() {
+            return this.name;
+        }
 
-         return META_LOOKUP[var0];
-      }
+        public static BlockDoublePlant.EnumPlantType byMetadata(int par0) {
+            if (par0 < 0 || par0 >= META_LOOKUP.length) {
+                par0 = 0;
+            }
 
-      @Override
-      public String getName() {
-         return this.name;
-      }
+            return META_LOOKUP[par0];
+        }
 
-      public String getUnlocalizedName() {
-         return this.unlocalizedName;
-      }
+        @Override
+        public String getName() {
+            return this.name;
+        }
 
-      static {
-         for (BlockDoublePlant.EnumPlantType var3 : values()) {
-            META_LOOKUP[var3.getMeta()] = var3;
-         }
-      }
-   }
+        public String getUnlocalizedName() {
+            return this.unlocalizedName;
+        }
+
+        static {
+            for (BlockDoublePlant.EnumPlantType var3 : values()) {
+                META_LOOKUP[var3.getMeta()] = var3;
+            }
+        }
+    }
 }

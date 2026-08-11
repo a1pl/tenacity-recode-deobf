@@ -3,62 +3,62 @@ package net.minecraft.client.audio;
 import net.minecraft.util.ResourceLocation;
 
 public abstract class PositionedSound implements ISound {
-   protected final ResourceLocation positionedSoundLocation;
-   protected float volume = 1.0F;
-   protected float pitch = 1.0F;
-   protected float xPosF;
-   protected float yPosF;
-   protected float zPosF;
-   protected boolean repeat = false;
-   protected int repeatDelay = 0;
-   protected ISound.AttenuationType attenuationType = ISound.AttenuationType.LINEAR;
+    protected final ResourceLocation positionedSoundLocation;
+    protected float volume = 1.0F;
+    protected float pitch = 1.0F;
+    protected float xPosF;
+    protected float yPosF;
+    protected float zPosF;
+    protected boolean repeat = false;
+    protected int repeatDelay = 0;
+    protected ISound.AttenuationType attenuationType = ISound.AttenuationType.LINEAR;
 
-   protected PositionedSound(ResourceLocation var1) {
-      this.positionedSoundLocation = var1;
-   }
+    protected PositionedSound(ResourceLocation par0) {
+        this.positionedSoundLocation = par0;
+    }
 
-   @Override
-   public ResourceLocation getSoundLocation() {
-      return this.positionedSoundLocation;
-   }
+    @Override
+    public ResourceLocation getSoundLocation() {
+        return this.positionedSoundLocation;
+    }
 
-   @Override
-   public boolean canRepeat() {
-      return this.repeat;
-   }
+    @Override
+    public boolean canRepeat() {
+        return this.repeat;
+    }
 
-   @Override
-   public int getRepeatDelay() {
-      return this.repeatDelay;
-   }
+    @Override
+    public int getRepeatDelay() {
+        return this.repeatDelay;
+    }
 
-   @Override
-   public float getVolume() {
-      return this.volume;
-   }
+    @Override
+    public float getVolume() {
+        return this.volume;
+    }
 
-   @Override
-   public float getPitch() {
-      return this.pitch;
-   }
+    @Override
+    public float getPitch() {
+        return this.pitch;
+    }
 
-   @Override
-   public float getXPosF() {
-      return this.xPosF;
-   }
+    @Override
+    public float getXPosF() {
+        return this.xPosF;
+    }
 
-   @Override
-   public float getYPosF() {
-      return this.yPosF;
-   }
+    @Override
+    public float getYPosF() {
+        return this.yPosF;
+    }
 
-   @Override
-   public float getZPosF() {
-      return this.zPosF;
-   }
+    @Override
+    public float getZPosF() {
+        return this.zPosF;
+    }
 
-   @Override
-   public ISound.AttenuationType getAttenuationType() {
-      return this.attenuationType;
-   }
+    @Override
+    public ISound.AttenuationType getAttenuationType() {
+        return this.attenuationType;
+    }
 }

@@ -3,23 +3,23 @@ package net.minecraft.enchantment;
 import net.minecraft.util.ResourceLocation;
 
 public class EnchantmentWaterWalker extends Enchantment {
-   public EnchantmentWaterWalker(int var1, ResourceLocation var2, int var3) {
-      super(var1, var2, var3, EnumEnchantmentType.ARMOR_FEET);
-      this.setName("waterWalker");
-   }
+    public EnchantmentWaterWalker(int par0, ResourceLocation par1, int par2) {
+        super(par0, par1, par2, EnumEnchantmentType.ARMOR_FEET);
+        this.setName("waterWalker");
+    }
 
-   @Override
-   public int getMinEnchantability(int var1) {
-      return var1 * 10;
-   }
+    @Override
+    public int getMinEnchantability(int par0) {
+        return par0 * 10;
+    }
 
-   @Override
-   public int getMaxEnchantability(int var1) {
-      return this.getMinEnchantability(var1) + 15;
-   }
+    @Override
+    public int getMaxEnchantability(int par0) {
+        return this.getMinEnchantability(par0) + 15;
+    }
 
-   @Override
-   public int getMaxLevel() {
-      return 3;
-   }
+    @Override
+    public int getMaxLevel() {
+        return 3;
+    }
 }

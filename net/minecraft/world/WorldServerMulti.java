@@ -9,67 +9,67 @@ import net.minecraft.world.storage.DerivedWorldInfo;
 import net.minecraft.world.storage.ISaveHandler;
 
 public class WorldServerMulti extends WorldServer {
-   private WorldServer delegate;
+    private WorldServer delegate;
 
-   public WorldServerMulti(MinecraftServer var1, ISaveHandler var2, int var3, WorldServer var4, Profiler var5) {
-      super(var1, var2, new DerivedWorldInfo(var4.getWorldInfo()), var3, var5);
-      this.delegate = var4;
-      var4.getWorldBorder().addListener(new IBorderListener() {
-         @Override
-         public void onSizeChanged(WorldBorder var1, double var2x) {
-            WorldServerMulti.this.getWorldBorder().setTransition(var2x);
-         }
+    public WorldServerMulti(MinecraftServer par0, ISaveHandler par1, int par2, WorldServer par3, Profiler par4) {
+        super(par0, par1, new DerivedWorldInfo(par3.getWorldInfo()), par2, par4);
+        this.delegate = par3;
+        par3.getWorldBorder().addListener(new IBorderListener() {
+            @Override
+            public void onSizeChanged(WorldBorder par0, double par1x) {
+                WorldServerMulti.this.getWorldBorder().setTransition(par1x);
+            }
 
-         @Override
-         public void onTransitionStarted(WorldBorder var1, double var2x, double var4x, long var6) {
-            WorldServerMulti.this.getWorldBorder().setTransition(var2x, var4x, var6);
-         }
+            @Override
+            public void onTransitionStarted(WorldBorder par0, double par1x, double par3x, long par3) {
+                WorldServerMulti.this.getWorldBorder().setTransition(par1x, (double)par3x, par3);
+            }
 
-         @Override
-         public void onCenterChanged(WorldBorder var1, double var2x, double var4x) {
-            WorldServerMulti.this.getWorldBorder().setCenter(var2x, var4x);
-         }
+            @Override
+            public void onCenterChanged(WorldBorder par0, double par1x, double par2x) {
+                WorldServerMulti.this.getWorldBorder().setCenter(par1x, par2x);
+            }
 
-         @Override
-         public void onWarningTimeChanged(WorldBorder var1, int var2x) {
-            WorldServerMulti.this.getWorldBorder().setWarningTime(var2x);
-         }
+            @Override
+            public void onWarningTimeChanged(WorldBorder par0, int par1x) {
+                WorldServerMulti.this.getWorldBorder().setWarningTime(par1x);
+            }
 
-         @Override
-         public void onWarningDistanceChanged(WorldBorder var1, int var2x) {
-            WorldServerMulti.this.getWorldBorder().setWarningDistance(var2x);
-         }
+            @Override
+            public void onWarningDistanceChanged(WorldBorder par0, int par1x) {
+                WorldServerMulti.this.getWorldBorder().setWarningDistance(par1x);
+            }
 
-         @Override
-         public void onDamageAmountChanged(WorldBorder var1, double var2x) {
-            WorldServerMulti.this.getWorldBorder().setDamageAmount(var2x);
-         }
+            @Override
+            public void onDamageAmountChanged(WorldBorder par0, double par1x) {
+                WorldServerMulti.this.getWorldBorder().setDamageAmount(par1x);
+            }
 
-         @Override
-         public void onDamageBufferChanged(WorldBorder var1, double var2x) {
-            WorldServerMulti.this.getWorldBorder().setDamageBuffer(var2x);
-         }
-      });
-   }
+            @Override
+            public void onDamageBufferChanged(WorldBorder par0, double par1x) {
+                WorldServerMulti.this.getWorldBorder().setDamageBuffer(par1x);
+            }
+        });
+    }
 
-   @Override
-   protected void saveLevel() throws MinecraftException {
-   }
+    @Override
+    protected void saveLevel() throws MinecraftException {
+    }
 
-   @Override
-   public World init() {
-      this.mapStorage = this.delegate.getMapStorage();
-      this.worldScoreboard = this.delegate.getScoreboard();
-      String var1 = VillageCollection.fileNameForProvider(this.provider);
-      VillageCollection var2 = (VillageCollection)this.mapStorage.loadData(VillageCollection.class, var1);
-      if (var2 == null) {
-         this.villageCollectionObj = new VillageCollection(this);
-         this.mapStorage.setData(var1, this.villageCollectionObj);
-      } else {
-         this.villageCollectionObj = var2;
-         this.villageCollectionObj.setWorldsForAll(this);
-      }
+    @Override
+    public World init() {
+        this.mapStorage = this.delegate.getMapStorage();
+        this.worldScoreboard = this.delegate.getScoreboard();
+        String var1 = VillageCollection.fileNameForProvider(this.provider);
+        VillageCollection var2 = (VillageCollection)this.mapStorage.loadData(VillageCollection.class, var1);
+        if (var2 == null) {
+            this.villageCollectionObj = new VillageCollection(this);
+            this.mapStorage.setData(var1, this.villageCollectionObj);
+        } else {
+            this.villageCollectionObj = var2;
+            this.villageCollectionObj.setWorldsForAll(this);
+        }
 
-      return this;
-   }
+        return this;
+    }
 }

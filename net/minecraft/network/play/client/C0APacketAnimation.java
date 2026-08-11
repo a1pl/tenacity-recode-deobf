@@ -6,20 +6,20 @@ import net.minecraft.network.PacketBuffer;
 import net.minecraft.network.play.INetHandlerPlayServer;
 
 public class C0APacketAnimation implements Packet<INetHandlerPlayServer> {
-   @Override
-   public void readPacketData(PacketBuffer var1) throws IOException {
-   }
+    @Override
+    public void readPacketData(PacketBuffer par0) throws IOException {
+    }
 
-   @Override
-   public void writePacketData(PacketBuffer var1) throws IOException {
-   }
+    @Override
+    public void writePacketData(PacketBuffer par0) throws IOException {
+    }
 
-   public void processPacket(INetHandlerPlayServer var1) {
-      var1.handleAnimation(this);
-   }
+    public void processPacket(INetHandlerPlayServer par0) {
+        par0.handleAnimation(this);
+    }
 
-   @Override
-   public int getID() {
-      return 0;
-   }
+    @Override
+    public int getID() {
+        return 0;
+    }
 }

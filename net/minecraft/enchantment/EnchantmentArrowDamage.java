@@ -3,23 +3,23 @@ package net.minecraft.enchantment;
 import net.minecraft.util.ResourceLocation;
 
 public class EnchantmentArrowDamage extends Enchantment {
-   public EnchantmentArrowDamage(int var1, ResourceLocation var2, int var3) {
-      super(var1, var2, var3, EnumEnchantmentType.BOW);
-      this.setName("arrowDamage");
-   }
+    public EnchantmentArrowDamage(int par0, ResourceLocation par1, int par2) {
+        super(par0, par1, par2, EnumEnchantmentType.BOW);
+        this.setName("arrowDamage");
+    }
 
-   @Override
-   public int getMinEnchantability(int var1) {
-      return 1 + (var1 - 1) * 10;
-   }
+    @Override
+    public int getMinEnchantability(int par0) {
+        return 1 + (par0 - 1) * 10;
+    }
 
-   @Override
-   public int getMaxEnchantability(int var1) {
-      return this.getMinEnchantability(var1) + 15;
-   }
+    @Override
+    public int getMaxEnchantability(int par0) {
+        return this.getMinEnchantability(par0) + 15;
+    }
 
-   @Override
-   public int getMaxLevel() {
-      return 5;
-   }
+    @Override
+    public int getMaxLevel() {
+        return 5;
+    }
 }

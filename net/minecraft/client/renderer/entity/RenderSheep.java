@@ -6,14 +6,14 @@ import net.minecraft.entity.passive.EntitySheep;
 import net.minecraft.util.ResourceLocation;
 
 public class RenderSheep extends RenderLiving<EntitySheep> {
-   private static final ResourceLocation shearedSheepTextures = new ResourceLocation("textures/entity/sheep/sheep.png");
+    private static final ResourceLocation shearedSheepTextures = new ResourceLocation("textures/entity/sheep/sheep.png");
 
-   public RenderSheep(RenderManager var1, ModelBase var2, float var3) {
-      super(var1, var2, var3);
-      this.addLayer(new LayerSheepWool(this));
-   }
+    public RenderSheep(RenderManager par0, ModelBase par1, float par2) {
+        super(par0, par1, par2);
+        this.addLayer(new LayerSheepWool(this));
+    }
 
-   protected ResourceLocation getEntityTexture(EntitySheep var1) {
-      return shearedSheepTextures;
-   }
+    protected ResourceLocation getEntityTexture(EntitySheep par0) {
+        return shearedSheepTextures;
+    }
 }

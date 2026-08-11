@@ -3,59 +3,59 @@ package net.minecraft.util;
 import net.minecraft.entity.Entity;
 
 public class MovingObjectPosition {
-   private BlockPos blockPos;
-   public MovingObjectPosition.MovingObjectType typeOfHit;
-   public EnumFacing sideHit;
-   public Vec3 hitVec;
-   public Entity entityHit;
+    private BlockPos blockPos;
+    public MovingObjectPosition.MovingObjectType typeOfHit;
+    public EnumFacing sideHit;
+    public Vec3 hitVec;
+    public Entity entityHit;
 
-   public MovingObjectPosition(Vec3 var1, EnumFacing var2, BlockPos var3) {
-      this(MovingObjectPosition.MovingObjectType.BLOCK, var1, var2, var3);
-   }
+    public MovingObjectPosition(Vec3 par0, EnumFacing par1, BlockPos par2) {
+        this(MovingObjectPosition.MovingObjectType.BLOCK, par0, par1, par2);
+    }
 
-   public MovingObjectPosition(Vec3 var1, EnumFacing var2) {
-      this(MovingObjectPosition.MovingObjectType.BLOCK, var1, var2, BlockPos.ORIGIN);
-   }
+    public MovingObjectPosition(Vec3 par0, EnumFacing par1) {
+        this(MovingObjectPosition.MovingObjectType.BLOCK, par0, par1, BlockPos.ORIGIN);
+    }
 
-   public MovingObjectPosition(Entity var1) {
-      this(var1, new Vec3(var1.posX, var1.posY, var1.posZ));
-   }
+    public MovingObjectPosition(Entity par0) {
+        this(par0, new Vec3(par0.posX, par0.posY, par0.posZ));
+    }
 
-   public MovingObjectPosition(MovingObjectPosition.MovingObjectType var1, Vec3 var2, EnumFacing var3, BlockPos var4) {
-      this.typeOfHit = var1;
-      this.blockPos = var4;
-      this.sideHit = var3;
-      this.hitVec = new Vec3(var2.xCoord, var2.yCoord, var2.zCoord);
-   }
+    public MovingObjectPosition(MovingObjectPosition.MovingObjectType par0, Vec3 par1, EnumFacing par2, BlockPos par3) {
+        this.typeOfHit = par0;
+        this.blockPos = par3;
+        this.sideHit = par2;
+        this.hitVec = new Vec3(par1.xCoord, par1.yCoord, par1.zCoord);
+    }
 
-   public MovingObjectPosition(Entity var1, Vec3 var2) {
-      this.typeOfHit = MovingObjectPosition.MovingObjectType.ENTITY;
-      this.entityHit = var1;
-      this.hitVec = var2;
-   }
+    public MovingObjectPosition(Entity par0, Vec3 par1) {
+        this.typeOfHit = MovingObjectPosition.MovingObjectType.ENTITY;
+        this.entityHit = par0;
+        this.hitVec = par1;
+    }
 
-   public BlockPos getBlockPos() {
-      return this.blockPos;
-   }
+    public BlockPos getBlockPos() {
+        return this.blockPos;
+    }
 
-   @Override
-   public String toString() {
-      return "HitResult{type="
-         + this.typeOfHit
-         + ", blockpos="
-         + this.blockPos
-         + ", f="
-         + this.sideHit
-         + ", pos="
-         + this.hitVec
-         + ", entity="
-         + this.entityHit
-         + '}';
-   }
+    @Override
+    public String toString() {
+        return "HitResult{type="
+            + this.typeOfHit
+            + ", blockpos="
+            + this.blockPos
+            + ", f="
+            + this.sideHit
+            + ", pos="
+            + this.hitVec
+            + ", entity="
+            + this.entityHit
+            + '}';
+    }
 
-   public static enum MovingObjectType {
-      MISS,
-      BLOCK,
-      ENTITY;
-   }
+    public enum MovingObjectType {
+        MISS,
+        BLOCK,
+        ENTITY;
+    }
 }

@@ -7,41 +7,43 @@ import net.minecraft.server.MinecraftServer;
 import net.minecraft.util.BlockPos;
 
 public class CommandKill extends CommandBase {
-   @Override
-   public String getCommandName() {
-      return "kill";
-   }
+    @Override
+    public String getCommandName() {
+        return "kill";
+    }
 
-   @Override
-   public int getRequiredPermissionLevel() {
-      return 2;
-   }
+    @Override
+    public int getRequiredPermissionLevel() {
+        return 2;
+    }
 
-   @Override
-   public String getCommandUsage(ICommandSender var1) {
-      return "commands.kill.usage";
-   }
+    @Override
+    public String getCommandUsage(ICommandSender par0) {
+        return "commands.kill.usage";
+    }
 
-   @Override
-   public void processCommand(ICommandSender var1, String[] var2) throws CommandException {
-      if (var2.length == 0) {
-         EntityPlayerMP var3 = getCommandSenderAsPlayer(var1);
-         var3.onKillCommand();
-         notifyOperators(var1, this, "commands.kill.successful", var3.getDisplayName());
-      } else {
-         Entity var4 = getEntity(var1, var2[0]);
-         var4.onKillCommand();
-         notifyOperators(var1, this, "commands.kill.successful", var4.getDisplayName());
-      }
-   }
+    @Override
+    public void processCommand(ICommandSender par0, String[] par1) throws CommandException {
+        if (par1.length == 0) {
+            EntityPlayerMP var3 = getCommandSenderAsPlayer(par0);
+            var3.onKillCommand();
+            notifyOperators(par0, this, "commands.kill.successful", var3.getDisplayName());
+        } else {
+            Entity var4 = getEntity(par0, par1[0]);
+            var4.onKillCommand();
+            notifyOperators(par0, this, "commands.kill.successful", var4.getDisplayName());
+        }
+    }
 
-   @Override
-   public boolean isUsernameIndex(String[] var1, int var2) {
-      return var2 == 0;
-   }
+    @Override
+    public boolean isUsernameIndex(String[] par0, int par1) {
+        return par1 == 0;
+    }
 
-   @Override
-   public List<String> addTabCompletionOptions(ICommandSender var1, String[] var2, BlockPos var3) {
-      return var2.length == 1 ? getListOfStringsMatchingLastWord(var2, MinecraftServer.getServer().getAllUsernames()) : null;
-   }
+    @Override
+    public List<String> addTabCompletionOptions(ICommandSender par0, String[] par1, BlockPos par2) {
+        return par1.length == 1
+            ? getListOfStringsMatchingLastWord(par1, MinecraftServer.getServer().getAllUsernames())
+            : null;
+    }
 }

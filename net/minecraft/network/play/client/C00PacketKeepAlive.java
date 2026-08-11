@@ -6,39 +6,39 @@ import net.minecraft.network.PacketBuffer;
 import net.minecraft.network.play.INetHandlerPlayServer;
 
 public class C00PacketKeepAlive implements Packet<INetHandlerPlayServer> {
-   private int key;
+    private int key;
 
-   public C00PacketKeepAlive() {
-   }
+    public C00PacketKeepAlive() {
+    }
 
-   public C00PacketKeepAlive(int var1) {
-      this.key = var1;
-   }
+    public C00PacketKeepAlive(int par0) {
+        this.key = par0;
+    }
 
-   public void processPacket(INetHandlerPlayServer var1) {
-      var1.processKeepAlive(this);
-   }
+    public void processPacket(INetHandlerPlayServer par0) {
+        par0.processKeepAlive(this);
+    }
 
-   @Override
-   public void readPacketData(PacketBuffer var1) throws IOException {
-      this.key = var1.readVarIntFromBuffer();
-   }
+    @Override
+    public void readPacketData(PacketBuffer par0) throws IOException {
+        this.key = par0.readVarIntFromBuffer();
+    }
 
-   @Override
-   public void writePacketData(PacketBuffer var1) throws IOException {
-      var1.writeVarIntToBuffer(this.key);
-   }
+    @Override
+    public void writePacketData(PacketBuffer par0) throws IOException {
+        par0.writeVarIntToBuffer(this.key);
+    }
 
-   public int getKey() {
-      return this.key;
-   }
+    public int getKey() {
+        return this.key;
+    }
 
-   public void setKey(int var1) {
-      this.key = var1;
-   }
+    public void setKey(int par0) {
+        this.key = par0;
+    }
 
-   @Override
-   public int getID() {
-      return 6;
-   }
+    @Override
+    public int getID() {
+        return 6;
+    }
 }

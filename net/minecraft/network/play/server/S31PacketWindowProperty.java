@@ -6,46 +6,46 @@ import net.minecraft.network.PacketBuffer;
 import net.minecraft.network.play.INetHandlerPlayClient;
 
 public class S31PacketWindowProperty implements Packet<INetHandlerPlayClient> {
-   private int windowId;
-   private int varIndex;
-   private int varValue;
+    private int windowId;
+    private int varIndex;
+    private int varValue;
 
-   public S31PacketWindowProperty() {
-   }
+    public S31PacketWindowProperty() {
+    }
 
-   public S31PacketWindowProperty(int var1, int var2, int var3) {
-      this.windowId = var1;
-      this.varIndex = var2;
-      this.varValue = var3;
-   }
+    public S31PacketWindowProperty(int par0, int par1, int par2) {
+        this.windowId = par0;
+        this.varIndex = par1;
+        this.varValue = par2;
+    }
 
-   public void processPacket(INetHandlerPlayClient var1) {
-      var1.handleWindowProperty(this);
-   }
+    public void processPacket(INetHandlerPlayClient par0) {
+        par0.handleWindowProperty(this);
+    }
 
-   @Override
-   public void readPacketData(PacketBuffer var1) throws IOException {
-      this.windowId = var1.readUnsignedByte();
-      this.varIndex = var1.readShort();
-      this.varValue = var1.readShort();
-   }
+    @Override
+    public void readPacketData(PacketBuffer par0) throws IOException {
+        this.windowId = par0.readUnsignedByte();
+        this.varIndex = par0.readShort();
+        this.varValue = par0.readShort();
+    }
 
-   @Override
-   public void writePacketData(PacketBuffer var1) throws IOException {
-      var1.writeByte(this.windowId);
-      var1.writeShort(this.varIndex);
-      var1.writeShort(this.varValue);
-   }
+    @Override
+    public void writePacketData(PacketBuffer par0) throws IOException {
+        par0.writeByte(this.windowId);
+        par0.writeShort(this.varIndex);
+        par0.writeShort(this.varValue);
+    }
 
-   public int getWindowId() {
-      return this.windowId;
-   }
+    public int getWindowId() {
+        return this.windowId;
+    }
 
-   public int getVarIndex() {
-      return this.varIndex;
-   }
+    public int getVarIndex() {
+        return this.varIndex;
+    }
 
-   public int getVarValue() {
-      return this.varValue;
-   }
+    public int getVarValue() {
+        return this.varValue;
+    }
 }

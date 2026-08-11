@@ -7,13 +7,13 @@ import javax.crypto.Cipher;
 import javax.crypto.ShortBufferException;
 
 public class NettyEncryptingEncoder extends MessageToByteEncoder<ByteBuf> {
-   private final NettyEncryptionTranslator encryptionCodec;
+    private final NettyEncryptionTranslator encryptionCodec;
 
-   public NettyEncryptingEncoder(Cipher var1) {
-      this.encryptionCodec = new NettyEncryptionTranslator(var1);
-   }
+    public NettyEncryptingEncoder(Cipher par0) {
+        this.encryptionCodec = new NettyEncryptionTranslator(par0);
+    }
 
-   protected void encode(ChannelHandlerContext var1, ByteBuf var2, ByteBuf var3) throws ShortBufferException, Exception {
-      this.encryptionCodec.cipher(var2, var3);
-   }
+    protected void encode(ChannelHandlerContext par0, ByteBuf par1, ByteBuf par2) throws ShortBufferException, Exception {
+        this.encryptionCodec.cipher(par1, par2);
+    }
 }

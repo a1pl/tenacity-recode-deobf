@@ -26,149 +26,164 @@ import net.minecraft.util.StatCollector;
 import net.minecraft.world.World;
 
 public class BlockBrewingStand extends BlockContainer {
-   public static final PropertyBool[] HAS_BOTTLE = new PropertyBool[]{
-      PropertyBool.create("has_bottle_0"), PropertyBool.create("has_bottle_1"), PropertyBool.create("has_bottle_2")
-   };
+    public static final PropertyBool[] HAS_BOTTLE = new PropertyBool[]{
+        PropertyBool.create("has_bottle_0"), PropertyBool.create("has_bottle_1"), PropertyBool.create("has_bottle_2")
+    };
 
-   public BlockBrewingStand() {
-      super(Material.iron);
-      this.setDefaultState(
-         this.blockState.getBaseState().withProperty(HAS_BOTTLE[0], false).withProperty(HAS_BOTTLE[1], false).withProperty(HAS_BOTTLE[2], false)
-      );
-   }
+    public BlockBrewingStand() {
+        super(Material.iron);
+        this.setDefaultState(
+            this.blockState
+                .getBaseState()
+                .withProperty(HAS_BOTTLE[0], false)
+                .withProperty(HAS_BOTTLE[1], false)
+                .withProperty(HAS_BOTTLE[2], false)
+        );
+    }
 
-   @Override
-   public String getLocalizedName() {
-      return StatCollector.translateToLocal("item.brewingStand.name");
-   }
+    @Override
+    public String getLocalizedName() {
+        return StatCollector.translateToLocal("item.brewingStand.name");
+    }
 
-   @Override
-   public boolean isOpaqueCube() {
-      return false;
-   }
+    @Override
+    public boolean isOpaqueCube() {
+        return false;
+    }
 
-   @Override
-   public int getRenderType() {
-      return 3;
-   }
+    @Override
+    public int getRenderType() {
+        return 3;
+    }
 
-   @Override
-   public TileEntity createNewTileEntity(World var1, int var2) {
-      return new TileEntityBrewingStand();
-   }
+    @Override
+    public TileEntity createNewTileEntity(World par0, int par1) {
+        return new TileEntityBrewingStand();
+    }
 
-   @Override
-   public boolean isFullCube() {
-      return false;
-   }
+    @Override
+    public boolean isFullCube() {
+        return false;
+    }
 
-   @Override
-   public void addCollisionBoxesToList(World var1, BlockPos var2, IBlockState var3, AxisAlignedBB var4, List<AxisAlignedBB> var5, Entity var6) {
-      this.setBlockBounds(0.4375F, 0.0F, 0.4375F, 0.5625F, 0.875F, 0.5625F);
-      super.addCollisionBoxesToList(var1, var2, var3, var4, var5, var6);
-      this.setBlockBoundsForItemRender();
-      super.addCollisionBoxesToList(var1, var2, var3, var4, var5, var6);
-   }
+    @Override
+    public void addCollisionBoxesToList(
+        World par0, BlockPos par1, IBlockState par2, AxisAlignedBB par3, List<AxisAlignedBB> par4, Entity par5
+    ) {
+        this.setBlockBounds(0.4375F, 0.0F, 0.4375F, 0.5625F, 0.875F, 0.5625F);
+        super.addCollisionBoxesToList(par0, par1, par2, par3, par4, par5);
+        this.setBlockBoundsForItemRender();
+        super.addCollisionBoxesToList(par0, par1, par2, par3, par4, par5);
+    }
 
-   @Override
-   public void setBlockBoundsForItemRender() {
-      this.setBlockBounds(0.0F, 0.0F, 0.0F, 1.0F, 0.125F, 1.0F);
-   }
+    @Override
+    public void setBlockBoundsForItemRender() {
+        this.setBlockBounds(0.0F, 0.0F, 0.0F, 1.0F, 0.125F, 1.0F);
+    }
 
-   @Override
-   public boolean onBlockActivated(World var1, BlockPos var2, IBlockState var3, EntityPlayer var4, EnumFacing var5, float var6, float var7, float var8) {
-      if (var1.isRemote) {
-         return true;
-      } else {
-         TileEntity var9 = var1.getTileEntity(var2);
-         if (var9 instanceof TileEntityBrewingStand) {
-            var4.displayGUIChest((TileEntityBrewingStand)var9);
-            var4.triggerAchievement(StatList.field_181729_M);
-         }
+    @Override
+    public boolean onBlockActivated(
+        World par0,
+        BlockPos par1,
+        IBlockState par2,
+        EntityPlayer par3,
+        EnumFacing par4,
+        float par5,
+        float par6,
+        float par7
+    ) {
+        if (par0.isRemote) {
+            return true;
+        }
 
-         return true;
-      }
-   }
+        TileEntity var9 = par0.getTileEntity(par1);
+        if (var9 instanceof TileEntityBrewingStand) {
+            par3.displayGUIChest((TileEntityBrewingStand)var9);
+            par3.triggerAchievement(StatList.field_181729_M);
+        }
 
-   @Override
-   public void onBlockPlacedBy(World var1, BlockPos var2, IBlockState var3, EntityLivingBase var4, ItemStack var5) {
-      if (var5.hasDisplayName()) {
-         TileEntity var6 = var1.getTileEntity(var2);
-         if (var6 instanceof TileEntityBrewingStand) {
-            ((TileEntityBrewingStand)var6).setName(var5.getDisplayName());
-         }
-      }
-   }
+        return true;
+    }
 
-   @Override
-   public void randomDisplayTick(World var1, BlockPos var2, IBlockState var3, Random var4) {
-      double var5 = var2.getX() + 0.4F + var4.nextFloat() * 0.2F;
-      double var7 = var2.getY() + 0.7F + var4.nextFloat() * 0.3F;
-      double var9 = var2.getZ() + 0.4F + var4.nextFloat() * 0.2F;
-      var1.spawnParticle(EnumParticleTypes.SMOKE_NORMAL, var5, var7, var9, 0.0, 0.0, 0.0);
-   }
+    @Override
+    public void onBlockPlacedBy(World par0, BlockPos par1, IBlockState par2, EntityLivingBase par3, ItemStack par4) {
+        if (par4.hasDisplayName()) {
+            TileEntity var6 = par0.getTileEntity(par1);
+            if (var6 instanceof TileEntityBrewingStand) {
+                ((TileEntityBrewingStand)var6).setName(par4.getDisplayName());
+            }
+        }
+    }
 
-   @Override
-   public void breakBlock(World var1, BlockPos var2, IBlockState var3) {
-      TileEntity var4 = var1.getTileEntity(var2);
-      if (var4 instanceof TileEntityBrewingStand) {
-         InventoryHelper.dropInventoryItems(var1, var2, (TileEntityBrewingStand)var4);
-      }
+    @Override
+    public void randomDisplayTick(World par0, BlockPos par1, IBlockState par2, Random par3) {
+        double var5 = par1.getX() + 0.4F + par3.nextFloat() * 0.2F;
+        double var7 = par1.getY() + 0.7F + par3.nextFloat() * 0.3F;
+        double var9 = par1.getZ() + 0.4F + par3.nextFloat() * 0.2F;
+        par0.spawnParticle(EnumParticleTypes.SMOKE_NORMAL, var5, var7, var9, 0.0, 0.0, 0.0);
+    }
 
-      super.breakBlock(var1, var2, var3);
-   }
+    @Override
+    public void breakBlock(World par0, BlockPos par1, IBlockState par2) {
+        TileEntity var4 = par0.getTileEntity(par1);
+        if (var4 instanceof TileEntityBrewingStand) {
+            InventoryHelper.dropInventoryItems(par0, par1, (TileEntityBrewingStand)var4);
+        }
 
-   @Override
-   public Item getItemDropped(IBlockState var1, Random var2, int var3) {
-      return Items.brewing_stand;
-   }
+        super.breakBlock(par0, par1, par2);
+    }
 
-   @Override
-   public Item getItem(World var1, BlockPos var2) {
-      return Items.brewing_stand;
-   }
+    @Override
+    public Item getItemDropped(IBlockState par0, Random par1, int par2) {
+        return Items.brewing_stand;
+    }
 
-   @Override
-   public boolean hasComparatorInputOverride() {
-      return true;
-   }
+    @Override
+    public Item getItem(World par0, BlockPos par1) {
+        return Items.brewing_stand;
+    }
 
-   @Override
-   public int getComparatorInputOverride(World var1, BlockPos var2) {
-      return Container.calcRedstone(var1.getTileEntity(var2));
-   }
+    @Override
+    public boolean hasComparatorInputOverride() {
+        return true;
+    }
 
-   @Override
-   public EnumWorldBlockLayer getBlockLayer() {
-      return EnumWorldBlockLayer.CUTOUT;
-   }
+    @Override
+    public int getComparatorInputOverride(World par0, BlockPos par1) {
+        return Container.calcRedstone(par0.getTileEntity(par1));
+    }
 
-   @Override
-   public IBlockState getStateFromMeta(int var1) {
-      IBlockState var2 = this.getDefaultState();
+    @Override
+    public EnumWorldBlockLayer getBlockLayer() {
+        return EnumWorldBlockLayer.CUTOUT;
+    }
 
-      for (int var3 = 0; var3 < 3; var3++) {
-         var2 = var2.withProperty(HAS_BOTTLE[var3], (var1 & 1 << var3) > 0);
-      }
+    @Override
+    public IBlockState getStateFromMeta(int par0) {
+        IBlockState var2 = this.getDefaultState();
 
-      return var2;
-   }
+        for (int var3 = 0; var3 < 3; var3++) {
+            var2 = var2.withProperty(HAS_BOTTLE[var3], (par0 & 1 << var3) > 0);
+        }
 
-   @Override
-   public int getMetaFromState(IBlockState var1) {
-      int var2 = 0;
+        return var2;
+    }
 
-      for (int var3 = 0; var3 < 3; var3++) {
-         if (var1.getValue(HAS_BOTTLE[var3])) {
-            var2 |= 1 << var3;
-         }
-      }
+    @Override
+    public int getMetaFromState(IBlockState par0) {
+        int var2 = 0;
 
-      return var2;
-   }
+        for (int var3 = 0; var3 < 3; var3++) {
+            if (par0.getValue(HAS_BOTTLE[var3])) {
+                var2 |= 1 << var3;
+            }
+        }
 
-   @Override
-   protected BlockState createBlockState() {
-      return new BlockState(this, HAS_BOTTLE[0], HAS_BOTTLE[1], HAS_BOTTLE[2]);
-   }
+        return var2;
+    }
+
+    @Override
+    protected BlockState createBlockState() {
+        return new BlockState(this, HAS_BOTTLE[0], HAS_BOTTLE[1], HAS_BOTTLE[2]);
+    }
 }

@@ -21,124 +21,139 @@ import net.minecraft.world.IBlockAccess;
 import net.minecraft.world.World;
 
 public class BlockDaylightDetector extends BlockContainer {
-   public static final PropertyInteger POWER = PropertyInteger.create("power", 0, 15);
-   private final boolean inverted;
+    public static final PropertyInteger POWER = PropertyInteger.create("power", 0, 15);
+    private final boolean inverted;
 
-   public BlockDaylightDetector(boolean var1) {
-      super(Material.wood);
-      this.inverted = var1;
-      this.setDefaultState(this.blockState.getBaseState().withProperty(POWER, 0));
-      this.setBlockBounds(0.0F, 0.0F, 0.0F, 1.0F, 0.375F, 1.0F);
-      this.setCreativeTab(CreativeTabs.tabRedstone);
-      this.setHardness(0.2F);
-      this.setStepSound(soundTypeWood);
-      this.setUnlocalizedName("daylightDetector");
-   }
+    public BlockDaylightDetector(boolean par0) {
+        super(Material.wood);
+        this.inverted = par0;
+        this.setDefaultState(this.blockState.getBaseState().withProperty(POWER, 0));
+        this.setBlockBounds(0.0F, 0.0F, 0.0F, 1.0F, 0.375F, 1.0F);
+        this.setCreativeTab(CreativeTabs.tabRedstone);
+        this.setHardness(0.2F);
+        this.setStepSound(soundTypeWood);
+        this.setUnlocalizedName("daylightDetector");
+    }
 
-   @Override
-   public void setBlockBoundsBasedOnState(IBlockAccess var1, BlockPos var2) {
-      this.setBlockBounds(0.0F, 0.0F, 0.0F, 1.0F, 0.375F, 1.0F);
-   }
+    @Override
+    public void setBlockBoundsBasedOnState(IBlockAccess par0, BlockPos par1) {
+        this.setBlockBounds(0.0F, 0.0F, 0.0F, 1.0F, 0.375F, 1.0F);
+    }
 
-   @Override
-   public int getWeakPower(IBlockAccess var1, BlockPos var2, IBlockState var3, EnumFacing var4) {
-      return var3.getValue(POWER);
-   }
+    @Override
+    public int getWeakPower(IBlockAccess par0, BlockPos par1, IBlockState par2, EnumFacing par3) {
+        return par2.getValue(POWER);
+    }
 
-   public void updatePower(World var1, BlockPos var2) {
-      if (!var1.provider.getHasNoSky()) {
-         IBlockState var3 = var1.getBlockState(var2);
-         int var4 = var1.getLightFor(EnumSkyBlock.SKY, var2) - var1.getSkylightSubtracted();
-         float var5 = var1.getCelestialAngleRadians(1.0F);
-         float var6 = var5 < (float) Math.PI ? 0.0F : (float) (Math.PI * 2);
-         var5 += (var6 - var5) * 0.2F;
-         var4 = Math.round(var4 * MathHelper.cos(var5));
-         var4 = MathHelper.clamp_int(var4, 0, 15);
-         if (this.inverted) {
-            var4 = 15 - var4;
-         }
-
-         if (var3.getValue(POWER) != var4) {
-            var1.setBlockState(var2, var3.withProperty(POWER, var4), 3);
-         }
-      }
-   }
-
-   @Override
-   public boolean onBlockActivated(World var1, BlockPos var2, IBlockState var3, EntityPlayer var4, EnumFacing var5, float var6, float var7, float var8) {
-      if (var4.isAllowEdit()) {
-         if (var1.isRemote) {
-            return true;
-         } else {
+    public void updatePower(World par0, BlockPos par1) {
+        if (!par0.provider.getHasNoSky()) {
+            IBlockState var3 = par0.getBlockState(par1);
+            int var4 = par0.getLightFor(EnumSkyBlock.SKY, par1) - par0.getSkylightSubtracted();
+            float var5 = par0.getCelestialAngleRadians(1.0F);
+            float var6 = var5 < (float) Math.PI ? 0.0F : (float) (Math.PI * 2);
+            var5 += (var6 - var5) * 0.2F;
+            var4 = Math.round(var4 * MathHelper.cos(var5));
+            var4 = MathHelper.clamp_int(var4, 0, 15);
             if (this.inverted) {
-               var1.setBlockState(var2, Blocks.daylight_detector.getDefaultState().withProperty(POWER, var3.getValue(POWER)), 4);
-               Blocks.daylight_detector.updatePower(var1, var2);
+                var4 = 15 - var4;
+            }
+
+            if (var3.getValue(POWER) != var4) {
+                par0.setBlockState(par1, var3.withProperty(POWER, var4), 3);
+            }
+        }
+    }
+
+    @Override
+    public boolean onBlockActivated(
+        World par0,
+        BlockPos par1,
+        IBlockState par2,
+        EntityPlayer par3,
+        EnumFacing par4,
+        float par5,
+        float par6,
+        float par7
+    ) {
+        if (par3.isAllowEdit()) {
+            if (par0.isRemote) {
+                return true;
+            }
+
+            if (this.inverted) {
+                par0.setBlockState(
+                    par1, Blocks.daylight_detector.getDefaultState().withProperty(POWER, par2.getValue(POWER)), 4
+                );
+                Blocks.daylight_detector.updatePower(par0, par1);
             } else {
-               var1.setBlockState(var2, Blocks.daylight_detector_inverted.getDefaultState().withProperty(POWER, var3.getValue(POWER)), 4);
-               Blocks.daylight_detector_inverted.updatePower(var1, var2);
+                par0.setBlockState(
+                    par1,
+                    Blocks.daylight_detector_inverted.getDefaultState().withProperty(POWER, par2.getValue(POWER)),
+                    4
+                );
+                Blocks.daylight_detector_inverted.updatePower(par0, par1);
             }
 
             return true;
-         }
-      } else {
-         return super.onBlockActivated(var1, var2, var3, var4, var5, var6, var7, var8);
-      }
-   }
+        } else {
+            return super.onBlockActivated(par0, par1, par2, par3, par4, par5, par6, par7);
+        }
+    }
 
-   @Override
-   public Item getItemDropped(IBlockState var1, Random var2, int var3) {
-      return Item.getItemFromBlock(Blocks.daylight_detector);
-   }
+    @Override
+    public Item getItemDropped(IBlockState par0, Random par1, int par2) {
+        return Item.getItemFromBlock(Blocks.daylight_detector);
+    }
 
-   @Override
-   public Item getItem(World var1, BlockPos var2) {
-      return Item.getItemFromBlock(Blocks.daylight_detector);
-   }
+    @Override
+    public Item getItem(World par0, BlockPos par1) {
+        return Item.getItemFromBlock(Blocks.daylight_detector);
+    }
 
-   @Override
-   public boolean isFullCube() {
-      return false;
-   }
+    @Override
+    public boolean isFullCube() {
+        return false;
+    }
 
-   @Override
-   public boolean isOpaqueCube() {
-      return false;
-   }
+    @Override
+    public boolean isOpaqueCube() {
+        return false;
+    }
 
-   @Override
-   public int getRenderType() {
-      return 3;
-   }
+    @Override
+    public int getRenderType() {
+        return 3;
+    }
 
-   @Override
-   public boolean canProvidePower() {
-      return true;
-   }
+    @Override
+    public boolean canProvidePower() {
+        return true;
+    }
 
-   @Override
-   public TileEntity createNewTileEntity(World var1, int var2) {
-      return new TileEntityDaylightDetector();
-   }
+    @Override
+    public TileEntity createNewTileEntity(World par0, int par1) {
+        return new TileEntityDaylightDetector();
+    }
 
-   @Override
-   public IBlockState getStateFromMeta(int var1) {
-      return this.getDefaultState().withProperty(POWER, var1);
-   }
+    @Override
+    public IBlockState getStateFromMeta(int par0) {
+        return this.getDefaultState().withProperty(POWER, par0);
+    }
 
-   @Override
-   public int getMetaFromState(IBlockState var1) {
-      return var1.getValue(POWER);
-   }
+    @Override
+    public int getMetaFromState(IBlockState par0) {
+        return par0.getValue(POWER);
+    }
 
-   @Override
-   protected BlockState createBlockState() {
-      return new BlockState(this, POWER);
-   }
+    @Override
+    protected BlockState createBlockState() {
+        return new BlockState(this, POWER);
+    }
 
-   @Override
-   public void getSubBlocks(Item var1, CreativeTabs var2, List<ItemStack> var3) {
-      if (!this.inverted) {
-         super.getSubBlocks(var1, var2, var3);
-      }
-   }
+    @Override
+    public void getSubBlocks(Item par0, CreativeTabs par1, List<ItemStack> par2) {
+        if (!this.inverted) {
+            super.getSubBlocks(par0, par1, par2);
+        }
+    }
 }

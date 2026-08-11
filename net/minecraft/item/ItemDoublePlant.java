@@ -6,15 +6,15 @@ import net.minecraft.block.BlockDoublePlant;
 import net.minecraft.world.ColorizerGrass;
 
 public class ItemDoublePlant extends ItemMultiTexture {
-   public ItemDoublePlant(Block var1, Block var2, Function<ItemStack, String> var3) {
-      super(var1, var2, var3);
-   }
+    public ItemDoublePlant(Block par0, Block par1, Function<ItemStack, String> par2) {
+        super(par0, par1, par2);
+    }
 
-   @Override
-   public int getColorFromItemStack(ItemStack var1, int var2) {
-      BlockDoublePlant.EnumPlantType var3 = BlockDoublePlant.EnumPlantType.byMetadata(var1.getMetadata());
-      return var3 != BlockDoublePlant.EnumPlantType.GRASS && var3 != BlockDoublePlant.EnumPlantType.FERN
-         ? super.getColorFromItemStack(var1, var2)
-         : ColorizerGrass.getGrassColor(0.5, 1.0);
-   }
+    @Override
+    public int getColorFromItemStack(ItemStack par0, int par1) {
+        BlockDoublePlant.EnumPlantType var3 = BlockDoublePlant.EnumPlantType.byMetadata(par0.getMetadata());
+        return var3 != BlockDoublePlant.EnumPlantType.GRASS && var3 != BlockDoublePlant.EnumPlantType.FERN
+            ? super.getColorFromItemStack(par0, par1)
+            : ColorizerGrass.getGrassColor(0.5, 1.0);
+    }
 }

@@ -7,23 +7,24 @@ import net.minecraft.entity.monster.EntityIronGolem;
 import net.minecraft.util.ResourceLocation;
 
 public class RenderIronGolem extends RenderLiving<EntityIronGolem> {
-   private static final ResourceLocation ironGolemTextures = new ResourceLocation("textures/entity/iron_golem.png");
+    private static final ResourceLocation ironGolemTextures = new ResourceLocation("textures/entity/iron_golem.png");
 
-   public RenderIronGolem(RenderManager var1) {
-      super(var1, new ModelIronGolem(), 0.5F);
-      this.addLayer(new LayerIronGolemFlower(this));
-   }
+    public RenderIronGolem(RenderManager par0) {
+        super(par0, new ModelIronGolem(), 0.5F);
+        this.addLayer(new LayerIronGolemFlower(this));
+    }
 
-   protected ResourceLocation getEntityTexture(EntityIronGolem var1) {
-      return ironGolemTextures;
-   }
+    protected ResourceLocation getEntityTexture(EntityIronGolem par0) {
+        return ironGolemTextures;
+    }
 
-   protected void rotateCorpse(EntityIronGolem var1, float var2, float var3, float var4) {
-      super.rotateCorpse(var1, var2, var3, var4);
-      if (var1.limbSwingAmount >= 0.01) {
-         float var6 = var1.limbSwing - var1.limbSwingAmount * (1.0F - var4) + 6.0F;
-         float var7 = (Math.abs(var6 % 13.0F - 6.5F) - 3.25F) / 3.25F;
-         GlStateManager.rotate(6.5F * var7, 0.0F, 0.0F, 1.0F);
-      }
-   }
+    protected void rotateCorpse(EntityIronGolem par0, float par1, float par2, float par3) {
+        super.rotateCorpse(par0, par1, par2, par3);
+        if (par0.limbSwingAmount >= 0.01) {
+            float var5 = 13.0F;
+            float var6 = par0.limbSwing - par0.limbSwingAmount * (1.0F - par3) + 6.0F;
+            float var7 = (Math.abs(var6 % var5 - var5 * 0.5F) - var5 * 0.25F) / (var5 * 0.25F);
+            GlStateManager.rotate(6.5F * var7, 0.0F, 0.0F, 1.0F);
+        }
+    }
 }

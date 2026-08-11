@@ -13,368 +13,328 @@ import net.minecraft.crash.CrashReportCategory;
 import net.minecraft.util.ReportedException;
 
 public class NBTTagCompound extends NBTBase {
-   private Map<String, NBTBase> tagMap = Maps.newHashMap();
+    private Map<String, NBTBase> tagMap = Maps.newHashMap();
 
-   @Override
-   void write(DataOutput var1) throws IOException {
-      for (String var3 : this.tagMap.keySet()) {
-         NBTBase var4 = this.tagMap.get(var3);
-         writeEntry(var3, var4, var1);
-      }
+    @Override
+    void write(DataOutput par0) throws IOException {
+        for (String var3 : this.tagMap.keySet()) {
+            NBTBase var4 = this.tagMap.get(var3);
+            writeEntry(var3, var4, par0);
+        }
 
-      var1.writeByte(0);
-   }
+        par0.writeByte(0);
+    }
 
-   @Override
-   void read(DataInput var1, int var2, NBTSizeTracker var3) throws IOException {
-      var3.read(384L);
-      if (var2 > 512) {
-         throw new RuntimeException("Tried to read NBT tag with too high complexity, depth > 512");
-      } else {
-         this.tagMap.clear();
+    @Override
+    void read(DataInput par0, int par1, NBTSizeTracker par2) throws IOException {
+        par2.read(384L);
+        if (par1 > 512) {
+            throw new RuntimeException("Tried to read NBT tag with too high complexity, depth > 512");
+        }
 
-         byte var4;
-         while ((var4 = readType(var1, var3)) != 0) {
-            String var5 = readKey(var1, var3);
-            var3.read(224 + 16 * var5.length());
-            NBTBase var6 = readNBT(var4, var5, var1, var2 + 1, var3);
+        this.tagMap.clear();
+
+        byte var4;
+        while ((var4 = readType(par0, par2)) != 0) {
+            String var5 = readKey(par0, par2);
+            par2.read(224 + 16 * var5.length());
+            NBTBase var6 = readNBT(var4, var5, par0, par1 + 1, par2);
             if (this.tagMap.put(var5, var6) != null) {
-               var3.read(288L);
+                par2.read(288L);
             }
-         }
-      }
-   }
+        }
+    }
 
-   public Set<String> getKeySet() {
-      return this.tagMap.keySet();
-   }
+    public Set<String> getKeySet() {
+        return this.tagMap.keySet();
+    }
 
-   @Override
-   public byte getId() {
-      return 10;
-   }
+    @Override
+    public byte getId() {
+        return 10;
+    }
 
-   public void setTag(String var1, NBTBase var2) {
-      this.tagMap.put(var1, var2);
-   }
+    public void setTag(String par0, NBTBase par1) {
+        this.tagMap.put(par0, par1);
+    }
 
-   public void setByte(String var1, byte var2) {
-      this.tagMap.put(var1, new NBTTagByte(var2));
-   }
+    public void setByte(String par0, byte par1) {
+        this.tagMap.put(par0, new NBTTagByte(par1));
+    }
 
-   public void setShort(String var1, short var2) {
-      this.tagMap.put(var1, new NBTTagShort(var2));
-   }
+    public void setShort(String par0, short par1) {
+        this.tagMap.put(par0, new NBTTagShort(par1));
+    }
 
-   public void setInteger(String var1, int var2) {
-      this.tagMap.put(var1, new NBTTagInt(var2));
-   }
+    public void setInteger(String par0, int par1) {
+        this.tagMap.put(par0, new NBTTagInt(par1));
+    }
 
-   public void setLong(String var1, long var2) {
-      this.tagMap.put(var1, new NBTTagLong(var2));
-   }
+    public void setLong(String par0, long par1) {
+        this.tagMap.put(par0, new NBTTagLong(par1));
+    }
 
-   public void setFloat(String var1, float var2) {
-      this.tagMap.put(var1, new NBTTagFloat(var2));
-   }
+    public void setFloat(String par0, float par1) {
+        this.tagMap.put(par0, new NBTTagFloat(par1));
+    }
 
-   public void setDouble(String var1, double var2) {
-      this.tagMap.put(var1, new NBTTagDouble(var2));
-   }
+    public void setDouble(String par0, double par1) {
+        this.tagMap.put(par0, new NBTTagDouble(par1));
+    }
 
-   public void setString(String var1, String var2) {
-      this.tagMap.put(var1, new NBTTagString(var2));
-   }
+    public void setString(String par0, String par1) {
+        this.tagMap.put(par0, new NBTTagString(par1));
+    }
 
-   public void setByteArray(String var1, byte[] var2) {
-      this.tagMap.put(var1, new NBTTagByteArray(var2));
-   }
+    public void setByteArray(String par0, byte[] par1) {
+        this.tagMap.put(par0, new NBTTagByteArray(par1));
+    }
 
-   public void setIntArray(String var1, int[] var2) {
-      this.tagMap.put(var1, new NBTTagIntArray(var2));
-   }
+    public void setIntArray(String par0, int[] par1) {
+        this.tagMap.put(par0, new NBTTagIntArray(par1));
+    }
 
-   public void setBoolean(String var1, boolean var2) {
-      this.setByte(var1, (byte)(var2 ? 1 : 0));
-   }
+    public void setBoolean(String par0, boolean par1) {
+        this.setByte(par0, (byte)(par1 ? 1 : 0));
+    }
 
-   public NBTBase getTag(String var1) {
-      return this.tagMap.get(var1);
-   }
+    public NBTBase getTag(String par0) {
+        return this.tagMap.get(par0);
+    }
 
-   public byte getTagId(String var1) {
-      NBTBase var2 = this.tagMap.get(var1);
-      return var2 != null ? var2.getId() : 0;
-   }
+    public byte getTagId(String par0) {
+        NBTBase var2 = this.tagMap.get(par0);
+        return var2 != null ? var2.getId() : 0;
+    }
 
-   public boolean hasKey(String var1) {
-      return this.tagMap.containsKey(var1);
-   }
+    public boolean hasKey(String par0) {
+        return this.tagMap.containsKey(par0);
+    }
 
-   public boolean hasKey(String var1, int var2) {
-      byte var3 = this.getTagId(var1);
-      if (var3 == var2) {
-         return true;
-      } else if (var2 != 99) {
-         if (var3 > 0) {
-         }
+    public boolean hasKey(String par0, int par1) {
+        byte var3 = this.getTagId(par0);
+        if (var3 == par1) {
+            return true;
+        }
 
-         return false;
-      } else {
-         return var3 == 1 || var3 == 2 || var3 == 3 || var3 == 4 || var3 == 5 || var3 == 6;
-      }
-   }
+        if (par1 != 99) {
+            if (var3 > 0) {
+            }
 
-   public byte getByte(String var1) {
-      try {
-         if (this.hasKey(var1, 99)) {
-            return ((NBTBase.NBTPrimitive)this.tagMap.get(var1)).getByte();
-         }
-      } catch (ClassCastException var2) {
-         return 0;
-      }
+            return false;
+        } else {
+            return var3 == 1 || var3 == 2 || var3 == 3 || var3 == 4 || var3 == 5 || var3 == 6;
+        }
+    }
 
-      return 0;
-   }
+    public byte getByte(String par0) {
+        try {
+            return !this.hasKey(par0, 99) ? 0 : ((NBTBase.NBTPrimitive)this.tagMap.get(par0)).getByte();
+        } catch (ClassCastException var3) {
+            return 0;
+        }
+    }
 
-   public short getShort(String var1) {
-      try {
-         if (this.hasKey(var1, 99)) {
-            return ((NBTBase.NBTPrimitive)this.tagMap.get(var1)).getShort();
-         }
-      } catch (ClassCastException var2) {
-         return 0;
-      }
+    public short getShort(String par0) {
+        try {
+            return !this.hasKey(par0, 99) ? 0 : ((NBTBase.NBTPrimitive)this.tagMap.get(par0)).getShort();
+        } catch (ClassCastException var3) {
+            return 0;
+        }
+    }
 
-      return 0;
-   }
+    public int getInteger(String par0) {
+        try {
+            return !this.hasKey(par0, 99) ? 0 : ((NBTBase.NBTPrimitive)this.tagMap.get(par0)).getInt();
+        } catch (ClassCastException var3) {
+            return 0;
+        }
+    }
 
-   public int getInteger(String var1) {
-      try {
-         if (this.hasKey(var1, 99)) {
-            return ((NBTBase.NBTPrimitive)this.tagMap.get(var1)).getInt();
-         }
-      } catch (ClassCastException var2) {
-         return 0;
-      }
+    public long getLong(String par0) {
+        try {
+            return !this.hasKey(par0, 99) ? 0L : ((NBTBase.NBTPrimitive)this.tagMap.get(par0)).getLong();
+        } catch (ClassCastException var3) {
+            return 0L;
+        }
+    }
 
-      return 0;
-   }
+    public float getFloat(String par0) {
+        try {
+            return !this.hasKey(par0, 99) ? 0.0F : ((NBTBase.NBTPrimitive)this.tagMap.get(par0)).getFloat();
+        } catch (ClassCastException var3) {
+            return 0.0F;
+        }
+    }
 
-   public long getLong(String var1) {
-      try {
-         if (this.hasKey(var1, 99)) {
-            return ((NBTBase.NBTPrimitive)this.tagMap.get(var1)).getLong();
-         }
-      } catch (ClassCastException var2) {
-         return 0L;
-      }
+    public double getDouble(String par0) {
+        try {
+            return !this.hasKey(par0, 99) ? 0.0 : ((NBTBase.NBTPrimitive)this.tagMap.get(par0)).getDouble();
+        } catch (ClassCastException var3) {
+            return 0.0;
+        }
+    }
 
-      return 0L;
-   }
+    public String getString(String par0) {
+        try {
+            return !this.hasKey(par0, 8) ? "" : this.tagMap.get(par0).getString();
+        } catch (ClassCastException var3) {
+            return "";
+        }
+    }
 
-   public float getFloat(String var1) {
-      try {
-         if (this.hasKey(var1, 99)) {
-            return ((NBTBase.NBTPrimitive)this.tagMap.get(var1)).getFloat();
-         }
-      } catch (ClassCastException var2) {
-         return 0.0F;
-      }
+    public byte[] getByteArray(String par0) {
+        try {
+            return !this.hasKey(par0, 7) ? new byte[0] : ((NBTTagByteArray)this.tagMap.get(par0)).getByteArray();
+        } catch (ClassCastException var3) {
+            throw new ReportedException(this.createCrashReport(par0, 7, var3));
+        }
+    }
 
-      return 0.0F;
-   }
+    public int[] getIntArray(String par0) {
+        try {
+            return !this.hasKey(par0, 11) ? new int[0] : ((NBTTagIntArray)this.tagMap.get(par0)).getIntArray();
+        } catch (ClassCastException var3) {
+            throw new ReportedException(this.createCrashReport(par0, 11, var3));
+        }
+    }
 
-   public double getDouble(String var1) {
-      try {
-         if (this.hasKey(var1, 99)) {
-            return ((NBTBase.NBTPrimitive)this.tagMap.get(var1)).getDouble();
-         }
-      } catch (ClassCastException var2) {
-         return 0.0;
-      }
+    public NBTTagCompound getCompoundTag(String par0) {
+        try {
+            return !this.hasKey(par0, 10) ? new NBTTagCompound() : (NBTTagCompound)this.tagMap.get(par0);
+        } catch (ClassCastException var3) {
+            throw new ReportedException(this.createCrashReport(par0, 10, var3));
+        }
+    }
 
-      return 0.0;
-   }
+    public NBTTagList getTagList(String par0, int par1) {
+        try {
+            if (this.getTagId(par0) != 9) {
+                return new NBTTagList();
+            }
 
-   public String getString(String var1) {
-      try {
-         if (this.hasKey(var1, 8)) {
-            return this.tagMap.get(var1).getString();
-         }
-      } catch (ClassCastException var2) {
-         return "";
-      }
+            NBTTagList var3 = (NBTTagList)this.tagMap.get(par0);
+            return var3.tagCount() > 0 && var3.getTagType() != par1 ? new NBTTagList() : var3;
+        } catch (ClassCastException var4) {
+            throw new ReportedException(this.createCrashReport(par0, 9, var4));
+        }
+    }
 
-      return "";
-   }
+    public boolean getBoolean(String par0) {
+        return this.getByte(par0) != 0;
+    }
 
-   public byte[] getByteArray(String var1) {
-      byte[] var10000;
-      try {
-         var10000 = !this.hasKey(var1, 7) ? new byte[0] : ((NBTTagByteArray)this.tagMap.get(var1)).getByteArray();
-      } catch (ClassCastException var3) {
-         throw new ReportedException(this.createCrashReport(var1, 7, var3));
-      }
+    public void removeTag(String par0) {
+        this.tagMap.remove(par0);
+    }
 
-      return var10000;
-   }
+    @Override
+    public String toString() {
+        StringBuilder var1 = new StringBuilder("{");
 
-   public int[] getIntArray(String var1) {
-      int[] var10000;
-      try {
-         var10000 = !this.hasKey(var1, 11) ? new int[0] : ((NBTTagIntArray)this.tagMap.get(var1)).getIntArray();
-      } catch (ClassCastException var3) {
-         throw new ReportedException(this.createCrashReport(var1, 11, var3));
-      }
+        for (Entry var3 : this.tagMap.entrySet()) {
+            if (var1.length() != 1) {
+                var1.append(',');
+            }
 
-      return var10000;
-   }
+            var1.append((String)var3.getKey()).append(':').append(var3.getValue());
+        }
 
-   public NBTTagCompound getCompoundTag(String var1) {
-      NBTTagCompound var10000;
-      try {
-         var10000 = !this.hasKey(var1, 10) ? new NBTTagCompound() : (NBTTagCompound)this.tagMap.get(var1);
-      } catch (ClassCastException var3) {
-         throw new ReportedException(this.createCrashReport(var1, 10, var3));
-      }
+        return var1.append('}').toString();
+    }
 
-      return var10000;
-   }
+    @Override
+    public boolean hasNoTags() {
+        return this.tagMap.isEmpty();
+    }
 
-   public NBTTagList getTagList(String var1, int var2) {
-      NBTTagList var3;
-      try {
-         if (this.getTagId(var1) != 9) {
-            return new NBTTagList();
-         }
+    private CrashReport createCrashReport(String par0, int par1, ClassCastException par2) {
+        CrashReport var4 = CrashReport.makeCrashReport(par2, "Reading NBT data");
+        CrashReportCategory var5 = var4.makeCategoryDepth("Corrupt NBT tag", 1);
+        var5.addCrashSectionCallable("Tag type found", new Callable<String>() {
+            public String call() throws Exception {
+                return NBTBase.NBT_TYPES[NBTTagCompound.this.tagMap.get(par0).getId()];
+            }
+        });
+        var5.addCrashSectionCallable("Tag type expected", new Callable<String>() {
+            public String call() throws Exception {
+                return NBTBase.NBT_TYPES[par1];
+            }
+        });
+        var5.addCrashSection("Tag name", par0);
+        return var4;
+    }
 
-         var3 = (NBTTagList)this.tagMap.get(var1);
-         if (var3.tagCount() > 0 && var3.getTagType() != var2) {
-            return new NBTTagList();
-         }
-      } catch (ClassCastException var4) {
-         throw new ReportedException(this.createCrashReport(var1, 9, var4));
-      }
+    @Override
+    public NBTBase copy() {
+        NBTTagCompound var1 = new NBTTagCompound();
 
-      return var3;
-   }
+        for (String var3 : this.tagMap.keySet()) {
+            var1.setTag(var3, this.tagMap.get(var3).copy());
+        }
 
-   public boolean getBoolean(String var1) {
-      return this.getByte(var1) != 0;
-   }
+        return var1;
+    }
 
-   public void removeTag(String var1) {
-      this.tagMap.remove(var1);
-   }
+    @Override
+    public boolean equals(Object par0) {
+        if (super.equals(par0)) {
+            NBTTagCompound var2 = (NBTTagCompound)par0;
+            return this.tagMap.entrySet().equals(var2.tagMap.entrySet());
+        } else {
+            return false;
+        }
+    }
 
-   @Override
-   public String toString() {
-      StringBuilder var1 = new StringBuilder("{");
+    @Override
+    public int hashCode() {
+        return super.hashCode() ^ this.tagMap.hashCode();
+    }
 
-      for (Entry var3 : this.tagMap.entrySet()) {
-         if (var1.length() != 1) {
-            var1.append(',');
-         }
+    private static void writeEntry(String par0, NBTBase par1, DataOutput par2) throws IOException {
+        par2.writeByte(par1.getId());
+        if (par1.getId() != 0) {
+            par2.writeUTF(par0);
+            par1.write(par2);
+        }
+    }
 
-         var1.append((String)var3.getKey()).append(':').append(var3.getValue());
-      }
+    private static byte readType(DataInput par0, NBTSizeTracker par1) throws IOException {
+        return par0.readByte();
+    }
 
-      return var1.append('}').toString();
-   }
+    private static String readKey(DataInput par0, NBTSizeTracker par1) throws IOException {
+        return par0.readUTF();
+    }
 
-   @Override
-   public boolean hasNoTags() {
-      return this.tagMap.isEmpty();
-   }
+    static NBTBase readNBT(byte par0, String par1, DataInput par2, int par3, NBTSizeTracker par4) throws IOException {
+        NBTBase var5 = NBTBase.createNewByType(par0);
 
-   private CrashReport createCrashReport(final String var1, final int var2, ClassCastException var3) {
-      CrashReport var4 = CrashReport.makeCrashReport(var3, "Reading NBT data");
-      CrashReportCategory var5 = var4.makeCategoryDepth("Corrupt NBT tag", 1);
-      var5.addCrashSectionCallable("Tag type found", new Callable<String>() {
-         public String call() throws Exception {
-            return NBTBase.NBT_TYPES[NBTTagCompound.this.tagMap.get(var1).getId()];
-         }
-      });
-      var5.addCrashSectionCallable("Tag type expected", new Callable<String>() {
-         public String call() throws Exception {
-            return NBTBase.NBT_TYPES[var2];
-         }
-      });
-      var5.addCrashSection("Tag name", var1);
-      return var4;
-   }
+        try {
+            var5.read(par2, par3, par4);
+            return var5;
+        } catch (IOException var9) {
+            CrashReport var7 = CrashReport.makeCrashReport(var9, "Loading NBT data");
+            CrashReportCategory var8 = var7.makeCategory("NBT Tag");
+            var8.addCrashSection("Tag name", par1);
+            var8.addCrashSection("Tag type", par0);
+            throw new ReportedException(var7);
+        }
+    }
 
-   @Override
-   public NBTBase copy() {
-      NBTTagCompound var1 = new NBTTagCompound();
-
-      for (String var3 : this.tagMap.keySet()) {
-         var1.setTag(var3, this.tagMap.get(var3).copy());
-      }
-
-      return var1;
-   }
-
-   @Override
-   public boolean equals(Object var1) {
-      if (super.equals(var1)) {
-         NBTTagCompound var2 = (NBTTagCompound)var1;
-         return this.tagMap.entrySet().equals(var2.tagMap.entrySet());
-      } else {
-         return false;
-      }
-   }
-
-   @Override
-   public int hashCode() {
-      return super.hashCode() ^ this.tagMap.hashCode();
-   }
-
-   private static void writeEntry(String var0, NBTBase var1, DataOutput var2) throws IOException {
-      var2.writeByte(var1.getId());
-      if (var1.getId() != 0) {
-         var2.writeUTF(var0);
-         var1.write(var2);
-      }
-   }
-
-   private static byte readType(DataInput var0, NBTSizeTracker var1) throws IOException {
-      return var0.readByte();
-   }
-
-   private static String readKey(DataInput var0, NBTSizeTracker var1) throws IOException {
-      return var0.readUTF();
-   }
-
-   static NBTBase readNBT(byte var0, String var1, DataInput var2, int var3, NBTSizeTracker var4) throws IOException {
-      NBTBase var5 = NBTBase.createNewByType(var0);
-
-      try {
-         var5.read(var2, var3, var4);
-         return var5;
-      } catch (IOException var9) {
-         CrashReport var7 = CrashReport.makeCrashReport(var9, "Loading NBT data");
-         CrashReportCategory var8 = var7.makeCategory("NBT Tag");
-         var8.addCrashSection("Tag name", var1);
-         var8.addCrashSection("Tag type", var0);
-         throw new ReportedException(var7);
-      }
-   }
-
-   public void merge(NBTTagCompound var1) {
-      for (String var3 : var1.tagMap.keySet()) {
-         NBTBase var4 = var1.tagMap.get(var3);
-         if (var4.getId() == 10) {
-            if (this.hasKey(var3, 10)) {
-               NBTTagCompound var5 = this.getCompoundTag(var3);
-               var5.merge((NBTTagCompound)var4);
+    public void merge(NBTTagCompound par0) {
+        for (String var3 : par0.tagMap.keySet()) {
+            NBTBase var4 = par0.tagMap.get(var3);
+            if (var4.getId() == 10) {
+                if (this.hasKey(var3, 10)) {
+                    NBTTagCompound var5 = this.getCompoundTag(var3);
+                    var5.merge((NBTTagCompound)var4);
+                } else {
+                    this.setTag(var3, var4.copy());
+                }
             } else {
-               this.setTag(var3, var4.copy());
+                this.setTag(var3, var4.copy());
             }
-         } else {
-            this.setTag(var3, var4.copy());
-         }
-      }
-   }
+        }
+    }
 }

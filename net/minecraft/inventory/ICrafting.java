@@ -4,11 +4,11 @@ import java.util.List;
 import net.minecraft.item.ItemStack;
 
 public interface ICrafting {
-   void updateCraftingInventory(Container var1, List<ItemStack> var2);
+    void updateCraftingInventory(Container par0, List<ItemStack> par1);
 
-   void sendSlotContents(Container var1, int var2, ItemStack var3);
+    void sendSlotContents(Container par0, int par1, ItemStack par2);
 
-   void sendProgressBarUpdate(Container var1, int var2, int var3);
+    void sendProgressBarUpdate(Container par0, int par1, int par2);
 
-   void sendAllWindowProperties(Container var1, IInventory var2);
+    void sendAllWindowProperties(Container par0, IInventory par1);
 }

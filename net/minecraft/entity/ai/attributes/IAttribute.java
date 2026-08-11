@@ -1,13 +1,13 @@
 package net.minecraft.entity.ai.attributes;
 
 public interface IAttribute {
-   String getAttributeUnlocalizedName();
+    String getAttributeUnlocalizedName();
 
-   double clampValue(double var1);
+    double clampValue(double par0);
 
-   double getDefaultValue();
+    double getDefaultValue();
 
-   boolean getShouldWatch();
+    boolean getShouldWatch();
 
-   IAttribute func_180372_d();
+    IAttribute func_180372_d();
 }

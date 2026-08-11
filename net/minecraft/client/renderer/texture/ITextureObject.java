@@ -5,13 +5,13 @@ import net.minecraft.client.resources.IResourceManager;
 import net.optifine.shaders.MultiTexID;
 
 public interface ITextureObject {
-   void setBlurMipmap(boolean var1, boolean var2);
+    void setBlurMipmap(boolean par0, boolean par1);
 
-   void restoreLastBlurMipmap();
+    void restoreLastBlurMipmap();
 
-   void loadTexture(IResourceManager var1) throws IOException;
+    void loadTexture(IResourceManager par0) throws IOException;
 
-   int getGlTextureId();
+    int getGlTextureId();
 
-   MultiTexID getMultiTexID();
+    MultiTexID getMultiTexID();
 }

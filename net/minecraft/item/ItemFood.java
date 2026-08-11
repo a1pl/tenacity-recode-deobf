@@ -7,84 +7,84 @@ import net.minecraft.stats.StatList;
 import net.minecraft.world.World;
 
 public class ItemFood extends Item {
-   public final int itemUseDuration = 32;
-   private final int healAmount;
-   private final float saturationModifier;
-   private final boolean isWolfsFavoriteMeat;
-   private boolean alwaysEdible;
-   private int potionId;
-   private int potionDuration;
-   private int potionAmplifier;
-   private float potionEffectProbability;
+    public final int itemUseDuration = 32;
+    private final int healAmount;
+    private final float saturationModifier;
+    private final boolean isWolfsFavoriteMeat;
+    private boolean alwaysEdible;
+    private int potionId;
+    private int potionDuration;
+    private int potionAmplifier;
+    private float potionEffectProbability;
 
-   public ItemFood(int var1, float var2, boolean var3) {
-      this.healAmount = var1;
-      this.isWolfsFavoriteMeat = var3;
-      this.saturationModifier = var2;
-      this.setCreativeTab(CreativeTabs.tabFood);
-   }
+    public ItemFood(int par0, float par1, boolean par2) {
+        this.healAmount = par0;
+        this.isWolfsFavoriteMeat = par2;
+        this.saturationModifier = par1;
+        this.setCreativeTab(CreativeTabs.tabFood);
+    }
 
-   public ItemFood(int var1, boolean var2) {
-      this(var1, 0.6F, var2);
-   }
+    public ItemFood(int par0, boolean par1) {
+        this(par0, 0.6F, par1);
+    }
 
-   @Override
-   public ItemStack onItemUseFinish(ItemStack var1, World var2, EntityPlayer var3) {
-      var1.stackSize--;
-      var3.getFoodStats().addStats(this, var1);
-      var2.playSoundAtEntity(var3, "random.burp", 0.5F, var2.rand.nextFloat() * 0.1F + 0.9F);
-      this.onFoodEaten(var1, var2, var3);
-      var3.triggerAchievement(StatList.objectUseStats[Item.getIdFromItem(this)]);
-      return var1;
-   }
+    @Override
+    public ItemStack onItemUseFinish(ItemStack par0, World par1, EntityPlayer par2) {
+        par0.stackSize--;
+        par2.getFoodStats().addStats(this, par0);
+        par1.playSoundAtEntity(par2, "random.burp", 0.5F, par1.rand.nextFloat() * 0.1F + 0.9F);
+        this.onFoodEaten(par0, par1, par2);
+        par2.triggerAchievement(StatList.objectUseStats[Item.getIdFromItem(this)]);
+        return par0;
+    }
 
-   protected void onFoodEaten(ItemStack var1, World var2, EntityPlayer var3) {
-      if (!var2.isRemote && this.potionId > 0 && var2.rand.nextFloat() < this.potionEffectProbability) {
-         var3.addPotionEffect(new PotionEffect(this.potionId, this.potionDuration * 20, this.potionAmplifier));
-      }
-   }
+    protected void onFoodEaten(ItemStack par0, World par1, EntityPlayer par2) {
+        if (!par1.isRemote && this.potionId > 0 && par1.rand.nextFloat() < this.potionEffectProbability) {
+            par2.addPotionEffect(new PotionEffect(this.potionId, this.potionDuration * 20, this.potionAmplifier));
+        }
+    }
 
-   @Override
-   public int getMaxItemUseDuration(ItemStack var1) {
-      return 32;
-   }
+    @Override
+    public int getMaxItemUseDuration(ItemStack par0) {
+        return 32;
+    }
 
-   @Override
-   public EnumAction getItemUseAction(ItemStack var1) {
-      return EnumAction.EAT;
-   }
+    @Override
+    public EnumAction getItemUseAction(ItemStack par0) {
+        return EnumAction.EAT;
+    }
 
-   @Override
-   public ItemStack onItemRightClick(ItemStack var1, World var2, EntityPlayer var3) {
-      if (var3.canEat(this.alwaysEdible)) {
-         var3.setItemInUse(var1, this.getMaxItemUseDuration(var1));
-      }
+    @Override
+    public ItemStack onItemRightClick(ItemStack par0, World par1, EntityPlayer par2) {
+        if (par2.canEat(this.alwaysEdible)) {
+            par2.setItemInUse(par0, this.getMaxItemUseDuration(par0));
+        }
 
-      return var1;
-   }
+        return par0;
+    }
 
-   public int getHealAmount(ItemStack var1) {
-      return this.healAmount;
-   }
+    public int getHealAmount(ItemStack par0) {
+        return this.healAmount;
+    }
 
-   public float getSaturationModifier(ItemStack var1) {
-      return this.saturationModifier;
-   }
+    public float getSaturationModifier(ItemStack par0) {
+        return this.saturationModifier;
+    }
 
-   public boolean isWolfsFavoriteMeat() {
-      return this.isWolfsFavoriteMeat;
-   }
+    public boolean isWolfsFavoriteMeat() {
+        return this.isWolfsFavoriteMeat;
+    }
 
-   public ItemFood setPotionEffect(int var1, int var2, int var3, float var4) {
-      this.potionId = var1;
-      this.potionDuration = var2;
-      this.potionAmplifier = var3;
-      this.potionEffectProbability = var4;
-      return this;
-   }
+    public ItemFood setPotionEffect(int par0, int par1, int par2, float par3) {
+        this.potionId = par0;
+        this.potionDuration = par1;
+        this.potionAmplifier = par2;
+        this.potionEffectProbability = par3;
+        return this;
+    }
 
-   public ItemFood setAlwaysEdible() {
-      this.alwaysEdible = true;
-      return this;
-   }
+    public ItemFood setAlwaysEdible() {
+        this.alwaysEdible = true;
+        return this;
+    }
 }

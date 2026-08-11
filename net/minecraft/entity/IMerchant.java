@@ -7,17 +7,17 @@ import net.minecraft.village.MerchantRecipe;
 import net.minecraft.village.MerchantRecipeList;
 
 public interface IMerchant {
-   void setCustomer(EntityPlayer var1);
+    void setCustomer(EntityPlayer par0);
 
-   EntityPlayer getCustomer();
+    EntityPlayer getCustomer();
 
-   MerchantRecipeList getRecipes(EntityPlayer var1);
+    MerchantRecipeList getRecipes(EntityPlayer par0);
 
-   void setRecipes(MerchantRecipeList var1);
+    void setRecipes(MerchantRecipeList par0);
 
-   void useRecipe(MerchantRecipe var1);
+    void useRecipe(MerchantRecipe par0);
 
-   void verifySellingItem(ItemStack var1);
+    void verifySellingItem(ItemStack par0);
 
-   IChatComponent getDisplayName();
+    IChatComponent getDisplayName();
 }

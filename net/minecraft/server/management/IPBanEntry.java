@@ -4,27 +4,27 @@ import com.google.gson.JsonObject;
 import java.util.Date;
 
 public class IPBanEntry extends BanEntry<String> {
-   public IPBanEntry(String var1) {
-      this(var1, (Date)null, (String)null, (Date)null, (String)null);
-   }
+    public IPBanEntry(String par0) {
+        this(par0, (Date)null, (String)null, (Date)null, (String)null);
+    }
 
-   public IPBanEntry(String var1, Date var2, String var3, Date var4, String var5) {
-      super(var1, var2, var3, var4, var5);
-   }
+    public IPBanEntry(String par0, Date par1, String par2, Date par3, String par4) {
+        super(par0, par1, par2, par3, par4);
+    }
 
-   public IPBanEntry(JsonObject var1) {
-      super(getIPFromJson(var1), var1);
-   }
+    public IPBanEntry(JsonObject par0) {
+        super(getIPFromJson(par0), par0);
+    }
 
-   private static String getIPFromJson(JsonObject var0) {
-      return var0.has("ip") ? var0.get("ip").getAsString() : null;
-   }
+    private static String getIPFromJson(JsonObject par0) {
+        return par0.has("ip") ? par0.get("ip").getAsString() : null;
+    }
 
-   @Override
-   protected void onSerialization(JsonObject var1) {
-      if (this.getValue() != null) {
-         var1.addProperty("ip", this.getValue());
-         super.onSerialization(var1);
-      }
-   }
+    @Override
+    protected void onSerialization(JsonObject par0) {
+        if (this.getValue() != null) {
+            par0.addProperty("ip", this.getValue());
+            super.onSerialization(par0);
+        }
+    }
 }

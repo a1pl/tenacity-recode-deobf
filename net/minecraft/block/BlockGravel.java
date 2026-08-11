@@ -7,17 +7,17 @@ import net.minecraft.init.Items;
 import net.minecraft.item.Item;
 
 public class BlockGravel extends BlockFalling {
-   @Override
-   public Item getItemDropped(IBlockState var1, Random var2, int var3) {
-      if (var3 > 3) {
-         var3 = 3;
-      }
+    @Override
+    public Item getItemDropped(IBlockState par0, Random par1, int par2) {
+        if (par2 > 3) {
+            par2 = 3;
+        }
 
-      return var2.nextInt(10 - var3 * 3) == 0 ? Items.flint : Item.getItemFromBlock(this);
-   }
+        return par1.nextInt(10 - par2 * 3) == 0 ? Items.flint : Item.getItemFromBlock(this);
+    }
 
-   @Override
-   public MapColor getMapColor(IBlockState var1) {
-      return MapColor.stoneColor;
-   }
+    @Override
+    public MapColor getMapColor(IBlockState par0) {
+        return MapColor.stoneColor;
+    }
 }

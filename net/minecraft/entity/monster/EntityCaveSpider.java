@@ -11,46 +11,46 @@ import net.minecraft.world.EnumDifficulty;
 import net.minecraft.world.World;
 
 public class EntityCaveSpider extends EntitySpider {
-   public EntityCaveSpider(World var1) {
-      super(var1);
-      this.setSize(0.7F, 0.5F);
-   }
+    public EntityCaveSpider(World par0) {
+        super(par0);
+        this.setSize(0.7F, 0.5F);
+    }
 
-   @Override
-   protected void applyEntityAttributes() {
-      super.applyEntityAttributes();
-      this.getEntityAttribute(SharedMonsterAttributes.maxHealth).setBaseValue(12.0);
-   }
+    @Override
+    protected void applyEntityAttributes() {
+        super.applyEntityAttributes();
+        this.getEntityAttribute(SharedMonsterAttributes.maxHealth).setBaseValue(12.0);
+    }
 
-   @Override
-   public boolean attackEntityAsMob(Entity var1) {
-      if (super.attackEntityAsMob(var1)) {
-         if (var1 instanceof EntityLivingBase) {
-            byte var2 = 0;
-            if (this.worldObj.getDifficulty() == EnumDifficulty.NORMAL) {
-               var2 = 7;
-            } else if (this.worldObj.getDifficulty() == EnumDifficulty.HARD) {
-               var2 = 15;
+    @Override
+    public boolean attackEntityAsMob(Entity par0) {
+        if (super.attackEntityAsMob(par0)) {
+            if (par0 instanceof EntityLivingBase) {
+                byte var2 = 0;
+                if (this.worldObj.getDifficulty() == EnumDifficulty.NORMAL) {
+                    var2 = 7;
+                } else if (this.worldObj.getDifficulty() == EnumDifficulty.HARD) {
+                    var2 = 15;
+                }
+
+                if (var2 > 0) {
+                    ((EntityLivingBase)par0).addPotionEffect(new PotionEffect(Potion.poison.id, var2 * 20, 0));
+                }
             }
 
-            if (var2 > 0) {
-               ((EntityLivingBase)var1).addPotionEffect(new PotionEffect(Potion.poison.id, var2 * 20, 0));
-            }
-         }
+            return true;
+        } else {
+            return false;
+        }
+    }
 
-         return true;
-      } else {
-         return false;
-      }
-   }
+    @Override
+    public IEntityLivingData onInitialSpawn(DifficultyInstance par0, IEntityLivingData par1) {
+        return par1;
+    }
 
-   @Override
-   public IEntityLivingData onInitialSpawn(DifficultyInstance var1, IEntityLivingData var2) {
-      return var2;
-   }
-
-   @Override
-   public float getEyeHeight() {
-      return 0.45F;
-   }
+    @Override
+    public float getEyeHeight() {
+        return 0.45F;
+    }
 }

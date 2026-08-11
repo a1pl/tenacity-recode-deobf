@@ -9,29 +9,29 @@ import net.minecraft.util.EnumFacing;
 import net.minecraft.world.World;
 
 public class WorldGenVines extends WorldGenerator {
-   @Override
-   public boolean generate(World var1, Random var2, BlockPos var3) {
-      while (var3.getY() < 128) {
-         if (var1.isAirBlock(var3)) {
-            for (EnumFacing var7 : EnumFacing.Plane.HORIZONTAL.facings()) {
-               if (Blocks.vine.canPlaceBlockOnSide(var1, var3, var7)) {
-                  IBlockState var8 = Blocks.vine
-                     .getDefaultState()
-                     .withProperty(BlockVine.NORTH, var7 == EnumFacing.NORTH)
-                     .withProperty(BlockVine.EAST, var7 == EnumFacing.EAST)
-                     .withProperty(BlockVine.SOUTH, var7 == EnumFacing.SOUTH)
-                     .withProperty(BlockVine.WEST, var7 == EnumFacing.WEST);
-                  var1.setBlockState(var3, var8, 2);
-                  break;
-               }
+    @Override
+    public boolean generate(World par0, Random par1, BlockPos par2) {
+        while (par2.getY() < 128) {
+            if (par0.isAirBlock(par2)) {
+                for (EnumFacing var7 : EnumFacing.Plane.HORIZONTAL.facings()) {
+                    if (Blocks.vine.canPlaceBlockOnSide(par0, par2, var7)) {
+                        IBlockState var8 = Blocks.vine
+                            .getDefaultState()
+                            .withProperty(BlockVine.NORTH, var7 == EnumFacing.NORTH)
+                            .withProperty(BlockVine.EAST, var7 == EnumFacing.EAST)
+                            .withProperty(BlockVine.SOUTH, var7 == EnumFacing.SOUTH)
+                            .withProperty(BlockVine.WEST, var7 == EnumFacing.WEST);
+                        par0.setBlockState(par2, var8, 2);
+                        break;
+                    }
+                }
+            } else {
+                par2 = par2.add(par1.nextInt(4) - par1.nextInt(4), 0, par1.nextInt(4) - par1.nextInt(4));
             }
-         } else {
-            var3 = var3.add(var2.nextInt(4) - var2.nextInt(4), 0, var2.nextInt(4) - var2.nextInt(4));
-         }
 
-         var3 = var3.up();
-      }
+            par2 = par2.up();
+        }
 
-      return true;
-   }
+        return true;
+    }
 }

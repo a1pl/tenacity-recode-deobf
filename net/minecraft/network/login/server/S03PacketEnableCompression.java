@@ -6,30 +6,30 @@ import net.minecraft.network.PacketBuffer;
 import net.minecraft.network.login.INetHandlerLoginClient;
 
 public class S03PacketEnableCompression implements Packet<INetHandlerLoginClient> {
-   private int compressionTreshold;
+    private int compressionTreshold;
 
-   public S03PacketEnableCompression() {
-   }
+    public S03PacketEnableCompression() {
+    }
 
-   public S03PacketEnableCompression(int var1) {
-      this.compressionTreshold = var1;
-   }
+    public S03PacketEnableCompression(int par0) {
+        this.compressionTreshold = par0;
+    }
 
-   @Override
-   public void readPacketData(PacketBuffer var1) throws IOException {
-      this.compressionTreshold = var1.readVarIntFromBuffer();
-   }
+    @Override
+    public void readPacketData(PacketBuffer par0) throws IOException {
+        this.compressionTreshold = par0.readVarIntFromBuffer();
+    }
 
-   @Override
-   public void writePacketData(PacketBuffer var1) throws IOException {
-      var1.writeVarIntToBuffer(this.compressionTreshold);
-   }
+    @Override
+    public void writePacketData(PacketBuffer par0) throws IOException {
+        par0.writeVarIntToBuffer(this.compressionTreshold);
+    }
 
-   public void processPacket(INetHandlerLoginClient var1) {
-      var1.handleEnableCompression(this);
-   }
+    public void processPacket(INetHandlerLoginClient par0) {
+        par0.handleEnableCompression(this);
+    }
 
-   public int getCompressionTreshold() {
-      return this.compressionTreshold;
-   }
+    public int getCompressionTreshold() {
+        return this.compressionTreshold;
+    }
 }

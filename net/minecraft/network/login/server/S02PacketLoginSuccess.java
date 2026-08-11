@@ -8,35 +8,35 @@ import net.minecraft.network.PacketBuffer;
 import net.minecraft.network.login.INetHandlerLoginClient;
 
 public class S02PacketLoginSuccess implements Packet<INetHandlerLoginClient> {
-   private GameProfile profile;
+    private GameProfile profile;
 
-   public S02PacketLoginSuccess() {
-   }
+    public S02PacketLoginSuccess() {
+    }
 
-   public S02PacketLoginSuccess(GameProfile var1) {
-      this.profile = var1;
-   }
+    public S02PacketLoginSuccess(GameProfile par0) {
+        this.profile = par0;
+    }
 
-   @Override
-   public void readPacketData(PacketBuffer var1) throws IOException {
-      String var2 = var1.readStringFromBuffer(36);
-      String var3 = var1.readStringFromBuffer(16);
-      UUID var4 = UUID.fromString(var2);
-      this.profile = new GameProfile(var4, var3);
-   }
+    @Override
+    public void readPacketData(PacketBuffer par0) throws IOException {
+        String var2 = par0.readStringFromBuffer(36);
+        String var3 = par0.readStringFromBuffer(16);
+        UUID var4 = UUID.fromString(var2);
+        this.profile = new GameProfile(var4, var3);
+    }
 
-   @Override
-   public void writePacketData(PacketBuffer var1) throws IOException {
-      UUID var2 = this.profile.getId();
-      var1.writeString(var2 == null ? "" : var2.toString());
-      var1.writeString(this.profile.getName());
-   }
+    @Override
+    public void writePacketData(PacketBuffer par0) throws IOException {
+        UUID var2 = this.profile.getId();
+        par0.writeString(var2 == null ? "" : var2.toString());
+        par0.writeString(this.profile.getName());
+    }
 
-   public void processPacket(INetHandlerLoginClient var1) {
-      var1.handleLoginSuccess(this);
-   }
+    public void processPacket(INetHandlerLoginClient par0) {
+        par0.handleLoginSuccess(this);
+    }
 
-   public GameProfile getProfile() {
-      return this.profile;
-   }
+    public GameProfile getProfile() {
+        return this.profile;
+    }
 }

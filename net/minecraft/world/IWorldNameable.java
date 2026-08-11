@@ -3,9 +3,9 @@ package net.minecraft.world;
 import net.minecraft.util.IChatComponent;
 
 public interface IWorldNameable {
-   String getName();
+    String getName();
 
-   boolean hasCustomName();
+    boolean hasCustomName();
 
-   IChatComponent getDisplayName();
+    IChatComponent getDisplayName();
 }

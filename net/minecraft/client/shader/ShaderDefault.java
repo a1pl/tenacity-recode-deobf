@@ -1,62 +1,62 @@
 package net.minecraft.client.shader;
 
-import org.lwjgl.util.vector.Matrix4f;
+import org.lwjglx.util.vector.Matrix4f;
 
 public class ShaderDefault extends ShaderUniform {
-   public ShaderDefault() {
-      super("dummy", 4, 1, (ShaderManager)null);
-   }
+    public ShaderDefault() {
+        super("dummy", 4, 1, (ShaderManager)null);
+    }
 
-   @Override
-   public void set(float var1) {
-   }
+    @Override
+    public void set(float par0) {
+    }
 
-   @Override
-   public void set(float var1, float var2) {
-   }
+    @Override
+    public void set(float par0, float par1) {
+    }
 
-   @Override
-   public void set(float var1, float var2, float var3) {
-   }
+    @Override
+    public void set(float par0, float par1, float par2) {
+    }
 
-   @Override
-   public void set(float var1, float var2, float var3, float var4) {
-   }
+    @Override
+    public void set(float par0, float par1, float par2, float par3) {
+    }
 
-   @Override
-   public void func_148092_b(float var1, float var2, float var3, float var4) {
-   }
+    @Override
+    public void func_148092_b(float par0, float par1, float par2, float par3) {
+    }
 
-   @Override
-   public void set(int var1, int var2, int var3, int var4) {
-   }
+    @Override
+    public void set(int par0, int par1, int par2, int par3) {
+    }
 
-   @Override
-   public void set(float[] var1) {
-   }
+    @Override
+    public void set(float[] par0) {
+    }
 
-   @Override
-   public void set(
-      float var1,
-      float var2,
-      float var3,
-      float var4,
-      float var5,
-      float var6,
-      float var7,
-      float var8,
-      float var9,
-      float var10,
-      float var11,
-      float var12,
-      float var13,
-      float var14,
-      float var15,
-      float var16
-   ) {
-   }
+    @Override
+    public void set(
+        float par0,
+        float par1,
+        float par2,
+        float par3,
+        float par4,
+        float par5,
+        float par6,
+        float par7,
+        float par8,
+        float par9,
+        float par10,
+        float par11,
+        float par12,
+        float par13,
+        float par14,
+        float par15
+    ) {
+    }
 
-   @Override
-   public void set(Matrix4f var1) {
-   }
+    @Override
+    public void set(Matrix4f par0) {
+    }
 }

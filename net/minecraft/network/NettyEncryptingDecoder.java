@@ -8,13 +8,13 @@ import javax.crypto.Cipher;
 import javax.crypto.ShortBufferException;
 
 public class NettyEncryptingDecoder extends MessageToMessageDecoder<ByteBuf> {
-   private final NettyEncryptionTranslator decryptionCodec;
+    private final NettyEncryptionTranslator decryptionCodec;
 
-   public NettyEncryptingDecoder(Cipher var1) {
-      this.decryptionCodec = new NettyEncryptionTranslator(var1);
-   }
+    public NettyEncryptingDecoder(Cipher par0) {
+        this.decryptionCodec = new NettyEncryptionTranslator(par0);
+    }
 
-   protected void decode(ChannelHandlerContext var1, ByteBuf var2, List<Object> var3) throws ShortBufferException, Exception {
-      var3.add(this.decryptionCodec.decipher(var1, var2));
-   }
+    protected void decode(ChannelHandlerContext par0, ByteBuf par1, List<Object> par2) throws ShortBufferException, Exception {
+        par2.add(this.decryptionCodec.decipher(par0, par1));
+    }
 }

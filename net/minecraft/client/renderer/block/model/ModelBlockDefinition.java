@@ -21,208 +21,179 @@ import net.minecraft.util.JsonUtils;
 import net.minecraft.util.ResourceLocation;
 
 public class ModelBlockDefinition {
-   static final Gson GSON = new GsonBuilder()
-      .registerTypeAdapter(ModelBlockDefinition.class, new ModelBlockDefinition.Deserializer())
-      .registerTypeAdapter(ModelBlockDefinition.Variant.class, new ModelBlockDefinition.Variant.Deserializer())
-      .create();
-   private final Map<String, ModelBlockDefinition.Variants> mapVariants = Maps.newHashMap();
+    static final Gson GSON = new GsonBuilder()
+        .registerTypeAdapter(ModelBlockDefinition.class, new ModelBlockDefinition.Deserializer())
+        .registerTypeAdapter(ModelBlockDefinition.Variant.class, new ModelBlockDefinition$Variant$Deserializer())
+        .create();
+    private final Map<String, ModelBlockDefinition.Variants> mapVariants = Maps.newHashMap();
 
-   public static ModelBlockDefinition parseFromReader(Reader var0) {
-      return (ModelBlockDefinition)GSON.fromJson(var0, ModelBlockDefinition.class);
-   }
+    public static ModelBlockDefinition parseFromReader(Reader par0) {
+        return (ModelBlockDefinition)GSON.fromJson(par0, ModelBlockDefinition.class);
+    }
 
-   public ModelBlockDefinition(Collection<ModelBlockDefinition.Variants> var1) {
-      for (ModelBlockDefinition.Variants var3 : var1) {
-         this.mapVariants.put(var3.name, var3);
-      }
-   }
+    public ModelBlockDefinition(Collection<ModelBlockDefinition.Variants> par0) {
+        for (ModelBlockDefinition.Variants var3 : par0) {
+            this.mapVariants.put(var3.name, var3);
+        }
+    }
 
-   public ModelBlockDefinition(List<ModelBlockDefinition> var1) {
-      for (ModelBlockDefinition var3 : var1) {
-         this.mapVariants.putAll(var3.mapVariants);
-      }
-   }
+    public ModelBlockDefinition(List<ModelBlockDefinition> par0) {
+        for (ModelBlockDefinition var3 : par0) {
+            this.mapVariants.putAll(var3.mapVariants);
+        }
+    }
 
-   public ModelBlockDefinition.Variants getVariants(String var1) {
-      ModelBlockDefinition.Variants var2 = this.mapVariants.get(var1);
-      if (var2 == null) {
-         throw new ModelBlockDefinition.MissingVariantException();
-      } else {
-         return var2;
-      }
-   }
+    public ModelBlockDefinition.Variants getVariants(String par0) {
+        ModelBlockDefinition.Variants var2 = this.mapVariants.get(par0);
+        if (var2 == null) {
+            throw new ModelBlockDefinition.MissingVariantException();
+        } else {
+            return var2;
+        }
+    }
 
-   @Override
-   public boolean equals(Object var1) {
-      if (this == var1) {
-         return true;
-      } else if (var1 instanceof ModelBlockDefinition) {
-         ModelBlockDefinition var2 = (ModelBlockDefinition)var1;
-         return this.mapVariants.equals(var2.mapVariants);
-      } else {
-         return false;
-      }
-   }
-
-   @Override
-   public int hashCode() {
-      return this.mapVariants.hashCode();
-   }
-
-   public static class Deserializer implements JsonDeserializer<ModelBlockDefinition> {
-      public ModelBlockDefinition deserialize(JsonElement var1, Type var2, JsonDeserializationContext var3) throws JsonParseException {
-         JsonObject var4 = var1.getAsJsonObject();
-         List var5 = this.parseVariantsList(var3, var4);
-         return new ModelBlockDefinition(var5);
-      }
-
-      protected List<ModelBlockDefinition.Variants> parseVariantsList(JsonDeserializationContext var1, JsonObject var2) {
-         JsonObject var3 = JsonUtils.getJsonObject(var2, "variants");
-         ArrayList var4 = Lists.newArrayList();
-
-         for (Entry var6 : var3.entrySet()) {
-            var4.add(this.parseVariants(var1, var6));
-         }
-
-         return var4;
-      }
-
-      protected ModelBlockDefinition.Variants parseVariants(JsonDeserializationContext var1, Entry<String, JsonElement> var2) {
-         String var3 = (String)var2.getKey();
-         ArrayList var4 = Lists.newArrayList();
-         JsonElement var5 = (JsonElement)var2.getValue();
-         if (var5.isJsonArray()) {
-            for (JsonElement var7 : var5.getAsJsonArray()) {
-               var4.add((ModelBlockDefinition.Variant)var1.deserialize(var7, ModelBlockDefinition.Variant.class));
-            }
-         } else {
-            var4.add((ModelBlockDefinition.Variant)var1.deserialize(var5, ModelBlockDefinition.Variant.class));
-         }
-
-         return new ModelBlockDefinition.Variants(var3, var4);
-      }
-   }
-
-   public class MissingVariantException extends RuntimeException {
-   }
-
-   public static class Variant {
-      private final ResourceLocation modelLocation;
-      private final ModelRotation modelRotation;
-      private final boolean uvLock;
-      private final int weight;
-
-      public Variant(ResourceLocation var1, ModelRotation var2, boolean var3, int var4) {
-         this.modelLocation = var1;
-         this.modelRotation = var2;
-         this.uvLock = var3;
-         this.weight = var4;
-      }
-
-      public ResourceLocation getModelLocation() {
-         return this.modelLocation;
-      }
-
-      public ModelRotation getRotation() {
-         return this.modelRotation;
-      }
-
-      public boolean isUvLocked() {
-         return this.uvLock;
-      }
-
-      public int getWeight() {
-         return this.weight;
-      }
-
-      @Override
-      public boolean equals(Object var1) {
-         if (this == var1) {
+    @Override
+    public boolean equals(Object par0) {
+        if (this == par0) {
             return true;
-         } else if (!(var1 instanceof ModelBlockDefinition.Variant)) {
+        } else if (par0 instanceof ModelBlockDefinition) {
+            ModelBlockDefinition var2 = (ModelBlockDefinition)par0;
+            return this.mapVariants.equals(var2.mapVariants);
+        } else {
             return false;
-         } else {
-            ModelBlockDefinition.Variant var2 = (ModelBlockDefinition.Variant)var1;
-            return this.modelLocation.equals(var2.modelLocation) && this.modelRotation == var2.modelRotation && this.uvLock == var2.uvLock;
-         }
-      }
+        }
+    }
 
-      @Override
-      public int hashCode() {
-         int var1 = this.modelLocation.hashCode();
-         var1 = 31 * var1 + (this.modelRotation != null ? this.modelRotation.hashCode() : 0);
-         return 31 * var1 + (this.uvLock ? 1 : 0);
-      }
+    @Override
+    public int hashCode() {
+        return this.mapVariants.hashCode();
+    }
 
-      public static class Deserializer implements JsonDeserializer<ModelBlockDefinition.Variant> {
-         public ModelBlockDefinition.Variant deserialize(JsonElement var1, Type var2, JsonDeserializationContext var3) throws JsonParseException {
-            JsonObject var4 = var1.getAsJsonObject();
-            String var5 = this.parseModel(var4);
-            ModelRotation var6 = this.parseRotation(var4);
-            boolean var7 = this.parseUvLock(var4);
-            int var8 = this.parseWeight(var4);
-            return new ModelBlockDefinition.Variant(this.makeModelLocation(var5), var6, var7, var8);
-         }
+    public static class Deserializer implements JsonDeserializer<ModelBlockDefinition> {
+        public ModelBlockDefinition deserialize(JsonElement par0, Type par1, JsonDeserializationContext par2) throws JsonParseException {
+            JsonObject var4 = par0.getAsJsonObject();
+            List var5 = this.parseVariantsList(par2, var4);
+            return new ModelBlockDefinition((Collection<ModelBlockDefinition.Variants>)var5);
+        }
 
-         private ResourceLocation makeModelLocation(String var1) {
-            ResourceLocation var2 = new ResourceLocation(var1);
-            return new ResourceLocation(var2.getResourceDomain(), "block/" + var2.getResourcePath());
-         }
+        protected List<ModelBlockDefinition.Variants> parseVariantsList(
+            JsonDeserializationContext par0, JsonObject par1
+        ) {
+            JsonObject var3 = JsonUtils.getJsonObject(par1, "variants");
+            ArrayList var4 = Lists.newArrayList();
 
-         private boolean parseUvLock(JsonObject var1) {
-            return JsonUtils.getBoolean(var1, "uvlock", false);
-         }
+            for (Entry var6 : var3.entrySet()) {
+                var4.add(this.parseVariants(par0, var6));
+            }
 
-         protected ModelRotation parseRotation(JsonObject var1) {
-            int var2 = JsonUtils.getInt(var1, "x", 0);
-            int var3 = JsonUtils.getInt(var1, "y", 0);
-            ModelRotation var4 = ModelRotation.getModelRotation(var2, var3);
-            if (var4 == null) {
-               throw new JsonParseException("Invalid BlockModelRotation x: " + var2 + ", y: " + var3);
+            return var4;
+        }
+
+        protected ModelBlockDefinition.Variants parseVariants(
+            JsonDeserializationContext par0, Entry<String, JsonElement> par1
+        ) {
+            String var3 = (String)par1.getKey();
+            ArrayList var4 = Lists.newArrayList();
+            JsonElement var5 = (JsonElement)par1.getValue();
+            if (var5.isJsonArray()) {
+                for (JsonElement var7 : var5.getAsJsonArray()) {
+                    var4.add((ModelBlockDefinition.Variant)par0.deserialize(var7, ModelBlockDefinition.Variant.class));
+                }
             } else {
-               return var4;
+                var4.add((ModelBlockDefinition.Variant)par0.deserialize(var5, ModelBlockDefinition.Variant.class));
             }
-         }
 
-         protected String parseModel(JsonObject var1) {
-            return JsonUtils.getString(var1, "model");
-         }
+            return new ModelBlockDefinition.Variants(var3, var4);
+        }
+    }
 
-         protected int parseWeight(JsonObject var1) {
-            return JsonUtils.getInt(var1, "weight", 1);
-         }
-      }
-   }
+    public class MissingVariantException extends RuntimeException {
+    }
 
-   public static class Variants {
-      private final String name;
-      private final List<ModelBlockDefinition.Variant> listVariants;
+    public static class Variant {
+        private final ResourceLocation modelLocation;
+        private final ModelRotation modelRotation;
+        private final boolean uvLock;
+        private final int weight;
 
-      public Variants(String var1, List<ModelBlockDefinition.Variant> var2) {
-         this.name = var1;
-         this.listVariants = var2;
-      }
+        public Variant(ResourceLocation par0, ModelRotation par1, boolean par2, int par3) {
+            this.modelLocation = par0;
+            this.modelRotation = par1;
+            this.uvLock = par2;
+            this.weight = par3;
+        }
 
-      public List<ModelBlockDefinition.Variant> getVariants() {
-         return this.listVariants;
-      }
+        public ResourceLocation getModelLocation() {
+            return this.modelLocation;
+        }
 
-      @Override
-      public boolean equals(Object var1) {
-         if (this == var1) {
-            return true;
-         } else if (!(var1 instanceof ModelBlockDefinition.Variants)) {
-            return false;
-         } else {
-            ModelBlockDefinition.Variants var2 = (ModelBlockDefinition.Variants)var1;
+        public ModelRotation getRotation() {
+            return this.modelRotation;
+        }
+
+        public boolean isUvLocked() {
+            return this.uvLock;
+        }
+
+        public int getWeight() {
+            return this.weight;
+        }
+
+        @Override
+        public boolean equals(Object par0) {
+            if (this == par0) {
+                return true;
+            }
+
+            if (!(par0 instanceof ModelBlockDefinition.Variant)) {
+                return false;
+            }
+
+            ModelBlockDefinition.Variant var2 = (ModelBlockDefinition.Variant)par0;
+            return this.modelLocation.equals(var2.modelLocation)
+                && this.modelRotation == var2.modelRotation
+                && this.uvLock == var2.uvLock;
+        }
+
+        @Override
+        public int hashCode() {
+            int var1 = this.modelLocation.hashCode();
+            var1 = 31 * var1 + (this.modelRotation != null ? this.modelRotation.hashCode() : 0);
+            return 31 * var1 + (this.uvLock ? 1 : 0);
+        }
+    }
+
+    public static class Variants {
+        private final String name;
+        private final List<ModelBlockDefinition.Variant> listVariants;
+
+        public Variants(String par0, List<ModelBlockDefinition.Variant> par1) {
+            this.name = par0;
+            this.listVariants = par1;
+        }
+
+        public List<ModelBlockDefinition.Variant> getVariants() {
+            return this.listVariants;
+        }
+
+        @Override
+        public boolean equals(Object par0) {
+            if (this == par0) {
+                return true;
+            }
+
+            if (!(par0 instanceof ModelBlockDefinition.Variants)) {
+                return false;
+            }
+
+            ModelBlockDefinition.Variants var2 = (ModelBlockDefinition.Variants)par0;
             return !this.name.equals(var2.name) ? false : this.listVariants.equals(var2.listVariants);
-         }
-      }
+        }
 
-      @Override
-      public int hashCode() {
-         int var1 = this.name.hashCode();
-         return 31 * var1 + this.listVariants.hashCode();
-      }
-   }
+        @Override
+        public int hashCode() {
+            int var1 = this.name.hashCode();
+            return 31 * var1 + this.listVariants.hashCode();
+        }
+    }
 }

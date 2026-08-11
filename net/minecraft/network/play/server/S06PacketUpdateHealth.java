@@ -6,46 +6,46 @@ import net.minecraft.network.PacketBuffer;
 import net.minecraft.network.play.INetHandlerPlayClient;
 
 public class S06PacketUpdateHealth implements Packet<INetHandlerPlayClient> {
-   private float health;
-   private int foodLevel;
-   private float saturationLevel;
+    private float health;
+    private int foodLevel;
+    private float saturationLevel;
 
-   public S06PacketUpdateHealth() {
-   }
+    public S06PacketUpdateHealth() {
+    }
 
-   public S06PacketUpdateHealth(float var1, int var2, float var3) {
-      this.health = var1;
-      this.foodLevel = var2;
-      this.saturationLevel = var3;
-   }
+    public S06PacketUpdateHealth(float par0, int par1, float par2) {
+        this.health = par0;
+        this.foodLevel = par1;
+        this.saturationLevel = par2;
+    }
 
-   @Override
-   public void readPacketData(PacketBuffer var1) throws IOException {
-      this.health = var1.readFloat();
-      this.foodLevel = var1.readVarIntFromBuffer();
-      this.saturationLevel = var1.readFloat();
-   }
+    @Override
+    public void readPacketData(PacketBuffer par0) throws IOException {
+        this.health = par0.readFloat();
+        this.foodLevel = par0.readVarIntFromBuffer();
+        this.saturationLevel = par0.readFloat();
+    }
 
-   @Override
-   public void writePacketData(PacketBuffer var1) throws IOException {
-      var1.writeFloat(this.health);
-      var1.writeVarIntToBuffer(this.foodLevel);
-      var1.writeFloat(this.saturationLevel);
-   }
+    @Override
+    public void writePacketData(PacketBuffer par0) throws IOException {
+        par0.writeFloat(this.health);
+        par0.writeVarIntToBuffer(this.foodLevel);
+        par0.writeFloat(this.saturationLevel);
+    }
 
-   public void processPacket(INetHandlerPlayClient var1) {
-      var1.handleUpdateHealth(this);
-   }
+    public void processPacket(INetHandlerPlayClient par0) {
+        par0.handleUpdateHealth(this);
+    }
 
-   public float getHealth() {
-      return this.health;
-   }
+    public float getHealth() {
+        return this.health;
+    }
 
-   public int getFoodLevel() {
-      return this.foodLevel;
-   }
+    public int getFoodLevel() {
+        return this.foodLevel;
+    }
 
-   public float getSaturationLevel() {
-      return this.saturationLevel;
-   }
+    public float getSaturationLevel() {
+        return this.saturationLevel;
+    }
 }

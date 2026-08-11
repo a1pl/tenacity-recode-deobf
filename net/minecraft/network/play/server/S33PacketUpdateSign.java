@@ -9,47 +9,47 @@ import net.minecraft.util.IChatComponent;
 import net.minecraft.world.World;
 
 public class S33PacketUpdateSign implements Packet<INetHandlerPlayClient> {
-   private World world;
-   private BlockPos blockPos;
-   private IChatComponent[] lines;
+    private World world;
+    private BlockPos blockPos;
+    private IChatComponent[] lines;
 
-   public S33PacketUpdateSign() {
-   }
+    public S33PacketUpdateSign() {
+    }
 
-   public S33PacketUpdateSign(World var1, BlockPos var2, IChatComponent[] var3) {
-      this.world = var1;
-      this.blockPos = var2;
-      this.lines = new IChatComponent[]{var3[0], var3[1], var3[2], var3[3]};
-   }
+    public S33PacketUpdateSign(World par0, BlockPos par1, IChatComponent[] par2) {
+        this.world = par0;
+        this.blockPos = par1;
+        this.lines = new IChatComponent[]{par2[0], par2[1], par2[2], par2[3]};
+    }
 
-   @Override
-   public void readPacketData(PacketBuffer var1) throws IOException {
-      this.blockPos = var1.readBlockPos();
-      this.lines = new IChatComponent[4];
+    @Override
+    public void readPacketData(PacketBuffer par0) throws IOException {
+        this.blockPos = par0.readBlockPos();
+        this.lines = new IChatComponent[4];
 
-      for (int var2 = 0; var2 < 4; var2++) {
-         this.lines[var2] = var1.readChatComponent();
-      }
-   }
+        for (int var2 = 0; var2 < 4; var2++) {
+            this.lines[var2] = par0.readChatComponent();
+        }
+    }
 
-   @Override
-   public void writePacketData(PacketBuffer var1) throws IOException {
-      var1.writeBlockPos(this.blockPos);
+    @Override
+    public void writePacketData(PacketBuffer par0) throws IOException {
+        par0.writeBlockPos(this.blockPos);
 
-      for (int var2 = 0; var2 < 4; var2++) {
-         var1.writeChatComponent(this.lines[var2]);
-      }
-   }
+        for (int var2 = 0; var2 < 4; var2++) {
+            par0.writeChatComponent(this.lines[var2]);
+        }
+    }
 
-   public void processPacket(INetHandlerPlayClient var1) {
-      var1.handleUpdateSign(this);
-   }
+    public void processPacket(INetHandlerPlayClient par0) {
+        par0.handleUpdateSign(this);
+    }
 
-   public BlockPos getPos() {
-      return this.blockPos;
-   }
+    public BlockPos getPos() {
+        return this.blockPos;
+    }
 
-   public IChatComponent[] getLines() {
-      return this.lines;
-   }
+    public IChatComponent[] getLines() {
+        return this.lines;
+    }
 }

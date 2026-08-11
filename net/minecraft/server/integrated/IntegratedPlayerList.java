@@ -7,36 +7,37 @@ import net.minecraft.nbt.NBTTagCompound;
 import net.minecraft.server.management.ServerConfigurationManager;
 
 public class IntegratedPlayerList extends ServerConfigurationManager {
-   private NBTTagCompound hostPlayerData;
+    private NBTTagCompound hostPlayerData;
 
-   public IntegratedPlayerList(IntegratedServer var1) {
-      super(var1);
-      this.setViewDistance(10);
-   }
+    public IntegratedPlayerList(IntegratedServer par0) {
+        super(par0);
+        this.setViewDistance(10);
+    }
 
-   @Override
-   protected void writePlayerData(EntityPlayerMP var1) {
-      if (var1.getName().equals(this.getServerInstance().getServerOwner())) {
-         this.hostPlayerData = new NBTTagCompound();
-         var1.writeToNBT(this.hostPlayerData);
-      }
+    @Override
+    protected void writePlayerData(EntityPlayerMP par0) {
+        if (par0.getName().equals(this.getServerInstance().getServerOwner())) {
+            this.hostPlayerData = new NBTTagCompound();
+            par0.writeToNBT(this.hostPlayerData);
+        }
 
-      super.writePlayerData(var1);
-   }
+        super.writePlayerData(par0);
+    }
 
-   @Override
-   public String allowUserToConnect(SocketAddress var1, GameProfile var2) {
-      return var2.getName().equalsIgnoreCase(this.getServerInstance().getServerOwner()) && this.getPlayerByUsername(var2.getName()) != null
-         ? "That name is already taken."
-         : super.allowUserToConnect(var1, var2);
-   }
+    @Override
+    public String allowUserToConnect(SocketAddress par0, GameProfile par1) {
+        return par1.getName().equalsIgnoreCase(this.getServerInstance().getServerOwner())
+                && this.getPlayerByUsername(par1.getName()) != null
+            ? "That name is already taken."
+            : super.allowUserToConnect(par0, par1);
+    }
 
-   public IntegratedServer getServerInstance() {
-      return (IntegratedServer)super.getServerInstance();
-   }
+    public IntegratedServer getServerInstance() {
+        return (IntegratedServer)super.getServerInstance();
+    }
 
-   @Override
-   public NBTTagCompound getHostPlayerData() {
-      return this.hostPlayerData;
-   }
+    @Override
+    public NBTTagCompound getHostPlayerData() {
+        return this.hostPlayerData;
+    }
 }

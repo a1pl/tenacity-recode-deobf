@@ -8,42 +8,42 @@ import net.minecraft.network.PacketBuffer;
 import net.minecraft.network.play.INetHandlerPlayClient;
 
 public class S1CPacketEntityMetadata implements Packet<INetHandlerPlayClient> {
-   private int entityId;
-   private List<DataWatcher.WatchableObject> field_149378_b;
+    private int entityId;
+    private List<DataWatcher.WatchableObject> field_149378_b;
 
-   public S1CPacketEntityMetadata() {
-   }
+    public S1CPacketEntityMetadata() {
+    }
 
-   public S1CPacketEntityMetadata(int var1, DataWatcher var2, boolean var3) {
-      this.entityId = var1;
-      if (var3) {
-         this.field_149378_b = var2.getAllWatched();
-      } else {
-         this.field_149378_b = var2.getChanged();
-      }
-   }
+    public S1CPacketEntityMetadata(int par0, DataWatcher par1, boolean par2) {
+        this.entityId = par0;
+        if (par2) {
+            this.field_149378_b = par1.getAllWatched();
+        } else {
+            this.field_149378_b = par1.getChanged();
+        }
+    }
 
-   @Override
-   public void readPacketData(PacketBuffer var1) throws IOException {
-      this.entityId = var1.readVarIntFromBuffer();
-      this.field_149378_b = DataWatcher.readWatchedListFromPacketBuffer(var1);
-   }
+    @Override
+    public void readPacketData(PacketBuffer par0) throws IOException {
+        this.entityId = par0.readVarIntFromBuffer();
+        this.field_149378_b = DataWatcher.readWatchedListFromPacketBuffer(par0);
+    }
 
-   @Override
-   public void writePacketData(PacketBuffer var1) throws IOException {
-      var1.writeVarIntToBuffer(this.entityId);
-      DataWatcher.writeWatchedListToPacketBuffer(this.field_149378_b, var1);
-   }
+    @Override
+    public void writePacketData(PacketBuffer par0) throws IOException {
+        par0.writeVarIntToBuffer(this.entityId);
+        DataWatcher.writeWatchedListToPacketBuffer(this.field_149378_b, par0);
+    }
 
-   public void processPacket(INetHandlerPlayClient var1) {
-      var1.handleEntityMetadata(this);
-   }
+    public void processPacket(INetHandlerPlayClient par0) {
+        par0.handleEntityMetadata(this);
+    }
 
-   public List<DataWatcher.WatchableObject> func_149376_c() {
-      return this.field_149378_b;
-   }
+    public List<DataWatcher.WatchableObject> func_149376_c() {
+        return this.field_149378_b;
+    }
 
-   public int getEntityId() {
-      return this.entityId;
-   }
+    public int getEntityId() {
+        return this.entityId;
+    }
 }

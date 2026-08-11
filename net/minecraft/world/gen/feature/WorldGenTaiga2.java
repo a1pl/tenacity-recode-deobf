@@ -13,102 +13,105 @@ import net.minecraft.util.BlockPos;
 import net.minecraft.world.World;
 
 public class WorldGenTaiga2 extends WorldGenAbstractTree {
-   private static final IBlockState field_181645_a = Blocks.log.getDefaultState().withProperty(BlockOldLog.VARIANT, BlockPlanks.EnumType.SPRUCE);
-   private static final IBlockState field_181646_b = Blocks.leaves
-      .getDefaultState()
-      .withProperty(BlockOldLeaf.VARIANT, BlockPlanks.EnumType.SPRUCE)
-      .withProperty(BlockLeaves.CHECK_DECAY, false);
+    private static final IBlockState field_181645_a = Blocks.log
+        .getDefaultState()
+        .withProperty(BlockOldLog.VARIANT, BlockPlanks.EnumType.SPRUCE);
+    private static final IBlockState field_181646_b = Blocks.leaves
+        .getDefaultState()
+        .withProperty(BlockOldLeaf.VARIANT, BlockPlanks.EnumType.SPRUCE)
+        .withProperty(BlockLeaves.CHECK_DECAY, false);
 
-   public WorldGenTaiga2(boolean var1) {
-      super(var1);
-   }
+    public WorldGenTaiga2(boolean par0) {
+        super(par0);
+    }
 
-   @Override
-   public boolean generate(World var1, Random var2, BlockPos var3) {
-      int var4 = var2.nextInt(4) + 6;
-      int var5 = 1 + var2.nextInt(2);
-      int var6 = var4 - var5;
-      int var7 = 2 + var2.nextInt(2);
-      boolean var8 = true;
-      if (var3.getY() >= 1 && var3.getY() + var4 + 1 <= 256) {
-         for (int var9 = var3.getY(); var9 <= var3.getY() + 1 + var4 && var8; var9++) {
-            int var10;
-            if (var9 - var3.getY() < var5) {
-               var10 = 0;
-            } else {
-               var10 = var7;
-            }
+    @Override
+    public boolean generate(World par0, Random par1, BlockPos par2) {
+        int var4 = par1.nextInt(4) + 6;
+        int var5 = 1 + par1.nextInt(2);
+        int var6 = var4 - var5;
+        int var7 = 2 + par1.nextInt(2);
+        boolean var8 = true;
+        if (par2.getY() >= 1 && par2.getY() + var4 + 1 <= 256) {
+            for (int var9 = par2.getY(); var9 <= par2.getY() + 1 + var4 && var8; var9++) {
+                int var10 = 1;
+                if (var9 - par2.getY() < var5) {
+                    var10 = 0;
+                } else {
+                    var10 = var7;
+                }
 
-            BlockPos.MutableBlockPos var11 = new BlockPos.MutableBlockPos();
+                BlockPos.MutableBlockPos var11 = new BlockPos.MutableBlockPos();
 
-            for (int var12 = var3.getX() - var10; var12 <= var3.getX() + var10 && var8; var12++) {
-               for (int var13 = var3.getZ() - var10; var13 <= var3.getZ() + var10 && var8; var13++) {
-                  if (var9 >= 0 && var9 < 256) {
-                     Block var14 = var1.getBlockState(var11.set(var12, var9, var13)).getBlock();
-                     if (var14.getMaterial() != Material.air && var14.getMaterial() != Material.leaves) {
-                        var8 = false;
-                     }
-                  } else {
-                     var8 = false;
-                  }
-               }
-            }
-         }
-
-         if (!var8) {
-            return false;
-         } else {
-            Block var20 = var1.getBlockState(var3.down()).getBlock();
-            if ((var20 == Blocks.grass || var20 == Blocks.dirt || var20 == Blocks.farmland) && var3.getY() < 256 - var4 - 1) {
-               this.func_175921_a(var1, var3.down());
-               int var21 = var2.nextInt(2);
-               int var22 = 1;
-               byte var23 = 0;
-
-               for (int var24 = 0; var24 <= var6; var24++) {
-                  int var26 = var3.getY() + var4 - var24;
-
-                  for (int var15 = var3.getX() - var21; var15 <= var3.getX() + var21; var15++) {
-                     int var16 = var15 - var3.getX();
-
-                     for (int var17 = var3.getZ() - var21; var17 <= var3.getZ() + var21; var17++) {
-                        int var18 = var17 - var3.getZ();
-                        if (Math.abs(var16) != var21 || Math.abs(var18) != var21 || var21 <= 0) {
-                           BlockPos var19 = new BlockPos(var15, var26, var17);
-                           if (!var1.getBlockState(var19).getBlock().isFullBlock()) {
-                              this.setBlockAndNotifyAdequately(var1, var19, field_181646_b);
-                           }
+                for (int var12 = par2.getX() - var10; var12 <= par2.getX() + var10 && var8; var12++) {
+                    for (int var13 = par2.getZ() - var10; var13 <= par2.getZ() + var10 && var8; var13++) {
+                        if (var9 >= 0 && var9 < 256) {
+                            Block var14 = par0.getBlockState(var11.set(var12, var9, var13)).getBlock();
+                            if (var14.getMaterial() != Material.air && var14.getMaterial() != Material.leaves) {
+                                var8 = false;
+                            }
+                        } else {
+                            var8 = false;
                         }
-                     }
-                  }
-
-                  if (var21 >= var22) {
-                     var21 = var23;
-                     var23 = 1;
-                     if (++var22 > var7) {
-                        var22 = var7;
-                     }
-                  } else {
-                     var21++;
-                  }
-               }
-
-               int var25 = var2.nextInt(3);
-
-               for (int var27 = 0; var27 < var4 - var25; var27++) {
-                  Block var28 = var1.getBlockState(var3.up(var27)).getBlock();
-                  if (var28.getMaterial() == Material.air || var28.getMaterial() == Material.leaves) {
-                     this.setBlockAndNotifyAdequately(var1, var3.up(var27), field_181645_a);
-                  }
-               }
-
-               return true;
-            } else {
-               return false;
+                    }
+                }
             }
-         }
-      } else {
-         return false;
-      }
-   }
+
+            if (!var8) {
+                return false;
+            }
+
+            Block var20 = par0.getBlockState(par2.down()).getBlock();
+            if ((var20 == Blocks.grass || var20 == Blocks.dirt || var20 == Blocks.farmland)
+                && par2.getY() < 256 - var4 - 1) {
+                this.func_175921_a(par0, par2.down());
+                int var22 = par1.nextInt(2);
+                int var23 = 1;
+                byte var24 = 0;
+
+                for (int var25 = 0; var25 <= var6; var25++) {
+                    int var27 = par2.getY() + var4 - var25;
+
+                    for (int var15 = par2.getX() - var22; var15 <= par2.getX() + var22; var15++) {
+                        int var16 = var15 - par2.getX();
+
+                        for (int var17 = par2.getZ() - var22; var17 <= par2.getZ() + var22; var17++) {
+                            int var18 = var17 - par2.getZ();
+                            if (Math.abs(var16) != var22 || Math.abs(var18) != var22 || var22 <= 0) {
+                                BlockPos var19 = new BlockPos(var15, var27, var17);
+                                if (!par0.getBlockState(var19).getBlock().isFullBlock()) {
+                                    this.setBlockAndNotifyAdequately(par0, var19, field_181646_b);
+                                }
+                            }
+                        }
+                    }
+
+                    if (var22 >= var23) {
+                        var22 = var24;
+                        var24 = 1;
+                        if (++var23 > var7) {
+                            var23 = var7;
+                        }
+                    } else {
+                        var22++;
+                    }
+                }
+
+                int var26 = par1.nextInt(3);
+
+                for (int var28 = 0; var28 < var4 - var26; var28++) {
+                    Block var29 = par0.getBlockState(par2.up(var28)).getBlock();
+                    if (var29.getMaterial() == Material.air || var29.getMaterial() == Material.leaves) {
+                        this.setBlockAndNotifyAdequately(par0, par2.up(var28), field_181645_a);
+                    }
+                }
+
+                return true;
+            } else {
+                return false;
+            }
+        } else {
+            return false;
+        }
+    }
 }

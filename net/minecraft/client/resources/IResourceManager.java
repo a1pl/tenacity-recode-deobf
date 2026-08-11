@@ -6,9 +6,9 @@ import java.util.Set;
 import net.minecraft.util.ResourceLocation;
 
 public interface IResourceManager {
-   Set<String> getResourceDomains();
+    Set<String> getResourceDomains();
 
-   IResource getResource(ResourceLocation var1) throws IOException;
+    IResource getResource(ResourceLocation par0) throws IOException;
 
-   List<IResource> getAllResources(ResourceLocation var1) throws IOException;
+    List<IResource> getAllResources(ResourceLocation par0) throws IOException;
 }

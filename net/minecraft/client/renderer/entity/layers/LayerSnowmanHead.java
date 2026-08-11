@@ -9,26 +9,31 @@ import net.minecraft.init.Blocks;
 import net.minecraft.item.ItemStack;
 
 public class LayerSnowmanHead implements LayerRenderer<EntitySnowman> {
-   private final RenderSnowMan snowManRenderer;
+    private final RenderSnowMan snowManRenderer;
 
-   public LayerSnowmanHead(RenderSnowMan var1) {
-      this.snowManRenderer = var1;
-   }
+    public LayerSnowmanHead(RenderSnowMan par0) {
+        this.snowManRenderer = par0;
+    }
 
-   public void doRenderLayer(EntitySnowman var1, float var2, float var3, float var4, float var5, float var6, float var7, float var8) {
-      if (!var1.isInvisible()) {
-         GlStateManager.pushMatrix();
-         this.snowManRenderer.getMainModel().head.postRender(0.0625F);
-         GlStateManager.translate(0.0F, -0.34375F, 0.0F);
-         GlStateManager.rotate(180.0F, 0.0F, 1.0F, 0.0F);
-         GlStateManager.scale(0.625F, -0.625F, -0.625F);
-         Minecraft.getMinecraft().getItemRenderer().renderItem(var1, new ItemStack(Blocks.pumpkin, 1), ItemCameraTransforms.TransformType.HEAD);
-         GlStateManager.popMatrix();
-      }
-   }
+    public void doRenderLayer(
+        EntitySnowman par0, float par1, float par2, float par3, float par4, float par5, float par6, float par7
+    ) {
+        if (!par0.isInvisible()) {
+            GlStateManager.pushMatrix();
+            this.snowManRenderer.getMainModel().head.postRender(0.0625F);
+            float var9 = 0.625F;
+            GlStateManager.translate(0.0F, -0.34375F, 0.0F);
+            GlStateManager.rotate(180.0F, 0.0F, 1.0F, 0.0F);
+            GlStateManager.scale(var9, -var9, -var9);
+            Minecraft.getMinecraft()
+                .getItemRenderer()
+                .renderItem(par0, new ItemStack(Blocks.pumpkin, 1), ItemCameraTransforms.TransformType.HEAD);
+            GlStateManager.popMatrix();
+        }
+    }
 
-   @Override
-   public boolean shouldCombineTextures() {
-      return true;
-   }
+    @Override
+    public boolean shouldCombineTextures() {
+        return true;
+    }
 }

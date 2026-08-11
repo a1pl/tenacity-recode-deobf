@@ -9,67 +9,68 @@ import net.minecraft.util.ITickable;
 import net.minecraft.world.World;
 
 public class TileEntityMobSpawner extends TileEntity implements ITickable {
-   private final MobSpawnerBaseLogic spawnerLogic = new MobSpawnerBaseLogic() {
-      @Override
-      public void func_98267_a(int var1) {
-         TileEntityMobSpawner.this.worldObj.addBlockEvent(TileEntityMobSpawner.this.pos, Blocks.mob_spawner, var1, 0);
-      }
+    private final MobSpawnerBaseLogic spawnerLogic = new MobSpawnerBaseLogic() {
+        @Override
+        public void func_98267_a(int par0) {
+            TileEntityMobSpawner.this.worldObj
+                .addBlockEvent(TileEntityMobSpawner.this.pos, Blocks.mob_spawner, par0, 0);
+        }
 
-      @Override
-      public World getSpawnerWorld() {
-         return TileEntityMobSpawner.this.worldObj;
-      }
+        @Override
+        public World getSpawnerWorld() {
+            return TileEntityMobSpawner.this.worldObj;
+        }
 
-      @Override
-      public BlockPos getSpawnerPosition() {
-         return TileEntityMobSpawner.this.pos;
-      }
+        @Override
+        public BlockPos getSpawnerPosition() {
+            return TileEntityMobSpawner.this.pos;
+        }
 
-      @Override
-      public void setRandomEntity(MobSpawnerBaseLogic.WeightedRandomMinecart var1) {
-         super.setRandomEntity(var1);
-         if (this.getSpawnerWorld() != null) {
-            this.getSpawnerWorld().markBlockForUpdate(TileEntityMobSpawner.this.pos);
-         }
-      }
-   };
+        @Override
+        public void setRandomEntity(MobSpawnerBaseLogic.WeightedRandomMinecart par0) {
+            super.setRandomEntity(par0);
+            if (this.getSpawnerWorld() != null) {
+                this.getSpawnerWorld().markBlockForUpdate(TileEntityMobSpawner.this.pos);
+            }
+        }
+    };
 
-   @Override
-   public void readFromNBT(NBTTagCompound var1) {
-      super.readFromNBT(var1);
-      this.spawnerLogic.readFromNBT(var1);
-   }
+    @Override
+    public void readFromNBT(NBTTagCompound par0) {
+        super.readFromNBT(par0);
+        this.spawnerLogic.readFromNBT(par0);
+    }
 
-   @Override
-   public void writeToNBT(NBTTagCompound var1) {
-      super.writeToNBT(var1);
-      this.spawnerLogic.writeToNBT(var1);
-   }
+    @Override
+    public void writeToNBT(NBTTagCompound par0) {
+        super.writeToNBT(par0);
+        this.spawnerLogic.writeToNBT(par0);
+    }
 
-   @Override
-   public void update() {
-      this.spawnerLogic.updateSpawner();
-   }
+    @Override
+    public void update() {
+        this.spawnerLogic.updateSpawner();
+    }
 
-   @Override
-   public Packet getDescriptionPacket() {
-      NBTTagCompound var1 = new NBTTagCompound();
-      this.writeToNBT(var1);
-      var1.removeTag("SpawnPotentials");
-      return new S35PacketUpdateTileEntity(this.pos, 1, var1);
-   }
+    @Override
+    public Packet getDescriptionPacket() {
+        NBTTagCompound var1 = new NBTTagCompound();
+        this.writeToNBT(var1);
+        var1.removeTag("SpawnPotentials");
+        return new S35PacketUpdateTileEntity(this.pos, 1, var1);
+    }
 
-   @Override
-   public boolean receiveClientEvent(int var1, int var2) {
-      return this.spawnerLogic.setDelayToMin(var1) ? true : super.receiveClientEvent(var1, var2);
-   }
+    @Override
+    public boolean receiveClientEvent(int par0, int par1) {
+        return this.spawnerLogic.setDelayToMin(par0) ? true : super.receiveClientEvent(par0, par1);
+    }
 
-   @Override
-   public boolean func_183000_F() {
-      return true;
-   }
+    @Override
+    public boolean func_183000_F() {
+        return true;
+    }
 
-   public MobSpawnerBaseLogic getSpawnerBaseLogic() {
-      return this.spawnerLogic;
-   }
+    public MobSpawnerBaseLogic getSpawnerBaseLogic() {
+        return this.spawnerLogic;
+    }
 }

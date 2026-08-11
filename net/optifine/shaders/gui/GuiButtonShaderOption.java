@@ -4,21 +4,21 @@ import net.minecraft.client.gui.GuiButton;
 import net.optifine.shaders.config.ShaderOption;
 
 public class GuiButtonShaderOption extends GuiButton {
-   private ShaderOption shaderOption = null;
+    private ShaderOption shaderOption = null;
 
-   public GuiButtonShaderOption(int var1, int var2, int var3, int var4, int var5, ShaderOption var6, String var7) {
-      super(var1, var2, var3, var4, var5, var7);
-      this.shaderOption = var6;
-   }
+    public GuiButtonShaderOption(int par0, int par1, int par2, int par3, int par4, ShaderOption par5, String par6) {
+        super(par0, par1, par2, par3, par4, par6);
+        this.shaderOption = par5;
+    }
 
-   public ShaderOption getShaderOption() {
-      return this.shaderOption;
-   }
+    public ShaderOption getShaderOption() {
+        return this.shaderOption;
+    }
 
-   public void valueChanged() {
-   }
+    public void valueChanged() {
+    }
 
-   public boolean isSwitchable() {
-      return true;
-   }
+    public boolean isSwitchable() {
+        return true;
+    }
 }

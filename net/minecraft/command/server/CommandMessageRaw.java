@@ -15,46 +15,48 @@ import net.minecraft.util.IChatComponent;
 import org.apache.commons.lang3.exception.ExceptionUtils;
 
 public class CommandMessageRaw extends CommandBase {
-   @Override
-   public String getCommandName() {
-      return "tellraw";
-   }
+    @Override
+    public String getCommandName() {
+        return "tellraw";
+    }
 
-   @Override
-   public int getRequiredPermissionLevel() {
-      return 2;
-   }
+    @Override
+    public int getRequiredPermissionLevel() {
+        return 2;
+    }
 
-   @Override
-   public String getCommandUsage(ICommandSender var1) {
-      return "commands.tellraw.usage";
-   }
+    @Override
+    public String getCommandUsage(ICommandSender par0) {
+        return "commands.tellraw.usage";
+    }
 
-   @Override
-   public void processCommand(ICommandSender var1, String[] var2) throws CommandException {
-      if (var2.length < 2) {
-         throw new WrongUsageException("commands.tellraw.usage");
-      } else {
-         EntityPlayerMP var3 = getPlayer(var1, var2[0]);
-         String var4 = buildString(var2, 1);
+    @Override
+    public void processCommand(ICommandSender par0, String[] par1) throws CommandException {
+        if (par1.length < 2) {
+            throw new WrongUsageException("commands.tellraw.usage");
+        }
 
-         try {
+        EntityPlayerMP var3 = getPlayer(par0, par1[0]);
+        String var4 = buildString(par1, 1);
+
+        try {
             IChatComponent var5 = IChatComponent.Serializer.jsonToComponent(var4);
-            var3.addChatMessage(ChatComponentProcessor.processComponent(var1, var5, var3));
-         } catch (JsonParseException var7) {
+            var3.addChatMessage(ChatComponentProcessor.processComponent(par0, var5, var3));
+        } catch (JsonParseException var7) {
             Throwable var6 = ExceptionUtils.getRootCause(var7);
             throw new SyntaxErrorException("commands.tellraw.jsonException", var6 == null ? "" : var6.getMessage());
-         }
-      }
-   }
+        }
+    }
 
-   @Override
-   public List<String> addTabCompletionOptions(ICommandSender var1, String[] var2, BlockPos var3) {
-      return var2.length == 1 ? getListOfStringsMatchingLastWord(var2, MinecraftServer.getServer().getAllUsernames()) : null;
-   }
+    @Override
+    public List<String> addTabCompletionOptions(ICommandSender par0, String[] par1, BlockPos par2) {
+        return par1.length == 1
+            ? getListOfStringsMatchingLastWord(par1, MinecraftServer.getServer().getAllUsernames())
+            : null;
+    }
 
-   @Override
-   public boolean isUsernameIndex(String[] var1, int var2) {
-      return var2 == 0;
-   }
+    @Override
+    public boolean isUsernameIndex(String[] par0, int par1) {
+        return par1 == 0;
+    }
 }

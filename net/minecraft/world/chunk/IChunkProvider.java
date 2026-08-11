@@ -8,31 +8,31 @@ import net.minecraft.world.World;
 import net.minecraft.world.biome.BiomeGenBase;
 
 public interface IChunkProvider {
-   boolean chunkExists(int var1, int var2);
+    boolean chunkExists(int par0, int par1);
 
-   Chunk provideChunk(int var1, int var2);
+    Chunk provideChunk(int par0, int par1);
 
-   Chunk provideChunk(BlockPos var1);
+    Chunk provideChunk(BlockPos par0);
 
-   void populate(IChunkProvider var1, int var2, int var3);
+    void populate(IChunkProvider par0, int par1, int par2);
 
-   boolean populateChunk(IChunkProvider var1, Chunk var2, int var3, int var4);
+    boolean populateChunk(IChunkProvider par0, Chunk par1, int par2, int par3);
 
-   boolean saveChunks(boolean var1, IProgressUpdate var2);
+    boolean saveChunks(boolean par0, IProgressUpdate par1);
 
-   boolean unloadQueuedChunks();
+    boolean unloadQueuedChunks();
 
-   boolean canSave();
+    boolean canSave();
 
-   String makeString();
+    String makeString();
 
-   List<BiomeGenBase.SpawnListEntry> getPossibleCreatures(EnumCreatureType var1, BlockPos var2);
+    List<BiomeGenBase.SpawnListEntry> getPossibleCreatures(EnumCreatureType par0, BlockPos par1);
 
-   BlockPos getStrongholdGen(World var1, String var2, BlockPos var3);
+    BlockPos getStrongholdGen(World par0, String par1, BlockPos par2);
 
-   int getLoadedChunkCount();
+    int getLoadedChunkCount();
 
-   void recreateStructures(Chunk var1, int var2, int var3);
+    void recreateStructures(Chunk par0, int par1, int par2);
 
-   void saveExtraData();
+    void saveExtraData();
 }

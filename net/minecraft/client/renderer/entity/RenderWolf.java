@@ -7,29 +7,31 @@ import net.minecraft.entity.passive.EntityWolf;
 import net.minecraft.util.ResourceLocation;
 
 public class RenderWolf extends RenderLiving<EntityWolf> {
-   private static final ResourceLocation wolfTextures = new ResourceLocation("textures/entity/wolf/wolf.png");
-   private static final ResourceLocation tamedWolfTextures = new ResourceLocation("textures/entity/wolf/wolf_tame.png");
-   private static final ResourceLocation anrgyWolfTextures = new ResourceLocation("textures/entity/wolf/wolf_angry.png");
+    private static final ResourceLocation wolfTextures = new ResourceLocation("textures/entity/wolf/wolf.png");
+    private static final ResourceLocation tamedWolfTextures = new ResourceLocation("textures/entity/wolf/wolf_tame.png");
+    private static final ResourceLocation anrgyWolfTextures = new ResourceLocation(
+        "textures/entity/wolf/wolf_angry.png"
+    );
 
-   public RenderWolf(RenderManager var1, ModelBase var2, float var3) {
-      super(var1, var2, var3);
-      this.addLayer(new LayerWolfCollar(this));
-   }
+    public RenderWolf(RenderManager par0, ModelBase par1, float par2) {
+        super(par0, par1, par2);
+        this.addLayer(new LayerWolfCollar(this));
+    }
 
-   protected float handleRotationFloat(EntityWolf var1, float var2) {
-      return var1.getTailRotation();
-   }
+    protected float handleRotationFloat(EntityWolf par0, float par1) {
+        return par0.getTailRotation();
+    }
 
-   public void doRender(EntityWolf var1, double var2, double var4, double var6, float var8, float var9) {
-      if (var1.isWolfWet()) {
-         float var10 = var1.getBrightness(var9) * var1.getShadingWhileWet(var9);
-         GlStateManager.color(var10, var10, var10);
-      }
+    public void doRender(EntityWolf par0, double par1, double par2, double par3, float par4, float par5) {
+        if (par0.isWolfWet()) {
+            float var10 = par0.getBrightness(par5) * par0.getShadingWhileWet(par5);
+            GlStateManager.color(var10, var10, var10);
+        }
 
-      super.doRender(var1, var2, var4, var6, var8, var9);
-   }
+        super.doRender(par0, par1, par3, (double)par5, par4, par5);
+    }
 
-   protected ResourceLocation getEntityTexture(EntityWolf var1) {
-      return var1.isTamed() ? tamedWolfTextures : (var1.isAngry() ? anrgyWolfTextures : wolfTextures);
-   }
+    protected ResourceLocation getEntityTexture(EntityWolf par0) {
+        return par0.isTamed() ? tamedWolfTextures : (par0.isAngry() ? anrgyWolfTextures : wolfTextures);
+    }
 }

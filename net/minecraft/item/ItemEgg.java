@@ -7,23 +7,23 @@ import net.minecraft.stats.StatList;
 import net.minecraft.world.World;
 
 public class ItemEgg extends Item {
-   public ItemEgg() {
-      this.maxStackSize = 16;
-      this.setCreativeTab(CreativeTabs.tabMaterials);
-   }
+    public ItemEgg() {
+        this.maxStackSize = 16;
+        this.setCreativeTab(CreativeTabs.tabMaterials);
+    }
 
-   @Override
-   public ItemStack onItemRightClick(ItemStack var1, World var2, EntityPlayer var3) {
-      if (!var3.capabilities.isCreativeMode) {
-         var1.stackSize--;
-      }
+    @Override
+    public ItemStack onItemRightClick(ItemStack par0, World par1, EntityPlayer par2) {
+        if (!par2.capabilities.isCreativeMode) {
+            par0.stackSize--;
+        }
 
-      var2.playSoundAtEntity(var3, "random.bow", 0.5F, 0.4F / (itemRand.nextFloat() * 0.4F + 0.8F));
-      if (!var2.isRemote) {
-         var2.spawnEntityInWorld(new EntityEgg(var2, var3));
-      }
+        par1.playSoundAtEntity(par2, "random.bow", 0.5F, 0.4F / (itemRand.nextFloat() * 0.4F + 0.8F));
+        if (!par1.isRemote) {
+            par1.spawnEntityInWorld(new EntityEgg(par1, par2));
+        }
 
-      var3.triggerAchievement(StatList.objectUseStats[Item.getIdFromItem(this)]);
-      return var1;
-   }
+        par2.triggerAchievement(StatList.objectUseStats[Item.getIdFromItem(this)]);
+        return par0;
+    }
 }

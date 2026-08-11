@@ -18,102 +18,102 @@ import net.minecraft.util.BlockPos;
 import net.minecraft.world.World;
 
 public class CommandSetBlock extends CommandBase {
-   @Override
-   public String getCommandName() {
-      return "setblock";
-   }
+    @Override
+    public String getCommandName() {
+        return "setblock";
+    }
 
-   @Override
-   public int getRequiredPermissionLevel() {
-      return 2;
-   }
+    @Override
+    public int getRequiredPermissionLevel() {
+        return 2;
+    }
 
-   @Override
-   public String getCommandUsage(ICommandSender var1) {
-      return "commands.setblock.usage";
-   }
+    @Override
+    public String getCommandUsage(ICommandSender par0) {
+        return "commands.setblock.usage";
+    }
 
-   @Override
-   public void processCommand(ICommandSender var1, String[] var2) throws CommandException {
-      if (var2.length < 4) {
-         throw new WrongUsageException("commands.setblock.usage");
-      } else {
-         var1.setCommandStat(CommandResultStats.Type.AFFECTED_BLOCKS, 0);
-         BlockPos var3 = parseBlockPos(var1, var2, 0, false);
-         Block var4 = CommandBase.getBlockByText(var1, var2[3]);
-         int var5 = 0;
-         if (var2.length >= 5) {
-            var5 = parseInt(var2[4], 0, 15);
-         }
+    @Override
+    public void processCommand(ICommandSender par0, String[] par1) throws CommandException {
+        if (par1.length < 4) {
+            throw new WrongUsageException("commands.setblock.usage");
+        }
 
-         World var6 = var1.getEntityWorld();
-         if (!var6.isBlockLoaded(var3)) {
+        par0.setCommandStat(CommandResultStats.Type.AFFECTED_BLOCKS, 0);
+        BlockPos var3 = parseBlockPos(par0, par1, 0, false);
+        Block var4 = CommandBase.getBlockByText(par0, par1[3]);
+        int var5 = 0;
+        if (par1.length >= 5) {
+            var5 = parseInt(par1[4], 0, 15);
+        }
+
+        World var6 = par0.getEntityWorld();
+        if (!var6.isBlockLoaded(var3)) {
             throw new CommandException("commands.setblock.outOfWorld");
-         } else {
-            NBTTagCompound var7 = new NBTTagCompound();
-            boolean var8 = false;
-            if (var2.length >= 7 && var4.hasTileEntity()) {
-               String var9 = getChatComponentFromNthArg(var1, var2, 6).getUnformattedText();
+        }
 
-               try {
-                  var7 = JsonToNBT.getTagFromJson(var9);
-                  var8 = true;
-               } catch (NBTException var12) {
-                  throw new CommandException("commands.setblock.tagError", var12.getMessage());
-               }
+        NBTTagCompound var7 = new NBTTagCompound();
+        boolean var8 = false;
+        if (par1.length >= 7 && var4.hasTileEntity()) {
+            String var9 = getChatComponentFromNthArg(par0, par1, 6).getUnformattedText();
+
+            try {
+                var7 = JsonToNBT.getTagFromJson(var9);
+                var8 = true;
+            } catch (NBTException var12) {
+                throw new CommandException("commands.setblock.tagError", var12.getMessage());
+            }
+        }
+
+        if (par1.length >= 6) {
+            if (par1[5].equals("destroy")) {
+                var6.destroyBlock(var3, true);
+                if (var4 == Blocks.air) {
+                    notifyOperators(par0, this, "commands.setblock.success");
+                    return;
+                }
+            } else if (par1[5].equals("keep") && !var6.isAirBlock(var3)) {
+                throw new CommandException("commands.setblock.noChange");
+            }
+        }
+
+        TileEntity var13 = var6.getTileEntity(var3);
+        if (var13 != null) {
+            if (var13 instanceof IInventory) {
+                ((IInventory)var13).clear();
             }
 
-            if (var2.length >= 6) {
-               if (var2[5].equals("destroy")) {
-                  var6.destroyBlock(var3, true);
-                  if (var4 == Blocks.air) {
-                     notifyOperators(var1, this, "commands.setblock.success");
-                     return;
-                  }
-               } else if (var2[5].equals("keep") && !var6.isAirBlock(var3)) {
-                  throw new CommandException("commands.setblock.noChange");
-               }
+            var6.setBlockState(var3, Blocks.air.getDefaultState(), var4 == Blocks.air ? 2 : 4);
+        }
+
+        IBlockState var10 = var4.getStateFromMeta(var5);
+        if (!var6.setBlockState(var3, var10, 2)) {
+            throw new CommandException("commands.setblock.noChange");
+        }
+
+        if (var8) {
+            TileEntity var11 = var6.getTileEntity(var3);
+            if (var11 != null) {
+                var7.setInteger("x", var3.getX());
+                var7.setInteger("y", var3.getY());
+                var7.setInteger("z", var3.getZ());
+                var11.readFromNBT(var7);
             }
+        }
 
-            TileEntity var13 = var6.getTileEntity(var3);
-            if (var13 != null) {
-               if (var13 instanceof IInventory) {
-                  ((IInventory)var13).clear();
-               }
+        var6.notifyNeighborsRespectDebug(var3, var10.getBlock());
+        par0.setCommandStat(CommandResultStats.Type.AFFECTED_BLOCKS, 1);
+        notifyOperators(par0, this, "commands.setblock.success");
+    }
 
-               var6.setBlockState(var3, Blocks.air.getDefaultState(), var4 == Blocks.air ? 2 : 4);
-            }
-
-            IBlockState var10 = var4.getStateFromMeta(var5);
-            if (!var6.setBlockState(var3, var10, 2)) {
-               throw new CommandException("commands.setblock.noChange");
-            } else {
-               if (var8) {
-                  TileEntity var11 = var6.getTileEntity(var3);
-                  if (var11 != null) {
-                     var7.setInteger("x", var3.getX());
-                     var7.setInteger("y", var3.getY());
-                     var7.setInteger("z", var3.getZ());
-                     var11.readFromNBT(var7);
-                  }
-               }
-
-               var6.notifyNeighborsRespectDebug(var3, var10.getBlock());
-               var1.setCommandStat(CommandResultStats.Type.AFFECTED_BLOCKS, 1);
-               notifyOperators(var1, this, "commands.setblock.success");
-            }
-         }
-      }
-   }
-
-   @Override
-   public List<String> addTabCompletionOptions(ICommandSender var1, String[] var2, BlockPos var3) {
-      return var2.length > 0 && var2.length <= 3
-         ? func_175771_a(var2, 0, var3)
-         : (
-            var2.length == 4
-               ? getListOfStringsMatchingLastWord(var2, Block.blockRegistry.getKeys())
-               : (var2.length == 6 ? getListOfStringsMatchingLastWord(var2, "replace", "destroy", "keep") : null)
-         );
-   }
+    @Override
+    public List<String> addTabCompletionOptions(ICommandSender par0, String[] par1, BlockPos par2) {
+        return par1.length > 0 && par1.length <= 3
+            ? func_175771_a(par1, 0, par2)
+            : (
+                par1.length == 4
+                    ? getListOfStringsMatchingLastWord(par1, Block.blockRegistry.getKeys())
+                    : (par1.length == 6 ? getListOfStringsMatchingLastWord(par1, "replace", "destroy", "keep") : null)
+            );
+    }
 }

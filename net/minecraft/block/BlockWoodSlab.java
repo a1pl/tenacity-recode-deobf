@@ -16,85 +16,90 @@ import net.minecraft.util.BlockPos;
 import net.minecraft.world.World;
 
 public abstract class BlockWoodSlab extends BlockSlab {
-   public static final PropertyEnum<BlockPlanks.EnumType> VARIANT = PropertyEnum.create("variant", BlockPlanks.EnumType.class);
+    public static final PropertyEnum<BlockPlanks.EnumType> VARIANT = PropertyEnum.create(
+        "variant", BlockPlanks.EnumType.class
+    );
 
-   public BlockWoodSlab() {
-      super(Material.wood);
-      IBlockState var1 = this.blockState.getBaseState();
-      if (!this.isDouble()) {
-         var1 = var1.withProperty(HALF, BlockSlab.EnumBlockHalf.BOTTOM);
-      }
+    public BlockWoodSlab() {
+        super(Material.wood);
+        IBlockState var1 = this.blockState.getBaseState();
+        if (!this.isDouble()) {
+            var1 = var1.withProperty(HALF, BlockSlab.EnumBlockHalf.BOTTOM);
+        }
 
-      this.setDefaultState(var1.withProperty(VARIANT, BlockPlanks.EnumType.OAK));
-      this.setCreativeTab(CreativeTabs.tabBlock);
-   }
+        this.setDefaultState(var1.withProperty(VARIANT, BlockPlanks.EnumType.OAK));
+        this.setCreativeTab(CreativeTabs.tabBlock);
+    }
 
-   @Override
-   public MapColor getMapColor(IBlockState var1) {
-      return var1.getValue(VARIANT).getMapColor();
-   }
+    @Override
+    public MapColor getMapColor(IBlockState par0) {
+        return par0.getValue(VARIANT).getMapColor();
+    }
 
-   @Override
-   public Item getItemDropped(IBlockState var1, Random var2, int var3) {
-      return Item.getItemFromBlock(Blocks.wooden_slab);
-   }
+    @Override
+    public Item getItemDropped(IBlockState par0, Random par1, int par2) {
+        return Item.getItemFromBlock(Blocks.wooden_slab);
+    }
 
-   @Override
-   public Item getItem(World var1, BlockPos var2) {
-      return Item.getItemFromBlock(Blocks.wooden_slab);
-   }
+    @Override
+    public Item getItem(World par0, BlockPos par1) {
+        return Item.getItemFromBlock(Blocks.wooden_slab);
+    }
 
-   @Override
-   public String getUnlocalizedName(int var1) {
-      return super.getUnlocalizedName() + "." + BlockPlanks.EnumType.byMetadata(var1).getUnlocalizedName();
-   }
+    @Override
+    public String getUnlocalizedName(int par0) {
+        return super.getUnlocalizedName() + "." + BlockPlanks.EnumType.byMetadata(par0).getUnlocalizedName();
+    }
 
-   @Override
-   public IProperty<?> getVariantProperty() {
-      return VARIANT;
-   }
+    @Override
+    public IProperty<?> getVariantProperty() {
+        return VARIANT;
+    }
 
-   @Override
-   public Object getVariant(ItemStack var1) {
-      return BlockPlanks.EnumType.byMetadata(var1.getMetadata() & 7);
-   }
+    @Override
+    public Object getVariant(ItemStack par0) {
+        return BlockPlanks.EnumType.byMetadata(par0.getMetadata() & 7);
+    }
 
-   @Override
-   public void getSubBlocks(Item var1, CreativeTabs var2, List<ItemStack> var3) {
-      if (var1 != Item.getItemFromBlock(Blocks.double_wooden_slab)) {
-         for (BlockPlanks.EnumType var7 : BlockPlanks.EnumType.values()) {
-            var3.add(new ItemStack(var1, 1, var7.getMetadata()));
-         }
-      }
-   }
+    @Override
+    public void getSubBlocks(Item par0, CreativeTabs par1, List<ItemStack> par2) {
+        if (par0 != Item.getItemFromBlock(Blocks.double_wooden_slab)) {
+            for (BlockPlanks.EnumType var7 : BlockPlanks.EnumType.values()) {
+                par2.add(new ItemStack(par0, 1, var7.getMetadata()));
+            }
+        }
+    }
 
-   @Override
-   public IBlockState getStateFromMeta(int var1) {
-      IBlockState var2 = this.getDefaultState().withProperty(VARIANT, BlockPlanks.EnumType.byMetadata(var1 & 7));
-      if (!this.isDouble()) {
-         var2 = var2.withProperty(HALF, (var1 & 8) == 0 ? BlockSlab.EnumBlockHalf.BOTTOM : BlockSlab.EnumBlockHalf.TOP);
-      }
+    @Override
+    public IBlockState getStateFromMeta(int par0) {
+        IBlockState var2 = this.getDefaultState().withProperty(VARIANT, BlockPlanks.EnumType.byMetadata(par0 & 7));
+        if (!this.isDouble()) {
+            var2 = var2.withProperty(
+                HALF, (par0 & 8) == 0 ? BlockSlab.EnumBlockHalf.BOTTOM : BlockSlab.EnumBlockHalf.TOP
+            );
+        }
 
-      return var2;
-   }
+        return var2;
+    }
 
-   @Override
-   public int getMetaFromState(IBlockState var1) {
-      int var2 = 0 | var1.getValue(VARIANT).getMetadata();
-      if (!this.isDouble() && var1.getValue(HALF) == BlockSlab.EnumBlockHalf.TOP) {
-         var2 |= 8;
-      }
+    @Override
+    public int getMetaFromState(IBlockState par0) {
+        int var2 = 0;
+        var2 |= par0.getValue(VARIANT).getMetadata();
+        if (!this.isDouble() && par0.getValue(HALF) == BlockSlab.EnumBlockHalf.TOP) {
+            var2 |= 8;
+        }
 
-      return var2;
-   }
+        return var2;
+    }
 
-   @Override
-   protected BlockState createBlockState() {
-      return this.isDouble() ? new BlockState(this, VARIANT) : new BlockState(this, HALF, VARIANT);
-   }
+    @Override
+    protected BlockState createBlockState() {
+        return this.isDouble() ? new BlockState(this, VARIANT) : new BlockState(this, HALF, VARIANT);
+    }
 
-   @Override
-   public int damageDropped(IBlockState var1) {
-      return var1.getValue(VARIANT).getMetadata();
-   }
+    @Override
+    public int damageDropped(IBlockState par0) {
+        return par0.getValue(VARIANT).getMetadata();
+    }
 }

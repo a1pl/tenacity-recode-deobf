@@ -6,35 +6,35 @@ import net.minecraft.network.PacketBuffer;
 import net.minecraft.network.play.INetHandlerPlayServer;
 
 public class C09PacketHeldItemChange implements Packet<INetHandlerPlayServer> {
-   private int slotId;
+    private int slotId;
 
-   public C09PacketHeldItemChange() {
-   }
+    public C09PacketHeldItemChange() {
+    }
 
-   public C09PacketHeldItemChange(int var1) {
-      this.slotId = var1;
-   }
+    public C09PacketHeldItemChange(int par0) {
+        this.slotId = par0;
+    }
 
-   @Override
-   public void readPacketData(PacketBuffer var1) throws IOException {
-      this.slotId = var1.readShort();
-   }
+    @Override
+    public void readPacketData(PacketBuffer par0) throws IOException {
+        this.slotId = par0.readShort();
+    }
 
-   @Override
-   public void writePacketData(PacketBuffer var1) throws IOException {
-      var1.writeShort(this.slotId);
-   }
+    @Override
+    public void writePacketData(PacketBuffer par0) throws IOException {
+        par0.writeShort(this.slotId);
+    }
 
-   public void processPacket(INetHandlerPlayServer var1) {
-      var1.processHeldItemChange(this);
-   }
+    public void processPacket(INetHandlerPlayServer par0) {
+        par0.processHeldItemChange(this);
+    }
 
-   public int getSlotId() {
-      return this.slotId;
-   }
+    public int getSlotId() {
+        return this.slotId;
+    }
 
-   @Override
-   public int getID() {
-      return 15;
-   }
+    @Override
+    public int getID() {
+        return 15;
+    }
 }

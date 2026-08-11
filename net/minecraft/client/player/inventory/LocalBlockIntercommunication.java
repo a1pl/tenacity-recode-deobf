@@ -7,36 +7,36 @@ import net.minecraft.util.IChatComponent;
 import net.minecraft.world.IInteractionObject;
 
 public class LocalBlockIntercommunication implements IInteractionObject {
-   private String guiID;
-   private IChatComponent displayName;
+    private String guiID;
+    private IChatComponent displayName;
 
-   public LocalBlockIntercommunication(String var1, IChatComponent var2) {
-      this.guiID = var1;
-      this.displayName = var2;
-   }
+    public LocalBlockIntercommunication(String par0, IChatComponent par1) {
+        this.guiID = par0;
+        this.displayName = par1;
+    }
 
-   @Override
-   public Container createContainer(InventoryPlayer var1, EntityPlayer var2) {
-      throw new UnsupportedOperationException();
-   }
+    @Override
+    public Container createContainer(InventoryPlayer par0, EntityPlayer par1) {
+        throw new UnsupportedOperationException();
+    }
 
-   @Override
-   public String getName() {
-      return this.displayName.getUnformattedText();
-   }
+    @Override
+    public String getName() {
+        return this.displayName.getUnformattedText();
+    }
 
-   @Override
-   public boolean hasCustomName() {
-      return true;
-   }
+    @Override
+    public boolean hasCustomName() {
+        return true;
+    }
 
-   @Override
-   public String getGuiID() {
-      return this.guiID;
-   }
+    @Override
+    public String getGuiID() {
+        return this.guiID;
+    }
 
-   @Override
-   public IChatComponent getDisplayName() {
-      return this.displayName;
-   }
+    @Override
+    public IChatComponent getDisplayName() {
+        return this.displayName;
+    }
 }

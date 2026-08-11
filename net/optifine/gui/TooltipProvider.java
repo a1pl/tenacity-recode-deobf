@@ -5,9 +5,9 @@ import net.minecraft.client.gui.GuiButton;
 import net.minecraft.client.gui.GuiScreen;
 
 public interface TooltipProvider {
-   Rectangle getTooltipBounds(GuiScreen var1, int var2, int var3);
+    Rectangle getTooltipBounds(GuiScreen par0, int par1, int par2);
 
-   String[] getTooltipLines(GuiButton var1, int var2);
+    String[] getTooltipLines(GuiButton par0, int par1);
 
-   boolean isRenderBorder();
+    boolean isRenderBorder();
 }

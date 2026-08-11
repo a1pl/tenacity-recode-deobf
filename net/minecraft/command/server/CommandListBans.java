@@ -10,47 +10,61 @@ import net.minecraft.util.ChatComponentText;
 import net.minecraft.util.ChatComponentTranslation;
 
 public class CommandListBans extends CommandBase {
-   @Override
-   public String getCommandName() {
-      return "banlist";
-   }
+    @Override
+    public String getCommandName() {
+        return "banlist";
+    }
 
-   @Override
-   public int getRequiredPermissionLevel() {
-      return 3;
-   }
+    @Override
+    public int getRequiredPermissionLevel() {
+        return 3;
+    }
 
-   @Override
-   public boolean canCommandSenderUseCommand(ICommandSender var1) {
-      return (
-            MinecraftServer.getServer().getConfigurationManager().getBannedIPs().isLanServer()
-               || MinecraftServer.getServer().getConfigurationManager().getBannedPlayers().isLanServer()
-         )
-         && super.canCommandSenderUseCommand(var1);
-   }
+    @Override
+    public boolean canCommandSenderUseCommand(ICommandSender par0) {
+        return (
+                MinecraftServer.getServer().getConfigurationManager().getBannedIPs().isLanServer()
+                    || MinecraftServer.getServer().getConfigurationManager().getBannedPlayers().isLanServer()
+            )
+            && super.canCommandSenderUseCommand(par0);
+    }
 
-   @Override
-   public String getCommandUsage(ICommandSender var1) {
-      return "commands.banlist.usage";
-   }
+    @Override
+    public String getCommandUsage(ICommandSender par0) {
+        return "commands.banlist.usage";
+    }
 
-   @Override
-   public void processCommand(ICommandSender var1, String[] var2) throws CommandException {
-      if (var2.length >= 1 && var2[0].equalsIgnoreCase("ips")) {
-         var1.addChatMessage(
-            new ChatComponentTranslation("commands.banlist.ips", MinecraftServer.getServer().getConfigurationManager().getBannedIPs().getKeys().length)
-         );
-         var1.addChatMessage(new ChatComponentText(joinNiceString(MinecraftServer.getServer().getConfigurationManager().getBannedIPs().getKeys())));
-      } else {
-         var1.addChatMessage(
-            new ChatComponentTranslation("commands.banlist.players", MinecraftServer.getServer().getConfigurationManager().getBannedPlayers().getKeys().length)
-         );
-         var1.addChatMessage(new ChatComponentText(joinNiceString(MinecraftServer.getServer().getConfigurationManager().getBannedPlayers().getKeys())));
-      }
-   }
+    @Override
+    public void processCommand(ICommandSender par0, String[] par1) throws CommandException {
+        if (par1.length >= 1 && par1[0].equalsIgnoreCase("ips")) {
+            par0.addChatMessage(
+                new ChatComponentTranslation(
+                    "commands.banlist.ips",
+                    MinecraftServer.getServer().getConfigurationManager().getBannedIPs().getKeys().length
+                )
+            );
+            par0.addChatMessage(
+                new ChatComponentText(
+                    joinNiceString(MinecraftServer.getServer().getConfigurationManager().getBannedIPs().getKeys())
+                )
+            );
+        } else {
+            par0.addChatMessage(
+                new ChatComponentTranslation(
+                    "commands.banlist.players",
+                    MinecraftServer.getServer().getConfigurationManager().getBannedPlayers().getKeys().length
+                )
+            );
+            par0.addChatMessage(
+                new ChatComponentText(
+                    joinNiceString(MinecraftServer.getServer().getConfigurationManager().getBannedPlayers().getKeys())
+                )
+            );
+        }
+    }
 
-   @Override
-   public List<String> addTabCompletionOptions(ICommandSender var1, String[] var2, BlockPos var3) {
-      return var2.length == 1 ? getListOfStringsMatchingLastWord(var2, "players", "ips") : null;
-   }
+    @Override
+    public List<String> addTabCompletionOptions(ICommandSender par0, String[] par1, BlockPos par2) {
+        return par1.length == 1 ? getListOfStringsMatchingLastWord(par1, "players", "ips") : null;
+    }
 }

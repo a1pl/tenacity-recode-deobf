@@ -8,28 +8,28 @@ import net.minecraft.util.BlockPos;
 import net.minecraft.world.World;
 
 public abstract class WorldGenAbstractTree extends WorldGenerator {
-   public WorldGenAbstractTree(boolean var1) {
-      super(var1);
-   }
+    public WorldGenAbstractTree(boolean par0) {
+        super(par0);
+    }
 
-   protected boolean func_150523_a(Block var1) {
-      Material var2 = var1.getMaterial();
-      return var2 == Material.air
-         || var2 == Material.leaves
-         || var1 == Blocks.grass
-         || var1 == Blocks.dirt
-         || var1 == Blocks.log
-         || var1 == Blocks.log2
-         || var1 == Blocks.sapling
-         || var1 == Blocks.vine;
-   }
+    protected boolean func_150523_a(Block par0) {
+        Material var2 = par0.getMaterial();
+        return var2 == Material.air
+            || var2 == Material.leaves
+            || par0 == Blocks.grass
+            || par0 == Blocks.dirt
+            || par0 == Blocks.log
+            || par0 == Blocks.log2
+            || par0 == Blocks.sapling
+            || par0 == Blocks.vine;
+    }
 
-   public void func_180711_a(World var1, Random var2, BlockPos var3) {
-   }
+    public void func_180711_a(World par0, Random par1, BlockPos par2) {
+    }
 
-   protected void func_175921_a(World var1, BlockPos var2) {
-      if (var1.getBlockState(var2).getBlock() != Blocks.dirt) {
-         this.setBlockAndNotifyAdequately(var1, var2, Blocks.dirt.getDefaultState());
-      }
-   }
+    protected void func_175921_a(World par0, BlockPos par1) {
+        if (par0.getBlockState(par1).getBlock() != Blocks.dirt) {
+            this.setBlockAndNotifyAdequately(par0, par1, Blocks.dirt.getDefaultState());
+        }
+    }
 }

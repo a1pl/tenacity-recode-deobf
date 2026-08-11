@@ -76,229 +76,235 @@ import org.apache.logging.log4j.LogManager;
 import org.apache.logging.log4j.Logger;
 
 public class EntityList {
-   private static final Logger logger = LogManager.getLogger();
-   private static final Map<String, Class<? extends Entity>> stringToClassMapping = Maps.newHashMap();
-   private static final Map<Class<? extends Entity>, String> classToStringMapping = Maps.newHashMap();
-   private static final Map<Integer, Class<? extends Entity>> idToClassMapping = Maps.newHashMap();
-   private static final Map<Class<? extends Entity>, Integer> classToIDMapping = Maps.newHashMap();
-   private static final Map<String, Integer> stringToIDMapping = Maps.newHashMap();
-   public static final Map<Integer, EntityList.EntityEggInfo> entityEggs = Maps.newLinkedHashMap();
+    private static final Logger logger = LogManager.getLogger();
+    private static final Map<String, Class<? extends Entity>> stringToClassMapping = Maps.newHashMap();
+    private static final Map<Class<? extends Entity>, String> classToStringMapping = Maps.newHashMap();
+    private static final Map<Integer, Class<? extends Entity>> idToClassMapping = Maps.newHashMap();
+    private static final Map<Class<? extends Entity>, Integer> classToIDMapping = Maps.newHashMap();
+    private static final Map<String, Integer> stringToIDMapping = Maps.newHashMap();
+    public static final Map<Integer, EntityList.EntityEggInfo> entityEggs = Maps.newLinkedHashMap();
 
-   private static void addMapping(Class<? extends Entity> var0, String var1, int var2) {
-      if (stringToClassMapping.containsKey(var1)) {
-         throw new IllegalArgumentException("ID is already registered: " + var1);
-      } else if (idToClassMapping.containsKey(var2)) {
-         throw new IllegalArgumentException("ID is already registered: " + var2);
-      } else if (var2 == 0) {
-         throw new IllegalArgumentException("Cannot register to reserved id: " + var2);
-      } else if (var0 == null) {
-         throw new IllegalArgumentException("Cannot register null clazz for id: " + var2);
-      } else {
-         stringToClassMapping.put(var1, var0);
-         classToStringMapping.put(var0, var1);
-         idToClassMapping.put(var2, var0);
-         classToIDMapping.put(var0, var2);
-         stringToIDMapping.put(var1, var2);
-      }
-   }
+    private static void addMapping(Class<? extends Entity> par0, String par1, int par2) {
+        if (stringToClassMapping.containsKey(par1)) {
+            throw new IllegalArgumentException("ID is already registered: " + par1);
+        }
 
-   private static void addMapping(Class<? extends Entity> var0, String var1, int var2, int var3, int var4) {
-      addMapping(var0, var1, var2);
-      entityEggs.put(var2, new EntityList.EntityEggInfo(var2, var3, var4));
-   }
+        if (idToClassMapping.containsKey(par2)) {
+            throw new IllegalArgumentException("ID is already registered: " + par2);
+        }
 
-   public static Entity createEntityByName(String var0, World var1) {
-      Entity var2 = null;
+        if (par2 == 0) {
+            throw new IllegalArgumentException("Cannot register to reserved id: " + par2);
+        }
 
-      try {
-         Class var3 = stringToClassMapping.get(var0);
-         if (var3 != null) {
-            var2 = (Entity)var3.getConstructor(World.class).newInstance(var1);
-         }
-      } catch (Exception var4) {
-         var4.printStackTrace();
-      }
+        if (par0 == null) {
+            throw new IllegalArgumentException("Cannot register null clazz for id: " + par2);
+        }
 
-      return var2;
-   }
+        stringToClassMapping.put(par1, par0);
+        classToStringMapping.put(par0, par1);
+        idToClassMapping.put(par2, par0);
+        classToIDMapping.put(par0, par2);
+        stringToIDMapping.put(par1, par2);
+    }
 
-   public static Entity createEntityFromNBT(NBTTagCompound var0, World var1) {
-      Entity var2 = null;
-      if ("Minecart".equals(var0.getString("id"))) {
-         var0.setString("id", EntityMinecart.EnumMinecartType.byNetworkID(var0.getInteger("Type")).getName());
-         var0.removeTag("Type");
-      }
+    private static void addMapping(Class<? extends Entity> par0, String par1, int par2, int par3, int par4) {
+        addMapping(par0, par1, par2);
+        entityEggs.put(par2, new EntityList.EntityEggInfo(par2, par3, par4));
+    }
 
-      try {
-         Class var3 = stringToClassMapping.get(var0.getString("id"));
-         if (var3 != null) {
-            var2 = (Entity)var3.getConstructor(World.class).newInstance(var1);
-         }
-      } catch (Exception var4) {
-         var4.printStackTrace();
-      }
+    public static Entity createEntityByName(String par0, World par1) {
+        Entity var2 = null;
 
-      if (var2 != null) {
-         var2.readFromNBT(var0);
-      } else {
-         logger.warn("Skipping Entity with id " + var0.getString("id"));
-      }
+        try {
+            Class var3 = stringToClassMapping.get(par0);
+            if (var3 != null) {
+                var2 = (Entity)var3.getConstructor(World.class).newInstance(par1);
+            }
+        } catch (Exception var4) {
+            var4.printStackTrace();
+        }
 
-      return var2;
-   }
+        return var2;
+    }
 
-   public static Entity createEntityByID(int var0, World var1) {
-      Entity var2 = null;
+    public static Entity createEntityFromNBT(NBTTagCompound par0, World par1) {
+        Entity var2 = null;
+        if ("Minecart".equals(par0.getString("id"))) {
+            par0.setString("id", EntityMinecart.EnumMinecartType.byNetworkID(par0.getInteger("Type")).getName());
+            par0.removeTag("Type");
+        }
 
-      try {
-         Class var3 = getClassFromID(var0);
-         if (var3 != null) {
-            var2 = (Entity)var3.getConstructor(World.class).newInstance(var1);
-         }
-      } catch (Exception var4) {
-         var4.printStackTrace();
-      }
+        try {
+            Class var3 = stringToClassMapping.get(par0.getString("id"));
+            if (var3 != null) {
+                var2 = (Entity)var3.getConstructor(World.class).newInstance(par1);
+            }
+        } catch (Exception var4) {
+            var4.printStackTrace();
+        }
 
-      if (var2 == null) {
-         logger.warn("Skipping Entity with id " + var0);
-      }
+        if (var2 != null) {
+            var2.readFromNBT(par0);
+        } else {
+            logger.warn("Skipping Entity with id " + par0.getString("id"));
+        }
 
-      return var2;
-   }
+        return var2;
+    }
 
-   public static int getEntityID(Entity var0) {
-      Integer var1 = classToIDMapping.get(var0.getClass());
-      return var1 == null ? 0 : var1;
-   }
+    public static Entity createEntityByID(int par0, World par1) {
+        Entity var2 = null;
 
-   public static Class<? extends Entity> getClassFromID(int var0) {
-      return idToClassMapping.get(var0);
-   }
+        try {
+            Class var3 = getClassFromID(par0);
+            if (var3 != null) {
+                var2 = (Entity)var3.getConstructor(World.class).newInstance(par1);
+            }
+        } catch (Exception var4) {
+            var4.printStackTrace();
+        }
 
-   public static String getEntityString(Entity var0) {
-      return classToStringMapping.get(var0.getClass());
-   }
+        if (var2 == null) {
+            logger.warn("Skipping Entity with id " + par0);
+        }
 
-   public static int getIDFromString(String var0) {
-      Integer var1 = stringToIDMapping.get(var0);
-      return var1 == null ? 90 : var1;
-   }
+        return var2;
+    }
 
-   public static String getStringFromID(int var0) {
-      return classToStringMapping.get(getClassFromID(var0));
-   }
+    public static int getEntityID(Entity par0) {
+        Integer var1 = classToIDMapping.get(par0.getClass());
+        return var1 == null ? 0 : var1;
+    }
 
-   public static void func_151514_a() {
-   }
+    public static Class<? extends Entity> getClassFromID(int par0) {
+        return idToClassMapping.get(par0);
+    }
 
-   public static List<String> getEntityNameList() {
-      Set var0 = stringToClassMapping.keySet();
-      ArrayList var1 = Lists.newArrayList();
+    public static String getEntityString(Entity par0) {
+        return classToStringMapping.get(par0.getClass());
+    }
 
-      for (String var3 : var0) {
-         Class var4 = stringToClassMapping.get(var3);
-         if ((var4.getModifiers() & 1024) != 1024) {
-            var1.add(var3);
-         }
-      }
+    public static int getIDFromString(String par0) {
+        Integer var1 = stringToIDMapping.get(par0);
+        return var1 == null ? 90 : var1;
+    }
 
-      var1.add("LightningBolt");
-      return var1;
-   }
+    public static String getStringFromID(int par0) {
+        return classToStringMapping.get(getClassFromID(par0));
+    }
 
-   public static boolean isStringEntityName(Entity var0, String var1) {
-      String var2 = getEntityString(var0);
-      if (var2 == null && var0 instanceof EntityPlayer) {
-         var2 = "Player";
-      } else if (var2 == null && var0 instanceof EntityLightningBolt) {
-         var2 = "LightningBolt";
-      }
+    public static void func_151514_a() {
+    }
 
-      return var1.equals(var2);
-   }
+    public static List<String> getEntityNameList() {
+        Set var0 = stringToClassMapping.keySet();
+        ArrayList var1 = Lists.newArrayList();
 
-   public static boolean isStringValidEntityName(String var0) {
-      return "Player".equals(var0) || getEntityNameList().contains(var0);
-   }
+        for (String var3 : var0) {
+            Class var4 = stringToClassMapping.get(var3);
+            if ((var4.getModifiers() & 1024) != 1024) {
+                var1.add(var3);
+            }
+        }
 
-   static {
-      addMapping(EntityItem.class, "Item", 1);
-      addMapping(EntityXPOrb.class, "XPOrb", 2);
-      addMapping(EntityEgg.class, "ThrownEgg", 7);
-      addMapping(EntityLeashKnot.class, "LeashKnot", 8);
-      addMapping(EntityPainting.class, "Painting", 9);
-      addMapping(EntityArrow.class, "Arrow", 10);
-      addMapping(EntitySnowball.class, "Snowball", 11);
-      addMapping(EntityLargeFireball.class, "Fireball", 12);
-      addMapping(EntitySmallFireball.class, "SmallFireball", 13);
-      addMapping(EntityEnderPearl.class, "ThrownEnderpearl", 14);
-      addMapping(EntityEnderEye.class, "EyeOfEnderSignal", 15);
-      addMapping(EntityPotion.class, "ThrownPotion", 16);
-      addMapping(EntityExpBottle.class, "ThrownExpBottle", 17);
-      addMapping(EntityItemFrame.class, "ItemFrame", 18);
-      addMapping(EntityWitherSkull.class, "WitherSkull", 19);
-      addMapping(EntityTNTPrimed.class, "PrimedTnt", 20);
-      addMapping(EntityFallingBlock.class, "FallingSand", 21);
-      addMapping(EntityFireworkRocket.class, "FireworksRocketEntity", 22);
-      addMapping(EntityArmorStand.class, "ArmorStand", 30);
-      addMapping(EntityBoat.class, "Boat", 41);
-      addMapping(EntityMinecartEmpty.class, EntityMinecart.EnumMinecartType.RIDEABLE.getName(), 42);
-      addMapping(EntityMinecartChest.class, EntityMinecart.EnumMinecartType.CHEST.getName(), 43);
-      addMapping(EntityMinecartFurnace.class, EntityMinecart.EnumMinecartType.FURNACE.getName(), 44);
-      addMapping(EntityMinecartTNT.class, EntityMinecart.EnumMinecartType.TNT.getName(), 45);
-      addMapping(EntityMinecartHopper.class, EntityMinecart.EnumMinecartType.HOPPER.getName(), 46);
-      addMapping(EntityMinecartMobSpawner.class, EntityMinecart.EnumMinecartType.SPAWNER.getName(), 47);
-      addMapping(EntityMinecartCommandBlock.class, EntityMinecart.EnumMinecartType.COMMAND_BLOCK.getName(), 40);
-      addMapping(EntityLiving.class, "Mob", 48);
-      addMapping(EntityMob.class, "Monster", 49);
-      addMapping(EntityCreeper.class, "Creeper", 50, 894731, 0);
-      addMapping(EntitySkeleton.class, "Skeleton", 51, 12698049, 4802889);
-      addMapping(EntitySpider.class, "Spider", 52, 3419431, 11013646);
-      addMapping(EntityGiantZombie.class, "Giant", 53);
-      addMapping(EntityZombie.class, "Zombie", 54, 44975, 7969893);
-      addMapping(EntitySlime.class, "Slime", 55, 5349438, 8306542);
-      addMapping(EntityGhast.class, "Ghast", 56, 16382457, 12369084);
-      addMapping(EntityPigZombie.class, "PigZombie", 57, 15373203, 5009705);
-      addMapping(EntityEnderman.class, "Enderman", 58, 1447446, 0);
-      addMapping(EntityCaveSpider.class, "CaveSpider", 59, 803406, 11013646);
-      addMapping(EntitySilverfish.class, "Silverfish", 60, 7237230, 3158064);
-      addMapping(EntityBlaze.class, "Blaze", 61, 16167425, 16775294);
-      addMapping(EntityMagmaCube.class, "LavaSlime", 62, 3407872, 16579584);
-      addMapping(EntityDragon.class, "EnderDragon", 63);
-      addMapping(EntityWither.class, "WitherBoss", 64);
-      addMapping(EntityBat.class, "Bat", 65, 4996656, 986895);
-      addMapping(EntityWitch.class, "Witch", 66, 3407872, 5349438);
-      addMapping(EntityEndermite.class, "Endermite", 67, 1447446, 7237230);
-      addMapping(EntityGuardian.class, "Guardian", 68, 5931634, 15826224);
-      addMapping(EntityPig.class, "Pig", 90, 15771042, 14377823);
-      addMapping(EntitySheep.class, "Sheep", 91, 15198183, 16758197);
-      addMapping(EntityCow.class, "Cow", 92, 4470310, 10592673);
-      addMapping(EntityChicken.class, "Chicken", 93, 10592673, 16711680);
-      addMapping(EntitySquid.class, "Squid", 94, 2243405, 7375001);
-      addMapping(EntityWolf.class, "Wolf", 95, 14144467, 13545366);
-      addMapping(EntityMooshroom.class, "MushroomCow", 96, 10489616, 12040119);
-      addMapping(EntitySnowman.class, "SnowMan", 97);
-      addMapping(EntityOcelot.class, "Ozelot", 98, 15720061, 5653556);
-      addMapping(EntityIronGolem.class, "VillagerGolem", 99);
-      addMapping(EntityHorse.class, "EntityHorse", 100, 12623485, 15656192);
-      addMapping(EntityRabbit.class, "Rabbit", 101, 10051392, 7555121);
-      addMapping(EntityVillager.class, "Villager", 120, 5651507, 12422002);
-      addMapping(EntityEnderCrystal.class, "EnderCrystal", 200);
-   }
+        var1.add("LightningBolt");
+        return var1;
+    }
 
-   public static class EntityEggInfo {
-      public final int spawnedID;
-      public final int primaryColor;
-      public final int secondaryColor;
-      public final StatBase field_151512_d;
-      public final StatBase field_151513_e;
+    public static boolean isStringEntityName(Entity par0, String par1) {
+        String var2 = getEntityString(par0);
+        if (var2 == null && par0 instanceof EntityPlayer) {
+            var2 = "Player";
+        } else if (var2 == null && par0 instanceof EntityLightningBolt) {
+            var2 = "LightningBolt";
+        }
 
-      public EntityEggInfo(int var1, int var2, int var3) {
-         this.spawnedID = var1;
-         this.primaryColor = var2;
-         this.secondaryColor = var3;
-         this.field_151512_d = StatList.getStatKillEntity(this);
-         this.field_151513_e = StatList.getStatEntityKilledBy(this);
-      }
-   }
+        return par1.equals(var2);
+    }
+
+    public static boolean isStringValidEntityName(String par0) {
+        return "Player".equals(par0) || getEntityNameList().contains(par0);
+    }
+
+    static {
+        addMapping(EntityItem.class, "Item", 1);
+        addMapping(EntityXPOrb.class, "XPOrb", 2);
+        addMapping(EntityEgg.class, "ThrownEgg", 7);
+        addMapping(EntityLeashKnot.class, "LeashKnot", 8);
+        addMapping(EntityPainting.class, "Painting", 9);
+        addMapping(EntityArrow.class, "Arrow", 10);
+        addMapping(EntitySnowball.class, "Snowball", 11);
+        addMapping(EntityLargeFireball.class, "Fireball", 12);
+        addMapping(EntitySmallFireball.class, "SmallFireball", 13);
+        addMapping(EntityEnderPearl.class, "ThrownEnderpearl", 14);
+        addMapping(EntityEnderEye.class, "EyeOfEnderSignal", 15);
+        addMapping(EntityPotion.class, "ThrownPotion", 16);
+        addMapping(EntityExpBottle.class, "ThrownExpBottle", 17);
+        addMapping(EntityItemFrame.class, "ItemFrame", 18);
+        addMapping(EntityWitherSkull.class, "WitherSkull", 19);
+        addMapping(EntityTNTPrimed.class, "PrimedTnt", 20);
+        addMapping(EntityFallingBlock.class, "FallingSand", 21);
+        addMapping(EntityFireworkRocket.class, "FireworksRocketEntity", 22);
+        addMapping(EntityArmorStand.class, "ArmorStand", 30);
+        addMapping(EntityBoat.class, "Boat", 41);
+        addMapping(EntityMinecartEmpty.class, EntityMinecart.EnumMinecartType.RIDEABLE.getName(), 42);
+        addMapping(EntityMinecartChest.class, EntityMinecart.EnumMinecartType.CHEST.getName(), 43);
+        addMapping(EntityMinecartFurnace.class, EntityMinecart.EnumMinecartType.FURNACE.getName(), 44);
+        addMapping(EntityMinecartTNT.class, EntityMinecart.EnumMinecartType.TNT.getName(), 45);
+        addMapping(EntityMinecartHopper.class, EntityMinecart.EnumMinecartType.HOPPER.getName(), 46);
+        addMapping(EntityMinecartMobSpawner.class, EntityMinecart.EnumMinecartType.SPAWNER.getName(), 47);
+        addMapping(EntityMinecartCommandBlock.class, EntityMinecart.EnumMinecartType.COMMAND_BLOCK.getName(), 40);
+        addMapping(EntityLiving.class, "Mob", 48);
+        addMapping(EntityMob.class, "Monster", 49);
+        addMapping(EntityCreeper.class, "Creeper", 50, 894731, 0);
+        addMapping(EntitySkeleton.class, "Skeleton", 51, 12698049, 4802889);
+        addMapping(EntitySpider.class, "Spider", 52, 3419431, 11013646);
+        addMapping(EntityGiantZombie.class, "Giant", 53);
+        addMapping(EntityZombie.class, "Zombie", 54, 44975, 7969893);
+        addMapping(EntitySlime.class, "Slime", 55, 5349438, 8306542);
+        addMapping(EntityGhast.class, "Ghast", 56, 16382457, 12369084);
+        addMapping(EntityPigZombie.class, "PigZombie", 57, 15373203, 5009705);
+        addMapping(EntityEnderman.class, "Enderman", 58, 1447446, 0);
+        addMapping(EntityCaveSpider.class, "CaveSpider", 59, 803406, 11013646);
+        addMapping(EntitySilverfish.class, "Silverfish", 60, 7237230, 3158064);
+        addMapping(EntityBlaze.class, "Blaze", 61, 16167425, 16775294);
+        addMapping(EntityMagmaCube.class, "LavaSlime", 62, 3407872, 16579584);
+        addMapping(EntityDragon.class, "EnderDragon", 63);
+        addMapping(EntityWither.class, "WitherBoss", 64);
+        addMapping(EntityBat.class, "Bat", 65, 4996656, 986895);
+        addMapping(EntityWitch.class, "Witch", 66, 3407872, 5349438);
+        addMapping(EntityEndermite.class, "Endermite", 67, 1447446, 7237230);
+        addMapping(EntityGuardian.class, "Guardian", 68, 5931634, 15826224);
+        addMapping(EntityPig.class, "Pig", 90, 15771042, 14377823);
+        addMapping(EntitySheep.class, "Sheep", 91, 15198183, 16758197);
+        addMapping(EntityCow.class, "Cow", 92, 4470310, 10592673);
+        addMapping(EntityChicken.class, "Chicken", 93, 10592673, 16711680);
+        addMapping(EntitySquid.class, "Squid", 94, 2243405, 7375001);
+        addMapping(EntityWolf.class, "Wolf", 95, 14144467, 13545366);
+        addMapping(EntityMooshroom.class, "MushroomCow", 96, 10489616, 12040119);
+        addMapping(EntitySnowman.class, "SnowMan", 97);
+        addMapping(EntityOcelot.class, "Ozelot", 98, 15720061, 5653556);
+        addMapping(EntityIronGolem.class, "VillagerGolem", 99);
+        addMapping(EntityHorse.class, "EntityHorse", 100, 12623485, 15656192);
+        addMapping(EntityRabbit.class, "Rabbit", 101, 10051392, 7555121);
+        addMapping(EntityVillager.class, "Villager", 120, 5651507, 12422002);
+        addMapping(EntityEnderCrystal.class, "EnderCrystal", 200);
+    }
+
+    public static class EntityEggInfo {
+        public final int spawnedID;
+        public final int primaryColor;
+        public final int secondaryColor;
+        public final StatBase field_151512_d;
+        public final StatBase field_151513_e;
+
+        public EntityEggInfo(int par0, int par1, int par2) {
+            this.spawnedID = par0;
+            this.primaryColor = par1;
+            this.secondaryColor = par2;
+            this.field_151512_d = StatList.getStatKillEntity(this);
+            this.field_151513_e = StatList.getStatEntityKilledBy(this);
+        }
+    }
 }

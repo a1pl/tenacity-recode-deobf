@@ -9,35 +9,35 @@ import net.minecraft.network.play.INetHandlerPlayServer;
 import net.minecraft.world.WorldServer;
 
 public class C18PacketSpectate implements Packet<INetHandlerPlayServer> {
-   private UUID id;
+    private UUID id;
 
-   public C18PacketSpectate() {
-   }
+    public C18PacketSpectate() {
+    }
 
-   public C18PacketSpectate(UUID var1) {
-      this.id = var1;
-   }
+    public C18PacketSpectate(UUID par0) {
+        this.id = par0;
+    }
 
-   @Override
-   public void readPacketData(PacketBuffer var1) throws IOException {
-      this.id = var1.readUuid();
-   }
+    @Override
+    public void readPacketData(PacketBuffer par0) throws IOException {
+        this.id = par0.readUuid();
+    }
 
-   @Override
-   public void writePacketData(PacketBuffer var1) throws IOException {
-      var1.writeUuid(this.id);
-   }
+    @Override
+    public void writePacketData(PacketBuffer par0) throws IOException {
+        par0.writeUuid(this.id);
+    }
 
-   public void processPacket(INetHandlerPlayServer var1) {
-      var1.handleSpectate(this);
-   }
+    public void processPacket(INetHandlerPlayServer par0) {
+        par0.handleSpectate(this);
+    }
 
-   public Entity getEntity(WorldServer var1) {
-      return var1.getEntityFromUuid(this.id);
-   }
+    public Entity getEntity(WorldServer par0) {
+        return par0.getEntityFromUuid(this.id);
+    }
 
-   @Override
-   public int getID() {
-      return 24;
-   }
+    @Override
+    public int getID() {
+        return 24;
+    }
 }

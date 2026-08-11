@@ -11,71 +11,71 @@ import net.minecraft.util.BlockPos;
 import net.minecraft.util.ChatComponentTranslation;
 
 public class CommandClearInventory extends CommandBase {
-   @Override
-   public String getCommandName() {
-      return "clear";
-   }
+    @Override
+    public String getCommandName() {
+        return "clear";
+    }
 
-   @Override
-   public String getCommandUsage(ICommandSender var1) {
-      return "commands.clear.usage";
-   }
+    @Override
+    public String getCommandUsage(ICommandSender par0) {
+        return "commands.clear.usage";
+    }
 
-   @Override
-   public int getRequiredPermissionLevel() {
-      return 2;
-   }
+    @Override
+    public int getRequiredPermissionLevel() {
+        return 2;
+    }
 
-   @Override
-   public void processCommand(ICommandSender var1, String[] var2) throws CommandException {
-      EntityPlayerMP var3 = var2.length == 0 ? getCommandSenderAsPlayer(var1) : getPlayer(var1, var2[0]);
-      Item var4 = var2.length >= 2 ? getItemByText(var1, var2[1]) : null;
-      int var5 = var2.length >= 3 ? parseInt(var2[2], -1) : -1;
-      int var6 = var2.length >= 4 ? parseInt(var2[3], -1) : -1;
-      NBTTagCompound var7 = null;
-      if (var2.length >= 5) {
-         try {
-            var7 = JsonToNBT.getTagFromJson(buildString(var2, 4));
-         } catch (NBTException var9) {
-            throw new CommandException("commands.clear.tagError", var9.getMessage());
-         }
-      }
-
-      if (var2.length >= 2 && var4 == null) {
-         throw new CommandException("commands.clear.failure", var3.getName());
-      } else {
-         int var8 = var3.inventory.clearMatchingItems(var4, var5, var6, var7);
-         var3.inventoryContainer.detectAndSendChanges();
-         if (!var3.capabilities.isCreativeMode) {
-            var3.updateHeldItem();
-         }
-
-         var1.setCommandStat(CommandResultStats.Type.AFFECTED_ITEMS, var8);
-         if (var8 == 0) {
-            throw new CommandException("commands.clear.failure", var3.getName());
-         } else {
-            if (var6 == 0) {
-               var1.addChatMessage(new ChatComponentTranslation("commands.clear.testing", var3.getName(), var8));
-            } else {
-               notifyOperators(var1, this, "commands.clear.success", var3.getName(), var8);
+    @Override
+    public void processCommand(ICommandSender par0, String[] par1) throws CommandException {
+        EntityPlayerMP var3 = par1.length == 0 ? getCommandSenderAsPlayer(par0) : getPlayer(par0, par1[0]);
+        Item var4 = par1.length >= 2 ? getItemByText(par0, par1[1]) : null;
+        int var5 = par1.length >= 3 ? parseInt(par1[2], -1) : -1;
+        int var6 = par1.length >= 4 ? parseInt(par1[3], -1) : -1;
+        NBTTagCompound var7 = null;
+        if (par1.length >= 5) {
+            try {
+                var7 = JsonToNBT.getTagFromJson(buildString(par1, 4));
+            } catch (NBTException var9) {
+                throw new CommandException("commands.clear.tagError", var9.getMessage());
             }
-         }
-      }
-   }
+        }
 
-   @Override
-   public List<String> addTabCompletionOptions(ICommandSender var1, String[] var2, BlockPos var3) {
-      return var2.length == 1
-         ? getListOfStringsMatchingLastWord(var2, this.func_147209_d())
-         : (var2.length == 2 ? getListOfStringsMatchingLastWord(var2, Item.itemRegistry.getKeys()) : null);
-   }
+        if (par1.length >= 2 && var4 == null) {
+            throw new CommandException("commands.clear.failure", var3.getName());
+        }
 
-   protected String[] func_147209_d() {
-      return MinecraftServer.getServer().getAllUsernames();
-   }
+        int var8 = var3.inventory.clearMatchingItems(var4, var5, var6, var7);
+        var3.inventoryContainer.detectAndSendChanges();
+        if (!var3.capabilities.isCreativeMode) {
+            var3.updateHeldItem();
+        }
 
-   @Override
-   public boolean isUsernameIndex(String[] var1, int var2) {
-      return var2 == 0;
-   }
+        par0.setCommandStat(CommandResultStats.Type.AFFECTED_ITEMS, var8);
+        if (var8 == 0) {
+            throw new CommandException("commands.clear.failure", var3.getName());
+        }
+
+        if (var6 == 0) {
+            par0.addChatMessage(new ChatComponentTranslation("commands.clear.testing", var3.getName(), var8));
+        } else {
+            notifyOperators(par0, this, "commands.clear.success", var3.getName(), var8);
+        }
+    }
+
+    @Override
+    public List<String> addTabCompletionOptions(ICommandSender par0, String[] par1, BlockPos par2) {
+        return par1.length == 1
+            ? getListOfStringsMatchingLastWord(par1, this.func_147209_d())
+            : (par1.length == 2 ? getListOfStringsMatchingLastWord(par1, Item.itemRegistry.getKeys()) : null);
+    }
+
+    protected String[] func_147209_d() {
+        return MinecraftServer.getServer().getAllUsernames();
+    }
+
+    @Override
+    public boolean isUsernameIndex(String[] par0, int par1) {
+        return par1 == 0;
+    }
 }

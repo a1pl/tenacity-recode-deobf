@@ -19,281 +19,305 @@ import net.minecraft.world.IBlockAccess;
 import net.minecraft.world.World;
 
 public abstract class BlockButton extends Block {
-   public static final PropertyDirection FACING = PropertyDirection.create("facing");
-   public static final PropertyBool POWERED = PropertyBool.create("powered");
-   private final boolean wooden;
+    public static final PropertyDirection FACING = PropertyDirection.create("facing");
+    public static final PropertyBool POWERED = PropertyBool.create("powered");
+    private final boolean wooden;
 
-   protected BlockButton(boolean var1) {
-      super(Material.circuits);
-      this.setDefaultState(this.blockState.getBaseState().withProperty(FACING, EnumFacing.NORTH).withProperty(POWERED, false));
-      this.setTickRandomly(true);
-      this.setCreativeTab(CreativeTabs.tabRedstone);
-      this.wooden = var1;
-   }
+    protected BlockButton(boolean par0) {
+        super(Material.circuits);
+        this.setDefaultState(
+            this.blockState.getBaseState().withProperty(FACING, EnumFacing.NORTH).withProperty(POWERED, false)
+        );
+        this.setTickRandomly(true);
+        this.setCreativeTab(CreativeTabs.tabRedstone);
+        this.wooden = par0;
+    }
 
-   @Override
-   public AxisAlignedBB getCollisionBoundingBox(World var1, BlockPos var2, IBlockState var3) {
-      return null;
-   }
+    @Override
+    public AxisAlignedBB getCollisionBoundingBox(World par0, BlockPos par1, IBlockState par2) {
+        return null;
+    }
 
-   @Override
-   public int tickRate(World var1) {
-      return this.wooden ? 30 : 20;
-   }
+    @Override
+    public int tickRate(World par0) {
+        return this.wooden ? 30 : 20;
+    }
 
-   @Override
-   public boolean isOpaqueCube() {
-      return false;
-   }
+    @Override
+    public boolean isOpaqueCube() {
+        return false;
+    }
 
-   @Override
-   public boolean isFullCube() {
-      return false;
-   }
+    @Override
+    public boolean isFullCube() {
+        return false;
+    }
 
-   @Override
-   public boolean canPlaceBlockOnSide(World var1, BlockPos var2, EnumFacing var3) {
-      return func_181088_a(var1, var2, var3.getOpposite());
-   }
+    @Override
+    public boolean canPlaceBlockOnSide(World par0, BlockPos par1, EnumFacing par2) {
+        return func_181088_a(par0, par1, par2.getOpposite());
+    }
 
-   @Override
-   public boolean canPlaceBlockAt(World var1, BlockPos var2) {
-      for (EnumFacing var6 : EnumFacing.values()) {
-         if (func_181088_a(var1, var2, var6)) {
+    @Override
+    public boolean canPlaceBlockAt(World par0, BlockPos par1) {
+        for (EnumFacing var6 : EnumFacing.values()) {
+            if (func_181088_a(par0, par1, var6)) {
+                return true;
+            }
+        }
+
+        return false;
+    }
+
+    protected static boolean func_181088_a(World par0, BlockPos par1, EnumFacing par2) {
+        BlockPos var3 = par1.offset(par2);
+        return par2 == EnumFacing.DOWN
+            ? World.doesBlockHaveSolidTopSurface(par0, var3)
+            : par0.getBlockState(var3).getBlock().isNormalCube();
+    }
+
+    @Override
+    public IBlockState onBlockPlaced(
+        World par0, BlockPos par1, EnumFacing par2, float par3, float par4, float par5, int par6, EntityLivingBase par7
+    ) {
+        return func_181088_a(par0, par1, par2.getOpposite())
+            ? this.getDefaultState().withProperty(FACING, par2).withProperty(POWERED, false)
+            : this.getDefaultState().withProperty(FACING, EnumFacing.DOWN).withProperty(POWERED, false);
+    }
+
+    @Override
+    public void onNeighborBlockChange(World par0, BlockPos par1, IBlockState par2, Block par3) {
+        if (this.checkForDrop(par0, par1, par2) && !func_181088_a(par0, par1, par2.getValue(FACING).getOpposite())) {
+            this.dropBlockAsItem(par0, par1, par2, 0);
+            par0.setBlockToAir(par1);
+        }
+    }
+
+    private boolean checkForDrop(World par0, BlockPos par1, IBlockState par2) {
+        if (this.canPlaceBlockAt(par0, par1)) {
             return true;
-         }
-      }
+        }
 
-      return false;
-   }
+        this.dropBlockAsItem(par0, par1, par2, 0);
+        par0.setBlockToAir(par1);
+        return false;
+    }
 
-   protected static boolean func_181088_a(World var0, BlockPos var1, EnumFacing var2) {
-      BlockPos var3 = var1.offset(var2);
-      return var2 == EnumFacing.DOWN ? World.doesBlockHaveSolidTopSurface(var0, var3) : var0.getBlockState(var3).getBlock().isNormalCube();
-   }
+    @Override
+    public void setBlockBoundsBasedOnState(IBlockAccess par0, BlockPos par1) {
+        this.updateBlockBounds(par0.getBlockState(par1));
+    }
 
-   @Override
-   public IBlockState onBlockPlaced(World var1, BlockPos var2, EnumFacing var3, float var4, float var5, float var6, int var7, EntityLivingBase var8) {
-      return func_181088_a(var1, var2, var3.getOpposite())
-         ? this.getDefaultState().withProperty(FACING, var3).withProperty(POWERED, false)
-         : this.getDefaultState().withProperty(FACING, EnumFacing.DOWN).withProperty(POWERED, false);
-   }
+    private void updateBlockBounds(IBlockState par0) {
+        EnumFacing var2 = par0.getValue(FACING);
+        boolean var3 = par0.getValue(POWERED);
+        float var4 = 0.25F;
+        float var5 = 0.375F;
+        float var6 = (var3 ? 1 : 2) / 16.0F;
+        float var7 = 0.125F;
+        float var8 = 0.1875F;
+        switch (var2) {
+            case EAST:
+                this.setBlockBounds(0.0F, 0.375F, 0.3125F, var6, 0.625F, 0.6875F);
+                break;
+            case WEST:
+                this.setBlockBounds(1.0F - var6, 0.375F, 0.3125F, 1.0F, 0.625F, 0.6875F);
+                break;
+            case SOUTH:
+                this.setBlockBounds(0.3125F, 0.375F, 0.0F, 0.6875F, 0.625F, var6);
+                break;
+            case NORTH:
+                this.setBlockBounds(0.3125F, 0.375F, 1.0F - var6, 0.6875F, 0.625F, 1.0F);
+                break;
+            case UP:
+                this.setBlockBounds(0.3125F, 0.0F, 0.375F, 0.6875F, 0.0F + var6, 0.625F);
+                break;
+            case DOWN:
+                this.setBlockBounds(0.3125F, 1.0F - var6, 0.375F, 0.6875F, 1.0F, 0.625F);
+        }
+    }
 
-   @Override
-   public void onNeighborBlockChange(World var1, BlockPos var2, IBlockState var3, Block var4) {
-      if (this.checkForDrop(var1, var2, var3) && !func_181088_a(var1, var2, var3.getValue(FACING).getOpposite())) {
-         this.dropBlockAsItem(var1, var2, var3, 0);
-         var1.setBlockToAir(var2);
-      }
-   }
+    @Override
+    public boolean onBlockActivated(
+        World par0,
+        BlockPos par1,
+        IBlockState par2,
+        EntityPlayer par3,
+        EnumFacing par4,
+        float par5,
+        float par6,
+        float par7
+    ) {
+        if (par2.getValue(POWERED)) {
+            return true;
+        }
 
-   private boolean checkForDrop(World var1, BlockPos var2, IBlockState var3) {
-      if (this.canPlaceBlockAt(var1, var2)) {
-         return true;
-      } else {
-         this.dropBlockAsItem(var1, var2, var3, 0);
-         var1.setBlockToAir(var2);
-         return false;
-      }
-   }
+        par0.setBlockState(par1, par2.withProperty(POWERED, true), 3);
+        par0.markBlockRangeForRenderUpdate(par1, par1);
+        par0.playSoundEffect(par1.getX() + 0.5, par1.getY() + 0.5, par1.getZ() + 0.5, "random.click", 0.3F, 0.6F);
+        this.notifyNeighbors(par0, par1, par2.getValue(FACING));
+        par0.scheduleUpdate(par1, this, this.tickRate(par0));
+        return true;
+    }
 
-   @Override
-   public void setBlockBoundsBasedOnState(IBlockAccess var1, BlockPos var2) {
-      this.updateBlockBounds(var1.getBlockState(var2));
-   }
+    @Override
+    public void breakBlock(World par0, BlockPos par1, IBlockState par2) {
+        if (par2.getValue(POWERED)) {
+            this.notifyNeighbors(par0, par1, par2.getValue(FACING));
+        }
 
-   private void updateBlockBounds(IBlockState var1) {
-      EnumFacing var2 = var1.getValue(FACING);
-      boolean var3 = var1.getValue(POWERED);
-      float var6 = (var3 ? 1 : 2) / 16.0F;
-      switch (var2) {
-         case EAST:
-            this.setBlockBounds(0.0F, 0.375F, 0.3125F, var6, 0.625F, 0.6875F);
-            break;
-         case WEST:
-            this.setBlockBounds(1.0F - var6, 0.375F, 0.3125F, 1.0F, 0.625F, 0.6875F);
-            break;
-         case SOUTH:
-            this.setBlockBounds(0.3125F, 0.375F, 0.0F, 0.6875F, 0.625F, var6);
-            break;
-         case NORTH:
-            this.setBlockBounds(0.3125F, 0.375F, 1.0F - var6, 0.6875F, 0.625F, 1.0F);
-            break;
-         case UP:
-            this.setBlockBounds(0.3125F, 0.0F, 0.375F, 0.6875F, 0.0F + var6, 0.625F);
-            break;
-         case DOWN:
-            this.setBlockBounds(0.3125F, 1.0F - var6, 0.375F, 0.6875F, 1.0F, 0.625F);
-      }
-   }
+        super.breakBlock(par0, par1, par2);
+    }
 
-   @Override
-   public boolean onBlockActivated(World var1, BlockPos var2, IBlockState var3, EntityPlayer var4, EnumFacing var5, float var6, float var7, float var8) {
-      if (var3.getValue(POWERED)) {
-         return true;
-      } else {
-         var1.setBlockState(var2, var3.withProperty(POWERED, true), 3);
-         var1.markBlockRangeForRenderUpdate(var2, var2);
-         var1.playSoundEffect(var2.getX() + 0.5, var2.getY() + 0.5, var2.getZ() + 0.5, "random.click", 0.3F, 0.6F);
-         this.notifyNeighbors(var1, var2, var3.getValue(FACING));
-         var1.scheduleUpdate(var2, this, this.tickRate(var1));
-         return true;
-      }
-   }
+    @Override
+    public int getWeakPower(IBlockAccess par0, BlockPos par1, IBlockState par2, EnumFacing par3) {
+        return par2.getValue(POWERED) ? 15 : 0;
+    }
 
-   @Override
-   public void breakBlock(World var1, BlockPos var2, IBlockState var3) {
-      if (var3.getValue(POWERED)) {
-         this.notifyNeighbors(var1, var2, var3.getValue(FACING));
-      }
+    @Override
+    public int getStrongPower(IBlockAccess par0, BlockPos par1, IBlockState par2, EnumFacing par3) {
+        return !par2.getValue(POWERED) ? 0 : (par2.getValue(FACING) == par3 ? 15 : 0);
+    }
 
-      super.breakBlock(var1, var2, var3);
-   }
+    @Override
+    public boolean canProvidePower() {
+        return true;
+    }
 
-   @Override
-   public int getWeakPower(IBlockAccess var1, BlockPos var2, IBlockState var3, EnumFacing var4) {
-      return var3.getValue(POWERED) ? 15 : 0;
-   }
+    @Override
+    public void randomTick(World par0, BlockPos par1, IBlockState par2, Random par3) {
+    }
 
-   @Override
-   public int getStrongPower(IBlockAccess var1, BlockPos var2, IBlockState var3, EnumFacing var4) {
-      return !var3.getValue(POWERED) ? 0 : (var3.getValue(FACING) == var4 ? 15 : 0);
-   }
+    @Override
+    public void updateTick(World par0, BlockPos par1, IBlockState par2, Random par3) {
+        if (!par0.isRemote && par2.getValue(POWERED)) {
+            if (this.wooden) {
+                this.checkForArrows(par0, par1, par2);
+            } else {
+                par0.setBlockState(par1, par2.withProperty(POWERED, false));
+                this.notifyNeighbors(par0, par1, par2.getValue(FACING));
+                par0.playSoundEffect(
+                    par1.getX() + 0.5, par1.getY() + 0.5, par1.getZ() + 0.5, "random.click", 0.3F, 0.5F
+                );
+                par0.markBlockRangeForRenderUpdate(par1, par1);
+            }
+        }
+    }
 
-   @Override
-   public boolean canProvidePower() {
-      return true;
-   }
+    @Override
+    public void setBlockBoundsForItemRender() {
+        float var1 = 0.1875F;
+        float var2 = 0.125F;
+        float var3 = 0.125F;
+        this.setBlockBounds(0.5F - var1, 0.5F - var2, 0.5F - var3, 0.5F + var1, 0.5F + var2, 0.5F + var3);
+    }
 
-   @Override
-   public void randomTick(World var1, BlockPos var2, IBlockState var3, Random var4) {
-   }
+    @Override
+    public void onEntityCollidedWithBlock(World par0, BlockPos par1, IBlockState par2, Entity par3) {
+        if (!par0.isRemote && this.wooden && !par2.getValue(POWERED)) {
+            this.checkForArrows(par0, par1, par2);
+        }
+    }
 
-   @Override
-   public void updateTick(World var1, BlockPos var2, IBlockState var3, Random var4) {
-      if (!var1.isRemote && var3.getValue(POWERED)) {
-         if (this.wooden) {
-            this.checkForArrows(var1, var2, var3);
-         } else {
-            var1.setBlockState(var2, var3.withProperty(POWERED, false));
-            this.notifyNeighbors(var1, var2, var3.getValue(FACING));
-            var1.playSoundEffect(var2.getX() + 0.5, var2.getY() + 0.5, var2.getZ() + 0.5, "random.click", 0.3F, 0.5F);
-            var1.markBlockRangeForRenderUpdate(var2, var2);
-         }
-      }
-   }
+    private void checkForArrows(World par0, BlockPos par1, IBlockState par2) {
+        this.updateBlockBounds(par2);
+        List var4 = par0.getEntitiesWithinAABB(
+            EntityArrow.class,
+            new AxisAlignedBB(
+                par1.getX() + this.minX,
+                par1.getY() + this.minY,
+                par1.getZ() + this.minZ,
+                par1.getX() + this.maxX,
+                par1.getY() + this.maxY,
+                par1.getZ() + this.maxZ
+            )
+        );
+        boolean var5 = !var4.isEmpty();
+        boolean var6 = par2.getValue(POWERED);
+        if (var5 && !var6) {
+            par0.setBlockState(par1, par2.withProperty(POWERED, true));
+            this.notifyNeighbors(par0, par1, par2.getValue(FACING));
+            par0.markBlockRangeForRenderUpdate(par1, par1);
+            par0.playSoundEffect(par1.getX() + 0.5, par1.getY() + 0.5, par1.getZ() + 0.5, "random.click", 0.3F, 0.6F);
+        }
 
-   @Override
-   public void setBlockBoundsForItemRender() {
-      this.setBlockBounds(0.3125F, 0.375F, 0.375F, 0.6875F, 0.625F, 0.625F);
-   }
+        if (!var5 && var6) {
+            par0.setBlockState(par1, par2.withProperty(POWERED, false));
+            this.notifyNeighbors(par0, par1, par2.getValue(FACING));
+            par0.markBlockRangeForRenderUpdate(par1, par1);
+            par0.playSoundEffect(par1.getX() + 0.5, par1.getY() + 0.5, par1.getZ() + 0.5, "random.click", 0.3F, 0.5F);
+        }
 
-   @Override
-   public void onEntityCollidedWithBlock(World var1, BlockPos var2, IBlockState var3, Entity var4) {
-      if (!var1.isRemote && this.wooden && !var3.getValue(POWERED)) {
-         this.checkForArrows(var1, var2, var3);
-      }
-   }
+        if (var5) {
+            par0.scheduleUpdate(par1, this, this.tickRate(par0));
+        }
+    }
 
-   private void checkForArrows(World var1, BlockPos var2, IBlockState var3) {
-      this.updateBlockBounds(var3);
-      List var4 = var1.getEntitiesWithinAABB(
-         EntityArrow.class,
-         new AxisAlignedBB(
-            var2.getX() + this.minX,
-            var2.getY() + this.minY,
-            var2.getZ() + this.minZ,
-            var2.getX() + this.maxX,
-            var2.getY() + this.maxY,
-            var2.getZ() + this.maxZ
-         )
-      );
-      boolean var5 = !var4.isEmpty();
-      boolean var6 = var3.getValue(POWERED);
-      if (var5 && !var6) {
-         var1.setBlockState(var2, var3.withProperty(POWERED, true));
-         this.notifyNeighbors(var1, var2, var3.getValue(FACING));
-         var1.markBlockRangeForRenderUpdate(var2, var2);
-         var1.playSoundEffect(var2.getX() + 0.5, var2.getY() + 0.5, var2.getZ() + 0.5, "random.click", 0.3F, 0.6F);
-      }
+    private void notifyNeighbors(World par0, BlockPos par1, EnumFacing par2) {
+        par0.notifyNeighborsOfStateChange(par1, this);
+        par0.notifyNeighborsOfStateChange(par1.offset(par2.getOpposite()), this);
+    }
 
-      if (!var5 && var6) {
-         var1.setBlockState(var2, var3.withProperty(POWERED, false));
-         this.notifyNeighbors(var1, var2, var3.getValue(FACING));
-         var1.markBlockRangeForRenderUpdate(var2, var2);
-         var1.playSoundEffect(var2.getX() + 0.5, var2.getY() + 0.5, var2.getZ() + 0.5, "random.click", 0.3F, 0.5F);
-      }
+    @Override
+    public IBlockState getStateFromMeta(int par0) {
+        EnumFacing var2;
+        switch (par0 & 7) {
+            case 0:
+                var2 = EnumFacing.DOWN;
+                break;
+            case 1:
+                var2 = EnumFacing.EAST;
+                break;
+            case 2:
+                var2 = EnumFacing.WEST;
+                break;
+            case 3:
+                var2 = EnumFacing.SOUTH;
+                break;
+            case 4:
+                var2 = EnumFacing.NORTH;
+                break;
+            case 5:
+            default:
+                var2 = EnumFacing.UP;
+        }
 
-      if (var5) {
-         var1.scheduleUpdate(var2, this, this.tickRate(var1));
-      }
-   }
+        return this.getDefaultState().withProperty(FACING, var2).withProperty(POWERED, (par0 & 8) > 0);
+    }
 
-   private void notifyNeighbors(World var1, BlockPos var2, EnumFacing var3) {
-      var1.notifyNeighborsOfStateChange(var2, this);
-      var1.notifyNeighborsOfStateChange(var2.offset(var3.getOpposite()), this);
-   }
+    @Override
+    public int getMetaFromState(IBlockState par0) {
+        byte var2;
+        switch ((EnumFacing)par0.getValue(FACING)) {
+            case EAST:
+                var2 = 1;
+                break;
+            case WEST:
+                var2 = 2;
+                break;
+            case SOUTH:
+                var2 = 3;
+                break;
+            case NORTH:
+                var2 = 4;
+                break;
+            case UP:
+            default:
+                var2 = 5;
+                break;
+            case DOWN:
+                var2 = 0;
+        }
 
-   @Override
-   public IBlockState getStateFromMeta(int var1) {
-      EnumFacing var2;
-      switch (var1 & 7) {
-         case 0:
-            var2 = EnumFacing.DOWN;
-            break;
-         case 1:
-            var2 = EnumFacing.EAST;
-            break;
-         case 2:
-            var2 = EnumFacing.WEST;
-            break;
-         case 3:
-            var2 = EnumFacing.SOUTH;
-            break;
-         case 4:
-            var2 = EnumFacing.NORTH;
-            break;
-         case 5:
-         default:
-            var2 = EnumFacing.UP;
-      }
+        if (par0.getValue(POWERED)) {
+            var2 |= 8;
+        }
 
-      return this.getDefaultState().withProperty(FACING, var2).withProperty(POWERED, (var1 & 8) > 0);
-   }
+        return var2;
+    }
 
-   @Override
-   public int getMetaFromState(IBlockState var1) {
-      byte var2;
-      switch ((EnumFacing)var1.getValue(FACING)) {
-         case EAST:
-            var2 = 1;
-            break;
-         case WEST:
-            var2 = 2;
-            break;
-         case SOUTH:
-            var2 = 3;
-            break;
-         case NORTH:
-            var2 = 4;
-            break;
-         case UP:
-         default:
-            var2 = 5;
-            break;
-         case DOWN:
-            var2 = 0;
-      }
-
-      if (var1.getValue(POWERED)) {
-         var2 |= 8;
-      }
-
-      return var2;
-   }
-
-   @Override
-   protected BlockState createBlockState() {
-      return new BlockState(this, FACING, POWERED);
-   }
+    @Override
+    protected BlockState createBlockState() {
+        return new BlockState(this, FACING, POWERED);
+    }
 }

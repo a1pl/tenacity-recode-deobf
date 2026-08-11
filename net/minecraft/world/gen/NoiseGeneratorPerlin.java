@@ -3,52 +3,66 @@ package net.minecraft.world.gen;
 import java.util.Random;
 
 public class NoiseGeneratorPerlin extends NoiseGenerator {
-   private NoiseGeneratorSimplex[] field_151603_a;
-   private int field_151602_b;
+    private NoiseGeneratorSimplex[] field_151603_a;
+    private int field_151602_b;
 
-   public NoiseGeneratorPerlin(Random var1, int var2) {
-      this.field_151602_b = var2;
-      this.field_151603_a = new NoiseGeneratorSimplex[var2];
+    public NoiseGeneratorPerlin(Random par0, int par1) {
+        this.field_151602_b = par1;
+        this.field_151603_a = new NoiseGeneratorSimplex[par1];
 
-      for (int var3 = 0; var3 < var2; var3++) {
-         this.field_151603_a[var3] = new NoiseGeneratorSimplex(var1);
-      }
-   }
+        for (int var3 = 0; var3 < par1; var3++) {
+            this.field_151603_a[var3] = new NoiseGeneratorSimplex(par0);
+        }
+    }
 
-   public double func_151601_a(double var1, double var3) {
-      double var5 = 0.0;
-      double var7 = 1.0;
+    public double func_151601_a(double par0, double par1) {
+        double var5 = 0.0;
+        double var7 = 1.0;
 
-      for (int var9 = 0; var9 < this.field_151602_b; var9++) {
-         var5 += this.field_151603_a[var9].func_151605_a(var1 * var7, var3 * var7) / var7;
-         var7 /= 2.0;
-      }
+        for (int var9 = 0; var9 < this.field_151602_b; var9++) {
+            var5 += this.field_151603_a[var9].func_151605_a(par0 * var7, par1 * var7) / var7;
+            var7 /= 2.0;
+        }
 
-      return var5;
-   }
+        return var5;
+    }
 
-   public double[] func_151599_a(double[] var1, double var2, double var4, int var6, int var7, double var8, double var10, double var12) {
-      return this.func_151600_a(var1, var2, var4, var6, var7, var8, var10, var12, 0.5);
-   }
+    public double[] func_151599_a(
+        double[] par0, double par1, double par2, int par3, int par4, double par5, double par6, double par7
+    ) {
+        return this.func_151600_a(par0, par1, (double)par3, (int)par5, (int)par6, par7, par6, par7, 0.5);
+    }
 
-   public double[] func_151600_a(double[] var1, double var2, double var4, int var6, int var7, double var8, double var10, double var12, double var14) {
-      if (var1 != null && var1.length >= var6 * var7) {
-         for (int var16 = 0; var16 < var1.length; var16++) {
-            var1[var16] = 0.0;
-         }
-      } else {
-         var1 = new double[var6 * var7];
-      }
+    public double[] func_151600_a(
+        double[] par0, double par1, double par2, int par3, int par4, double par5, double par6, double par7, double par8
+    ) {
+        if (par0 != null && par0.length >= par5 * par6) {
+            for (int var16 = 0; var16 < par0.length; var16++) {
+                par0[var16] = 0.0;
+            }
+        } else {
+            par0 = new double[par5 * par6];
+        }
 
-      double var21 = 1.0;
-      double var18 = 1.0;
+        double var21 = 1.0;
+        double var18 = 1.0;
 
-      for (int var20 = 0; var20 < this.field_151602_b; var20++) {
-         this.field_151603_a[var20].func_151606_a(var1, var2, var4, var6, var7, var8 * var18 * var21, var10 * var18 * var21, 0.55 / var21);
-         var18 *= var12;
-         var21 *= var14;
-      }
+        for (int var20 = 0; var20 < this.field_151602_b; var20++) {
+            this.field_151603_a[var20]
+                .func_151606_a(
+                    par0,
+                    par1,
+                    (double)par3,
+                    (int)par5,
+                    (int)par6,
+                    par7 * var18 * var21,
+                    par6 * var18 * var21,
+                    0.55 / var21
+                );
+            var18 *= par7;
+            var21 *= par8;
+        }
 
-      return var1;
-   }
+        return par0;
+    }
 }

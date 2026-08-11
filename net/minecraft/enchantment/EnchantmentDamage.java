@@ -10,66 +10,66 @@ import net.minecraft.potion.PotionEffect;
 import net.minecraft.util.ResourceLocation;
 
 public class EnchantmentDamage extends Enchantment {
-   private static final String[] protectionName = new String[]{"all", "undead", "arthropods"};
-   private static final int[] baseEnchantability = new int[]{1, 5, 5};
-   private static final int[] levelEnchantability = new int[]{11, 8, 8};
-   private static final int[] thresholdEnchantability = new int[]{20, 20, 20};
-   public final int damageType;
+    private static final String[] protectionName = new String[]{"all", "undead", "arthropods"};
+    private static final int[] baseEnchantability = new int[]{1, 5, 5};
+    private static final int[] levelEnchantability = new int[]{11, 8, 8};
+    private static final int[] thresholdEnchantability = new int[]{20, 20, 20};
+    public final int damageType;
 
-   public EnchantmentDamage(int var1, ResourceLocation var2, int var3, int var4) {
-      super(var1, var2, var3, EnumEnchantmentType.WEAPON);
-      this.damageType = var4;
-   }
+    public EnchantmentDamage(int par0, ResourceLocation par1, int par2, int par3) {
+        super(par0, par1, par2, EnumEnchantmentType.WEAPON);
+        this.damageType = par3;
+    }
 
-   @Override
-   public int getMinEnchantability(int var1) {
-      return baseEnchantability[this.damageType] + (var1 - 1) * levelEnchantability[this.damageType];
-   }
+    @Override
+    public int getMinEnchantability(int par0) {
+        return baseEnchantability[this.damageType] + (par0 - 1) * levelEnchantability[this.damageType];
+    }
 
-   @Override
-   public int getMaxEnchantability(int var1) {
-      return this.getMinEnchantability(var1) + thresholdEnchantability[this.damageType];
-   }
+    @Override
+    public int getMaxEnchantability(int par0) {
+        return this.getMinEnchantability(par0) + thresholdEnchantability[this.damageType];
+    }
 
-   @Override
-   public int getMaxLevel() {
-      return 5;
-   }
+    @Override
+    public int getMaxLevel() {
+        return 5;
+    }
 
-   @Override
-   public float calcDamageByCreature(int var1, EnumCreatureAttribute var2) {
-      return this.damageType == 0
-         ? var1 * 1.25F
-         : (
-            this.damageType == 1 && var2 == EnumCreatureAttribute.UNDEAD
-               ? var1 * 2.5F
-               : (this.damageType == 2 && var2 == EnumCreatureAttribute.ARTHROPOD ? var1 * 2.5F : 0.0F)
-         );
-   }
+    @Override
+    public float calcDamageByCreature(int par0, EnumCreatureAttribute par1) {
+        return this.damageType == 0
+            ? par0 * 1.25F
+            : (
+                this.damageType == 1 && par1 == EnumCreatureAttribute.UNDEAD
+                    ? par0 * 2.5F
+                    : (this.damageType == 2 && par1 == EnumCreatureAttribute.ARTHROPOD ? par0 * 2.5F : 0.0F)
+            );
+    }
 
-   @Override
-   public String getName() {
-      return "enchantment.damage." + protectionName[this.damageType];
-   }
+    @Override
+    public String getName() {
+        return "enchantment.damage." + protectionName[this.damageType];
+    }
 
-   @Override
-   public boolean canApplyTogether(Enchantment var1) {
-      return !(var1 instanceof EnchantmentDamage);
-   }
+    @Override
+    public boolean canApplyTogether(Enchantment par0) {
+        return !(par0 instanceof EnchantmentDamage);
+    }
 
-   @Override
-   public boolean canApply(ItemStack var1) {
-      return var1.getItem() instanceof ItemAxe ? true : super.canApply(var1);
-   }
+    @Override
+    public boolean canApply(ItemStack par0) {
+        return par0.getItem() instanceof ItemAxe ? true : super.canApply(par0);
+    }
 
-   @Override
-   public void onEntityDamaged(EntityLivingBase var1, Entity var2, int var3) {
-      if (var2 instanceof EntityLivingBase) {
-         EntityLivingBase var4 = (EntityLivingBase)var2;
-         if (this.damageType == 2 && var4.getCreatureAttribute() == EnumCreatureAttribute.ARTHROPOD) {
-            int var5 = 20 + var1.getRNG().nextInt(10 * var3);
-            var4.addPotionEffect(new PotionEffect(Potion.moveSlowdown.id, var5, 3));
-         }
-      }
-   }
+    @Override
+    public void onEntityDamaged(EntityLivingBase par0, Entity par1, int par2) {
+        if (par1 instanceof EntityLivingBase) {
+            EntityLivingBase var4 = (EntityLivingBase)par1;
+            if (this.damageType == 2 && var4.getCreatureAttribute() == EnumCreatureAttribute.ARTHROPOD) {
+                int var5 = 20 + par0.getRNG().nextInt(10 * par2);
+                var4.addPotionEffect(new PotionEffect(Potion.moveSlowdown.id, var5, 3));
+            }
+        }
+    }
 }

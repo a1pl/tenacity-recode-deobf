@@ -7,11 +7,11 @@ import net.minecraft.network.login.server.S02PacketLoginSuccess;
 import net.minecraft.network.login.server.S03PacketEnableCompression;
 
 public interface INetHandlerLoginClient extends INetHandler {
-   void handleEncryptionRequest(S01PacketEncryptionRequest var1);
+    void handleEncryptionRequest(S01PacketEncryptionRequest par0);
 
-   void handleLoginSuccess(S02PacketLoginSuccess var1);
+    void handleLoginSuccess(S02PacketLoginSuccess par0);
 
-   void handleDisconnect(S00PacketDisconnect var1);
+    void handleDisconnect(S00PacketDisconnect par0);
 
-   void handleEnableCompression(S03PacketEnableCompression var1);
+    void handleEnableCompression(S03PacketEnableCompression par0);
 }

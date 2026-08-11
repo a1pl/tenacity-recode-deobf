@@ -9,38 +9,38 @@ import net.minecraft.network.play.INetHandlerPlayClient;
 import net.minecraft.world.World;
 
 public class S49PacketUpdateEntityNBT implements Packet<INetHandlerPlayClient> {
-   private int entityId;
-   private NBTTagCompound tagCompound;
+    private int entityId;
+    private NBTTagCompound tagCompound;
 
-   public S49PacketUpdateEntityNBT() {
-   }
+    public S49PacketUpdateEntityNBT() {
+    }
 
-   public S49PacketUpdateEntityNBT(int var1, NBTTagCompound var2) {
-      this.entityId = var1;
-      this.tagCompound = var2;
-   }
+    public S49PacketUpdateEntityNBT(int par0, NBTTagCompound par1) {
+        this.entityId = par0;
+        this.tagCompound = par1;
+    }
 
-   @Override
-   public void readPacketData(PacketBuffer var1) throws IOException {
-      this.entityId = var1.readVarIntFromBuffer();
-      this.tagCompound = var1.readNBTTagCompoundFromBuffer();
-   }
+    @Override
+    public void readPacketData(PacketBuffer par0) throws IOException {
+        this.entityId = par0.readVarIntFromBuffer();
+        this.tagCompound = par0.readNBTTagCompoundFromBuffer();
+    }
 
-   @Override
-   public void writePacketData(PacketBuffer var1) throws IOException {
-      var1.writeVarIntToBuffer(this.entityId);
-      var1.writeNBTTagCompoundToBuffer(this.tagCompound);
-   }
+    @Override
+    public void writePacketData(PacketBuffer par0) throws IOException {
+        par0.writeVarIntToBuffer(this.entityId);
+        par0.writeNBTTagCompoundToBuffer(this.tagCompound);
+    }
 
-   public void processPacket(INetHandlerPlayClient var1) {
-      var1.handleEntityNBT(this);
-   }
+    public void processPacket(INetHandlerPlayClient par0) {
+        par0.handleEntityNBT(this);
+    }
 
-   public NBTTagCompound getTagCompound() {
-      return this.tagCompound;
-   }
+    public NBTTagCompound getTagCompound() {
+        return this.tagCompound;
+    }
 
-   public Entity getEntity(World var1) {
-      return var1 == null ? null : var1.getEntityByID(this.entityId);
-   }
+    public Entity getEntity(World par0) {
+        return par0 == null ? null : par0.getEntityByID(this.entityId);
+    }
 }

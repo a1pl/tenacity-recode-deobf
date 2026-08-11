@@ -10,41 +10,41 @@ import net.minecraft.server.MinecraftServer;
 import net.minecraft.util.BlockPos;
 
 public class CommandSetDefaultSpawnpoint extends CommandBase {
-   @Override
-   public String getCommandName() {
-      return "setworldspawn";
-   }
+    @Override
+    public String getCommandName() {
+        return "setworldspawn";
+    }
 
-   @Override
-   public int getRequiredPermissionLevel() {
-      return 2;
-   }
+    @Override
+    public int getRequiredPermissionLevel() {
+        return 2;
+    }
 
-   @Override
-   public String getCommandUsage(ICommandSender var1) {
-      return "commands.setworldspawn.usage";
-   }
+    @Override
+    public String getCommandUsage(ICommandSender par0) {
+        return "commands.setworldspawn.usage";
+    }
 
-   @Override
-   public void processCommand(ICommandSender var1, String[] var2) throws CommandException {
-      BlockPos var3;
-      if (var2.length == 0) {
-         var3 = getCommandSenderAsPlayer(var1).getPosition();
-      } else {
-         if (var2.length != 3 || var1.getEntityWorld() == null) {
-            throw new WrongUsageException("commands.setworldspawn.usage");
-         }
+    @Override
+    public void processCommand(ICommandSender par0, String[] par1) throws CommandException {
+        BlockPos var3;
+        if (par1.length == 0) {
+            var3 = getCommandSenderAsPlayer(par0).getPosition();
+        } else {
+            if (par1.length != 3 || par0.getEntityWorld() == null) {
+                throw new WrongUsageException("commands.setworldspawn.usage");
+            }
 
-         var3 = parseBlockPos(var1, var2, 0, true);
-      }
+            var3 = parseBlockPos(par0, par1, 0, true);
+        }
 
-      var1.getEntityWorld().setSpawnPoint(var3);
-      MinecraftServer.getServer().getConfigurationManager().sendPacketToAllPlayers(new S05PacketSpawnPosition(var3));
-      notifyOperators(var1, this, "commands.setworldspawn.success", var3.getX(), var3.getY(), var3.getZ());
-   }
+        par0.getEntityWorld().setSpawnPoint(var3);
+        MinecraftServer.getServer().getConfigurationManager().sendPacketToAllPlayers(new S05PacketSpawnPosition(var3));
+        notifyOperators(par0, this, "commands.setworldspawn.success", var3.getX(), var3.getY(), var3.getZ());
+    }
 
-   @Override
-   public List<String> addTabCompletionOptions(ICommandSender var1, String[] var2, BlockPos var3) {
-      return var2.length > 0 && var2.length <= 3 ? func_175771_a(var2, 0, var3) : null;
-   }
+    @Override
+    public List<String> addTabCompletionOptions(ICommandSender par0, String[] par1, BlockPos par2) {
+        return par1.length > 0 && par1.length <= 3 ? func_175771_a(par1, 0, par2) : null;
+    }
 }

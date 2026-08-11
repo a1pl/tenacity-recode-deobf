@@ -5,17 +5,17 @@ import net.minecraft.entity.monster.EntitySilverfish;
 import net.minecraft.util.ResourceLocation;
 
 public class RenderSilverfish extends RenderLiving<EntitySilverfish> {
-   private static final ResourceLocation silverfishTextures = new ResourceLocation("textures/entity/silverfish.png");
+    private static final ResourceLocation silverfishTextures = new ResourceLocation("textures/entity/silverfish.png");
 
-   public RenderSilverfish(RenderManager var1) {
-      super(var1, new ModelSilverfish(), 0.3F);
-   }
+    public RenderSilverfish(RenderManager par0) {
+        super(par0, new ModelSilverfish(), 0.3F);
+    }
 
-   protected float getDeathMaxRotation(EntitySilverfish var1) {
-      return 180.0F;
-   }
+    protected float getDeathMaxRotation(EntitySilverfish par0) {
+        return 180.0F;
+    }
 
-   protected ResourceLocation getEntityTexture(EntitySilverfish var1) {
-      return silverfishTextures;
-   }
+    protected ResourceLocation getEntityTexture(EntitySilverfish par0) {
+        return silverfishTextures;
+    }
 }

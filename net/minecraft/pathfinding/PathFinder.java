@@ -6,87 +6,89 @@ import net.minecraft.world.IBlockAccess;
 import net.minecraft.world.pathfinder.NodeProcessor;
 
 public class PathFinder {
-   private Path path = new Path();
-   private PathPoint[] pathOptions = new PathPoint[32];
-   private NodeProcessor nodeProcessor;
+    private Path path = new Path();
+    private PathPoint[] pathOptions = new PathPoint[32];
+    private NodeProcessor nodeProcessor;
 
-   public PathFinder(NodeProcessor var1) {
-      this.nodeProcessor = var1;
-   }
+    public PathFinder(NodeProcessor par0) {
+        this.nodeProcessor = par0;
+    }
 
-   public PathEntity createEntityPathTo(IBlockAccess var1, Entity var2, Entity var3, float var4) {
-      return this.createEntityPathTo(var1, var2, var3.posX, var3.getEntityBoundingBox().minY, var3.posZ, var4);
-   }
+    public PathEntity createEntityPathTo(IBlockAccess par0, Entity par1, Entity par2, float par3) {
+        return this.createEntityPathTo(par0, par1, par2.posX, par2.getEntityBoundingBox().minY, par2.posZ, par3);
+    }
 
-   public PathEntity createEntityPathTo(IBlockAccess var1, Entity var2, BlockPos var3, float var4) {
-      return this.createEntityPathTo(var1, var2, var3.getX() + 0.5F, var3.getY() + 0.5F, var3.getZ() + 0.5F, var4);
-   }
+    public PathEntity createEntityPathTo(IBlockAccess par0, Entity par1, BlockPos par2, float par3) {
+        return this.createEntityPathTo(par0, par1, par2.getX() + 0.5F, par2.getY() + 0.5F, par2.getZ() + 0.5F, par3);
+    }
 
-   private PathEntity createEntityPathTo(IBlockAccess var1, Entity var2, double var3, double var5, double var7, float var9) {
-      this.path.clearPath();
-      this.nodeProcessor.initProcessor(var1, var2);
-      PathPoint var10 = this.nodeProcessor.getPathPointTo(var2);
-      PathPoint var11 = this.nodeProcessor.getPathPointToCoords(var2, var3, var5, var7);
-      PathEntity var12 = this.addToPath(var2, var10, var11, var9);
-      this.nodeProcessor.postProcess();
-      return var12;
-   }
+    private PathEntity createEntityPathTo(
+        IBlockAccess par0, Entity par1, double par2, double par3, double par4, float par5
+    ) {
+        this.path.clearPath();
+        this.nodeProcessor.initProcessor(par0, par1);
+        PathPoint var10 = this.nodeProcessor.getPathPointTo(par1);
+        PathPoint var11 = this.nodeProcessor.getPathPointToCoords(par1, par2, par4, par4);
+        PathEntity var12 = this.addToPath(par1, var10, var11, par5);
+        this.nodeProcessor.postProcess();
+        return var12;
+    }
 
-   private PathEntity addToPath(Entity var1, PathPoint var2, PathPoint var3, float var4) {
-      var2.totalPathDistance = 0.0F;
-      var2.distanceToNext = var2.distanceToSquared(var3);
-      var2.distanceToTarget = var2.distanceToNext;
-      this.path.clearPath();
-      this.path.addPoint(var2);
-      PathPoint var5 = var2;
+    private PathEntity addToPath(Entity par0, PathPoint par1, PathPoint par2, float par3) {
+        par1.totalPathDistance = 0.0F;
+        par1.distanceToNext = par1.distanceToSquared(par2);
+        par1.distanceToTarget = par1.distanceToNext;
+        this.path.clearPath();
+        this.path.addPoint(par1);
+        PathPoint var5 = par1;
 
-      while (!this.path.isPathEmpty()) {
-         PathPoint var6 = this.path.dequeue();
-         if (var6.equals(var3)) {
-            return this.createEntityPath(var2, var3);
-         }
-
-         if (var6.distanceToSquared(var3) < var5.distanceToSquared(var3)) {
-            var5 = var6;
-         }
-
-         var6.visited = true;
-         int var7 = this.nodeProcessor.findPathOptions(this.pathOptions, var1, var6, var3, var4);
-
-         for (int var8 = 0; var8 < var7; var8++) {
-            PathPoint var9 = this.pathOptions[var8];
-            float var10 = var6.totalPathDistance + var6.distanceToSquared(var9);
-            if (var10 < var4 * 2.0F && (!var9.isAssigned() || var10 < var9.totalPathDistance)) {
-               var9.previous = var6;
-               var9.totalPathDistance = var10;
-               var9.distanceToNext = var9.distanceToSquared(var3);
-               if (var9.isAssigned()) {
-                  this.path.changeDistance(var9, var9.totalPathDistance + var9.distanceToNext);
-               } else {
-                  var9.distanceToTarget = var9.totalPathDistance + var9.distanceToNext;
-                  this.path.addPoint(var9);
-               }
+        while (!this.path.isPathEmpty()) {
+            PathPoint var6 = this.path.dequeue();
+            if (var6.equals(par2)) {
+                return this.createEntityPath(par1, par2);
             }
-         }
-      }
 
-      return var5 == var2 ? null : this.createEntityPath(var2, var5);
-   }
+            if (var6.distanceToSquared(par2) < var5.distanceToSquared(par2)) {
+                var5 = var6;
+            }
 
-   private PathEntity createEntityPath(PathPoint var1, PathPoint var2) {
-      int var3 = 1;
+            var6.visited = true;
+            int var7 = this.nodeProcessor.findPathOptions(this.pathOptions, par0, var6, par2, par3);
 
-      for (PathPoint var4 = var2; var4.previous != null; var4 = var4.previous) {
-         var3++;
-      }
+            for (int var8 = 0; var8 < var7; var8++) {
+                PathPoint var9 = this.pathOptions[var8];
+                float var10 = var6.totalPathDistance + var6.distanceToSquared(var9);
+                if (var10 < par3 * 2.0F && (!var9.isAssigned() || var10 < var9.totalPathDistance)) {
+                    var9.previous = var6;
+                    var9.totalPathDistance = var10;
+                    var9.distanceToNext = var9.distanceToSquared(par2);
+                    if (var9.isAssigned()) {
+                        this.path.changeDistance(var9, var9.totalPathDistance + var9.distanceToNext);
+                    } else {
+                        var9.distanceToTarget = var9.totalPathDistance + var9.distanceToNext;
+                        this.path.addPoint(var9);
+                    }
+                }
+            }
+        }
 
-      PathPoint[] var7 = new PathPoint[var3];
-      PathPoint var5 = var2;
+        return var5 == par1 ? null : this.createEntityPath(par1, var5);
+    }
 
-      for (var7[--var3] = var2; var5.previous != null; var7[--var3] = var5) {
-         var5 = var5.previous;
-      }
+    private PathEntity createEntityPath(PathPoint par0, PathPoint par1) {
+        int var3 = 1;
 
-      return new PathEntity(var7);
-   }
+        for (PathPoint var4 = par1; var4.previous != null; var4 = var4.previous) {
+            var3++;
+        }
+
+        PathPoint[] var7 = new PathPoint[var3];
+        PathPoint var5 = par1;
+
+        for (var7[--var3] = par1; var5.previous != null; var7[--var3] = var5) {
+            var5 = var5.previous;
+        }
+
+        return new PathEntity(var7);
+    }
 }

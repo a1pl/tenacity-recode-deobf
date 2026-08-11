@@ -13,135 +13,139 @@ import net.minecraft.world.EnumSkyBlock;
 import net.minecraft.world.World;
 
 public class EmptyChunk extends Chunk {
-   public EmptyChunk(World var1, int var2, int var3) {
-      super(var1, var2, var3);
-   }
+    public EmptyChunk(World par0, int par1, int par2) {
+        super(par0, par1, par2);
+    }
 
-   @Override
-   public boolean isAtLocation(int var1, int var2) {
-      return var1 == this.xPosition && var2 == this.zPosition;
-   }
+    @Override
+    public boolean isAtLocation(int par0, int par1) {
+        return par0 == this.xPosition && par1 == this.zPosition;
+    }
 
-   @Override
-   public int getHeightValue(int var1, int var2) {
-      return 0;
-   }
+    @Override
+    public int getHeightValue(int par0, int par1) {
+        return 0;
+    }
 
-   @Override
-   public void generateHeightMap() {
-   }
+    @Override
+    public void generateHeightMap() {
+    }
 
-   @Override
-   public void generateSkylightMap() {
-   }
+    @Override
+    public void generateSkylightMap() {
+    }
 
-   @Override
-   public Block getBlock(BlockPos var1) {
-      return Blocks.air;
-   }
+    @Override
+    public Block getBlock(BlockPos par0) {
+        return Blocks.air;
+    }
 
-   @Override
-   public int getBlockLightOpacity(BlockPos var1) {
-      return 255;
-   }
+    @Override
+    public int getBlockLightOpacity(BlockPos par0) {
+        return 255;
+    }
 
-   @Override
-   public int getBlockMetadata(BlockPos var1) {
-      return 0;
-   }
+    @Override
+    public int getBlockMetadata(BlockPos par0) {
+        return 0;
+    }
 
-   @Override
-   public int getLightFor(EnumSkyBlock var1, BlockPos var2) {
-      return var1.defaultLightValue;
-   }
+    @Override
+    public int getLightFor(EnumSkyBlock par0, BlockPos par1) {
+        return par0.defaultLightValue;
+    }
 
-   @Override
-   public void setLightFor(EnumSkyBlock var1, BlockPos var2, int var3) {
-   }
+    @Override
+    public void setLightFor(EnumSkyBlock par0, BlockPos par1, int par2) {
+    }
 
-   @Override
-   public int getLightSubtracted(BlockPos var1, int var2) {
-      return 0;
-   }
+    @Override
+    public int getLightSubtracted(BlockPos par0, int par1) {
+        return 0;
+    }
 
-   @Override
-   public void addEntity(Entity var1) {
-   }
+    @Override
+    public void addEntity(Entity par0) {
+    }
 
-   @Override
-   public void removeEntity(Entity var1) {
-   }
+    @Override
+    public void removeEntity(Entity par0) {
+    }
 
-   @Override
-   public void removeEntityAtIndex(Entity var1, int var2) {
-   }
+    @Override
+    public void removeEntityAtIndex(Entity par0, int par1) {
+    }
 
-   @Override
-   public boolean canSeeSky(BlockPos var1) {
-      return false;
-   }
+    @Override
+    public boolean canSeeSky(BlockPos par0) {
+        return false;
+    }
 
-   @Override
-   public TileEntity getTileEntity(BlockPos var1, Chunk.EnumCreateEntityType var2) {
-      return null;
-   }
+    @Override
+    public TileEntity getTileEntity(BlockPos par0, Chunk.EnumCreateEntityType par1) {
+        return null;
+    }
 
-   @Override
-   public void addTileEntity(TileEntity var1) {
-   }
+    @Override
+    public void addTileEntity(TileEntity par0) {
+    }
 
-   @Override
-   public void addTileEntity(BlockPos var1, TileEntity var2) {
-   }
+    @Override
+    public void addTileEntity(BlockPos par0, TileEntity par1) {
+    }
 
-   @Override
-   public void removeTileEntity(BlockPos var1) {
-   }
+    @Override
+    public void removeTileEntity(BlockPos par0) {
+    }
 
-   @Override
-   public void onChunkLoad() {
-   }
+    @Override
+    public void onChunkLoad() {
+    }
 
-   @Override
-   public void onChunkUnload() {
-   }
+    @Override
+    public void onChunkUnload() {
+    }
 
-   @Override
-   public void setChunkModified() {
-   }
+    @Override
+    public void setChunkModified() {
+    }
 
-   @Override
-   public void getEntitiesWithinAABBForEntity(Entity var1, AxisAlignedBB var2, List<Entity> var3, Predicate<? super Entity> var4) {
-   }
+    @Override
+    public void getEntitiesWithinAABBForEntity(
+        Entity par0, AxisAlignedBB par1, List<Entity> par2, Predicate<? super Entity> par3
+    ) {
+    }
 
-   @Override
-   public <T extends Entity> void getEntitiesOfTypeWithinAAAB(Class<? extends T> var1, AxisAlignedBB var2, List<T> var3, Predicate<? super T> var4) {
-   }
+    @Override
+    public <T extends Entity> void getEntitiesOfTypeWithinAAAB(
+        Class<? extends T> par0, AxisAlignedBB par1, List<T> par2, Predicate<? super T> par3
+    ) {
+    }
 
-   @Override
-   public boolean needsSaving(boolean var1) {
-      return false;
-   }
+    @Override
+    public boolean needsSaving(boolean par0) {
+        return false;
+    }
 
-   @Override
-   public Random getRandomWithSeed(long var1) {
-      return new Random(
-         this.getWorld().getSeed()
-               + this.xPosition * this.xPosition * 4987142
-               + this.xPosition * 5947611
-               + this.zPosition * this.zPosition * 4392871L
-               + this.zPosition * 389711
-            ^ var1
-      );
-   }
+    @Override
+    public Random getRandomWithSeed(long par0) {
+        return new Random(
+            this.getWorld().getSeed()
+                    + this.xPosition * this.xPosition * 4987142
+                    + this.xPosition * 5947611
+                    + this.zPosition * this.zPosition * 4392871L
+                    + this.zPosition * 389711
+                ^ par0
+        );
+    }
 
-   @Override
-   public boolean isEmpty() {
-      return true;
-   }
+    @Override
+    public boolean isEmpty() {
+        return true;
+    }
 
-   @Override
-   public boolean getAreLevelsEmpty(int var1, int var2) {
-      return true;
-   }
+    @Override
+    public boolean getAreLevelsEmpty(int par0, int par1) {
+        return true;
+    }
 }

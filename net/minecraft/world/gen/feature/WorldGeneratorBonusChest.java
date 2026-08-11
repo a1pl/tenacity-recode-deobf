@@ -12,60 +12,70 @@ import net.minecraft.util.WeightedRandomChestContent;
 import net.minecraft.world.World;
 
 public class WorldGeneratorBonusChest extends WorldGenerator {
-   private final List<WeightedRandomChestContent> chestItems;
-   private final int itemsToGenerateInBonusChest;
+    private final List<WeightedRandomChestContent> chestItems;
+    private final int itemsToGenerateInBonusChest;
 
-   public WorldGeneratorBonusChest(List<WeightedRandomChestContent> var1, int var2) {
-      this.chestItems = var1;
-      this.itemsToGenerateInBonusChest = var2;
-   }
+    public WorldGeneratorBonusChest(List<WeightedRandomChestContent> par0, int par1) {
+        this.chestItems = par0;
+        this.itemsToGenerateInBonusChest = par1;
+    }
 
-   @Override
-   public boolean generate(World var1, Random var2, BlockPos var3) {
-      Block var4;
-      while (((var4 = var1.getBlockState(var3).getBlock()).getMaterial() == Material.air || var4.getMaterial() == Material.leaves) && var3.getY() > 1) {
-         var3 = var3.down();
-      }
+    @Override
+    public boolean generate(World par0, Random par1, BlockPos par2) {
+        Block var4;
+        while (
+            (
+                    (var4 = par0.getBlockState(par2).getBlock()).getMaterial() == Material.air
+                        || var4.getMaterial() == Material.leaves
+                )
+                && par2.getY() > 1
+        ) {
+            par2 = par2.down();
+        }
 
-      if (var3.getY() < 1) {
-         return false;
-      } else {
-         var3 = var3.up();
+        if (par2.getY() < 1) {
+            return false;
+        }
 
-         for (int var5 = 0; var5 < 4; var5++) {
-            BlockPos var6 = var3.add(var2.nextInt(4) - var2.nextInt(4), var2.nextInt(3) - var2.nextInt(3), var2.nextInt(4) - var2.nextInt(4));
-            if (var1.isAirBlock(var6) && World.doesBlockHaveSolidTopSurface(var1, var6.down())) {
-               var1.setBlockState(var6, Blocks.chest.getDefaultState(), 2);
-               TileEntity var7 = var1.getTileEntity(var6);
-               if (var7 instanceof TileEntityChest) {
-                  WeightedRandomChestContent.generateChestContents(var2, this.chestItems, (TileEntityChest)var7, this.itemsToGenerateInBonusChest);
-               }
+        par2 = par2.up();
 
-               BlockPos var8 = var6.east();
-               BlockPos var9 = var6.west();
-               BlockPos var10 = var6.north();
-               BlockPos var11 = var6.south();
-               if (var1.isAirBlock(var9) && World.doesBlockHaveSolidTopSurface(var1, var9.down())) {
-                  var1.setBlockState(var9, Blocks.torch.getDefaultState(), 2);
-               }
+        for (int var5 = 0; var5 < 4; var5++) {
+            BlockPos var6 = par2.add(
+                par1.nextInt(4) - par1.nextInt(4), par1.nextInt(3) - par1.nextInt(3), par1.nextInt(4) - par1.nextInt(4)
+            );
+            if (par0.isAirBlock(var6) && World.doesBlockHaveSolidTopSurface(par0, var6.down())) {
+                par0.setBlockState(var6, Blocks.chest.getDefaultState(), 2);
+                TileEntity var7 = par0.getTileEntity(var6);
+                if (var7 instanceof TileEntityChest) {
+                    WeightedRandomChestContent.generateChestContents(
+                        par1, this.chestItems, (TileEntityChest)var7, this.itemsToGenerateInBonusChest
+                    );
+                }
 
-               if (var1.isAirBlock(var8) && World.doesBlockHaveSolidTopSurface(var1, var8.down())) {
-                  var1.setBlockState(var8, Blocks.torch.getDefaultState(), 2);
-               }
+                BlockPos var8 = var6.east();
+                BlockPos var9 = var6.west();
+                BlockPos var10 = var6.north();
+                BlockPos var11 = var6.south();
+                if (par0.isAirBlock(var9) && World.doesBlockHaveSolidTopSurface(par0, var9.down())) {
+                    par0.setBlockState(var9, Blocks.torch.getDefaultState(), 2);
+                }
 
-               if (var1.isAirBlock(var10) && World.doesBlockHaveSolidTopSurface(var1, var10.down())) {
-                  var1.setBlockState(var10, Blocks.torch.getDefaultState(), 2);
-               }
+                if (par0.isAirBlock(var8) && World.doesBlockHaveSolidTopSurface(par0, var8.down())) {
+                    par0.setBlockState(var8, Blocks.torch.getDefaultState(), 2);
+                }
 
-               if (var1.isAirBlock(var11) && World.doesBlockHaveSolidTopSurface(var1, var11.down())) {
-                  var1.setBlockState(var11, Blocks.torch.getDefaultState(), 2);
-               }
+                if (par0.isAirBlock(var10) && World.doesBlockHaveSolidTopSurface(par0, var10.down())) {
+                    par0.setBlockState(var10, Blocks.torch.getDefaultState(), 2);
+                }
 
-               return true;
+                if (par0.isAirBlock(var11) && World.doesBlockHaveSolidTopSurface(par0, var11.down())) {
+                    par0.setBlockState(var11, Blocks.torch.getDefaultState(), 2);
+                }
+
+                return true;
             }
-         }
+        }
 
-         return false;
-      }
-   }
+        return false;
+    }
 }

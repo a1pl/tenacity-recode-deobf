@@ -16,77 +16,77 @@ import net.minecraft.util.EnumWorldBlockLayer;
 import net.minecraft.world.World;
 
 public class BlockStainedGlass extends BlockBreakable {
-   public static final PropertyEnum<EnumDyeColor> COLOR = PropertyEnum.create("color", EnumDyeColor.class);
+    public static final PropertyEnum<EnumDyeColor> COLOR = PropertyEnum.create("color", EnumDyeColor.class);
 
-   public BlockStainedGlass(Material var1) {
-      super(var1, false);
-      this.setDefaultState(this.blockState.getBaseState().withProperty(COLOR, EnumDyeColor.WHITE));
-      this.setCreativeTab(CreativeTabs.tabBlock);
-   }
+    public BlockStainedGlass(Material par0) {
+        super(par0, false);
+        this.setDefaultState(this.blockState.getBaseState().withProperty(COLOR, EnumDyeColor.WHITE));
+        this.setCreativeTab(CreativeTabs.tabBlock);
+    }
 
-   @Override
-   public int damageDropped(IBlockState var1) {
-      return var1.getValue(COLOR).getMetadata();
-   }
+    @Override
+    public int damageDropped(IBlockState par0) {
+        return par0.getValue(COLOR).getMetadata();
+    }
 
-   @Override
-   public void getSubBlocks(Item var1, CreativeTabs var2, List<ItemStack> var3) {
-      for (EnumDyeColor var7 : EnumDyeColor.values()) {
-         var3.add(new ItemStack(var1, 1, var7.getMetadata()));
-      }
-   }
+    @Override
+    public void getSubBlocks(Item par0, CreativeTabs par1, List<ItemStack> par2) {
+        for (EnumDyeColor var7 : EnumDyeColor.values()) {
+            par2.add(new ItemStack(par0, 1, var7.getMetadata()));
+        }
+    }
 
-   @Override
-   public MapColor getMapColor(IBlockState var1) {
-      return var1.getValue(COLOR).getMapColor();
-   }
+    @Override
+    public MapColor getMapColor(IBlockState par0) {
+        return par0.getValue(COLOR).getMapColor();
+    }
 
-   @Override
-   public EnumWorldBlockLayer getBlockLayer() {
-      return EnumWorldBlockLayer.TRANSLUCENT;
-   }
+    @Override
+    public EnumWorldBlockLayer getBlockLayer() {
+        return EnumWorldBlockLayer.TRANSLUCENT;
+    }
 
-   @Override
-   public int quantityDropped(Random var1) {
-      return 0;
-   }
+    @Override
+    public int quantityDropped(Random par0) {
+        return 0;
+    }
 
-   @Override
-   protected boolean canSilkHarvest() {
-      return true;
-   }
+    @Override
+    protected boolean canSilkHarvest() {
+        return true;
+    }
 
-   @Override
-   public boolean isFullCube() {
-      return false;
-   }
+    @Override
+    public boolean isFullCube() {
+        return false;
+    }
 
-   @Override
-   public IBlockState getStateFromMeta(int var1) {
-      return this.getDefaultState().withProperty(COLOR, EnumDyeColor.byMetadata(var1));
-   }
+    @Override
+    public IBlockState getStateFromMeta(int par0) {
+        return this.getDefaultState().withProperty(COLOR, EnumDyeColor.byMetadata(par0));
+    }
 
-   @Override
-   public void onBlockAdded(World var1, BlockPos var2, IBlockState var3) {
-      if (!var1.isRemote) {
-         BlockBeacon.updateColorAsync(var1, var2);
-      }
-   }
+    @Override
+    public void onBlockAdded(World par0, BlockPos par1, IBlockState par2) {
+        if (!par0.isRemote) {
+            BlockBeacon.updateColorAsync(par0, par1);
+        }
+    }
 
-   @Override
-   public void breakBlock(World var1, BlockPos var2, IBlockState var3) {
-      if (!var1.isRemote) {
-         BlockBeacon.updateColorAsync(var1, var2);
-      }
-   }
+    @Override
+    public void breakBlock(World par0, BlockPos par1, IBlockState par2) {
+        if (!par0.isRemote) {
+            BlockBeacon.updateColorAsync(par0, par1);
+        }
+    }
 
-   @Override
-   public int getMetaFromState(IBlockState var1) {
-      return var1.getValue(COLOR).getMetadata();
-   }
+    @Override
+    public int getMetaFromState(IBlockState par0) {
+        return par0.getValue(COLOR).getMetadata();
+    }
 
-   @Override
-   protected BlockState createBlockState() {
-      return new BlockState(this, COLOR);
-   }
+    @Override
+    protected BlockState createBlockState() {
+        return new BlockState(this, COLOR);
+    }
 }

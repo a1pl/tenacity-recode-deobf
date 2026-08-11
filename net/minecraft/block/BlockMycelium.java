@@ -15,62 +15,76 @@ import net.minecraft.world.IBlockAccess;
 import net.minecraft.world.World;
 
 public class BlockMycelium extends Block {
-   public static final PropertyBool SNOWY = PropertyBool.create("snowy");
+    public static final PropertyBool SNOWY = PropertyBool.create("snowy");
 
-   protected BlockMycelium() {
-      super(Material.grass, MapColor.purpleColor);
-      this.setDefaultState(this.blockState.getBaseState().withProperty(SNOWY, false));
-      this.setTickRandomly(true);
-      this.setCreativeTab(CreativeTabs.tabBlock);
-   }
+    protected BlockMycelium() {
+        super(Material.grass, MapColor.purpleColor);
+        this.setDefaultState(this.blockState.getBaseState().withProperty(SNOWY, false));
+        this.setTickRandomly(true);
+        this.setCreativeTab(CreativeTabs.tabBlock);
+    }
 
-   @Override
-   public IBlockState getActualState(IBlockState var1, IBlockAccess var2, BlockPos var3) {
-      Block var4 = var2.getBlockState(var3.up()).getBlock();
-      return var1.withProperty(SNOWY, var4 == Blocks.snow || var4 == Blocks.snow_layer);
-   }
+    @Override
+    public IBlockState getActualState(IBlockState par0, IBlockAccess par1, BlockPos par2) {
+        Block var4 = par1.getBlockState(par2.up()).getBlock();
+        return par0.withProperty(SNOWY, var4 == Blocks.snow || var4 == Blocks.snow_layer);
+    }
 
-   @Override
-   public void updateTick(World var1, BlockPos var2, IBlockState var3, Random var4) {
-      if (!var1.isRemote) {
-         if (var1.getLightFromNeighbors(var2.up()) < 4 && var1.getBlockState(var2.up()).getBlock().getLightOpacity() > 2) {
-            var1.setBlockState(var2, Blocks.dirt.getDefaultState().withProperty(BlockDirt.VARIANT, BlockDirt.DirtType.DIRT));
-         } else if (var1.getLightFromNeighbors(var2.up()) >= 9) {
-            for (int var5 = 0; var5 < 4; var5++) {
-               BlockPos var6 = var2.add(var4.nextInt(3) - 1, var4.nextInt(5) - 3, var4.nextInt(3) - 1);
-               IBlockState var7 = var1.getBlockState(var6);
-               Block var8 = var1.getBlockState(var6.up()).getBlock();
-               if (var7.getBlock() == Blocks.dirt
-                  && var7.getValue(BlockDirt.VARIANT) == BlockDirt.DirtType.DIRT
-                  && var1.getLightFromNeighbors(var6.up()) >= 4
-                  && var8.getLightOpacity() <= 2) {
-                  var1.setBlockState(var6, this.getDefaultState());
-               }
+    @Override
+    public void updateTick(World par0, BlockPos par1, IBlockState par2, Random par3) {
+        if (!par0.isRemote) {
+            if (par0.getLightFromNeighbors(par1.up()) < 4
+                && par0.getBlockState(par1.up()).getBlock().getLightOpacity() > 2) {
+                par0.setBlockState(
+                    par1, Blocks.dirt.getDefaultState().withProperty(BlockDirt.VARIANT, BlockDirt.DirtType.DIRT)
+                );
+            } else if (par0.getLightFromNeighbors(par1.up()) >= 9) {
+                for (int var5 = 0; var5 < 4; var5++) {
+                    BlockPos var6 = par1.add(par3.nextInt(3) - 1, par3.nextInt(5) - 3, par3.nextInt(3) - 1);
+                    IBlockState var7 = par0.getBlockState(var6);
+                    Block var8 = par0.getBlockState(var6.up()).getBlock();
+                    if (var7.getBlock() == Blocks.dirt
+                        && var7.getValue(BlockDirt.VARIANT) == BlockDirt.DirtType.DIRT
+                        && par0.getLightFromNeighbors(var6.up()) >= 4
+                        && var8.getLightOpacity() <= 2) {
+                        par0.setBlockState(var6, this.getDefaultState());
+                    }
+                }
             }
-         }
-      }
-   }
+        }
+    }
 
-   @Override
-   public void randomDisplayTick(World var1, BlockPos var2, IBlockState var3, Random var4) {
-      super.randomDisplayTick(var1, var2, var3, var4);
-      if (var4.nextInt(10) == 0) {
-         var1.spawnParticle(EnumParticleTypes.TOWN_AURA, var2.getX() + var4.nextFloat(), var2.getY() + 1.1F, var2.getZ() + var4.nextFloat(), 0.0, 0.0, 0.0);
-      }
-   }
+    @Override
+    public void randomDisplayTick(World par0, BlockPos par1, IBlockState par2, Random par3) {
+        super.randomDisplayTick(par0, par1, par2, par3);
+        if (par3.nextInt(10) == 0) {
+            par0.spawnParticle(
+                EnumParticleTypes.TOWN_AURA,
+                par1.getX() + par3.nextFloat(),
+                par1.getY() + 1.1F,
+                par1.getZ() + par3.nextFloat(),
+                0.0,
+                0.0,
+                0.0
+            );
+        }
+    }
 
-   @Override
-   public Item getItemDropped(IBlockState var1, Random var2, int var3) {
-      return Blocks.dirt.getItemDropped(Blocks.dirt.getDefaultState().withProperty(BlockDirt.VARIANT, BlockDirt.DirtType.DIRT), var2, var3);
-   }
+    @Override
+    public Item getItemDropped(IBlockState par0, Random par1, int par2) {
+        return Blocks.dirt
+            .getItemDropped(
+                Blocks.dirt.getDefaultState().withProperty(BlockDirt.VARIANT, BlockDirt.DirtType.DIRT), par1, par2
+            );
+    }
 
-   @Override
-   public int getMetaFromState(IBlockState var1) {
-      return 0;
-   }
+    @Override
+    public int getMetaFromState(IBlockState par0) {
+        return 0;
+    }
 
-   @Override
-   protected BlockState createBlockState() {
-      return new BlockState(this, SNOWY);
-   }
+    @Override
+    protected BlockState createBlockState() {
+        return new BlockState(this, SNOWY);
+    }
 }

@@ -8,18 +8,18 @@ import net.minecraft.client.renderer.entity.RenderManager;
 import net.minecraft.entity.passive.EntityCow;
 
 public class ModelAdapterCow extends ModelAdapterQuadruped {
-   public ModelAdapterCow() {
-      super(EntityCow.class, "cow", 0.7F);
-   }
+    public ModelAdapterCow() {
+        super(EntityCow.class, "cow", 0.7F);
+    }
 
-   @Override
-   public ModelBase makeModel() {
-      return new ModelCow();
-   }
+    @Override
+    public ModelBase makeModel() {
+        return new ModelCow();
+    }
 
-   @Override
-   public IEntityRenderer makeEntityRender(ModelBase var1, float var2) {
-      RenderManager var3 = Minecraft.getMinecraft().getRenderManager();
-      return new RenderCow(var3, var1, var2);
-   }
+    @Override
+    public IEntityRenderer makeEntityRender(ModelBase par0, float par1) {
+        RenderManager var3 = Minecraft.getMinecraft().getRenderManager();
+        return new RenderCow(var3, par0, par1);
+    }
 }

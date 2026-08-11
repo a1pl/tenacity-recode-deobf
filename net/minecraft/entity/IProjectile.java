@@ -1,5 +1,5 @@
 package net.minecraft.entity;
 
 public interface IProjectile {
-   void setThrowableHeading(double var1, double var3, double var5, float var7, float var8);
+    void setThrowableHeading(double par0, double par1, double par2, float par3, float par4);
 }

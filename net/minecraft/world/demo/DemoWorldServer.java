@@ -9,12 +9,14 @@ import net.minecraft.world.storage.ISaveHandler;
 import net.minecraft.world.storage.WorldInfo;
 
 public class DemoWorldServer extends WorldServer {
-   private static final long demoWorldSeed = -343522682L;
-   public static final WorldSettings demoWorldSettings = new WorldSettings(demoWorldSeed, WorldSettings.GameType.SURVIVAL, true, false, WorldType.DEFAULT)
-      .enableBonusChest();
+    private static final long demoWorldSeed = "North Carolina".hashCode();
+    public static final WorldSettings demoWorldSettings = new WorldSettings(
+            demoWorldSeed, WorldSettings.GameType.SURVIVAL, true, false, WorldType.DEFAULT
+        )
+        .enableBonusChest();
 
-   public DemoWorldServer(MinecraftServer var1, ISaveHandler var2, WorldInfo var3, int var4, Profiler var5) {
-      super(var1, var2, var3, var4, var5);
-      this.worldInfo.populateFromWorldSettings(demoWorldSettings);
-   }
+    public DemoWorldServer(MinecraftServer par0, ISaveHandler par1, WorldInfo par2, int par3, Profiler par4) {
+        super(par0, par1, par2, par3, par4);
+        this.worldInfo.populateFromWorldSettings(demoWorldSettings);
+    }
 }

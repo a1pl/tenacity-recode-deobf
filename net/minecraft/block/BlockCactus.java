@@ -16,106 +16,120 @@ import net.minecraft.util.EnumWorldBlockLayer;
 import net.minecraft.world.World;
 
 public class BlockCactus extends Block {
-   public static final PropertyInteger AGE = PropertyInteger.create("age", 0, 15);
+    public static final PropertyInteger AGE = PropertyInteger.create("age", 0, 15);
 
-   protected BlockCactus() {
-      super(Material.cactus);
-      this.setDefaultState(this.blockState.getBaseState().withProperty(AGE, 0));
-      this.setTickRandomly(true);
-      this.setCreativeTab(CreativeTabs.tabDecorations);
-   }
+    protected BlockCactus() {
+        super(Material.cactus);
+        this.setDefaultState(this.blockState.getBaseState().withProperty(AGE, 0));
+        this.setTickRandomly(true);
+        this.setCreativeTab(CreativeTabs.tabDecorations);
+    }
 
-   @Override
-   public void updateTick(World var1, BlockPos var2, IBlockState var3, Random var4) {
-      BlockPos var5 = var2.up();
-      if (var1.isAirBlock(var5)) {
-         int var6 = 1;
+    @Override
+    public void updateTick(World par0, BlockPos par1, IBlockState par2, Random par3) {
+        BlockPos var5 = par1.up();
+        if (par0.isAirBlock(var5)) {
+            int var6 = 1;
 
-         while (var1.getBlockState(var2.down(var6)).getBlock() == this) {
-            var6++;
-         }
-
-         if (var6 < 3) {
-            int var7 = var3.getValue(AGE);
-            if (var7 == 15) {
-               var1.setBlockState(var5, this.getDefaultState());
-               IBlockState var8 = var3.withProperty(AGE, 0);
-               var1.setBlockState(var2, var8, 4);
-               this.onNeighborBlockChange(var1, var5, var8, this);
-            } else {
-               var1.setBlockState(var2, var3.withProperty(AGE, var7 + 1), 4);
+            while (par0.getBlockState(par1.down(var6)).getBlock() == this) {
+                var6++;
             }
-         }
-      }
-   }
 
-   @Override
-   public AxisAlignedBB getCollisionBoundingBox(World var1, BlockPos var2, IBlockState var3) {
-      return new AxisAlignedBB(
-         var2.getX() + 0.0625F, var2.getY(), var2.getZ() + 0.0625F, var2.getX() + 1 - 0.0625F, var2.getY() + 1 - 0.0625F, var2.getZ() + 1 - 0.0625F
-      );
-   }
+            if (var6 < 3) {
+                int var7 = par2.getValue(AGE);
+                if (var7 == 15) {
+                    par0.setBlockState(var5, this.getDefaultState());
+                    IBlockState var8 = par2.withProperty(AGE, 0);
+                    par0.setBlockState(par1, var8, 4);
+                    this.onNeighborBlockChange(par0, var5, var8, this);
+                } else {
+                    par0.setBlockState(par1, par2.withProperty(AGE, var7 + 1), 4);
+                }
+            }
+        }
+    }
 
-   @Override
-   public AxisAlignedBB getSelectedBoundingBox(World var1, BlockPos var2) {
-      return new AxisAlignedBB(var2.getX() + 0.0625F, var2.getY(), var2.getZ() + 0.0625F, var2.getX() + 1 - 0.0625F, var2.getY() + 1, var2.getZ() + 1 - 0.0625F);
-   }
+    @Override
+    public AxisAlignedBB getCollisionBoundingBox(World par0, BlockPos par1, IBlockState par2) {
+        float var4 = 0.0625F;
+        return new AxisAlignedBB(
+            par1.getX() + var4,
+            par1.getY(),
+            par1.getZ() + var4,
+            par1.getX() + 1 - var4,
+            par1.getY() + 1 - var4,
+            par1.getZ() + 1 - var4
+        );
+    }
 
-   @Override
-   public boolean isFullCube() {
-      return false;
-   }
+    @Override
+    public AxisAlignedBB getSelectedBoundingBox(World par0, BlockPos par1) {
+        float var3 = 0.0625F;
+        return new AxisAlignedBB(
+            par1.getX() + var3,
+            par1.getY(),
+            par1.getZ() + var3,
+            par1.getX() + 1 - var3,
+            par1.getY() + 1,
+            par1.getZ() + 1 - var3
+        );
+    }
 
-   @Override
-   public boolean isOpaqueCube() {
-      return false;
-   }
+    @Override
+    public boolean isFullCube() {
+        return false;
+    }
 
-   @Override
-   public boolean canPlaceBlockAt(World var1, BlockPos var2) {
-      return super.canPlaceBlockAt(var1, var2) ? this.canBlockStay(var1, var2) : false;
-   }
+    @Override
+    public boolean isOpaqueCube() {
+        return false;
+    }
 
-   @Override
-   public void onNeighborBlockChange(World var1, BlockPos var2, IBlockState var3, Block var4) {
-      if (!this.canBlockStay(var1, var2)) {
-         var1.destroyBlock(var2, true);
-      }
-   }
+    @Override
+    public boolean canPlaceBlockAt(World par0, BlockPos par1) {
+        return super.canPlaceBlockAt(par0, par1) ? this.canBlockStay(par0, par1) : false;
+    }
 
-   public boolean canBlockStay(World var1, BlockPos var2) {
-      for (EnumFacing var4 : EnumFacing.Plane.HORIZONTAL) {
-         if (var1.getBlockState(var2.offset(var4)).getBlock().getMaterial().isSolid()) {
-            return false;
-         }
-      }
+    @Override
+    public void onNeighborBlockChange(World par0, BlockPos par1, IBlockState par2, Block par3) {
+        if (!this.canBlockStay(par0, par1)) {
+            par0.destroyBlock(par1, true);
+        }
+    }
 
-      Block var5 = var1.getBlockState(var2.down()).getBlock();
-      return var5 == Blocks.cactus || var5 == Blocks.sand;
-   }
+    public boolean canBlockStay(World par0, BlockPos par1) {
+        for (EnumFacing var4 : EnumFacing.Plane.HORIZONTAL) {
+            if (par0.getBlockState(par1.offset(var4)).getBlock().getMaterial().isSolid()) {
+                return false;
+            }
+        }
 
-   @Override
-   public void onEntityCollidedWithBlock(World var1, BlockPos var2, IBlockState var3, Entity var4) {
-      var4.attackEntityFrom(DamageSource.cactus, 1.0F);
-   }
+        Block var5 = par0.getBlockState(par1.down()).getBlock();
+        return var5 == Blocks.cactus || var5 == Blocks.sand;
+    }
 
-   @Override
-   public EnumWorldBlockLayer getBlockLayer() {
-      return EnumWorldBlockLayer.CUTOUT;
-   }
+    @Override
+    public void onEntityCollidedWithBlock(World par0, BlockPos par1, IBlockState par2, Entity par3) {
+        par3.attackEntityFrom(DamageSource.cactus, 1.0F);
+    }
 
-   @Override
-   public IBlockState getStateFromMeta(int var1) {
-      return this.getDefaultState().withProperty(AGE, var1);
-   }
+    @Override
+    public EnumWorldBlockLayer getBlockLayer() {
+        return EnumWorldBlockLayer.CUTOUT;
+    }
 
-   @Override
-   public int getMetaFromState(IBlockState var1) {
-      return var1.getValue(AGE);
-   }
+    @Override
+    public IBlockState getStateFromMeta(int par0) {
+        return this.getDefaultState().withProperty(AGE, par0);
+    }
 
-   @Override
-   protected BlockState createBlockState() {
-      return new BlockState(this, AGE);
-   }
+    @Override
+    public int getMetaFromState(IBlockState par0) {
+        return par0.getValue(AGE);
+    }
+
+    @Override
+    protected BlockState createBlockState() {
+        return new BlockState(this, AGE);
+    }
 }

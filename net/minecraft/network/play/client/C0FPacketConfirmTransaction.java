@@ -6,55 +6,55 @@ import net.minecraft.network.PacketBuffer;
 import net.minecraft.network.play.INetHandlerPlayServer;
 
 public class C0FPacketConfirmTransaction implements Packet<INetHandlerPlayServer> {
-   private int windowId;
-   private short uid;
-   private boolean accepted;
+    private int windowId;
+    private short uid;
+    private boolean accepted;
 
-   public C0FPacketConfirmTransaction() {
-   }
+    public C0FPacketConfirmTransaction() {
+    }
 
-   public C0FPacketConfirmTransaction(int var1, short var2, boolean var3) {
-      this.windowId = var1;
-      this.uid = var2;
-      this.accepted = var3;
-   }
+    public C0FPacketConfirmTransaction(int par0, short par1, boolean par2) {
+        this.windowId = par0;
+        this.uid = par1;
+        this.accepted = par2;
+    }
 
-   public void processPacket(INetHandlerPlayServer var1) {
-      var1.processConfirmTransaction(this);
-   }
+    public void processPacket(INetHandlerPlayServer par0) {
+        par0.processConfirmTransaction(this);
+    }
 
-   @Override
-   public void readPacketData(PacketBuffer var1) throws IOException {
-      this.windowId = var1.readByte();
-      this.uid = var1.readShort();
-      this.accepted = var1.readByte() != 0;
-   }
+    @Override
+    public void readPacketData(PacketBuffer par0) throws IOException {
+        this.windowId = par0.readByte();
+        this.uid = par0.readShort();
+        this.accepted = par0.readByte() != 0;
+    }
 
-   @Override
-   public void writePacketData(PacketBuffer var1) throws IOException {
-      var1.writeByte(this.windowId);
-      var1.writeShort(this.uid);
-      var1.writeByte(this.accepted ? 1 : 0);
-   }
+    @Override
+    public void writePacketData(PacketBuffer par0) throws IOException {
+        par0.writeByte(this.windowId);
+        par0.writeShort(this.uid);
+        par0.writeByte(this.accepted ? 1 : 0);
+    }
 
-   public int getWindowId() {
-      return this.windowId;
-   }
+    public int getWindowId() {
+        return this.windowId;
+    }
 
-   public short getUid() {
-      return this.uid;
-   }
+    public short getUid() {
+        return this.uid;
+    }
 
-   public void setWindowId(int var1) {
-      this.windowId = var1;
-   }
+    public void setWindowId(int par0) {
+        this.windowId = par0;
+    }
 
-   public void setUid(short var1) {
-      this.uid = var1;
-   }
+    public void setUid(short par0) {
+        this.uid = par0;
+    }
 
-   @Override
-   public int getID() {
-      return 5;
-   }
+    @Override
+    public int getID() {
+        return 5;
+    }
 }

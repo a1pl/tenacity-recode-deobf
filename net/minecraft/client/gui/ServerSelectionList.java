@@ -7,68 +7,68 @@ import net.minecraft.client.multiplayer.ServerList;
 import net.minecraft.client.network.LanServerDetector;
 
 public class ServerSelectionList extends GuiListExtended {
-   private final GuiMultiplayer owner;
-   private final List<ServerListEntryNormal> serverListInternet = Lists.newArrayList();
-   private final List<ServerListEntryLanDetected> serverListLan = Lists.newArrayList();
-   private final GuiListExtended.IGuiListEntry lanScanEntry = new ServerListEntryLanScan();
-   private int selectedSlotIndex = -1;
+    private final GuiMultiplayer owner;
+    private final List<ServerListEntryNormal> serverListInternet = Lists.newArrayList();
+    private final List<ServerListEntryLanDetected> serverListLan = Lists.newArrayList();
+    private final GuiListExtended.IGuiListEntry lanScanEntry = new ServerListEntryLanScan();
+    private int selectedSlotIndex = -1;
 
-   public ServerSelectionList(GuiMultiplayer var1, Minecraft var2, int var3, int var4, int var5, int var6, int var7) {
-      super(var2, var3, var4, var5, var6, var7);
-      this.owner = var1;
-   }
+    public ServerSelectionList(GuiMultiplayer par0, Minecraft par1, int par2, int par3, int par4, int par5, int par6) {
+        super(par1, par2, par3, par4, par5, par6);
+        this.owner = par0;
+    }
 
-   @Override
-   public GuiListExtended.IGuiListEntry getListEntry(int var1) {
-      if (var1 < this.serverListInternet.size()) {
-         return this.serverListInternet.get(var1);
-      } else {
-         var1 -= this.serverListInternet.size();
-         return var1 == 0 ? this.lanScanEntry : this.serverListLan.get(--var1);
-      }
-   }
+    @Override
+    public GuiListExtended.IGuiListEntry getListEntry(int par0) {
+        if (par0 < this.serverListInternet.size()) {
+            return this.serverListInternet.get(par0);
+        }
 
-   @Override
-   protected int getSize() {
-      return this.serverListInternet.size() + 1 + this.serverListLan.size();
-   }
+        par0 -= this.serverListInternet.size();
+        return par0 == 0 ? this.lanScanEntry : this.serverListLan.get(--par0);
+    }
 
-   public void setSelectedSlotIndex(int var1) {
-      this.selectedSlotIndex = var1;
-   }
+    @Override
+    protected int getSize() {
+        return this.serverListInternet.size() + 1 + this.serverListLan.size();
+    }
 
-   @Override
-   protected boolean isSelected(int var1) {
-      return var1 == this.selectedSlotIndex;
-   }
+    public void setSelectedSlotIndex(int par0) {
+        this.selectedSlotIndex = par0;
+    }
 
-   public int func_148193_k() {
-      return this.selectedSlotIndex;
-   }
+    @Override
+    protected boolean isSelected(int par0) {
+        return par0 == this.selectedSlotIndex;
+    }
 
-   public void func_148195_a(ServerList var1) {
-      this.serverListInternet.clear();
+    public int func_148193_k() {
+        return this.selectedSlotIndex;
+    }
 
-      for (int var2 = 0; var2 < var1.countServers(); var2++) {
-         this.serverListInternet.add(new ServerListEntryNormal(this.owner, var1.getServerData(var2)));
-      }
-   }
+    public void func_148195_a(ServerList par0) {
+        this.serverListInternet.clear();
 
-   public void func_148194_a(List<LanServerDetector.LanServer> var1) {
-      this.serverListLan.clear();
+        for (int var2 = 0; var2 < par0.countServers(); var2++) {
+            this.serverListInternet.add(new ServerListEntryNormal(this.owner, par0.getServerData(var2)));
+        }
+    }
 
-      for (LanServerDetector.LanServer var3 : var1) {
-         this.serverListLan.add(new ServerListEntryLanDetected(this.owner, var3));
-      }
-   }
+    public void func_148194_a(List<LanServerDetector.LanServer> par0) {
+        this.serverListLan.clear();
 
-   @Override
-   protected int getScrollBarX() {
-      return super.getScrollBarX() + 30;
-   }
+        for (LanServerDetector.LanServer var3 : par0) {
+            this.serverListLan.add(new ServerListEntryLanDetected(this.owner, var3));
+        }
+    }
 
-   @Override
-   public int getListWidth() {
-      return super.getListWidth() + 85;
-   }
+    @Override
+    protected int getScrollBarX() {
+        return super.getScrollBarX() + 30;
+    }
+
+    @Override
+    public int getListWidth() {
+        return super.getListWidth() + 85;
+    }
 }

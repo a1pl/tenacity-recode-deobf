@@ -9,39 +9,41 @@ import net.minecraft.world.ILockableContainer;
 import net.minecraft.world.LockCode;
 
 public abstract class TileEntityLockable extends TileEntity implements IInteractionObject, ILockableContainer {
-   private LockCode code = LockCode.EMPTY_CODE;
+    private LockCode code = LockCode.EMPTY_CODE;
 
-   @Override
-   public void readFromNBT(NBTTagCompound var1) {
-      super.readFromNBT(var1);
-      this.code = LockCode.fromNBT(var1);
-   }
+    @Override
+    public void readFromNBT(NBTTagCompound par0) {
+        super.readFromNBT(par0);
+        this.code = LockCode.fromNBT(par0);
+    }
 
-   @Override
-   public void writeToNBT(NBTTagCompound var1) {
-      super.writeToNBT(var1);
-      if (this.code != null) {
-         this.code.toNBT(var1);
-      }
-   }
+    @Override
+    public void writeToNBT(NBTTagCompound par0) {
+        super.writeToNBT(par0);
+        if (this.code != null) {
+            this.code.toNBT(par0);
+        }
+    }
 
-   @Override
-   public boolean isLocked() {
-      return this.code != null && !this.code.isEmpty();
-   }
+    @Override
+    public boolean isLocked() {
+        return this.code != null && !this.code.isEmpty();
+    }
 
-   @Override
-   public LockCode getLockCode() {
-      return this.code;
-   }
+    @Override
+    public LockCode getLockCode() {
+        return this.code;
+    }
 
-   @Override
-   public void setLockCode(LockCode var1) {
-      this.code = var1;
-   }
+    @Override
+    public void setLockCode(LockCode par0) {
+        this.code = par0;
+    }
 
-   @Override
-   public IChatComponent getDisplayName() {
-      return (IChatComponent)(this.hasCustomName() ? new ChatComponentText(this.getName()) : new ChatComponentTranslation(this.getName()));
-   }
+    @Override
+    public IChatComponent getDisplayName() {
+        return this.hasCustomName()
+            ? new ChatComponentText(this.getName())
+            : new ChatComponentTranslation(this.getName());
+    }
 }

@@ -1,25 +1,25 @@
 package net.optifine.shaders.config;
 
 public class ScreenShaderOptions {
-   private String name;
-   private ShaderOption[] shaderOptions;
-   private int columns;
+    private String name;
+    private ShaderOption[] shaderOptions;
+    private int columns;
 
-   public ScreenShaderOptions(String var1, ShaderOption[] var2, int var3) {
-      this.name = var1;
-      this.shaderOptions = var2;
-      this.columns = var3;
-   }
+    public ScreenShaderOptions(String par0, ShaderOption[] par1, int par2) {
+        this.name = par0;
+        this.shaderOptions = par1;
+        this.columns = par2;
+    }
 
-   public String getName() {
-      return this.name;
-   }
+    public String getName() {
+        return this.name;
+    }
 
-   public ShaderOption[] getShaderOptions() {
-      return this.shaderOptions;
-   }
+    public ShaderOption[] getShaderOptions() {
+        return this.shaderOptions;
+    }
 
-   public int getColumns() {
-      return this.columns;
-   }
+    public int getColumns() {
+        return this.columns;
+    }
 }

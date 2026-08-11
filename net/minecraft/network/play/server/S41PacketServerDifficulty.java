@@ -7,36 +7,36 @@ import net.minecraft.network.play.INetHandlerPlayClient;
 import net.minecraft.world.EnumDifficulty;
 
 public class S41PacketServerDifficulty implements Packet<INetHandlerPlayClient> {
-   private EnumDifficulty difficulty;
-   private boolean difficultyLocked;
+    private EnumDifficulty difficulty;
+    private boolean difficultyLocked;
 
-   public S41PacketServerDifficulty() {
-   }
+    public S41PacketServerDifficulty() {
+    }
 
-   public S41PacketServerDifficulty(EnumDifficulty var1, boolean var2) {
-      this.difficulty = var1;
-      this.difficultyLocked = var2;
-   }
+    public S41PacketServerDifficulty(EnumDifficulty par0, boolean par1) {
+        this.difficulty = par0;
+        this.difficultyLocked = par1;
+    }
 
-   public void processPacket(INetHandlerPlayClient var1) {
-      var1.handleServerDifficulty(this);
-   }
+    public void processPacket(INetHandlerPlayClient par0) {
+        par0.handleServerDifficulty(this);
+    }
 
-   @Override
-   public void readPacketData(PacketBuffer var1) throws IOException {
-      this.difficulty = EnumDifficulty.getDifficultyEnum(var1.readUnsignedByte());
-   }
+    @Override
+    public void readPacketData(PacketBuffer par0) throws IOException {
+        this.difficulty = EnumDifficulty.getDifficultyEnum(par0.readUnsignedByte());
+    }
 
-   @Override
-   public void writePacketData(PacketBuffer var1) throws IOException {
-      var1.writeByte(this.difficulty.getDifficultyId());
-   }
+    @Override
+    public void writePacketData(PacketBuffer par0) throws IOException {
+        par0.writeByte(this.difficulty.getDifficultyId());
+    }
 
-   public boolean isDifficultyLocked() {
-      return this.difficultyLocked;
-   }
+    public boolean isDifficultyLocked() {
+        return this.difficultyLocked;
+    }
 
-   public EnumDifficulty getDifficulty() {
-      return this.difficulty;
-   }
+    public EnumDifficulty getDifficulty() {
+        return this.difficulty;
+    }
 }
