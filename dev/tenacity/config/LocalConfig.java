@@ -15,4 +15,9 @@ public class LocalConfig {
         this.name = name;
         this.file = new File(Minecraft.getMinecraft().mcDataDir + "/Tenacity/Configs/" + name + ".json");
     }
+
+    // Explicit accessors added because Lombok's class-level @Getter/@Setter proved
+    // unreliable in this project's full compilation (see Client.java for the first case).
+    public String getName() { return name; }
+    public File getFile() { return file; }
 }

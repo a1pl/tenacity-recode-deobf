@@ -143,4 +143,9 @@ public enum Theme {//嘿嘿
             } else return Pair.of(HUDMod.color1.get(), HUDMod.color2.get());
         } else return colors;
     }
+
+    // Explicit accessors added because Lombok's class-level @Getter/@Setter proved
+    // unreliable in this project's full compilation (see Client.java for the first case).
+    public String getName() { return name; }
+    public boolean isGradient() { return gradient; }
 }

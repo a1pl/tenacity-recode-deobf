@@ -86,6 +86,11 @@ public class EventManager {
      * @param event The event to call the registered methods for.
      * @return The modified or processed event after calling the methods.
      */
+    /** Alias for {@link #call(Event)} - matches this codebase's other call sites' naming. */
+    public Event handleEvent(Event event) {
+        return call(event);
+    }
+
     public Event call(Event event) {
         Class<? extends Event> eventClass = event.getClass();
 

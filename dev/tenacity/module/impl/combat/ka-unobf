@@ -1,0 +1,723 @@
+package dev.tenacity.module.impl.combat;
+
+import dev.tenacity.event.impl.game.TickEvent;
+import dev.tenacity.event.impl.network.PacketSendEvent;
+import dev.tenacity.event.impl.player.BlockEvent;
+import dev.tenacity.event.impl.player.MotionEvent;
+import dev.tenacity.event.impl.render.Render3DEvent;
+import dev.tenacity.event.impl.render.AimPointEvent;
+import dev.tenacity.module.Category;
+import net.minecraft.util.MovingObjectPosition;
+import dev.tenacity.module.Module;
+import dev.tenacity.module.impl.combat.killaura.AuraAutoBlock;
+import dev.tenacity.module.impl.combat.killaura.AuraMath;
+import dev.tenacity.module.impl.combat.killaura.AuraTargets;
+import dev.tenacity.module.impl.combat.killaura.SilentRotationController;
+import dev.tenacity.module.settings.ParentAttribute;
+import dev.tenacity.Tenacity;
+import dev.tenacity.event.impl.player.CancelUseEvent;
+import dev.tenacity.event.impl.player.ClickEvent;
+import dev.tenacity.event.impl.player.ClickEventRight;
+import dev.tenacity.event.impl.player.MoveInputEvent;
+import dev.tenacity.management.RotationState;
+import dev.tenacity.module.impl.movement.Scaffold;
+import dev.tenacity.module.settings.impl.BooleanSetting;
+import dev.tenacity.module.settings.impl.ModeSetting;
+import dev.tenacity.module.settings.impl.MultipleBoolSetting;
+import dev.tenacity.module.settings.impl.NumberSetting;
+import dev.tenacity.utils.animations.Animation;
+import dev.tenacity.utils.animations.Direction;
+import dev.tenacity.utils.animations.impl.DecelerateAnimation;
+import dev.tenacity.utils.combat.AttackUtils;
+import dev.tenacity.utils.helper.RotationHelper;
+import dev.tenacity.utils.misc.RandomUtil;
+import dev.tenacity.utils.objects.GradientColorWheel;
+import dev.tenacity.utils.player.ItemUtil;
+import dev.tenacity.utils.player.MoveUtil;
+import dev.tenacity.utils.player.PlayerUtil;
+import dev.tenacity.utils.player.RotationUtil;
+import dev.tenacity.utils.render.RenderUtil;
+import dev.tenacity.utils.server.PacketUtils;
+import dev.tenacity.utils.time.TimerUtil;
+import net.minecraft.client.gui.inventory.GuiContainer;
+import net.minecraft.entity.EntityLivingBase;
+import net.minecraft.network.play.client.C02PacketUseEntity;
+import net.minecraft.util.AxisAlignedBB;
+import net.minecraft.util.Vec3;
+import net.minecraft.world.World;
+import net.minecraft.world.WorldSettings.GameType;
+
+import java.awt.Color;
+import java.util.ArrayList;
+import java.util.List;
+
+public class KillAura extends Module {
+
+    public static EntityLivingBase target;
+    /** Visual block state for the first-person pose (read by ItemRenderer). */
+    public static boolean blocking;
+    /** Compatibility flag read by Criticals/AntiAura. True only after this tick lands an attack. */
+    public static boolean attacking;
+
+    private static final int ROTATION_PRIORITY = 1;
+    // ponytail: refresh the world scan at a bounded cadence; retain the current target between scans.
+    private static final long TARGET_REFRESH_INTERVAL_MS = 100L;
+
+    // ── Runtime state ─────────────────────────────────────────────────────────
+    private final List<EntityLivingBase> validTargets = new ArrayList<>();
+    private final TimerUtil switchTime = new TimerUtil();
+    private final TimerUtil targetRefreshTimer = new TimerUtil(0L);
+    private World targetWorld;
+    private boolean targetsAreSorted;
+    private int targetIndex;
+
+    /** attack/block CPS timer (ms, decremented 50/tick). */
+    private long attackDelayMS;
+
+    /** Persistent server-side rotation base used by packet serialization. */
+    private float serverYaw, serverPitch;
+    /** Last computed raw target rotation (also used by AutoBlock packet builders). */
+    private float[] rotations = new float[2];
+
+    private final AuraAutoBlock autoBlockManager = new AuraAutoBlock();
+
+    private final TimerUtil regularRotationTimer = new TimerUtil();
+    private float smoothYawJitter, smoothPitchJitter, yawJitterTarget, pitchJitterTarget;
+    private final SilentRotationController silentRotationController = new SilentRotationController();
+    private EntityLivingBase silentControllerTarget;
+    private Vec3 silentAimPoint;
+    private boolean silentRotationPreempted;
+
+    // ── Target select ────────────────────────────────────────────────────────
+    public final ModeSetting   auraMode     = new ModeSetting("Attack Mode", "Single", "Single", "Switch");
+    public final BooleanSetting raycast      = new BooleanSetting("RayCast", false);
+    public final NumberSetting switchDelay   = new NumberSetting("Switch Delay", 200, 5000, 0, 1);
+    public final NumberSetting attackRange   = new NumberSetting("Range", 3, 6, 0, 0.1);
+
+    // ── Keep Sprint (Watchdog) ────────────────────────────────────────────────
+    public final BooleanSetting watchdogKeepSprint = new BooleanSetting("Keep Sprint", false);
+
+    // ── AutoBlock state (single dropdown; None = passive assist) ───────────────
+    public final ModeSetting    autoBlockMode  = new ModeSetting("Auto Block", "Fake",
+            "None", "Vanilla", "Watchdog", "Fake");
+    public final NumberSetting  autoBlockCPS   = new NumberSetting("AutoBlock CPS", 8, 10, 1, 0.5);
+
+    // ── Rotation ──────────────────────────────────────────────────────────────
+    public final ModeSetting    rotation      = new ModeSetting("Rotations", "Regular", "None", "Regular", "Silent");
+    public final NumberSetting  rotationSpeed = new NumberSetting("Rotation Speed", 120, 180, 1, 1);
+    private static final float REGULAR_YAW_JITTER_MULT = 0.08F;
+    private static final float REGULAR_PITCH_JITTER_MULT = 0.02F;
+    private static final float MAX_REGULAR_YAW_JITTER = 1.2F;
+    private static final float MAX_REGULAR_PITCH_JITTER = 0.75F;
+
+    // ── CPS ────────────────────────────────────────────────────────────────────
+    // ponytail: "1.9+ CPS" omitted (D5, no 1.8 cooldown) and the 1.8/1.9 swing-order toggle
+    // removed — always vanilla 1.8 order (swing before the attack packet).
+    public final NumberSetting  minCPS         = new NumberSetting("Min CPS", 10, 20, 0, 1);
+    public final NumberSetting  maxCPS         = new NumberSetting("Max CPS", 20, 20, 0, 1);
+
+    // ── Filters ───────────────────────────────────────────────────────────────
+    public final BooleanSetting throughWalls    = new BooleanSetting("Through walls", true);
+    public final BooleanSetting monsters         = new BooleanSetting("Mobs", true);
+    public final BooleanSetting animals          = new BooleanSetting("Animals", false);
+    public final BooleanSetting invisible        = new BooleanSetting("Invisibles", false);
+    /** Native multi-select grouping for entity filters. */
+    public final MultipleBoolSetting targets = new MultipleBoolSetting("Targets", monsters, animals, invisible);
+
+    // ── ESP ───────────────────────────────────────────────────────────────────
+    public final BooleanSetting esp = new BooleanSetting("ESP", true);
+    private final GradientColorWheel espColorWheel = new GradientColorWheel();
+    private final ModeSetting espColorMode = espColorWheel.createModeSetting("ESP Color Mode");
+    private final Animation espAnimation = new DecelerateAnimation(300, 1);
+    private EntityLivingBase espTarget;
+
+    public KillAura() {
+        super("KillAura", Category.COMBAT, "KillAura, ported faithfully to 1.8.9");
+
+        switchDelay.addParent(auraMode, m -> m.is("Switch"));
+
+        autoBlockCPS.addParent(autoBlockMode, m -> !m.is("None"));
+
+        rotationSpeed.addParent(rotation, m -> !m.is("None"));
+
+        espColorMode.addParent(esp, ParentAttribute.BOOLEAN_CONDITION);
+
+        addSettings(
+                auraMode, switchDelay,
+                autoBlockMode,
+                minCPS, maxCPS, autoBlockCPS,
+                rotation, rotationSpeed,
+                attackRange,
+                watchdogKeepSprint,
+                esp, espColorMode, espColorWheel.getColorSetting(),
+                raycast, throughWalls,
+                targets
+        );
+    }
+
+    @Override
+    public void onEnable() {
+        super.onEnable();
+        target = null;
+        validTargets.clear();
+        targetWorld = mc.theWorld;
+        targetsAreSorted = false;
+        targetRefreshTimer.setTime(0L);
+        blocking = false;
+        attacking = false;
+        attackDelayMS = 0L;
+        autoBlockManager.reset();
+        resetSilentRotation();
+        if (mc.thePlayer != null) {
+            serverYaw = mc.thePlayer.rotationYaw;
+            serverPitch = mc.thePlayer.rotationPitch;
+        }
+    }
+
+    @Override
+    public void onDisable() {
+        super.onDisable();
+        autoBlockManager.reset();
+        target = null;
+        validTargets.clear();
+        targetWorld = null;
+        targetRefreshTimer.setTime(0L);
+        espTarget = null;
+        blocking = false;
+        attacking = false;
+        resetSilentRotation();
+        Tenacity.INSTANCE.getEventProtocol().handleEvent(new AimPointEvent(null, null, false));
+        setSuffix(null);
+    }
+
+    @Override
+    public void onTickEvent(TickEvent event) {
+        // Reapply the block pose after a tick if intent diverged from
+        // vanilla's real item-use state (heals the per-tick auto-release; no flicker).
+        if (!isEnabled() || mc.thePlayer == null) return;
+        if (event.isPost()) autoBlockManager.tickPostHeal();
+    }
+
+    @Override
+    public void onMotionEvent(MotionEvent event) {
+        if (mc.thePlayer == null || mc.theWorld == null || !isEnabled()) return;
+        if (event.isPost()) return;
+        if (Tenacity.INSTANCE.isEnabled(Scaffold.class)) {
+            if (usesSilentRotation()) resetSilentRotation();
+            Tenacity.INSTANCE.getEventProtocol().handleEvent(new AimPointEvent(null, null, false));
+            return; // ponytail: Tenacity has no AntiFireBall
+        }
+
+        setSuffix(rotation.getMode());
+        attacking = false;
+
+        selectTarget();
+        silentRotationPreempted = usesSilentRotation()
+                && target != null && hasHigherPriorityRotation();
+
+        Velocity velocity = Tenacity.INSTANCE.getModuleCollection().getModule(Velocity.class);
+
+        boolean pauseSilentForGui = false; // usesSilentRotation() && mc.currentScreen != null;
+        if (target == null /* || mc.currentScreen instanceof GuiContainer || pauseSilentForGui */) {
+            // No target / inventory open: keep the rotation base synced so the next
+            // lock-on starts from the real server yaw/pitch (no instant snap).
+            serverYaw = event.getYaw();
+            serverPitch = event.getPitch();
+            if (usesSilentRotation()) resetSilentRotation();
+            if (mc.currentScreen instanceof GuiContainer || pauseSilentForGui) {
+                autoBlockManager.clearBlockAndRelease();
+            } else {
+                autoBlockManager.disengage();
+            }
+            blocking = autoBlockManager.isBlockingVisual();
+            publishAimPoint();
+            return;
+        }
+
+        if (velocity != null && velocity.isPredictionTestBlockSuppressed()) {
+            autoBlockManager.disengage();
+            blocking = autoBlockManager.isBlockingVisual();
+            performPredictionAttack(event, velocity);
+            publishAimPoint();
+            return;
+        }
+
+        if (velocity != null) {
+            performPredictionAttack(event, velocity);
+        }
+
+        handleCombat(event);
+        publishAimPoint();
+    }
+
+    /**
+     * Prediction owns the knockback window, but KillAura owns the actual attack so
+     * target validity, previous server rotation, and the 1.8 packet order stay in
+     * one place. This always raycasts, even when the ordinary RayCast setting is off.
+     */
+    private boolean performPredictionAttack(MotionEvent event, Velocity velocity) {
+        if (!velocity.consumePredictionAttackRequest() || !velocity.canPerformPredictionAttack(this)) return false;
+        if (usesSilentRotation() && silentRotationPreempted) return false;
+        // Temporarily disabled so Silent uses the same attack trigger as Regular:
+        // !isSilentAimReady(RotationHelper.getServerRotation().getYaw())
+
+        EntityLivingBase predictionTarget = target;
+        if (predictionTarget == null || predictionTarget == mc.thePlayer || !isValid(predictionTarget)
+                || !AuraTargets.isEntityWithinRange(predictionTarget, 3.0F)
+                || RotationUtil.rayTrace(expandBox(predictionTarget), event.getYaw(), event.getPitch(), 3.0D) == null) {
+            return false;
+        }
+
+        if (Tenacity.INSTANCE.getPlayerStateManager().swapping
+                || Tenacity.INSTANCE.getPlayerStateManager().attacking
+                || Tenacity.INSTANCE.getPlayerStateManager().swinging
+                || Tenacity.INSTANCE.getPlayerStateManager().placing
+                || Tenacity.INSTANCE.getPlayerStateManager().digging
+                || Tenacity.INSTANCE.getPlayerStateManager().inventory) {
+            return false;
+        }
+
+        boolean attacked = AttackUtils.runAttack(predictionTarget, () -> {
+            mc.thePlayer.swingItem();
+            mc.playerController.callSyncCurrentPlayItem();
+            PacketUtils.sendPacket(new C02PacketUseEntity(predictionTarget, C02PacketUseEntity.Action.ATTACK));
+            attacking = true;
+        });
+        if (!attacked) return false;
+
+        mc.thePlayer.motionX *= 0.6D;
+        mc.thePlayer.motionZ *= 0.6D;
+        mc.thePlayer.setSprinting(false);
+        velocity.onPredictionAttackPerformed();
+        return true;
+    }
+
+    private void selectTarget() {
+        boolean silent = usesSilentRotation();
+        boolean sortedTargets = silent || auraMode.is("Switch");
+        boolean scanThroughWalls = silent || throughWalls.isEnabled();
+        float selectionRange = silent ? (float) attackRange.getValue().doubleValue() : scoutRange();
+
+        boolean refresh = targetWorld != mc.theWorld
+                || targetsAreSorted != sortedTargets
+                || targetRefreshTimer.hasTimeElapsed(TARGET_REFRESH_INTERVAL_MS);
+
+
+        if (refresh) {
+            targetRefreshTimer.reset();
+            targetWorld = mc.theWorld;
+            targetsAreSorted = sortedTargets;
+            validTargets.clear();
+
+            if (sortedTargets) {
+                validTargets.addAll(AuraTargets.getTargets(
+                        animals.isEnabled(), monsters.isEnabled(),
+                        invisible.isEnabled(), scanThroughWalls, selectionRange));
+            } else {
+                EntityLivingBase nearest = AuraTargets.getNearestTarget(
+                        animals.isEnabled(), monsters.isEnabled(),
+                        invisible.isEnabled(), scanThroughWalls, selectionRange);
+                if (nearest != null) validTargets.add(nearest);
+            }
+
+            if (silent) {
+                double range = attackRange.getValue();
+                for (int i = validTargets.size() - 1; i >= 0; --i) {
+                    if (AuraMath.getSilentAimPoint(
+                            validTargets.get(i), range, throughWalls.isEnabled()) == null) {
+                        validTargets.remove(i);
+                    }
+                }
+            } else if (auraMode.is("Switch") && validTargets.size() > 1) {
+                float range = (float) attackRange.getValue().doubleValue();
+                for (int i = validTargets.size() - 1; i >= 0; --i) {
+                    if (!AuraTargets.isEntityWithinRange(validTargets.get(i), range)) {
+                        validTargets.remove(i);
+                    }
+                }
+            }
+        }
+
+        if (validTargets.isEmpty()) {
+            target = null;
+            targetIndex = 0;
+            silentAimPoint = null;
+            resetSilentRotation();
+            return;
+        }
+
+        if (auraMode.is("Single")) {
+            target = validTargets.get(0);
+            targetIndex = 0;
+        } else {
+            if (targetIndex >= validTargets.size()) targetIndex = 0;
+            if (switchTime.hasTimeElapsed((long) switchDelay.getValue().doubleValue())) {
+                targetIndex = (targetIndex + 1) % validTargets.size();
+                switchTime.reset();
+            }
+            target = validTargets.get(targetIndex);
+        }
+
+        if ((!refresh && !AuraTargets.isTargetStillValid(target,
+                animals.isEnabled(), monsters.isEnabled(),
+                invisible.isEnabled(), scanThroughWalls, selectionRange))
+                || (!silent && auraMode.is("Switch") && validTargets.size() > 1
+                && !AuraTargets.isEntityWithinRange(target, (float) attackRange.getValue().doubleValue()))) {
+            target = null;
+            validTargets.clear();
+            targetIndex = 0;
+            targetRefreshTimer.setTime(0L);
+            resetSilentRotation();
+            return;
+        }
+
+        if (!silent) {
+            silentAimPoint = null;
+            if (silentControllerTarget != null) resetSilentRotation();
+            return;
+        }
+
+        silentAimPoint = AuraMath.getSilentAimPoint(target, attackRange.getValue(), throughWalls.isEnabled());
+        if (silentAimPoint == null) {
+            target = null;
+            validTargets.clear();
+            targetIndex = 0;
+            targetRefreshTimer.setTime(0L);
+            resetSilentRotation();
+            return;
+        }
+        if (silentControllerTarget != target) {
+            silentRotationController.reset();
+            silentControllerTarget = target;
+        }
+    }
+
+    private void handleCombat(MotionEvent event) {
+        if (attackDelayMS > 0L) attackDelayMS -= 50L; // CPS timer tick
+
+        double distanceSq = RotationUtil.distanceSqToEntity(target);
+        double rotationRange = rotationRange();
+        double rotationRangeSq = rotationRange * rotationRange;
+
+        if (usesSilentRotation() && silentAimPoint != null) {
+            if (silentRotationPreempted) silentRotationController.reset();
+            applySilentRotation();
+        } else if (usesRegularRotation() && distanceSq <= rotationRangeSq) {
+            applyRegularRotation();
+        } else {
+            // Not rotating this tick — keep the base synced.
+            serverYaw = event.getYaw();
+            serverPitch = event.getPitch();
+        }
+
+        float useYaw = usesRotation() ? serverYaw : mc.thePlayer.rotationYaw;
+        float usePitch = usesRotation() ? serverPitch : mc.thePlayer.rotationPitch;
+
+        // ── Attack/block flow (PRE update) ──────────────────────────────────────
+        if (isManualSwordUseHeld() && !autoBlockMode.is("Watchdog")) {
+            serverYaw = event.getYaw();
+            serverPitch = event.getPitch();
+            autoBlockManager.clearBlock();
+            blocking = false;
+            return;
+        }
+
+        boolean attack = attackPermitted();
+        boolean hasValidTarget = distanceSq <= rotationRangeSq;
+        // None disables AutoBlock while keeping the attack module active.
+        boolean block = attack && !autoBlockMode.is("None") && autoBlockManager.canAutoBlock();
+        boolean manageBlock = block;
+        if (!manageBlock) {
+            autoBlockManager.disengage();
+        }
+        if (attack) {
+            AuraAutoBlock.PreResult r;
+            if (manageBlock) {
+                r = autoBlockManager.runPre(autoBlockMode.getMode(), hasValidTarget, attackDelayMS);
+            } else {
+                r = new AuraAutoBlock.PreResult();
+            }
+            boolean attacked = r.allowAttack && canHit(useYaw, usePitch) && performAttack();
+            autoBlockManager.runPost(r, attacked, target, useYaw, usePitch);
+        }
+
+        blocking = autoBlockManager.isBlockingVisual();
+    }
+
+    /** Whether attacking is permitted right now (range and raycast are checked separately in {@link #canHit}). */
+    private boolean attackPermitted() {
+        return !((ItemUtil.isEating() || ItemUtil.isUsingBow()) && PlayerUtil.isUsingItem());
+    }
+
+    private boolean isManualSwordUseHeld() {
+        return mc.currentScreen == null
+                && mc.thePlayer != null
+                && ItemUtil.isHoldingSword()
+                && mc.gameSettings.keyBindUseItem.isKeyDown();
+    }
+
+    /** Range and raycast gate for the actual hit. */
+    private boolean canHit(float useYaw, float usePitch) {
+        if (usesSilentRotation() && silentRotationPreempted) return false;
+        // Temporarily disabled so Silent uses the same attack trigger as Regular:
+        // !isSilentAimReady(useYaw)
+        if (!AuraTargets.isEntityWithinRange(target, (float) attackRange.getValue().doubleValue())) return false;
+        return !raycast.isEnabled()
+                || RotationUtil.rayTrace(expandBox(target), useYaw, usePitch, attackRange.getValue()) != null;
+    }
+
+    /** Blocking uses its configured cadence; normal attacks use the CPS range. */
+    private long getAttackDelay() {
+        if (autoBlockManager.isBlockingIntent()) {
+            return (long) (1000.0 / autoBlockCPS.getValue());
+        }
+        return getCPS();
+    }
+
+    public boolean isBlocking() {
+        return autoBlockManager.isBlockingVisual();
+    }
+
+    public EntityLivingBase getTarget() {
+        return target;
+    }
+
+    public int getWatchdogBlockTick() {
+        return autoBlockManager.getWatchdogBlockTick();
+    }
+
+    public boolean isWatchdogAutoBlockActive() {
+        return isEnabled()
+                && autoBlockMode.is("Watchdog")
+                && target != null
+                && autoBlockManager.isWatchdogEngaged();
+    }
+
+    public boolean isValid(EntityLivingBase entity) {
+        return entity != null && entity == target && validTargets.contains(entity);
+    }
+
+    /** Send the attack: vanilla 1.8 order — swing, then C02 ATTACK + client-side damage/knockback. */
+    private boolean performAttack() {
+        // Never fight item use and never attack while server-blocking.
+        // (except Vanilla), and honour the CPS timer.
+        if (Tenacity.INSTANCE.getPlayerStateManager().digging
+                || Tenacity.INSTANCE.getPlayerStateManager().placing) return false;
+        if (autoBlockManager.isPlayerBlocking() && !autoBlockMode.is("Vanilla")) return false;
+        if (attackDelayMS > 0L) return false;
+
+        final EntityLivingBase attackTarget = target;
+        return AttackUtils.runAttack(attackTarget, () -> {
+            attackDelayMS = getAttackDelay();
+            mc.thePlayer.swingItem();
+            mc.playerController.callSyncCurrentPlayItem();
+            PacketUtils.sendPacket(new C02PacketUseEntity(attackTarget, C02PacketUseEntity.Action.ATTACK));
+            if (mc.playerController.getCurrentGameType() != GameType.SPECTATOR) {
+                // Watchdog Keep Sprint: PlayerUtil.attackEntity kills sprint + velocity unless the
+                // KeepSprint module is on. Honour our own setting by restoring within the same tick
+                // (the STOP_SPRINTING C0B is only sent on a state diff at tick end, so no packet leaks).
+                boolean wasSprinting = mc.thePlayer.isSprinting();
+                double motionX = mc.thePlayer.motionX, motionZ = mc.thePlayer.motionZ;
+                PlayerUtil.attackEntity(attackTarget);
+                if (shouldKeepSprint()) {
+                    mc.thePlayer.motionX = motionX;
+                    mc.thePlayer.motionZ = motionZ;
+                    if (wasSprinting) mc.thePlayer.setSprinting(true);
+                }
+            }
+            attacking = true;
+        });
+    }
+
+    /** Keep-sprint gate. */
+    private boolean shouldKeepSprint() {
+        return watchdogKeepSprint.isEnabled();
+    }
+
+    /** Returns 1000 divided by a random value in the configured CPS range. */
+    private long getCPS() {
+        double lo = Math.min(minCPS.getValue(), maxCPS.getValue());
+        double hi = Math.max(minCPS.getValue(), maxCPS.getValue());
+        double cps = RandomUtil.nextDouble(lo, hi);
+        if (cps < 0.1) cps = 0.1; // ponytail: guard div-by-zero when Min/Max CPS allow 0
+        return (long) (1000.0 / cps);
+    }
+
+    private AxisAlignedBB expandBox(EntityLivingBase entity) {
+        float border = entity.getCollisionBorderSize();
+        return entity.getEntityBoundingBox().expand(border, border, border);
+    }
+
+    private boolean usesRegularRotation() {
+        return rotation.is("Regular");
+    }
+
+    private boolean usesSilentRotation() {
+        return rotation.is("Silent");
+    }
+
+    private boolean usesRotation() {
+        return usesRegularRotation() || usesSilentRotation();
+    }
+
+    private boolean hasHigherPriorityRotation() {
+        return RotationState.isActived() && RotationState.getPriority() > ROTATION_PRIORITY;
+    }
+
+    private boolean isSilentAimReady(float managedYaw) {
+        return silentAimPoint != null && silentRotationController.isReadyFor(managedYaw, silentAimPoint);
+    }
+
+    private void resetSilentRotation() {
+        silentRotationController.reset();
+        silentControllerTarget = null;
+        silentAimPoint = null;
+        silentRotationPreempted = false;
+    }
+
+    private void publishAimPoint() {
+        boolean active = target != null && usesRotation();
+        boolean silent = active && usesSilentRotation();
+        Vec3 point = active ? getActualAimPoint() : null;
+        Tenacity.INSTANCE.getEventProtocol().handleEvent(
+                new AimPointEvent(active ? target : null, point, silent));
+    }
+
+    private Vec3 getActualAimPoint() {
+        Vec3 eye = mc.thePlayer.getPositionEyes(1.0F);
+        double reach = attackRange.getValue();
+        Vec3 look = mc.thePlayer.getVectorForRotation(serverPitch, serverYaw);
+        Vec3 end = eye.addVector(look.xCoord * reach, look.yCoord * reach, look.zCoord * reach);
+        MovingObjectPosition blockHit = mc.theWorld.rayTraceBlocks(eye, end);
+        MovingObjectPosition targetHit = expandBox(target).calculateIntercept(eye, end);
+        if (targetHit != null
+                && (blockHit == null || eye.distanceTo(targetHit.hitVec) <= eye.distanceTo(blockHit.hitVec))) {
+            return targetHit.hitVec;
+        }
+        return blockHit != null ? blockHit.hitVec : end;
+    }
+
+    private float scoutRange() {
+        return (float) (attackRange.getValue() + 0.5);
+    }
+
+    private double rotationRange() {
+        return attackRange.getValue() + 0.5;
+    }
+
+    private void applyRegularRotation() {
+        float speed = (float) (rotationSpeed.getValue() / 2.0);
+
+        if (regularRotationTimer.hasTimeElapsed(350)) {
+            yawJitterTarget = AuraMath.generateYawJitter(MAX_REGULAR_YAW_JITTER);
+            pitchJitterTarget = AuraMath.generatePitchJitter(MAX_REGULAR_PITCH_JITTER);
+            regularRotationTimer.reset();
+        }
+        smoothYawJitter += (yawJitterTarget - smoothYawJitter) * 0.1F;
+        smoothPitchJitter += (pitchJitterTarget - smoothPitchJitter) * 0.1F;
+        Vec3 jitteredTarget = AuraMath.getHitVec3(target).addVector(
+                smoothYawJitter * REGULAR_YAW_JITTER_MULT,
+                smoothPitchJitter * REGULAR_PITCH_JITTER_MULT,
+                smoothYawJitter * REGULAR_YAW_JITTER_MULT);
+
+        rotations = AuraMath.getRotationsToVector(jitteredTarget);
+
+        rotations[0] += (float) (Math.random() - 0.5F);
+        rotations[1] += (float) (Math.random() - 0.5F) * 2;
+
+        RotationHelper.Rotation applied = RotationHelper.submit(
+                RotationHelper.request(rotations[0], rotations[1])
+                        .owner(this)
+                        .priority(ROTATION_PRIORITY)
+                        .speed(speed));
+        serverYaw = applied.getYaw();
+        serverPitch = applied.getPitch();
+    }
+
+    private void applySilentRotation() {
+        RotationHelper.Rotation managed = RotationHelper.getServerRotation();
+        boolean lookingAtTarget = RotationUtil.rayTrace(expandBox(target), managed.getYaw(), managed.getPitch(),
+                attackRange.getValue()) != null;
+        RotationHelper.Rotation next = silentRotationController.update(
+                target,
+                silentAimPoint,
+                managed,
+                SilentRotationController.toVapeAimSpeed(rotationSpeed.getValue()),
+                lookingAtTarget
+        );
+        RotationHelper.Rotation applied = RotationHelper.submit(
+                RotationHelper.request(next)
+                        .owner(this)
+                        .priority(ROTATION_PRIORITY)
+                        .mode(RotationHelper.ApplyMode.SILENT)
+                        .movement(RotationHelper.MovementMode.FOLLOW_ROTATION)
+                        .speed(180.0F)
+                        .sensitivityFix(false));
+        serverYaw = applied.getYaw();
+        serverPitch = applied.getPitch();
+    }
+
+    @Override
+    public void onMoveInputEvent(MoveInputEvent event) {
+        if (!isEnabled() || mc.thePlayer == null) return;
+        if (usesRotation()
+                && RotationState.isActived()
+                && !RotationState.isMovementBypassed()
+                && RotationState.getPriority() == (float) ROTATION_PRIORITY
+                && MoveUtil.isForwardPressed()) {
+            MoveUtil.fixStrafe(RotationState.getSmoothedYaw());
+        }
+    }
+
+    // ── AutoBlock event glue ───────────────────────────────────────────────────
+
+    @Override
+    public void onPacketSendEvent(PacketSendEvent event) {
+        if (isEnabled() && mc.thePlayer != null) autoBlockManager.onPacketSend(event.getPacket());
+    }
+
+    @Override
+    public void onCancelUseEvent(CancelUseEvent event) {
+        // Gate cancel/use on the intent flag (this.isBlocking), not the visual pose.
+        if (isEnabled() && autoBlockManager.isBlockingIntent()) event.cancel();
+    }
+
+    @Override
+    public void onClickEvent(ClickEvent event) {
+        if (shouldCancelUseAction()) event.cancel();
+    }
+
+    @Override
+    public void onClickEventRight(ClickEventRight event) {
+        if (!isManualSwordUseHeld() && shouldCancelUseAction()) event.cancel();
+    }
+
+    @Override
+    public void onBlockEvent(BlockEvent event) {
+        if (isEnabled() && autoBlockManager.isBlockingIntent()) event.cancel();
+    }
+
+    /** The aura owns left and right clicks while it is engaged. */
+    private boolean shouldCancelUseAction() {
+        if (autoBlockManager.isBlockingIntent()) return true;
+        return isEnabled() && target != null && attackPermitted();
+    }
+
+    @Override
+    public void onRender3DEvent(Render3DEvent event) {
+        if (!isEnabled()) return;
+        if (!esp.isEnabled()) {
+            espTarget = null;
+            return;
+        }
+
+        espAnimation.setDirection(target != null ? Direction.FORWARDS : Direction.BACKWARDS);
+        if (target != null) espTarget = target;
+        if (espAnimation.finished(Direction.BACKWARDS)) espTarget = null;
+        if (espTarget == null) return;
+
+        espColorWheel.setColors();
+        Color color = espColorWheel.getColor1();
+        RenderUtil.drawCircle(espTarget, event.getTicks(), .75F, color.getRGB(), espAnimation.getOutput().floatValue());
+    }
+}

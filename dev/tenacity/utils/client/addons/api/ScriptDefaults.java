@@ -726,7 +726,7 @@ public class ScriptDefaults {
             return module != null && module.isHidden();
         }
 
-        public void setCategory(EnumModuleType category) {
+        public void setCategory(dev.tenacity.module.Category category) {
             // Script "modules" don't participate in category assignment the way Raven's did -
             // a script is registered under EnumModuleType.SCRIPTS at load time (see ScriptModule).
         }

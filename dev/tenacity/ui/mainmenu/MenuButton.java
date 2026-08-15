@@ -37,7 +37,7 @@ public class MenuButton implements Screen {
         RenderUtil.color(-1);
         RenderUtil.drawImage(rs, x, y, width, height);
 
-        duckSansFont22.drawCenteredString(Localization.get(text), x + width / 2f, y + duckSansFont22.getMiddleOfBox(height), -1);
+        tenacityFont22.drawCenteredString(Localization.get(text), x + width / 2f, y + tenacityFont22.getMiddleOfBox(height), -1);
     }
 
     public void drawOutline() {

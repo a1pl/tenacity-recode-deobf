@@ -57,7 +57,7 @@ public class ScriptPanel extends Panel {
 
     @Override
     public void drawScreen(int mouseX, int mouseY) {
-        duckSansBoldFont40.drawString("Scripts", getX() + 8, getY() + 8, getTextColor());
+        tenacityBoldFont40.drawString("Scripts", getX() + 8, getY() + 8, getTextColor());
 
 
         carouselButtons.setAlpha(getAlpha());

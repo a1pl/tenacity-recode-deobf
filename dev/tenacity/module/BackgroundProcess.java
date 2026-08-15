@@ -24,7 +24,7 @@ import net.minecraft.util.StringUtils;
 
 import java.util.Arrays;
 
-import static dev.tenacity.module.impl.display.HUDMod.language;
+import static dev.tenacity.module.impl.display.SettingComponent.language;
 
 public class BackgroundProcess implements Utils {
 

@@ -1,5 +1,9 @@
 package dev.tenacity.ui.sidegui.panels.configpanel;
 
+import dev.tenacity.ui.sidegui.utils.TooltipObject;
+import dev.tenacity.ui.notifications.NotificationManager;
+import dev.tenacity.ui.notifications.NotificationType;
+import dev.tenacity.ui.sidegui.utils.IconButton;
 import dev.tenacity.Client;
 import dev.tenacity.utils.animations.Animation;
 import dev.tenacity.utils.animations.Direction;
@@ -29,8 +33,8 @@ public class LocalConfigRect implements Screen {
     private int f2068;
     private boolean f2069 = true;
     private final VoteWidget f2070;
-    private final List<C30> f2071 = new ArrayList<>();
-    private final C24 f2072 = new C24();
+    private final List<IconButton> f2071 = new ArrayList<>();
+    private final TooltipObject f2072 = new TooltipObject();
     private final ConfigCloudData f2073;
     private final Animation f2074 = new EaseOutQuadAnimation(250, 1.0);
 
@@ -38,9 +42,9 @@ public class LocalConfigRect implements Screen {
         this.f2073 = par0;
         this.f2070 = new VoteWidget(par0);
         Client.INSTANCE.getSideGui().getTooltips().add(this.f2072);
-        this.f2071.add(new C30("t", "Load this config"));
-        this.f2071.add(new C30("u", "Save this config to your local files"));
-        this.f2071.add(new C30("A", "Edit this config"));
+        this.f2071.add(new IconButton("t", "Load this config"));
+        this.f2071.add(new IconButton("u", "Save this config to your local files"));
+        this.f2071.add(new IconButton("A", "Edit this config"));
     }
 
     @Override
@@ -89,7 +93,7 @@ public class LocalConfigRect implements Screen {
         float var7 = this.f2067 ? 3.0F : 4.0F;
         int var8 = 0;
 
-        for (C30 var10 : this.f2071) {
+        for (IconButton var10 : this.f2071) {
             var10.setX(this.f2061 + this.f2063 - (var10.getWidth() + var6 + var8));
             var10.setY(this.f2062 + this.f2064 - (var10.getHeight() + var7));
             var10.setAlpha(this.getAlpha());
@@ -101,13 +105,13 @@ public class LocalConfigRect implements Screen {
                         TenacityViaPlatform.runAsync(() -> {
                             JsonObject var1 = CloudDataAPI.getData(this.f2073.getShareCode());
                             if (var1 == null) {
-                                C435.post(C134.WARNING, "Error", "The online config was invalid!");
+                                NotificationManager.post(NotificationType.WARNING, "Error", "The online config was invalid!");
                             } else {
                                 String var2 = var1.get("body").getAsString();
                                 if (Client.INSTANCE.getConfigManager().loadConfig(var2, false)) {
-                                    C435.post(C134.SUCCESS, "Success", "Config loaded successfully!");
+                                    NotificationManager.post(NotificationType.SUCCESS, "Success", "Config loaded successfully!");
                                 } else {
-                                    C435.post(C134.WARNING, "Error", "The online config did not load successfully!");
+                                    NotificationManager.post(NotificationType.WARNING, "Error", "The online config did not load successfully!");
                                 }
                             }
                         });
@@ -116,14 +120,14 @@ public class LocalConfigRect implements Screen {
                         TenacityViaPlatform.runAsync(() -> {
                             JsonObject var1 = CloudDataAPI.getData(this.f2073.getShareCode());
                             if (var1 == null) {
-                                C435.post(C134.WARNING, "Error", "The online config was invalid!");
+                                NotificationManager.post(NotificationType.WARNING, "Error", "The online config was invalid!");
                             } else {
                                 String var2 = this.f2073.getName();
                                 String var3x = var1.get("body").getAsString();
                                 if (Client.INSTANCE.getConfigManager().saveConfig(var2, var3x)) {
-                                    C435.post(C134.SUCCESS, "Success", "Config saved successfully!");
+                                    NotificationManager.post(NotificationType.SUCCESS, "Success", "Config saved successfully!");
                                 } else {
-                                    C435.post(C134.WARNING, "Error", "The config did not save successfully!");
+                                    NotificationManager.post(NotificationType.WARNING, "Error", "The config did not save successfully!");
                                 }
 
                                 Client.INSTANCE.getSideGui().getTooltips().clear();
@@ -137,9 +141,9 @@ public class LocalConfigRect implements Screen {
                         var4x.setUploadAction((par0xx, par1x) -> TenacityViaPlatform.runAsync(() -> {
                             String var2 = Client.INSTANCE.getConfigManager().serialize();
                             if (CloudDataAPI.updateData(this.f2073.getShareCode(), par1x, var2, false)) {
-                                C435.post(C134.SUCCESS, "Success", "Config updated successfully!");
+                                NotificationManager.post(NotificationType.SUCCESS, "Success", "Config updated successfully!");
                             } else {
-                                C435.post(C134.DISABLE, "Error", "Error updating config!");
+                                NotificationManager.post(NotificationType.DISABLE, "Error", "Error updating config!");
                             }
 
                             Client.INSTANCE.getCloudDataManager().refreshData();
@@ -207,7 +211,7 @@ public class LocalConfigRect implements Screen {
         if (this.f2069) {
             if (par2 == 0 && this.f2072.isHovering() && Keyboard.isKeyDown(42)) {
                 C253.copy(this.f2073.getShareCode());
-                C435.post(C134.SUCCESS, "Success", "Config share-code copied to clipboard!");
+                NotificationManager.post(NotificationType.SUCCESS, "Success", "Config share-code copied to clipboard!");
                 return;
             }
 
@@ -260,11 +264,11 @@ public class LocalConfigRect implements Screen {
         return this.f2070;
     }
 
-    public List<C30> getIconButtons() {
+    public List<IconButton> getIconButtons() {
         return this.f2071;
     }
 
-    public C24 getHoverInformation() {
+    public TooltipObject getHoverInformation() {
         return this.f2072;
     }
 

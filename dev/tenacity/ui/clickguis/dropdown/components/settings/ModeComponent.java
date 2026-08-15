@@ -74,9 +74,9 @@ public class ModeComponent extends SettingComponent<ModeSetting> {
 
         RoundedUtil.drawRound(boxX + 1, boxY + 1, boxWidth - 2, boxHeight - 2, 3, rectColor);
 
-        duckSansFont14.drawString(modeSetting.name, boxX + 1, y + 3, textColor);
+        tenacityFont14.drawString(modeSetting.name, boxX + 1, y + 3, textColor);
 
-        duckSansFont16.drawString(modeSetting.get(), boxX + 5, boxY + duckSansFont16.getMiddleOfBox(boxHeight), textColor);
+        tenacityFont16.drawString(modeSetting.get(), boxX + 5, boxY + tenacityFont16.getMiddleOfBox(boxHeight), textColor);
 
         if (themeSetting) {
             MutablePair<Color, Color> themeColors = Theme.getThemeColors(modeSetting.get()).apply(MutablePair::of);
@@ -88,9 +88,9 @@ public class ModeComponent extends SettingComponent<ModeSetting> {
             float width = 8;
             float middleOfRect = boxHeight / 2f - height / 2f;
             float spacing = 3;
-            RoundedUtil.drawRound(boxX + 7.5f + duckSansFont16.getStringWidth(modeSetting.get()), boxY + middleOfRect,
+            RoundedUtil.drawRound(boxX + 7.5f + tenacityFont16.getStringWidth(modeSetting.get()), boxY + middleOfRect,
                     width, height, 2.25f, themeColors.getFirst());
-            RoundedUtil.drawRound(boxX + 7.5f + duckSansFont16.getStringWidth(modeSetting.get()) + (spacing + width), boxY + middleOfRect,
+            RoundedUtil.drawRound(boxX + 7.5f + tenacityFont16.getStringWidth(modeSetting.get()) + (spacing + width), boxY + middleOfRect,
                     width, height, 2.25f, themeColors.getSecond());
         }
 
@@ -139,8 +139,8 @@ public class ModeComponent extends SettingComponent<ModeSetting> {
 
 
                 RenderUtil.resetColor();
-                duckSansFont16.drawString(mode, modeX + 5,
-                        modeY + ((duckSansFont16.getMiddleOfBox(rectHeight) + (rectHeight * rectCount)) * openAnimation.getOutput().floatValue()),
+                tenacityFont16.drawString(mode, modeX + 5,
+                        modeY + ((tenacityFont16.getMiddleOfBox(rectHeight) + (rectHeight * rectCount)) * openAnimation.getOutput().floatValue()),
                         ColorUtil.applyOpacity(textColor, openAnim));
 
                 if (themeSetting) {

@@ -20,4 +20,9 @@ public class ParticleImage {
         location = new ResourceLocation("Tenacity/MainMenu/particles" + particleNumber + ".png");
     }
 
+
+    // Explicit accessors added because Lombok's class-level @Getter/@Setter proved
+    // unreliable in this project's full compilation (see Client.java for the first case).
+    public ResourceLocation getLocation() { return location; }
+    public ParticleType getParticleType() { return particleType; }
 }

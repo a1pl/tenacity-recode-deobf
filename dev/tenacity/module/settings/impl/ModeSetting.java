@@ -64,4 +64,8 @@ public class ModeSetting extends Setting {
     public String getConfigValue() {
         return this.currentMode;
     }
+
+    // .get()/.set() aliases - many UI files call these instead of the specific-named accessors.
+    public String get() { return getMode(); }
+    public void set(String value) { setCurrentMode(value); }
 }

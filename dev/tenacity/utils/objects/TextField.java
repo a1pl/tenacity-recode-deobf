@@ -1,10 +1,13 @@
 package dev.tenacity.utils.objects;
 
+import dev.tenacity.module.impl.display.SettingComponent;
 import dev.tenacity.utils.animations.Animation;
 import dev.tenacity.utils.animations.Direction;
 import dev.tenacity.utils.animations.impl.DecelerateAnimation;
+import dev.tenacity.utils.font.AbstractFontRenderer;
 import dev.tenacity.utils.font.CustomFont;
 import dev.tenacity.utils.font.FontUtil;
+import net.minecraft.client.Minecraft;
 import dev.tenacity.utils.misc.HoveringUtil;
 import dev.tenacity.utils.render.ColorUtil;
 import dev.tenacity.utils.render.RoundedUtil;
@@ -83,6 +86,10 @@ public class TextField extends Gui {
         this.yPosition = y;
         this.width = par5Width;
         this.height = par6Height;
+    }
+
+    private AbstractFontRenderer getFontRenderer() {
+        return SettingComponent.customFont.isEnabled() && this.font != null ? this.font : Minecraft.getMinecraft().fontRendererObj;
     }
 
     /**
@@ -384,8 +391,8 @@ public class TextField extends Gui {
 
             float i = mouseX - xPos;
 
-            String s = this.font.trimStringToWidth(this.text.substring(this.lineScrollOffset), (int) this.getWidth());
-            this.setCursorPosition(this.font.trimStringToWidth(s, (int) i).length() + this.lineScrollOffset);
+            String s = this.getFontRenderer().trimStringToWidth(this.text.substring(this.lineScrollOffset), (int) this.getWidth());
+            this.setCursorPosition(this.getFontRenderer().trimStringToWidth(s, (int) i).length() + this.lineScrollOffset);
         }
     }
 
@@ -406,7 +413,7 @@ public class TextField extends Gui {
 
 
             float xPos = this.xPosition + 3;
-            float yPos = this.yPosition + font.getMiddleOfBox(height);
+            float yPos = this.yPosition + getFontRenderer().getMiddleOfBox(height);
 
             if (this.isDrawingBackground()) {
                 if (outline != null) {
@@ -430,14 +437,14 @@ public class TextField extends Gui {
                 }
 
                 if (text.equals("") && !textColor.finished(Direction.BACKWARDS)) {
-                    font.drawString(backgroundText, xPos, yPos, backgroundTextColor);
+                    getFontRenderer().drawString(backgroundText, xPos, yPos, backgroundTextColor);
                 }
             }
 
 
             int cursorPos = this.cursorPosition - this.lineScrollOffset;
             int selEnd = this.selectionEnd - this.lineScrollOffset;
-            String text = this.font.trimStringToWidth(this.text.substring(this.lineScrollOffset), (int) this.getWidth());
+            String text = this.getFontRenderer().trimStringToWidth(this.text.substring(this.lineScrollOffset), (int) this.getWidth());
             boolean cursorInBounds = cursorPos >= 0 && cursorPos <= text.length();
             boolean canShowCursor = this.isFocused && cursorInBounds;
             float j1 = xPos;
@@ -450,7 +457,7 @@ public class TextField extends Gui {
 
             if (text.length() > 0) {
                 String s1 = cursorInBounds ? text.substring(0, cursorPos) : text;
-                j1 = this.font.drawStringWithShadow(s1, xPos, yPos, textColorWithAlpha.getRGB()) + .5f;
+                j1 = this.getFontRenderer().drawStringWithShadow(s1, xPos, yPos, textColorWithAlpha.getRGB()) + .5f;
             }
 
             boolean cursorEndPos = this.cursorPosition < this.text.length() || this.text.length() >= this.getMaxStringLength();
@@ -464,7 +471,7 @@ public class TextField extends Gui {
             }
 
             if (text.length() > 0 && cursorInBounds && cursorPos < text.length()) {
-                j1 = this.font.drawStringWithShadow(text.substring(cursorPos), j1 + 2f, yPos, textColorWithAlpha.getRGB());
+                j1 = this.getFontRenderer().drawStringWithShadow(text.substring(cursorPos), j1 + 2f, yPos, textColorWithAlpha.getRGB());
             }
 
             boolean cursorBlink = timerUtil.hasTimeElapsed(2000) || cursorEndPos;
@@ -476,16 +483,16 @@ public class TextField extends Gui {
                     }
                 } else cursorBlinkAnimation.setDirection(Direction.FORWARDS);
 
-                Gui.drawRect2(k1 + 1, yPos - 2, .5f, font.getHeight() + 3,
+                Gui.drawRect2(k1 + 1, yPos - 2, .5f, getFontRenderer().getHeight() + 3,
                         ColorUtil.applyOpacity(textColorWithAlpha, cursorBlinkAnimation.getOutput().floatValue()).getRGB());
             }
 
             if (selEnd != cursorPos) {
-                int l1 = (int) (xPos + this.font.getStringWidth(text.substring(0, selEnd)));
+                int l1 = (int) (xPos + this.getFontRenderer().getStringWidth(text.substring(0, selEnd)));
                 int offset = selEnd > cursorPos ? 2 : 0;
                 float widthOffset = selEnd > cursorPos ? .5f : 0;
 
-                drawSelectionBox(k1 + offset, yPos - 1, l1 + widthOffset, yPos + 1 + font.getHeight());
+                drawSelectionBox(k1 + offset, yPos - 1, l1 + widthOffset, yPos + 1 + getFontRenderer().getHeight());
             }
         }
 
@@ -619,11 +626,11 @@ public class TextField extends Gui {
             }
 
             float j = this.getWidth();
-            String s = this.font.trimStringToWidth(this.text.substring(this.lineScrollOffset), (int) j);
+            String s = this.getFontRenderer().trimStringToWidth(this.text.substring(this.lineScrollOffset), (int) j);
             int k = s.length() + this.lineScrollOffset;
 
             if (selectionPos == this.lineScrollOffset) {
-                this.lineScrollOffset -= this.font.trimStringToWidth(this.text, (int) j, true).length();
+                this.lineScrollOffset -= this.getFontRenderer().trimStringToWidth(this.text, (int) j, true).length();
             }
 
             if (selectionPos > k) {

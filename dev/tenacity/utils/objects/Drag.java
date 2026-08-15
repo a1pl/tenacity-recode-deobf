@@ -37,4 +37,21 @@ public class Drag {
         if (button == 0) dragging = false;
     }
 
+
+    // Explicit accessors added because Lombok's class-level @Getter/@Setter proved
+    // unreliable in this project's full compilation (see Client.java for the first case).
+    public float getX() { return x; }
+    public void setX(float x) { this.x = x; }
+    public float getY() { return y; }
+    public void setY(float y) { this.y = y; }
+    public float getInitialX() { return initialX; }
+    public void setInitialX(float initialX) { this.initialX = initialX; }
+    public float getInitialY() { return initialY; }
+    public void setInitialY(float initialY) { this.initialY = initialY; }
+    public float getStartX() { return startX; }
+    public void setStartX(float startX) { this.startX = startX; }
+    public float getStartY() { return startY; }
+    public void setStartY(float startY) { this.startY = startY; }
+    public boolean isDragging() { return dragging; }
+    public void setDragging(boolean dragging) { this.dragging = dragging; }
 }

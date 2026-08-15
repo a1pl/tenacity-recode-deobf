@@ -96,4 +96,16 @@ public class IconButton implements Screen {
         }
     }
 
+
+    // Explicit accessors added because Lombok's class-level @Getter/@Setter proved
+    // unreliable in this project's full compilation (see Client.java for the first case).
+    public void setAccentColor(Color accentColor) { this.accentColor = accentColor; }
+    public void setTextColor(Color textColor) { this.textColor = textColor; }
+    public void setX(float x) { this.x = x; }
+    public void setY(float y) { this.y = y; }
+    public void setAlpha(float alpha) { this.alpha = alpha; }
+    public void setClickAction(Runnable clickAction) { this.clickAction = clickAction; }
+    public void setClickable(boolean clickable) { this.clickable = clickable; }
+    public void setIconFont(CustomFont iconFont) { this.iconFont = iconFont; }
+    public void setIcon(String icon) { this.icon = icon; }
 }

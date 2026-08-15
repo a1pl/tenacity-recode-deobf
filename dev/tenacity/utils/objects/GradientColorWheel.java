@@ -88,4 +88,13 @@ public class GradientColorWheel {
     }
 
 
+
+    // Explicit accessors added because Lombok's class-level @Getter/@Setter proved
+    // unreliable in this project's full compilation (see Client.java for the first case).
+    public Color getColor1() { return color1; }
+    public Color getColor2() { return color2; }
+    public Color getColor3() { return color3; }
+    public Color getColor4() { return color4; }
+    public ModeSetting getColorMode() { return colorMode; }
+    public ColorSetting getColorSetting() { return colorSetting; }
 }

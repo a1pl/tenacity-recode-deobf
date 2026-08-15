@@ -21,4 +21,8 @@ public enum Locale {
 
     private final String file;
     private final HashMap<String, String> strings = new HashMap<>();
+
+    // Explicit accessors added because Lombok's class-level @Getter/@Setter proved
+    // unreliable in this project's full compilation (see Client.java for the first case).
+    public String getFile() { return file; }
 }

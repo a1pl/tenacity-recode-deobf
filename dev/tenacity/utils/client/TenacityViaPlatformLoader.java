@@ -6,9 +6,8 @@ import com.viaversion.viaversion.api.connection.UserConnection;
 import com.viaversion.viaversion.api.platform.ViaPlatformLoader;
 import com.viaversion.viaversion.api.platform.providers.ViaProviders;
 import com.viaversion.viaversion.api.protocol.version.VersionProvider;
-import com.viaversion.viaversion.bungee.providers.BungeeMovementTransmitter;
-import com.viaversion.viaversion.protocols.base.BaseVersionProvider;
-import com.viaversion.viaversion.protocols.protocol1_9to1_8.providers.MovementTransmitterProvider;
+import com.viaversion.viaversion.protocol.version.BaseVersionProvider;
+import com.viaversion.viaversion.protocols.v1_8to1_9.provider.MovementTransmitterProvider;
 import java.io.IOException;
 import java.nio.ByteBuffer;
 import java.nio.charset.Charset;
@@ -36,10 +35,10 @@ public class TenacityViaPlatformLoader implements ViaPlatformLoader {
         int var12 = 1681485139 ^ 1117529184 ^ 978621790;
         if (xrwijzytesdfpioq.ziwgrbydnjojekxy(var12) == -410066072) {
             var12 = 362373916 ^ var12;
-            ViaManager var1 = Videv.tenacity.getManager();
+            ViaManager var1 = Via.getManager();
             ViaProviders var5 = var1.getProviders();
             Class<MovementTransmitterProvider> var2 = MovementTransmitterProvider.class;
-            BungeeMovementTransmitter var3 = new BungeeMovementTransmitter();
+            MovementTransmitterProvider var3 = new MovementTransmitterProvider();
             var5.use(var2, var3);
             if (xrwijzytesdfpioq.ziwgrbydnjojekxy(var12) != 1262877576) {
                 do {
@@ -52,11 +51,11 @@ public class TenacityViaPlatformLoader implements ViaPlatformLoader {
             }
 
             var12 = 1474145592 ^ var12;
-            ViaManager var6 = Videv.tenacity.getManager();
+            ViaManager var6 = Via.getManager();
             ViaProviders var7 = var6.getProviders();
             Class<VersionProvider> var8 = VersionProvider.class;
             TenacityViaPlatformLoader var4 = this;
-            BaseVersionProvider var9 = new BaseVersionProvider(var4) {
+            BaseVersionProvider var9 = new BaseVersionProvider() {
                 private static int f43;
                 private transient int f44;
                 private static String f45 = ByteBuffer.wrap(m17()).asCharBuffer().toString();
@@ -64,9 +63,6 @@ public class TenacityViaPlatformLoader implements ViaPlatformLoader {
 
                 {
                     int var7x = 124178569 ^ 1774056020;
-                    var var2x = this;
-                    TenacityViaPlatformLoader var3x = par0;
-                    var2x.this$0 = var3x;
                     var var4x = this;
                     var7x = m18(var7x, 1210021028);
                     var7x = 1280551112 ^ 1745518122 ^ Integer.parseInt("43876507");
@@ -74,7 +70,7 @@ public class TenacityViaPlatformLoader implements ViaPlatformLoader {
                     var7x = m18(var7x, 1998648386);
                 }
 
-                public int getClosestServerProtocol(UserConnection par0) throws Exception {
+                public com.viaversion.viaversion.api.protocol.version.ProtocolVersion getClosestServerProtocol(UserConnection par0) throws Exception {
                     label51: {
                         int var11 = 1041742003 ^ 1578606108 ^ 1430182984;
                         if (xrwijzytesdfpioq.ziwgrbydnjojekxy(var11) == -1443375303) {
@@ -84,8 +80,8 @@ public class TenacityViaPlatformLoader implements ViaPlatformLoader {
                             if (var4x != (210678926 ^ var11)) {
                                 if (xrwijzytesdfpioq.ziwgrbydnjojekxy(var11) == 1685431408) {
                                     var11 = 797228240 ^ var11;
-                                    ViaManager var5x = ViaManager.getInstance();
-                                    return var5x.getVersion();
+                                    TenacityViaManager var5x = TenacityViaManager.getInstance();
+                                    return com.viaversion.viaversion.api.protocol.version.ProtocolVersion.getProtocol(var5x.getVersion());
                                 }
                             } else {
                                 label45:
@@ -128,9 +124,8 @@ public class TenacityViaPlatformLoader implements ViaPlatformLoader {
                         }
                     }
 
-                    var var7x = this;
                     UserConnection var3x = par0;
-                    return var7x.getClosestServerProtocol(var3x);
+                    return super.getClosestServerProtocol(var3x);
                 }
 
                 static {

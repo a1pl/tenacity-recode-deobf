@@ -1,6 +1,6 @@
 package dev.tenacity.event.impl;
 
-public class CancellableEvent {
+public class CancellableEvent implements Event, Cancellable {
     private boolean f1530;
 
     public void cancel() {
@@ -9,6 +9,10 @@ public class CancellableEvent {
 
     public boolean isCancelled() {
         return this.f1530;
+    }
+
+    public void setCancelled(boolean state) {
+        this.f1530 = state;
     }
 
     public static class StateEvent extends CancellableEvent {

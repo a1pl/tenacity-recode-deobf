@@ -27,7 +27,7 @@ public abstract class Form implements Screen {
     @Override
     public void drawScreen(int mouseX, int mouseY) {
         RoundedUtil.drawRound(x, y, width, height, 5, ColorUtil.tripleColor(37, alpha));
-        duckSansBoldFont40.drawString(title, x + 5, y + 3, getTextColor());
+        tenacityBoldFont40.drawString(title, x + 5, y + 3, getTextColor());
     }
 
     @Override
@@ -52,4 +52,18 @@ public abstract class Form implements Screen {
 
     public abstract void clear();
 
+
+    // Explicit accessors added because Lombok's class-level @Getter/@Setter proved
+    // unreliable in this project's full compilation (see Client.java for the first case).
+    public String getTitle() { return title; }
+    public float getX() { return x; }
+    public void setX(float x) { this.x = x; }
+    public float getY() { return y; }
+    public void setY(float y) { this.y = y; }
+    public float getWidth() { return width; }
+    public void setWidth(float width) { this.width = width; }
+    public float getHeight() { return height; }
+    public void setHeight(float height) { this.height = height; }
+    public float getAlpha() { return alpha; }
+    public void setAlpha(float alpha) { this.alpha = alpha; }
 }

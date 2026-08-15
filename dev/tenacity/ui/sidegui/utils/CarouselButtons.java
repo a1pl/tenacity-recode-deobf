@@ -80,7 +80,7 @@ public class CarouselButtons implements Screen {
             animation.setDirection(hovering ? Direction.FORWARDS : Direction.BACKWARDS);
 
             float textAlpha = (.5f + (.3f * animation.getOutput().floatValue()));
-            duckSansFont24.drawCenteredString(entry.getKey(), x + rectWidth / 2f + seperation, y + duckSansFont24.getMiddleOfBox(rectHeight),
+            tenacityFont24.drawCenteredString(entry.getKey(), x + rectWidth / 2f + seperation, y + tenacityFont24.getMiddleOfBox(rectHeight),
                     ColorUtil.applyOpacity(isCurrentButton ? textColor : ColorUtil.applyOpacity(textColor, textAlpha), getAlpha()));
 
 

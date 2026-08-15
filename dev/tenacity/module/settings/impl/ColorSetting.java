@@ -128,4 +128,8 @@ public class ColorSetting extends Setting {
             this.f595 = par0;
         }
     }
+
+    // .get()/.set() aliases - many UI files call these instead of the specific-named accessors.
+    public Color get() { return getColor(); }
+    public void set(Color value) { setColor(value); }
 }

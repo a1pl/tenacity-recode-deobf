@@ -60,7 +60,7 @@ public class ConfigPanel extends Panel {
 
     @Override
     public void drawScreen(int mouseX, int mouseY) {
-        duckSansBoldFont40.drawString("Configs", getX() + 8, getY() + 8, getTextColor());
+        tenacityBoldFont40.drawString("Configs", getX() + 8, getY() + 8, getTextColor());
 
         boolean filterVersion = toggleButtons.get(1).isEnabled();
         boolean filterAuthor = toggleButtons.get(2).isEnabled();

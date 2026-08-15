@@ -63,7 +63,7 @@ public class SplashScreen implements Utils {
         GL11.glEnable(GL11.GL_BLEND);
         RenderUtil.setAlphaLimit(0);
 
-        CustomFont fr = duckSansBoldFont80;
+        CustomFont fr = tenacityBoldFont80;
 
         if (count > 3) {
             count = 0;

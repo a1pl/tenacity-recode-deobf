@@ -1,21 +1,20 @@
 package dev.tenacity.utils.client.addons.api.packets.serverbound;
 
-import dev.tenacity.module.impl.mods.EntityCulling;
 import dev.tenacity.utils.client.addons.api.objects.ItemStack;
 import net.minecraft.network.play.client.C10PacketCreativeInventoryAction;
 
-public class EntityCulling extends CPacket {
+public class C10 extends CPacket {
 
     public int slot;
     public ItemStack itemStack;
 
-    public EntityCulling(int slot, ItemStack itemStack) {
+    public C10(int slot, ItemStack itemStack) {
         super(null);
         this.slot = slot;
         this.itemStack = itemStack;
     }
 
-    public EntityCulling(C10PacketCreativeInventoryAction packet) {
+    public C10(C10PacketCreativeInventoryAction packet) {
         super(packet);
         this.slot = packet.getSlotId();
         this.itemStack = ItemStack.convert(packet.getStack());

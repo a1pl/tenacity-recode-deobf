@@ -38,7 +38,7 @@ import java.util.Arrays;
 import java.util.concurrent.ExecutorService;
 import java.util.concurrent.Executors;
 
-import static dev.tenacity.module.impl.display.HUDMod.language;
+import static dev.tenacity.module.impl.display.SettingComponent.language;
 
 @Getter
 @Setter
@@ -69,6 +69,32 @@ public class Client implements Utils {
     private SkinLayersMod skinLayersMod;
     private Locale locale = Locale.EN_US;
     public boolean loaded = false;
+
+    // Explicit accessors: Lombok's class-level @Getter/@Setter above proved unreliable in the
+    // full multi-thousand-file compilation of this project (worked fine in isolation, silently
+    // didn't generate here), so these are spelled out to guarantee they exist regardless.
+    public EventManager getEventManager() { return eventManager; }
+    /** Alias for {@link #getEventManager()} - matches this codebase's other call sites' naming. */
+    public EventManager getEventProtocol() { return eventManager; }
+    public SideGUI getSideGui() { return sideGui; }
+    public SearchBar getSearchBar() { return searchBar; }
+    public ModuleManager getModuleManager() { return moduleManager; }
+    public void setModuleManager(ModuleManager moduleManager) { this.moduleManager = moduleManager; }
+    public ScriptManager getScriptManager() { return scriptManager; }
+    public void setScriptManager(ScriptManager scriptManager) { this.scriptManager = scriptManager; }
+    public ConfigManager getConfigManager() { return configManager; }
+    public void setConfigManager(ConfigManager configManager) { this.configManager = configManager; }
+    public GuiAltManager getAltManager() { return altManager; }
+    public void setAltManager(GuiAltManager altManager) { this.altManager = altManager; }
+    public CommandHandler getCommandHandler() { return commandHandler; }
+    public void setCommandHandler(CommandHandler commandHandler) { this.commandHandler = commandHandler; }
+    public PingerUtils getPingerUtils() { return pingerUtils; }
+    public void setPingerUtils(PingerUtils pingerUtils) { this.pingerUtils = pingerUtils; }
+    public SkinLayersMod getSkinLayersMod() { return skinLayersMod; }
+    public void setSkinLayersMod(SkinLayersMod skinLayersMod) { this.skinLayersMod = skinLayersMod; }
+    public Locale getLocale() { return locale; }
+    public void setLocale(Locale locale) { this.locale = locale; }
+
     public static void initClient() {
         executorService.execute(INSTANCE::intiViaMCP);
 
@@ -98,7 +124,7 @@ public class Client implements Utils {
     }
 
     public void updateLanguage() {
-        switch (language.get()) {
+        switch (language.getMode()) {
             case "en_US" : Client.INSTANCE.setLocale(Locale.EN_US); break;
             case "ru_RU" : Client.INSTANCE.setLocale(Locale.RU_RU); break;
             case "zh_HK" : Client.INSTANCE.setLocale(Locale.ZH_HK); break;
@@ -181,4 +207,11 @@ public class Client implements Utils {
         videoFile = new File(BACKGROUND, "background.mp4");
         videoRenderer.setup(videoFile, 60);
     }
+
+    // Explicit accessors added because Lombok's class-level @Getter/@Setter proved
+    // unreliable in this project's full compilation (see Client.java for the first case).
+    public ManageForm getVideoRenderer() { return videoRenderer; }
+    public void setVideoRenderer(ManageForm videoRenderer) { this.videoRenderer = videoRenderer; }
+    public boolean isLoaded() { return loaded; }
+    public void setLoaded(boolean loaded) { this.loaded = loaded; }
 }

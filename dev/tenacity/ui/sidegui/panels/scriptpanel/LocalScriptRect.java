@@ -1,5 +1,9 @@
 package dev.tenacity.ui.sidegui.panels.scriptpanel;
 
+import dev.tenacity.ui.sidegui.utils.TooltipObject;
+import dev.tenacity.ui.notifications.NotificationManager;
+import dev.tenacity.ui.notifications.NotificationType;
+import dev.tenacity.ui.sidegui.utils.IconButton;
 import dev.tenacity.Client;
 import dev.tenacity.utils.animations.Animation;
 import dev.tenacity.utils.animations.Direction;
@@ -34,8 +38,8 @@ public class LocalScriptRect implements Screen {
     private int f838;
     private boolean f839 = true;
     private final VoteWidget f840;
-    private final List<C30> f841 = new ArrayList<>();
-    private final C24 f842 = new C24();
+    private final List<IconButton> f841 = new ArrayList<>();
+    private final TooltipObject f842 = new TooltipObject();
     private final ScriptCloudData f843;
     private final Animation f844 = new EaseOutQuadAnimation(250, 1.0);
 
@@ -43,8 +47,8 @@ public class LocalScriptRect implements Screen {
         this.f843 = par0;
         this.f840 = new VoteWidget(par0);
         Client.INSTANCE.getSideGui().getTooltips().add(this.f842);
-        this.f841.add(new C30("E", "Download and add this script to local scripts"));
-        this.f841.add(new C30("A", "Edit this script"));
+        this.f841.add(new IconButton("E", "Download and add this script to local scripts"));
+        this.f841.add(new IconButton("A", "Edit this script"));
     }
 
     @Override
@@ -93,7 +97,7 @@ public class LocalScriptRect implements Screen {
         float var7 = this.f837 ? 3.0F : 4.0F;
         int var8 = 0;
 
-        for (C30 var10 : this.f841) {
+        for (IconButton var10 : this.f841) {
             var10.setX(this.f831 + this.f833 - (var10.getWidth() + var6 + var8));
             var10.setY(this.f832 + this.getHeight() - (var10.getHeight() + var7));
             var10.setAlpha(this.getAlpha());
@@ -105,7 +109,7 @@ public class LocalScriptRect implements Screen {
                         case "E":
                             JsonObject var4x = CloudDataAPI.getData(this.f843.getShareCode());
                             if (var4x == null) {
-                                C435.post(C134.WARNING, "Error", "The online script was invalid!");
+                                NotificationManager.post(NotificationType.WARNING, "Error", "The online script was invalid!");
                                 return;
                             }
 
@@ -132,17 +136,17 @@ public class LocalScriptRect implements Screen {
                                             .findFirst()
                                             .orElse(null);
                                         if (var3x == null) {
-                                            C435.post(
-                                                C134.WARNING,
+                                            NotificationManager.post(
+                                                NotificationType.WARNING,
                                                 "Error",
                                                 "The script you are trying to upload does not exist!"
                                             );
                                         } else {
                                             String var4xx = C413.readFile(var3x.getFile());
                                             if (CloudDataAPI.updateData(this.f843.getShareCode(), par1x, var4xx, true)) {
-                                                C435.post(C134.SUCCESS, "Success", "Script updated successfully!");
+                                                NotificationManager.post(NotificationType.SUCCESS, "Success", "Script updated successfully!");
                                             } else {
-                                                C435.post(C134.DISABLE, "Error", "Error updating script!");
+                                                NotificationManager.post(NotificationType.DISABLE, "Error", "Error updating script!");
                                             }
 
                                             Client.INSTANCE.getCloudDataManager().refreshData();
@@ -199,7 +203,7 @@ public class LocalScriptRect implements Screen {
         if (this.f839) {
             if (par2 == 0 && this.f842.isHovering() && Keyboard.isKeyDown(42)) {
                 C253.copy(this.f843.getShareCode());
-                C435.post(C134.SUCCESS, "Success", "Script share-code copied to clipboard!");
+                NotificationManager.post(NotificationType.SUCCESS, "Success", "Script share-code copied to clipboard!");
                 return;
             }
 
@@ -215,10 +219,10 @@ public class LocalScriptRect implements Screen {
     public void downloadScriptToFile(File par0, String par1) {
         try {
             Files.write(par0.toPath(), par1.getBytes(StandardCharsets.UTF_8));
-            C435.post(C134.SUCCESS, "Success", "Script downloaded to " + par0.getPath(), 7.0F);
+            NotificationManager.post(NotificationType.SUCCESS, "Success", "Script downloaded to " + par0.getPath(), 7.0F);
         } catch (IOException var4) {
             var4.printStackTrace();
-            C435.post(C134.DISABLE, "Error", "Could not download script to " + par0.getAbsolutePath(), 7.0F);
+            NotificationManager.post(NotificationType.DISABLE, "Error", "Could not download script to " + par0.getAbsolutePath(), 7.0F);
         }
     }
 
@@ -262,11 +266,11 @@ public class LocalScriptRect implements Screen {
         return this.f840;
     }
 
-    public List<C30> getIconButtons() {
+    public List<IconButton> getIconButtons() {
         return this.f841;
     }
 
-    public C24 getHoverInformation() {
+    public TooltipObject getHoverInformation() {
         return this.f842;
     }
 

@@ -15,4 +15,9 @@ public enum NotificationType {
     WARNING(Color.YELLOW, FontUtil.WARNING);
     private final Color color;
     private final String icon;
+
+    // Explicit accessors added because Lombok's class-level @Getter/@Setter proved
+    // unreliable in this project's full compilation (see Client.java for the first case).
+    public Color getColor() { return color; }
+    public String getIcon() { return icon; }
 }

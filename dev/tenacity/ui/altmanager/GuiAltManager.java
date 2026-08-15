@@ -27,7 +27,7 @@ import java.util.ArrayList;
 import java.util.List;
 
 public class GuiAltManager extends GuiScreen {
-    public final TextField searchField = new TextField(duckSansFont20);
+    public final TextField searchField = new TextField(tenacityFont20);
     public final ToggleButton filterBanned = new ToggleButton("Filter banned accounts");
     @Getter
     private final AltManagerUtils utils = new AltManagerUtils();
@@ -110,8 +110,8 @@ public class GuiAltManager extends GuiScreen {
             altRect.setBackgroundColor(ColorUtil.tripleColor(27));
             altRect.setRemoveShit(true);
             altRect.drawScreen(mouseX, mouseY);
-            duckSansBoldFont22.drawCenteredString("Current Account", altRect.getX() + altRect.getWidth() / 2f,
-                    altRect.getY() - (duckSansBoldFont22.getHeight() + 5), -1);
+            tenacityBoldFont22.drawCenteredString("Current Account", altRect.getX() + altRect.getWidth() / 2f,
+                    altRect.getY() - (tenacityBoldFont22.getHeight() + 5), -1);
         }
 
 

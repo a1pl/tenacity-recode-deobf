@@ -1,5 +1,6 @@
 package dev.tenacity.ui.sidegui.utils;
 
+import dev.tenacity.utils.time.TimerUtil;
 import dev.tenacity.Client;
 import dev.tenacity.utils.animations.Animation;
 import dev.tenacity.utils.animations.impl.EaseOutQuadAnimation;
@@ -11,20 +12,20 @@ import dev.tenacity.ui.Screen;
 import java.awt.Color;
 
 public class VoteWidget implements Screen {
-    private final C313 f604 = new C313();
-    private final C35 f605;
+    private final TimerUtil f604 = new TimerUtil();
+    private final CloudData f605;
     private float f606;
     private float f607;
     private float f608;
     private float f609;
     private float f610;
     private Color f611;
-    private final C30 f612 = new C30("v");
-    private final C30 f613 = new C30("x");
+    private final IconButton f612 = new IconButton("v");
+    private final IconButton f613 = new IconButton("x");
     private int f614;
     private Animation f615;
 
-    public VoteWidget(C35 par0) {
+    public VoteWidget(CloudData par0) {
         this.f605 = par0;
     }
 
@@ -186,11 +187,11 @@ public class VoteWidget implements Screen {
         this.f615 = par0;
     }
 
-    public C313 getTimer() {
+    public TimerUtil getTimer() {
         return this.f604;
     }
 
-    public C35 getCloudData() {
+    public CloudData getCloudData() {
         return this.f605;
     }
 
@@ -218,11 +219,11 @@ public class VoteWidget implements Screen {
         return this.f611;
     }
 
-    public C30 getUpvoteButton() {
+    public IconButton getUpvoteButton() {
         return this.f612;
     }
 
-    public C30 getDownvoteButton() {
+    public IconButton getDownvoteButton() {
         return this.f613;
     }
 

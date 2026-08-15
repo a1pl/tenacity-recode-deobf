@@ -9,7 +9,7 @@ import dev.tenacity.utils.render.ColorUtil;
 import dev.tenacity.utils.render.RenderUtil;
 import dev.tenacity.utils.tuples.Pair;
 import dev.tenacity.ui.Screen;
-import dev.tenacity.ui.clickguis.dropdown.components.SettingComponent;
+import dev.tenacity.ui.clickguis.compact.impl.CompactModuleSettingsPanel;
 import dev.tenacity.module.impl.display.HUDMod;
 import dev.tenacity.module.Module;
 import java.awt.Color;
@@ -19,7 +19,7 @@ import org.lwjgl.opengl.GL11;
 
 public class SettingComponents implements Screen {
     public final Module module;
-    private final SettingComponent f1201;
+    private final CompactModuleSettingsPanel f1201;
     private final Animation f1202 = new C75(300, 1.0, Direction.BACKWARDS);
     private final Animation f1203 = new C75(250, 1.0, Direction.BACKWARDS);
     private final Animation f1204 = new EaseOutQuadAnimation(250, 1.0, Direction.BACKWARDS);
@@ -36,7 +36,7 @@ public class SettingComponents implements Screen {
 
     public SettingComponents(Module par0) {
         this.module = par0;
-        this.f1201 = new SettingComponent(par0);
+        this.f1201 = new CompactModuleSettingsPanel(par0);
     }
 
     @Override

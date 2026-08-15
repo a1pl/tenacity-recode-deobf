@@ -1,4 +1,5 @@
 package dev.tenacity.utils.client.addons.api;
+import dev.tenacity.Client;
 
 import java.awt.Desktop;
 import java.io.IOException;

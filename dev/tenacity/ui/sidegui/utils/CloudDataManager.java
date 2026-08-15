@@ -1,4 +1,5 @@
 package dev.tenacity.ui.sidegui.utils;
+import dev.tenacity.Client;
 
 import dev.tenacity.ui.sidegui.utils.ConfigCloudData;
 import dev.tenacity.ui.sidegui.utils.ScriptCloudData;

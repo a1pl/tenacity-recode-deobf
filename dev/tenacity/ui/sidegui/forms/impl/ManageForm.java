@@ -1,5 +1,11 @@
 package dev.tenacity.ui.sidegui.forms.impl;
+import dev.tenacity.ui.sidegui.utils.ActionButton;
+import dev.tenacity.ui.sidegui.utils.CloudData;
+import dev.tenacity.ui.sidegui.utils.DropdownObject;
+import dev.tenacity.utils.objects.TextField;
 
+import dev.tenacity.ui.notifications.NotificationManager;
+import dev.tenacity.ui.notifications.NotificationType;
 import dev.tenacity.Client;
 import dev.tenacity.utils.client.TenacityViaPlatform;
 import dev.tenacity.utils.misc.HoveringUtil;
@@ -11,11 +17,11 @@ import java.awt.Color;
 
 public class ManageForm extends Form {
     private boolean f755;
-    private C35 f756;
-    private final C307 f757 = new C307("Update");
-    private final C307 f758 = new C307("Delete");
-    private final C46 f759 = new C46("File");
-    private final C62 f760 = new C62(tenacityFont18);
+    private CloudData f756;
+    private final ActionButton f757 = new ActionButton("Update");
+    private final ActionButton f758 = new ActionButton("Delete");
+    private final DropdownObject f759 = new DropdownObject("File");
+    private final TextField f760 = new TextField(tenacityFont18);
     private final String f761;
     private boolean f762 = false;
 
@@ -161,9 +167,9 @@ public class ManageForm extends Form {
         this.f758.setColor(Client.INSTANCE.getSideGui().getRedBadColor());
         this.f758.setClickAction(() -> TenacityViaPlatform.runAsync(() -> {
             if (CloudDataAPI.deleteData(this.f756.getShareCode())) {
-                C435.post(C134.SUCCESS, "Success", "Deleted " + this.f761 + " from the cloud");
+                NotificationManager.post(NotificationType.SUCCESS, "Success", "Deleted " + this.f761 + " from the cloud");
             } else {
-                C435.post(C134.DISABLE, "Error", "Failed to delete " + this.f761 + " from the cloud");
+                NotificationManager.post(NotificationType.DISABLE, "Error", "Failed to delete " + this.f761 + " from the cloud");
             }
 
             Client.INSTANCE.getSideGui().displayForm(null);
@@ -203,7 +209,7 @@ public class ManageForm extends Form {
     public void clear() {
     }
 
-    public void setup(C35 par0, boolean par1) {
+    public void setup(CloudData par0, boolean par1) {
         this.f755 = par1;
         this.f756 = par0;
         this.f760.setMaxStringLength(210);

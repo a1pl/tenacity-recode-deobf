@@ -59,4 +59,8 @@ public class NumberSetting extends Setting {
     public Double getConfigValue() {
         return this.getValue();
     }
+
+    // .get()/.set() aliases - many UI files call these instead of the specific-named accessors.
+    public Double get() { return getValue(); }
+    public void set(double value) { setValue(value); }
 }

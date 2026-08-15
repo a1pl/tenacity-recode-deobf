@@ -11,4 +11,6 @@ public enum ReleaseType {
     DEV("Development");
 
     private final String name;
+
+    public String getName() { return name; }
 }

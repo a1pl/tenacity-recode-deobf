@@ -1,6 +1,8 @@
 package dev.tenacity.ui.clickguis;
 
 
+import dev.tenacity.module.Category;
+import dev.tenacity.utils.animations.impl.EaseBackIn;
 import dev.tenacity.Client;
 import dev.tenacity.utils.animations.Animation;
 import dev.tenacity.utils.animations.Direction;
@@ -14,7 +16,7 @@ import net.minecraft.client.gui.ScaledResolution;
 
 public class OldTenacityClickGui extends GuiScreen {
     private Animation f821;
-    private C44 f822;
+    private EaseBackIn f822;
     private List<OldTenacityCategoryPanel> f823;
     public boolean binding;
 
@@ -23,13 +25,13 @@ public class OldTenacityClickGui extends GuiScreen {
         if (this.f823 == null) {
             this.f823 = new ArrayList<>();
 
-            for (C16 var4 : C16.values()) {
+            for (Category var4 : Category.values()) {
                 this.f823.add(new OldTenacityCategoryPanel(var4));
             }
         }
 
-        this.f822 = new C44(400, 1.0, 2.0F);
-        this.f821 = new C44(400, 0.4F, 2.0F);
+        this.f822 = new EaseBackIn(400, 1.0, 2.0F);
+        this.f821 = new EaseBackIn(400, 0.4F, 2.0F);
 
         for (OldTenacityCategoryPanel var6 : this.f823) {
             var6.animation = this.f822;

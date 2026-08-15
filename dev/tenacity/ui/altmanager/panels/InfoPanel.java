@@ -24,27 +24,27 @@ public class InfoPanel extends VoteWidget {
     @Override
     public void drawScreen(int mouseX, int mouseY) {
         super.drawScreen(mouseX, mouseY);
-        duckSansBoldFont32.drawCenteredString("Information", getX() + getWidth() / 2f, getY() + 3, ColorUtil.applyOpacity(-1, .75f));
+        tenacityBoldFont32.drawCenteredString("Information", getX() + getWidth() / 2f, getY() + 3, ColorUtil.applyOpacity(-1, .75f));
 
-        float controlY = getY() + duckSansBoldFont32.getHeight() + 8;
+        float controlY = getY() + tenacityBoldFont32.getHeight() + 8;
         for (Pair<String, String> control : controlInfo) {
-            duckSansBoldFont18.drawString(control.getFirst() + " -", getX() + 12, controlY, ColorUtil.applyOpacity(-1, .5f));
-            duckSansFont18.drawString(control.getSecond(), getX() +
-                    duckSansBoldFont18.getStringWidth(control.getFirst() + " -") + 14, controlY, ColorUtil.applyOpacity(-1, .35f));
+            tenacityBoldFont18.drawString(control.getFirst() + " -", getX() + 12, controlY, ColorUtil.applyOpacity(-1, .5f));
+            tenacityFont18.drawString(control.getSecond(), getX() +
+                    tenacityBoldFont18.getStringWidth(control.getFirst() + " -") + 14, controlY, ColorUtil.applyOpacity(-1, .35f));
 
-            controlY += duckSansBoldFont18.getHeight() + 6;
+            controlY += tenacityBoldFont18.getHeight() + 6;
         }
 
         String text = "Combos must be formatted in the following format: ";
         String text2 = "email:password";
-        float textWidth = duckSansFont18.getStringWidth(text);
-        float text2Width = duckSansBoldFont18.getStringWidth(text2);
+        float textWidth = tenacityFont18.getStringWidth(text);
+        float text2Width = tenacityBoldFont18.getStringWidth(text2);
         float middleX = getX() + getWidth() / 2f - (textWidth + text2Width) / 2f;
 
-        duckSansFont18.drawString(text, middleX, controlY + 4, ColorUtil.applyOpacity(-1, .5f));
-        duckSansBoldFont18.drawString(text2, middleX + textWidth, controlY + 4, ColorUtil.applyOpacity(-1, .5f));
+        tenacityFont18.drawString(text, middleX, controlY + 4, ColorUtil.applyOpacity(-1, .5f));
+        tenacityBoldFont18.drawString(text2, middleX + textWidth, controlY + 4, ColorUtil.applyOpacity(-1, .5f));
 
-        duckSansFont18.drawCenteredString("Combo lists must have a new line seperating each combo",
+        tenacityFont18.drawCenteredString("Combo lists must have a new line seperating each combo",
                 getX() + getWidth() / 2f, controlY + 16, ColorUtil.applyOpacity(-1, .5f));
 
     }

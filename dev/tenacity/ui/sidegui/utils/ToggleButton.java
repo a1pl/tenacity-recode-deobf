@@ -44,7 +44,7 @@ public class ToggleButton implements Screen {
     @Override
     public void drawScreen(int mouseX, int mouseY) {
         int textColor = ColorUtil.applyOpacity(-1, alpha);
-        duckSansFont16.drawString(name, x - (duckSansFont16.getStringWidth(name) + 5), y + duckSansFont16.getMiddleOfBox(WH), textColor);
+        tenacityFont16.drawString(name, x - (tenacityFont16.getStringWidth(name) + 5), y + tenacityFont16.getMiddleOfBox(WH), textColor);
 
         toggleAnimation.setDirection(enabled ? Direction.FORWARDS : Direction.BACKWARDS);
 
@@ -77,7 +77,22 @@ public class ToggleButton implements Screen {
     }
 
     public float getActualX() {
-        return x - ((duckSansFont16.getStringWidth(name) + 5));
+        return x - ((tenacityFont16.getStringWidth(name) + 5));
     }
 
+
+    // Explicit accessors added because Lombok's class-level @Getter/@Setter proved
+    // unreliable in this project's full compilation (see Client.java for the first case).
+    public String getName() { return name; }
+    public Animation getToggleAnimation() { return toggleAnimation; }
+    public float getX() { return x; }
+    public void setX(float x) { this.x = x; }
+    public float getY() { return y; }
+    public void setY(float y) { this.y = y; }
+    public float getAlpha() { return alpha; }
+    public void setAlpha(float alpha) { this.alpha = alpha; }
+    public boolean isEnabled() { return enabled; }
+    public void setEnabled(boolean enabled) { this.enabled = enabled; }
+    public boolean isBypass() { return bypass; }
+    public void setBypass(boolean bypass) { this.bypass = bypass; }
 }

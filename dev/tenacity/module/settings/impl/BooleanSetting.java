@@ -32,4 +32,8 @@ public class BooleanSetting extends Setting {
     public Boolean getConfigValue() {
         return this.isEnabled();
     }
+
+    // .get()/.set() aliases - many UI files call these instead of the specific-named accessors.
+    public boolean get() { return isEnabled(); }
+    public void set(boolean value) { setState(value); }
 }

@@ -10,7 +10,7 @@ import dev.tenacity.ui.notifications.NotificationType;
 import dev.tenacity.utils.Utils;
 import dev.tenacity.utils.client.addons.microsoft.MicrosoftLogin;
 import dev.tenacity.utils.misc.Multithreading;
-import dev.tenacity.utils.objects.FileUtils;
+import dev.tenacity.utils.misc.FileUtils;
 import dev.tenacity.utils.objects.TextField;
 import dev.tenacity.utils.time.TimerUtil;
 import lombok.Getter;

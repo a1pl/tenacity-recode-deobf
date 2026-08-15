@@ -279,4 +279,23 @@ public class SideGUI implements Screen {
         return currentForm;
     }
 
+
+    // Explicit accessors added because Lombok's class-level @Getter/@Setter proved
+    // unreliable in this project's full compilation (see Client.java for the first case).
+    public Animation getOpenAnimation() { return openAnimation; }
+    public Animation getHoverAnimation() { return hoverAnimation; }
+    public Animation getClickAnimation() { return clickAnimation; }
+    public List<TooltipObject> getTooltips() { return tooltips; }
+    public Color getGreenEnabledColor() { return greenEnabledColor; }
+    public Color getRedBadColor() { return redBadColor; }
+    public Animation getFormFadeAnimation() { return formFadeAnimation; }
+    public SideGUIHotbar getHotbar() { return hotbar; }
+    public boolean isTyping() { return typing; }
+    public boolean isFocused() { return focused; }
+    public float getRectWidth() { return rectWidth; }
+    public float getRectHeight() { return rectHeight; }
+    public Drag getDrag() { return drag; }
+    public TimerUtil getTimerUtil() { return timerUtil; }
+    public float getAnimateX() { return animateX; }
+    public boolean isCanSnap() { return canSnap; }
 }

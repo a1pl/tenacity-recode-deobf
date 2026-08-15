@@ -63,7 +63,6 @@ public class HUDMod extends Module {
     public static final ColorSetting color1 = new ColorSetting("Color 1", new Color(-6281004));
     public static final ColorSetting color2 = new ColorSetting("Color 2", new Color(-16774913));
     public static final ModeSetting theme = Theme.getModeSetting("Theme Selection", "Tenacity");
-    public static final ModeSetting language = new ModeSetting("Language", "EN_US", "EN_US", "RU_RU", "ZH_HK", "ZH_CN", "DE_DE", "FR_FR");
     public static final BooleanSetting customFont = new BooleanSetting("Custom Font", true);
     private static final MultipleBoolSetting f1807 = new MultipleBoolSetting(
         "Info Options",

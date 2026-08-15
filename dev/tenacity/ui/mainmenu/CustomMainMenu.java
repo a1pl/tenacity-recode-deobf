@@ -122,14 +122,14 @@ public class CustomMainMenu extends GuiScreen {
             count += (int) (buttonHeight + 5F);
         }
 
-        duckSansFont16.drawStringWithShadow("Copyright Mojang AB. Do not distribute!", 10, height - 25,
+        tenacityFont16.drawStringWithShadow("Copyright Mojang AB. Do not distribute!", 10, height - 25,
                 ColorUtil.applyOpacity(Color.WHITE, 0.6f));
-        duckSansFont16.drawStringWithShadow("Minecraft 1.8.9 (" + Config.getVersion() + ")", 10, height - 15,
+        tenacityFont16.drawStringWithShadow("Minecraft 1.8.9 (" + Config.getVersion() + ")", 10, height - 15,
                 ColorUtil.applyOpacity(Color.WHITE, 0.6f));
 
-        duckSansBoldFont80.drawCenteredString("Tenacity", width / 2f, height / 2f - 110, Color.WHITE.getRGB());
-        duckSansFont32.drawString(Client.VERSION, width / 2f + duckSansBoldFont80.getStringWidth("Tenacity") / 2f - (duckSansFont32.getStringWidth(Client.VERSION) / 2f), height / 2f - 113, Color.WHITE.getRGB());
-        duckSansFont18.drawCenteredString("by " + Client.THANKS, width / 2f, height / 2f - 68, Color.WHITE.getRGB());
+        tenacityBoldFont80.drawCenteredString("Tenacity", width / 2f, height / 2f - 110, Color.WHITE.getRGB());
+        tenacityFont32.drawString(Client.VERSION, width / 2f + tenacityBoldFont80.getStringWidth("Tenacity") / 2f - (tenacityFont32.getStringWidth(Client.VERSION) / 2f), height / 2f - 113, Color.WHITE.getRGB());
+        tenacityFont18.drawCenteredString("by " + Client.THANKS, width / 2f, height / 2f - 68, Color.WHITE.getRGB());
     }
 
     @Override

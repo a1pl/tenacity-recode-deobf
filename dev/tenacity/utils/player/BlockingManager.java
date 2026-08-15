@@ -1,4 +1,5 @@
 package dev.tenacity.utils.player;
+import dev.tenacity.Client;
 
 import dev.tenacity.utils.player.PlayerStateManager;
 import dev.tenacity.utils.player.PlayerUtils;

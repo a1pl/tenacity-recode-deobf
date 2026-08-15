@@ -6,8 +6,8 @@ import com.google.common.util.concurrent.ThreadFactoryBuilder;
 import com.viaversion.viaversion.ViaManagerImpl;
 import com.viaversion.viaversion.ViaManagerImpl.ViaManagerBuilder;
 import com.viaversion.viaversion.api.Via;
-import com.viaversion.viaversion.api.TenacityViaManager;
-import com.viaversion.viaversion.api.datdev.tenacity.MappingDataLoader;
+import com.viaversion.viaversion.api.ViaManager;
+import com.viaversion.viaversion.api.data.MappingDataLoader;
 import io.netty.channel.EventLoop;
 import io.netty.channel.local.LocalEventLoopGroup;
 import io.netty.util.concurrent.Future;
@@ -182,7 +182,7 @@ public class TenacityViaManager {
                                     TenacityViaPlatform var47 = new TenacityViaPlatform(var56);
                                     ViaManagerBuilder var24 = var23.platform(var47);
                                     ViaManagerImpl var25 = var24.build();
-                                    Videv.tenacity.init(var25);
+                                    Via.init(var25);
                                     if (xrwijzytesdfpioq.ziwgrbydnjojekxy(var65) != 333980730) {
                                         break label156;
                                     }
@@ -194,7 +194,7 @@ public class TenacityViaManager {
                                     }
 
                                     var65 = 2070330516 ^ var65;
-                                    TenacityViaManager var26 = Videv.tenacity.getManager();
+                                    ViaManager var26 = Via.getManager();
                                     ViaManagerImpl var27 = (ViaManagerImpl)var26;
                                     var27.init();
                                     if (xrwijzytesdfpioq.ziwgrbydnjojekxy(var65) != 1542494459) {

@@ -33,8 +33,8 @@ public class LoginPanel extends VoteWidget {
         actionButtons.add(new ActionButton("Login"));
         actionButtons.add(new ActionButton("Add"));
         actionButtons.add(new ActionButton("Gen Cracked"));
-        textFields.add(new TextField(duckSansFont20));
-        textFields.add(new TextField(duckSansFont20));
+        textFields.add(new TextField(tenacityFont20));
+        textFields.add(new TextField(tenacityFont20));
     }
 
     @Override
@@ -60,7 +60,7 @@ public class LoginPanel extends VoteWidget {
     public void drawScreen(int mouseX, int mouseY) {
         super.drawScreen(mouseX, mouseY);
         setHeight(180);
-        duckSansBoldFont32.drawCenteredString("Login", getX() + getWidth() / 2f, getY() + 3, ColorUtil.applyOpacity(-1, .75f));
+        tenacityBoldFont32.drawCenteredString("Login", getX() + getWidth() / 2f, getY() + 3, ColorUtil.applyOpacity(-1, .75f));
         Color noColor = ColorUtil.applyOpacity(Color.WHITE, 0);
 
         int count = 0;
@@ -94,7 +94,7 @@ public class LoginPanel extends VoteWidget {
             actionButton.setY(actionY);
             actionButton.setWidth(actionWidth);
             actionButton.setHeight(20);
-            actionButton.setFont(duckSansBoldFont22);
+            actionButton.setFont(tenacityBoldFont22);
 
             actionButton.setClickAction(() -> {
                 switch (actionButton.getName()) {
@@ -146,9 +146,9 @@ public class LoginPanel extends VoteWidget {
                 ColorUtil.applyOpacity(Color.BLACK, .2f + (.25f * hoverMicrosoftAnim.getOutput().floatValue())));
 
 
-        duckSansBoldFont26.drawString("Microsoft Login", microX + 10, microsoftY + 4, -1);
+        tenacityBoldFont26.drawString("Microsoft Login", microX + 10, microsoftY + 4, -1);
 
-        duckSansFont16.drawString("Login to your migrated account", microX + 10, microsoftY + 23, -1);
+        tenacityFont16.drawString("Login to your migrated account", microX + 10, microsoftY + 23, -1);
 
         float logoSize = 22;
         RenderUtil.drawMicrosoftLogo(microX + microWidth - (10 + logoSize), microsoftY + (microHeight / 2f) - (logoSize / 2f), logoSize, 1.5f);

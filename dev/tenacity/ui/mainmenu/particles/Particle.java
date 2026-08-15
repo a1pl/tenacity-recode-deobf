@@ -68,5 +68,23 @@ public class Particle {
     }
 
 
+
+    // Explicit accessors added because Lombok's class-level @Getter/@Setter proved
+    // unreliable in this project's full compilation (see Client.java for the first case).
+    public float getInitialX() { return initialX; }
+    public float getInitialY() { return initialY; }
+    public float getSpeed() { return speed; }
+    public float getRotation() { return rotation; }
+    public ParticleImage getParticleImage() { return particleImage; }
+    public Animation getFadeInAnimation() { return fadeInAnimation; }
+    public void setFadeInAnimation(Animation fadeInAnimation) { this.fadeInAnimation = fadeInAnimation; }
+    public Animation getRotateAnimation() { return rotateAnimation; }
+    public void setRotateAnimation(Animation rotateAnimation) { this.rotateAnimation = rotateAnimation; }
+    public float getX() { return x; }
+    public void setX(float x) { this.x = x; }
+    public float getY() { return y; }
+    public void setY(float y) { this.y = y; }
+    public float getTicks() { return ticks; }
+    public void setTicks(float ticks) { this.ticks = ticks; }
 }
 

@@ -72,4 +72,22 @@ public class DoubleIconButton implements Screen {
         return iconFont.getHeight();
     }
 
+
+    // Explicit accessors added because Lombok's class-level @Getter/@Setter proved
+    // unreliable in this project's full compilation (see Client.java for the first case).
+    public Animation getHoverAnimation() { return hoverAnimation; }
+    public String getDisabledIcon() { return disabledIcon; }
+    public String getEnabledIcon() { return enabledIcon; }
+    public float getX() { return x; }
+    public void setX(float x) { this.x = x; }
+    public float getY() { return y; }
+    public void setY(float y) { this.y = y; }
+    public float getAlpha() { return alpha; }
+    public void setAlpha(float alpha) { this.alpha = alpha; }
+    public Color getAccentColor() { return accentColor; }
+    public void setAccentColor(Color accentColor) { this.accentColor = accentColor; }
+    public CustomFont getIconFont() { return iconFont; }
+    public void setIconFont(CustomFont iconFont) { this.iconFont = iconFont; }
+    public boolean isEnabled() { return enabled; }
+    public void setEnabled(boolean enabled) { this.enabled = enabled; }
 }

@@ -27,4 +27,8 @@ public class StringSetting extends Setting {
     public String getConfigValue() {
         return this.f3061;
     }
+
+    // .get()/.set() aliases - many UI files call these instead of the specific-named accessors.
+    public String get() { return getString(); }
+    public void set(String value) { setString(value); }
 }

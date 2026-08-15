@@ -3,7 +3,6 @@ package dev.tenacity;
 
 import dev.tenacity.utils.misc.DiscordProfile;
 import dev.tenacity.commands.impl.LoadCommand;
-import dev.tenacity.utils.client.addons.legacy.ScriptFileManager;
 import dev.tenacity.utils.objects.IntentAccount;
 import dev.tenacity.utils.player.BedManager;
 import dev.tenacity.utils.client.TenacityViaManager;
@@ -2656,10 +2655,6 @@ public class TenacityBootstrap {
                                                                                                                                                                 var533 = 34629553
                                                                                                                                                                     ^ var533;
                                                                                                                                                                 Client var197 = Client.INSTANCE;
-                                                                                                                                                                ScriptFileManager var320 = new ScriptFileManager();
-                                                                                                                                                                var197.setScriptManager(
-                                                                                                                                                                    var320
-                                                                                                                                                                );
                                                                                                                                                                 if (xrwijzytesdfpioq.ziwgrbydnjojekxy(
                                                                                                                                                                         var533
                                                                                                                                                                     )

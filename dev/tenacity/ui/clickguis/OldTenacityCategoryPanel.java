@@ -1,6 +1,7 @@
 package dev.tenacity.ui.clickguis;
 
 
+import dev.tenacity.module.Category;
 import dev.tenacity.Client;
 import dev.tenacity.utils.animations.Animation;
 import dev.tenacity.utils.animations.Direction;
@@ -22,7 +23,7 @@ import net.minecraft.client.gui.Gui;
 import net.minecraft.client.gui.ScaledResolution;
 
 public class OldTenacityCategoryPanel implements Screen {
-    private final C16 f1813;
+    private final Category f1813;
     private final float f1814 = 110.0F;
     private final float f1815 = 18.0F;
     public Animation animation;
@@ -31,7 +32,7 @@ public class OldTenacityCategoryPanel implements Screen {
     private boolean f1816;
     private List<SettingComponents> f1817;
 
-    public OldTenacityCategoryPanel(C16 par0) {
+    public OldTenacityCategoryPanel(Category par0) {
         this.f1813 = par0;
     }
 

@@ -18,7 +18,7 @@ import net.minecraft.entity.ai.attributes.IAttributeInstance;
 import net.minecraft.entity.ai.attributes.ServersideAttributeMap;
 import net.minecraft.entity.item.EntityBoat;
 import net.minecraft.entity.item.EntityMinecart;
-import net.minecraft.entity.player.PlayerAbilities;
+import net.minecraft.entity.player.PlayerCapabilities;
 import net.minecraft.init.Blocks;
 import net.minecraft.nbt.NBTTagCompound;
 import net.minecraft.potion.Potion;
@@ -58,7 +58,7 @@ public class SimulatedPlayer {
     private double posX;
     private double posY;
     private double posZ;
-    private final PlayerAbilities capabilities;
+    private final PlayerCapabilities capabilities;
     private final Entity ridingEntity;
     private float jumpMovementFactor;
     private final World worldObj;
@@ -86,7 +86,7 @@ public class SimulatedPlayer {
     private boolean sprintRequested;
     private final FoodStats foodStats;
 
-    public SimulatedPlayer(EntityPlayerSP player, AxisAlignedBB box, MovementInput movementInput, int jumpTicks, double motionZ, double motionY, double motionX, boolean inWater, boolean onGround, boolean isAirBorne, float rotationYaw, float rotationPitch, double posX, double posY, double posZ, PlayerAbilities capabilities, Entity ridingEntity, float jumpMovementFactor, World worldObj, boolean isCollidedHorizontally, boolean isCollidedVertically, WorldBorder worldBorder, IChunkProvider chunkProvider, boolean isOutsideBorder, Entity riddenByEntity, BaseAttributeMap attributeMap, boolean isSpectator, float fallDistance, float stepHeight, boolean isCollided, int fire, float distanceWalkedModified, float distanceWalkedOnStepModified, int nextStepDistance, float height, float width, int fireResistance, boolean isInWeb, boolean noClip, boolean isSprinting, FoodStats foodStats) {
+    public SimulatedPlayer(EntityPlayerSP player, AxisAlignedBB box, MovementInput movementInput, int jumpTicks, double motionZ, double motionY, double motionX, boolean inWater, boolean onGround, boolean isAirBorne, float rotationYaw, float rotationPitch, double posX, double posY, double posZ, PlayerCapabilities capabilities, Entity ridingEntity, float jumpMovementFactor, World worldObj, boolean isCollidedHorizontally, boolean isCollidedVertically, WorldBorder worldBorder, IChunkProvider chunkProvider, boolean isOutsideBorder, Entity riddenByEntity, BaseAttributeMap attributeMap, boolean isSpectator, float fallDistance, float stepHeight, boolean isCollided, int fire, float distanceWalkedModified, float distanceWalkedOnStepModified, int nextStepDistance, float height, float width, int fireResistance, boolean isInWeb, boolean noClip, boolean isSprinting, FoodStats foodStats) {
         this.player = player;
         this.box = box;
         this.movementInput = movementInput;
@@ -146,7 +146,7 @@ public class SimulatedPlayer {
     public static SimulatedPlayer fromClientPlayer(MovementInput input) {
         EntityPlayerSP player = mc.player;
 
-        PlayerAbilities capabilities = createCapabilitiesCopy(player);
+        PlayerCapabilities capabilities = createCapabilitiesCopy(player);
         FoodStats foodStats = createFoodStatsCopy(player);
 
         MovementInput movementInput = new MovementInput();
@@ -208,9 +208,9 @@ public class SimulatedPlayer {
         return foodStats;
     }
 
-    private static PlayerAbilities createCapabilitiesCopy(EntityPlayerSP player) {
+    private static PlayerCapabilities createCapabilitiesCopy(EntityPlayerSP player) {
         NBTTagCompound capabilitiesNBT = new NBTTagCompound();
-        PlayerAbilities capabilities = new PlayerAbilities();
+        PlayerCapabilities capabilities = new PlayerCapabilities();
 
         player.abilities.writeCapabilitiesToNBT(capabilitiesNBT);
         capabilities.readCapabilitiesFromNBT(capabilitiesNBT);

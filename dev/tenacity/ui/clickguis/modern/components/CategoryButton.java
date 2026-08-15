@@ -58,7 +58,7 @@ public class CategoryButton extends Component {
 
 
         float xDiff = 10 * expandAnimation.getOutput().floatValue();
-        duckSansFont24.drawString(Localization.get(category.name), x + 27 + xDiff, y, color);
+        tenacityFont24.drawString(Localization.get(category.name), x + 27 + xDiff, y, color);
     }
 
     @Override

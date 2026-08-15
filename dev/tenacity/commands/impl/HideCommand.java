@@ -1,4 +1,5 @@
 package dev.tenacity.commands.impl;
+import dev.tenacity.Client;
 
 
 import dev.tenacity.module.ModuleManager;

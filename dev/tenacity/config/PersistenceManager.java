@@ -1,4 +1,5 @@
 package dev.tenacity.config;
+import dev.tenacity.Client;
 
 import dev.tenacity.config.ConfigManager;
 import dev.tenacity.config.DragManager;

@@ -2,8 +2,8 @@ package dev.tenacity.utils.client;
 
 import com.viaversion.viaversion.api.Via;
 import com.viaversion.viaversion.api.platform.ViaPlatform;
-import de.gerrygames.viarewind.api.ViaRewindConfigImpl;
-import de.gerrygames.viarewind.api.ViaRewindPlatform;
+import com.viaversion.viarewind.ViaRewindConfig;
+import com.viaversion.viarewind.api.ViaRewindPlatform;
 import java.io.File;
 import java.io.IOException;
 import java.nio.ByteBuffer;
@@ -58,14 +58,14 @@ public class TenacityViaRewindPlatform implements ViaRewindPlatform {
                     String var14 = "config.yml";
                     Path var12 = var11.resolve(var14);
                     File var13 = var12.toFile();
-                    ViaRewindConfigImpl var6 = new ViaRewindConfigImpl(var13);
-                    ViaRewindConfigImpl var5 = var6;
+                    ViaRewindConfig var6 = new ViaRewindConfig(var13, this.getLogger());
+                    ViaRewindConfig var5 = var6;
                     var17 = 189853989 ^ var17;
-                    ViaRewindConfigImpl var7 = var5;
-                    var7.reloadConfig();
+                    ViaRewindConfig var7 = var5;
+                    var7.reload();
                     var17 = 1825471812 ^ var17;
                     TenacityViaRewindPlatform var8 = this;
-                    ViaRewindConfigImpl var9 = var5;
+                    ViaRewindConfig var9 = var5;
                     var8.init(var9);
                     var17 = 1697644683 ^ var17;
                     return;
@@ -81,7 +81,7 @@ public class TenacityViaRewindPlatform implements ViaRewindPlatform {
         int var5 = 1053393026 ^ 415183606 ^ 1904032197;
         if (xrwijzytesdfpioq.ziwgrbydnjojekxy(var5) == -1201906294) {
             var5 = 353678232 ^ var5;
-            ViaPlatform var1 = Videv.tenacity.getPlatform();
+            ViaPlatform var1 = Via.getPlatform();
             return var1.getLogger();
         }
 

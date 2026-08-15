@@ -11,9 +11,6 @@ import com.viaversion.viaversion.api.configuration.ViaVersionConfig;
 import com.viaversion.viaversion.api.platform.PlatformTask;
 import com.viaversion.viaversion.api.platform.ViaPlatform;
 import com.viaversion.viaversion.libs.gson.JsonObject;
-import com.viaversion.viaversion.libs.kyori.adventure.text.TextComponent;
-import com.viaversion.viaversion.libs.kyori.adventure.text.serializer.gson.GsonComponentSerializer;
-import com.viaversion.viaversion.libs.kyori.adventure.text.serializer.legacy.LegacyComponentSerializer;
 import io.netty.channel.EventLoop;
 import io.netty.util.concurrent.Future;
 import io.netty.util.concurrent.GenericFutureListener;
@@ -90,12 +87,8 @@ public class TenacityViaPlatform implements ViaPlatform<UUID> {
         int var9 = 2122030947 ^ 368288835 ^ 1809792925;
         if (xrwijzytesdfpioq.ziwgrbydnjojekxy(var9) == 45622760) {
             var9 = 1521240298 ^ var9;
-            GsonComponentSerializer var1 = GsonComponentSerializer.gson();
-            LegacyComponentSerializer var2 = LegacyComponentSerializer.legacySection();
-            String var3 = par0;
-            TextComponent var6 = var2.deserialize(var3);
-            Object var4 = var1.serialize(var6);
-            return (String)var4;
+            String escaped = par0.replace("\\", "\\\\").replace("\"", "\\\"");
+            return "{\"text\":\"" + escaped + "\"}";
         }
 
         while (true) {
