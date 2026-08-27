@@ -33,12 +33,12 @@ public class VoteState {
             if (xrwijzytesdfpioq.ziwgrbydnjojekxy(var11) == 1701792664) {
                 var11 ^= 1786723344;
                 VoteState var1 = this;
-                byte var3 = var1.f1267;
+                byte var3 = (byte)((var1.f1267) ? 1 : 0);
                 if (var3 == (1725093219 ^ var11)) {
                     var11 = 357268419 ^ var11;
                     VoteState var4 = this;
                     byte var2 = (byte)(1939451553 ^ var11);
-                    var4.f1267 = (boolean)var2;
+                    var4.f1267 = (var2 != 0);
                     if (xrwijzytesdfpioq.ziwgrbydnjojekxy(var11) != -1664256765) {
                         do {
                             while (xrwijzytesdfpioq.ziwgrbydnjojekxy(var11) != -1664256765) {
@@ -52,7 +52,7 @@ public class VoteState {
                     var11 = 1709039705 ^ var11;
                     VoteState var5 = this;
                     byte var7 = (byte)(373575417 ^ var11);
-                    var5.f1268 = (boolean)var7;
+                    var5.f1268 = (var7 != 0);
                     if (xrwijzytesdfpioq.ziwgrbydnjojekxy(var11) != -1306363960) {
                         do {
                             while (xrwijzytesdfpioq.ziwgrbydnjojekxy(var11) != -1306363960) {
@@ -74,7 +74,7 @@ public class VoteState {
                 var11 ^= 732362427;
                 VoteState var6 = this;
                 byte var8 = (byte)(1299456984 ^ var11);
-                var6.f1267 = (boolean)var8;
+                var6.f1267 = (var8 != 0);
                 if (xrwijzytesdfpioq.ziwgrbydnjojekxy(var11) == 1805721282) {
                     label114:
                     while (true) {
@@ -163,12 +163,12 @@ public class VoteState {
         if (xrwijzytesdfpioq.ziwgrbydnjojekxy(var11) == 119408243) {
             var11 = 173161697 ^ var11;
             VoteState var1 = this;
-            byte var3 = var1.f1268;
+            byte var3 = (byte)((var1.f1268) ? 1 : 0);
             if (var3 == (1790049327 ^ var11)) {
                 var11 = 1655349908 ^ var11;
                 VoteState var5 = this;
                 byte var7 = (byte)(136011450 ^ var11);
-                var5.f1268 = (boolean)var7;
+                var5.f1268 = (var7 != 0);
                 if (xrwijzytesdfpioq.ziwgrbydnjojekxy(var11) != 1088091608) {
                     do {
                         while (xrwijzytesdfpioq.ziwgrbydnjojekxy(var11) != 1088091608) {
@@ -182,7 +182,7 @@ public class VoteState {
                 var11 = 1908794356 ^ var11;
                 VoteState var6 = this;
                 byte var8 = (byte)(2044640591 ^ var11);
-                var6.f1267 = (boolean)var8;
+                var6.f1267 = (var8 != 0);
                 if (xrwijzytesdfpioq.ziwgrbydnjojekxy(var11) != -822744453) {
                     do {
                         while (xrwijzytesdfpioq.ziwgrbydnjojekxy(var11) != -822744453) {
@@ -210,7 +210,7 @@ public class VoteState {
             var11 = 1248887086 ^ var11;
             VoteState var4 = this;
             byte var2 = (byte)(549551361 ^ var11);
-            var4.f1268 = (boolean)var2;
+            var4.f1268 = (var2 != 0);
             if (xrwijzytesdfpioq.ziwgrbydnjojekxy(var11) == 101443593) {
                 var11 = 377177060 ^ var11;
 
@@ -290,7 +290,7 @@ public class VoteState {
             var7 = 1228105402 ^ var7;
             VoteState var1 = this;
             byte var2 = (byte)(866765641 ^ var7);
-            var1.f1267 = (boolean)var2;
+            var1.f1267 = (var2 != 0);
             if (xrwijzytesdfpioq.ziwgrbydnjojekxy(var7) != -1655809463) {
                 do {
                     while (xrwijzytesdfpioq.ziwgrbydnjojekxy(var7) != -1655809463) {
@@ -304,7 +304,7 @@ public class VoteState {
             var7 = 107574802 ^ var7;
             VoteState var3 = this;
             byte var4 = (byte)(901823835 ^ var7);
-            var3.f1268 = (boolean)var4;
+            var3.f1268 = (var4 != 0);
             if (xrwijzytesdfpioq.ziwgrbydnjojekxy(var7) == -1375343911) {
                 var7 = 1495236547 ^ var7;
                 return;
@@ -336,7 +336,7 @@ public class VoteState {
             var15 = 1455955593 ^ 2146743597 ^ 607121888;
             if (xrwijzytesdfpioq.ziwgrbydnjojekxy(var15) == 1754976800) {
                 var15 = 1275374648 ^ var15;
-                byte var2 = par0;
+                byte var2 = (byte)((par0) ? 1 : 0);
                 if (var2 != (1092089468 ^ var15)) {
                     if (xrwijzytesdfpioq.ziwgrbydnjojekxy(var15) != 146781154) {
                         break label114;
@@ -345,12 +345,12 @@ public class VoteState {
                     var15 = 1605695858 ^ var15;
                     VoteState var4 = this;
                     byte var3 = (byte)(514002703 ^ var15);
-                    var4.f1267 = (boolean)var3;
+                    var4.f1267 = (var3 != 0);
                     if (xrwijzytesdfpioq.ziwgrbydnjojekxy(var15) == -182945680) {
                         var15 = 1123595372 ^ var15;
                         VoteState var5 = this;
                         byte var8 = (byte)(1549515618 ^ var15);
-                        var5.f1268 = (boolean)var8;
+                        var5.f1268 = (var8 != 0);
                         if (xrwijzytesdfpioq.ziwgrbydnjojekxy(var15) != -488776942) {
                             do {
                                 while (xrwijzytesdfpioq.ziwgrbydnjojekxy(var15) != -488776942) {
@@ -406,7 +406,7 @@ public class VoteState {
 
                     VoteState var6 = this;
                     byte var9 = (byte)(789553522 ^ var15);
-                    var6.f1267 = (boolean)var9;
+                    var6.f1267 = (var9 != 0);
                     if (xrwijzytesdfpioq.ziwgrbydnjojekxy(var15) != 2021460881) {
                         break label114;
                     }
@@ -414,7 +414,7 @@ public class VoteState {
                     var15 = 933918680 ^ var15;
                     VoteState var7 = this;
                     byte var10 = (byte)(413521579 ^ var15);
-                    var7.f1268 = (boolean)var10;
+                    var7.f1268 = (var10 != 0);
                     if (xrwijzytesdfpioq.ziwgrbydnjojekxy(var15) == -986794672) {
                         var15 = 157833713 ^ var15;
                         return;

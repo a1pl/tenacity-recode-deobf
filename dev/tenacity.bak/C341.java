@@ -12,8 +12,8 @@ import net.minecraft.util.FoodStats;
 import thpirxhcgbnlbfjy.xrwijzytesdfpioq;
 
 public final class C341 extends C73 {
-    private final C53 f2164;
-    private final C61 f2165;
+    private C53 f2164;
+    private C61 f2165;
     private boolean f2166;
     private static int f2167;
     private transient int f2168;

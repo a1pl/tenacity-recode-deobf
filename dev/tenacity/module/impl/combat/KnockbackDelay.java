@@ -27,12 +27,12 @@ import org.lwjglx.input.Mouse;
 import thpirxhcgbnlbfjy.xrwijzytesdfpioq;
 
 public class KnockbackDelay extends Module {
-    private final NumberSetting f772;
-    private final NumberSetting f773;
-    private final NumberSetting f774;
-    private final BooleanSetting f775;
-    private final BooleanSetting f776;
-    private final BooleanSetting f777;
+    private NumberSetting f772;
+    private NumberSetting f773;
+    private NumberSetting f774;
+    private BooleanSetting f775;
+    private BooleanSetting f776;
+    private BooleanSetting f777;
     private PacketUtils.BlockHandle f778;
     private boolean f779;
     private static int f780;
@@ -182,7 +182,7 @@ public class KnockbackDelay extends Module {
                 var7 = 864989385 ^ var7;
                 KnockbackDelay var3 = this;
                 byte var2 = (byte)(1996678551 ^ var7);
-                var3.f779 = (boolean)var2;
+                var3.f779 = (var2 != 0);
                 if (xrwijzytesdfpioq.ziwgrbydnjojekxy(var7) != -1206440773) {
                     do {
                         while (xrwijzytesdfpioq.ziwgrbydnjojekxy(var7) != -1206440773) {
@@ -320,7 +320,7 @@ public class KnockbackDelay extends Module {
         }
     }
 
-    @Override
+
     public void onPacketReceiveEvent(ReceivePacketEvent par0) {
         int var52;
         label316: {
@@ -330,7 +330,7 @@ public class KnockbackDelay extends Module {
                     if (xrwijzytesdfpioq.ziwgrbydnjojekxy(var52) == 814102971) {
                         var52 = 1891264301 ^ var52;
                         KnockbackDelay var2 = this;
-                        byte var8 = var2.isEnabled();
+                        byte var8 = (byte)((var2.isEnabled()) ? 1 : 0);
                         if (var8 == (380280858 ^ var52)) {
                             while (true) {
                                 switch (xrwijzytesdfpioq.yepwdmrfzvverunt(var52)) {
@@ -366,7 +366,7 @@ public class KnockbackDelay extends Module {
 
                         var52 = 532377915 ^ var52;
                         ReceivePacketEvent var9 = par0;
-                        byte var10 = var9.isCancelled();
+                        byte var10 = (byte)((var9.isCancelled()) ? 1 : 0);
                         if (var10 != (152162593 ^ var52)) {
                             if (xrwijzytesdfpioq.ziwgrbydnjojekxy(var52) == 1217300744) {
                                 var52 = 959766882 ^ var52;
@@ -410,7 +410,7 @@ public class KnockbackDelay extends Module {
 
                         var52 = 867612951 ^ var52;
                         Packet var13 = var6;
-                        byte var14 = var13 instanceof S08PacketPlayerPosLook;
+                        byte var14 = (byte)((var13 instanceof S08PacketPlayerPosLook) ? 1 : 0);
                         if (var14 != (116938303 ^ var52)) {
                             if (xrwijzytesdfpioq.ziwgrbydnjojekxy(var52) == 935506424) {
                                 var52 ^= 1347730830;
@@ -445,7 +445,7 @@ public class KnockbackDelay extends Module {
                             }
 
                             Packet var15 = var6;
-                            byte var16 = var15 instanceof S12PacketEntityVelocity;
+                            byte var16 = (byte)((var15 instanceof S12PacketEntityVelocity) ? 1 : 0);
                             if (var16 == (435424365 ^ var52)) {
                                 var52 = 943507120 ^ var52;
                                 return;
@@ -454,7 +454,7 @@ public class KnockbackDelay extends Module {
                             if (xrwijzytesdfpioq.ziwgrbydnjojekxy(var52) == -811572376) {
                                 var52 = 1830802953 ^ var52;
                                 KnockbackDelay var17 = this;
-                                byte var18 = var17.isInGame();
+                                byte var18 = (byte)((var17.isInGame()) ? 1 : 0);
                                 if (var18 == (1961613924 ^ var52)) {
                                     if (xrwijzytesdfpioq.ziwgrbydnjojekxy(var52) != -1486957789) {
                                         do {
@@ -590,7 +590,7 @@ public class KnockbackDelay extends Module {
 
                                         KnockbackDelay var36 = this;
                                         byte var41 = (byte)(1387423044 ^ var52);
-                                        var36.f779 = (boolean)var41;
+                                        var36.f779 = (var41 != 0);
                                         if (xrwijzytesdfpioq.ziwgrbydnjojekxy(var52) == -1785517526) {
                                             var52 = 728226643 ^ var52;
                                             KnockbackDelay var37 = this;
@@ -680,7 +680,7 @@ public class KnockbackDelay extends Module {
         if (xrwijzytesdfpioq.ziwgrbydnjojekxy(var36) == -2005298237) {
             var36 = 38620459 ^ var36;
             TickEvent var2 = par0;
-            byte var4 = var2.isPre();
+            byte var4 = (byte)((var2.isPre()) ? 1 : 0);
             if (var4 == (1933737811 ^ var36)) {
                 var36 = m584(var36, 2000941033);
             } else {
@@ -689,7 +689,7 @@ public class KnockbackDelay extends Module {
                     if (xrwijzytesdfpioq.ziwgrbydnjojekxy(var36) == -1709966693) {
                         var36 = 735406535 ^ var36;
                         KnockbackDelay var5 = this;
-                        byte var6 = var5.isEnabled();
+                        byte var6 = (byte)((var5.isEnabled()) ? 1 : 0);
                         if (var6 == (1486296724 ^ var36)) {
                             var36 = 1553368622 ^ var36;
                             return;
@@ -707,7 +707,7 @@ public class KnockbackDelay extends Module {
 
                         var36 = 263096329 ^ var36;
                         KnockbackDelay var7 = this;
-                        byte var8 = var7.f779;
+                        byte var8 = (byte)((var7.f779) ? 1 : 0);
                         if (var8 == (1463393949 ^ var36)) {
                             if (xrwijzytesdfpioq.ziwgrbydnjojekxy(var36) != -1177750294) {
                                 do {
@@ -748,7 +748,7 @@ public class KnockbackDelay extends Module {
                                 var36 = 1668046794 ^ var36;
                                 Minecraft var13 = mc;
                                 EntityPlayerSP var14 = var13.thePlayer;
-                                byte var15 = var14.isDead;
+                                byte var15 = (byte)((var14.isDead) ? 1 : 0);
                                 if (var15 == (516584347 ^ var36)) {
                                     if (xrwijzytesdfpioq.ziwgrbydnjojekxy(var36) != -162292520) {
                                         while (true) {
@@ -822,7 +822,7 @@ public class KnockbackDelay extends Module {
                                             var36 = 2130397359 ^ var36;
                                             KnockbackDelay var22 = this;
                                             PacketUtils.BlockHandle var23 = var22.f778;
-                                            byte var24 = var23.hasQueuedPackets();
+                                            byte var24 = (byte)((var23.hasQueuedPackets()) ? 1 : 0);
                                             if (var24 != (701435173 ^ var36)) {
                                                 var36 = 288531712 ^ var36;
                                                 return;
@@ -832,7 +832,7 @@ public class KnockbackDelay extends Module {
                                                 var36 = 753265521 ^ var36;
                                                 KnockbackDelay var25 = this;
                                                 byte var33 = (byte)(86697556 ^ var36);
-                                                var25.f779 = (boolean)var33;
+                                                var25.f779 = (var33 != 0);
                                                 if (xrwijzytesdfpioq.ziwgrbydnjojekxy(var36) == 693580448) {
                                                     var36 = 1037520497 ^ var36;
                                                     return;
@@ -942,7 +942,7 @@ public class KnockbackDelay extends Module {
                             var43 = 1716118959 ^ var43;
                             double var11 = var3;
                             byte var40 = (byte)(773401920 ^ var43);
-                            EntityPlayer var13 = TargetUtils.findTarget(var11, (boolean)var40);
+                            EntityPlayer var13 = TargetUtils.findTarget(var11, (var40 != 0));
                             if (var13 == null) {
                                 if (xrwijzytesdfpioq.ziwgrbydnjojekxy(var43) == 1892248073) {
                                     var43 = 1358536381 ^ var43;
@@ -954,7 +954,7 @@ public class KnockbackDelay extends Module {
                             var43 ^= 663949847;
                             KnockbackDelay var14 = this;
                             BooleanSetting var15 = var14.f775;
-                            byte var16 = var15.isEnabled();
+                            byte var16 = (byte)((var15.isEnabled()) ? 1 : 0);
                             if (var16 != (160055126 ^ var43)) {
                                 if (xrwijzytesdfpioq.ziwgrbydnjojekxy(var43) != 1280441008) {
                                     break label194;
@@ -963,7 +963,7 @@ public class KnockbackDelay extends Module {
                                 var43 = 981688013 ^ var43;
                                 Minecraft var17 = mc;
                                 EntityPlayerSP var18 = var17.thePlayer;
-                                byte var19 = var18.onGround;
+                                byte var19 = (byte)((var18.onGround) ? 1 : 0);
                                 if (var19 != (856252827 ^ var43)) {
                                     if (xrwijzytesdfpioq.ziwgrbydnjojekxy(var43) == -1739911975) {
                                         var43 = 783733541 ^ var43;
@@ -1004,7 +1004,7 @@ public class KnockbackDelay extends Module {
 
                             KnockbackDelay var21 = this;
                             BooleanSetting var22 = var21.f776;
-                            byte var23 = var22.isEnabled();
+                            byte var23 = (byte)((var22.isEnabled()) ? 1 : 0);
                             if (var23 != (1817835551 ^ var43)) {
                                 if (xrwijzytesdfpioq.ziwgrbydnjojekxy(var43) != 1657782523) {
                                     break label178;
@@ -1062,7 +1062,7 @@ public class KnockbackDelay extends Module {
 
                             KnockbackDelay var27 = this;
                             BooleanSetting var28 = var27.f777;
-                            byte var29 = var28.isEnabled();
+                            byte var29 = (byte)((var28.isEnabled()) ? 1 : 0);
                             if (var29 == (1047493740 ^ var43)) {
                                 var43 = m584(var43, 1465754301);
                                 return null;
@@ -1074,7 +1074,7 @@ public class KnockbackDelay extends Module {
 
                             var43 = 849380991 ^ var43;
                             byte var30 = (byte)(214956563 ^ var43);
-                            byte var31 = Mouse.isButtonDown(var30);
+                            byte var31 = (byte)((Mouse.isButtonDown(var30)) ? 1 : 0);
                             if (var31 != (214956563 ^ var43)) {
                                 var43 = m584(var43, 1711088834);
                                 return null;
@@ -1213,7 +1213,7 @@ public class KnockbackDelay extends Module {
 
         KnockbackDelay var7 = this;
         byte var2 = (byte)(889561895 ^ var12);
-        var7.f779 = (boolean)var2;
+        var7.f779 = (var2 != 0);
         if (xrwijzytesdfpioq.ziwgrbydnjojekxy(var12) == -1473439431) {
             var12 = 1387063051 ^ var12;
         } else {
@@ -1250,7 +1250,7 @@ public class KnockbackDelay extends Module {
                     var14 = 978824054 ^ var14;
                     KnockbackDelay var6 = this;
                     PacketUtils.BlockHandle var7 = var6.f778;
-                    byte var8 = var7.isActive();
+                    byte var8 = (byte)((var7.isActive()) ? 1 : 0);
                     if (var8 != (1189076548 ^ var14)) {
                         while (true) {
                             switch (xrwijzytesdfpioq.yepwdmrfzvverunt(var14)) {

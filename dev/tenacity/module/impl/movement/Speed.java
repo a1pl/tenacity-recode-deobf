@@ -39,16 +39,16 @@ import net.minecraft.util.BlockPos;
 import thpirxhcgbnlbfjy.xrwijzytesdfpioq;
 
 public final class Speed extends Module {
-    private final ModeSetting f1142;
-    private final ModeSetting f1143;
-    private final ModeSetting f1144;
-    private final ModeSetting f1145;
-    private final BooleanSetting f1146;
-    private final NumberSetting f1147;
-    private final NumberSetting f1148;
-    private final NumberSetting f1149;
-    private final TimerUtil f1150;
-    private final float f1151;
+    private ModeSetting f1142;
+    private ModeSetting f1143;
+    private ModeSetting f1144;
+    private ModeSetting f1145;
+    private BooleanSetting f1146;
+    private NumberSetting f1147;
+    private NumberSetting f1148;
+    private NumberSetting f1149;
+    private TimerUtil f1150;
+    private float f1151;
     private double f1152;
     private double f1153;
     private float f1154;
@@ -320,7 +320,7 @@ public final class Speed extends Module {
                                     var12x ^= 1076837070;
                                     ModeSetting var2x = par0;
                                     String var3x = fftklnrkue(m987(), m980(), var12x);
-                                    byte var4x = var2x.is(var3x);
+                                    byte var4x = (byte)((var2x.is(var3x)) ? 1 : 0);
                                     if (var4x != (628850587 ^ var12x)) {
                                         if (xrwijzytesdfpioq.ziwgrbydnjojekxy(var12x) != 735837401) {
                                             break label146;
@@ -330,7 +330,7 @@ public final class Speed extends Module {
                                         Speed var5x = this;
                                         ModeSetting var6x = var5x.f1142;
                                         String var9x = fftklnrkue(m986(), m980(), var12x);
-                                        byte var7x = var6x.is(var9x);
+                                        byte var7x = (byte)((var6x.is(var9x)) ? 1 : 0);
                                         if (var7x != (1008614164 ^ var12x)) {
                                             if (xrwijzytesdfpioq.ziwgrbydnjojekxy(var12x) == -521021279) {
                                                 var12x ^= 737894230;
@@ -362,9 +362,9 @@ public final class Speed extends Module {
                                                             switch (xrwijzytesdfpioq.yepwdmrfzvverunt(var12x)) {
                                                                 case 133358952:
                                                                     var12x = 104126629 ^ var12x;
-                                                                    return (boolean)var8x;
+                                                                    return (var8x != 0);
                                                                 case 153455803:
-                                                                    return (boolean)var8x;
+                                                                    return (var8x != 0);
                                                                 case 1450486721:
                                                                     break;
                                                                 case 1460802043:
@@ -435,7 +435,7 @@ public final class Speed extends Module {
                                     byte var25x = (byte)(1982138023 ^ var12x);
                                     if (xrwijzytesdfpioq.ziwgrbydnjojekxy(var12x) == -1322764997) {
                                         var12x = 2085456215 ^ var12x;
-                                        return (boolean)var25x;
+                                        return (var25x != 0);
                                     }
                                     break label140;
                                 }
@@ -499,7 +499,7 @@ public final class Speed extends Module {
                                 var10 = 518746862 ^ var10;
                                 ModeSetting var1x = par0;
                                 String var2x = fftklnrkue(m982(), m980(), var10);
-                                byte var3x = var1x.is(var2x);
+                                byte var3x = (byte)((var1x.is(var2x)) ? 1 : 0);
                                 if (var3x == (521573533 ^ var10)) {
                                     if (xrwijzytesdfpioq.ziwgrbydnjojekxy(var10) != -122379032) {
                                         break label122;
@@ -508,7 +508,7 @@ public final class Speed extends Module {
                                     var10 ^= 1750366618;
                                     ModeSetting var4x = par0;
                                     String var7x = fftklnrkue(m981(), m980(), var10);
-                                    byte var5x = var4x.is(var7x);
+                                    byte var5x = (byte)((var4x.is(var7x)) ? 1 : 0);
                                     if (var5x == (2000874759 ^ var10)) {
                                         var10 = m1023(var10, 1284304596);
                                         byte var6x = (byte)(1003357139 ^ var10);
@@ -530,7 +530,7 @@ public final class Speed extends Module {
                                         }
 
                                         var10 = 2050262295 ^ var10;
-                                        return (boolean)var6x;
+                                        return (var6x != 0);
                                     }
 
                                     if (xrwijzytesdfpioq.ziwgrbydnjojekxy(var10) != -1172871109) {
@@ -580,7 +580,7 @@ public final class Speed extends Module {
 
                                     if (xrwijzytesdfpioq.ziwgrbydnjojekxy(var10) == 2032349185) {
                                         var10 = 1860100292 ^ var10;
-                                        return (boolean)var25x;
+                                        return (var25x != 0);
                                     }
                                 }
 
@@ -678,7 +678,7 @@ public final class Speed extends Module {
         }
     }
 
-    @Override
+
     public void onMotionEvent(Location par0) {
         int var489;
         label4121: {
@@ -778,7 +778,7 @@ public final class Speed extends Module {
 
                                                                                                                                                                                                                                                                                         var489 ^= 1144625776;
                                                                                                                                                                                                                                                                                         Speed var15 = this;
-                                                                                                                                                                                                                                                                                        byte var16 = var15.f1158;
+                                                                                                                                                                                                                                                                                        byte var16 = (byte)((var15.f1158) ? 1 : 0);
                                                                                                                                                                                                                                                                                         if (var16
                                                                                                                                                                                                                                                                                             != (
                                                                                                                                                                                                                                                                                                 1020406864
@@ -929,9 +929,11 @@ public final class Speed extends Module {
                                                                                                                                                                                                                                                                                                         m980(),
                                                                                                                                                                                                                                                                                                         var489
                                                                                                                                                                                                                                                                                                     );
-                                                                                                                                                                                                                                                                                                    byte var311 = var310.equals(
+                                                                                                                                                                                                                                                                                                    byte var311 = (byte)((var310.equals(
                                                                                                                                                                                                                                                                                                         var395
-                                                                                                                                                                                                                                                                                                    );
+                                                                                                                                                                                                                                                                                                    )) ? 1 : 0);
+
+
                                                                                                                                                                                                                                                                                                     if (var311
                                                                                                                                                                                                                                                                                                         != (
                                                                                                                                                                                                                                                                                                             1148453170
@@ -1063,9 +1065,11 @@ public final class Speed extends Module {
                                                                                                                                                                                                                                                                                                         m980(),
                                                                                                                                                                                                                                                                                                         var489
                                                                                                                                                                                                                                                                                                     );
-                                                                                                                                                                                                                                                                                                    byte var305 = var304.equals(
+                                                                                                                                                                                                                                                                                                    byte var305 = (byte)((var304.equals(
                                                                                                                                                                                                                                                                                                         var393
-                                                                                                                                                                                                                                                                                                    );
+                                                                                                                                                                                                                                                                                                    )) ? 1 : 0);
+
+
                                                                                                                                                                                                                                                                                                     if (var305
                                                                                                                                                                                                                                                                                                         != (
                                                                                                                                                                                                                                                                                                             1850747296
@@ -1151,9 +1155,11 @@ public final class Speed extends Module {
                                                                                                                                                                                                                                                                                                         m980(),
                                                                                                                                                                                                                                                                                                         var489
                                                                                                                                                                                                                                                                                                     );
-                                                                                                                                                                                                                                                                                                    byte var290 = var289.equals(
+                                                                                                                                                                                                                                                                                                    byte var290 = (byte)((var289.equals(
                                                                                                                                                                                                                                                                                                         var388
-                                                                                                                                                                                                                                                                                                    );
+                                                                                                                                                                                                                                                                                                    )) ? 1 : 0);
+
+
                                                                                                                                                                                                                                                                                                     if (var290
                                                                                                                                                                                                                                                                                                         != (
                                                                                                                                                                                                                                                                                                             73083647
@@ -1285,9 +1291,11 @@ public final class Speed extends Module {
                                                                                                                                                                                                                                                                                                         m980(),
                                                                                                                                                                                                                                                                                                         var489
                                                                                                                                                                                                                                                                                                     );
-                                                                                                                                                                                                                                                                                                    byte var296 = var295.equals(
+                                                                                                                                                                                                                                                                                                    byte var296 = (byte)((var295.equals(
                                                                                                                                                                                                                                                                                                         var390
-                                                                                                                                                                                                                                                                                                    );
+                                                                                                                                                                                                                                                                                                    )) ? 1 : 0);
+
+
                                                                                                                                                                                                                                                                                                     if (var296
                                                                                                                                                                                                                                                                                                         != (
                                                                                                                                                                                                                                                                                                             658260801
@@ -1414,9 +1422,11 @@ public final class Speed extends Module {
                                                                                                                                                                                                                                                                                                         m980(),
                                                                                                                                                                                                                                                                                                         var489
                                                                                                                                                                                                                                                                                                     );
-                                                                                                                                                                                                                                                                                                    byte var299 = var298.equals(
+                                                                                                                                                                                                                                                                                                    byte var299 = (byte)((var298.equals(
                                                                                                                                                                                                                                                                                                         var391
-                                                                                                                                                                                                                                                                                                    );
+                                                                                                                                                                                                                                                                                                    )) ? 1 : 0);
+
+
                                                                                                                                                                                                                                                                                                     if (var299
                                                                                                                                                                                                                                                                                                         != (
                                                                                                                                                                                                                                                                                                             502687980
@@ -1528,9 +1538,11 @@ public final class Speed extends Module {
                                                                                                                                                                                                                                                                                                         m980(),
                                                                                                                                                                                                                                                                                                         var489
                                                                                                                                                                                                                                                                                                     );
-                                                                                                                                                                                                                                                                                                    byte var302 = var301.equals(
+                                                                                                                                                                                                                                                                                                    byte var302 = (byte)((var301.equals(
                                                                                                                                                                                                                                                                                                         var392
-                                                                                                                                                                                                                                                                                                    );
+                                                                                                                                                                                                                                                                                                    )) ? 1 : 0);
+
+
                                                                                                                                                                                                                                                                                                     if (var302
                                                                                                                                                                                                                                                                                                         != (
                                                                                                                                                                                                                                                                                                             646317094
@@ -1651,9 +1663,11 @@ public final class Speed extends Module {
                                                                                                                                                                                                                                                                                                         m980(),
                                                                                                                                                                                                                                                                                                         var489
                                                                                                                                                                                                                                                                                                     );
-                                                                                                                                                                                                                                                                                                    byte var320 = var319.equals(
+                                                                                                                                                                                                                                                                                                    byte var320 = (byte)((var319.equals(
                                                                                                                                                                                                                                                                                                         var398
-                                                                                                                                                                                                                                                                                                    );
+                                                                                                                                                                                                                                                                                                    )) ? 1 : 0);
+
+
                                                                                                                                                                                                                                                                                                     if (var320
                                                                                                                                                                                                                                                                                                         != (
                                                                                                                                                                                                                                                                                                             828909676
@@ -1782,9 +1796,11 @@ public final class Speed extends Module {
                                                                                                                                                                                                                                                                                                         m980(),
                                                                                                                                                                                                                                                                                                         var489
                                                                                                                                                                                                                                                                                                     );
-                                                                                                                                                                                                                                                                                                    byte var293 = var292.equals(
+                                                                                                                                                                                                                                                                                                    byte var293 = (byte)((var292.equals(
                                                                                                                                                                                                                                                                                                         var389
-                                                                                                                                                                                                                                                                                                    );
+                                                                                                                                                                                                                                                                                                    )) ? 1 : 0);
+
+
                                                                                                                                                                                                                                                                                                     if (var293
                                                                                                                                                                                                                                                                                                         != (
                                                                                                                                                                                                                                                                                                             527701159
@@ -1906,9 +1922,11 @@ public final class Speed extends Module {
                                                                                                                                                                                                                                                                                                         m980(),
                                                                                                                                                                                                                                                                                                         var489
                                                                                                                                                                                                                                                                                                     );
-                                                                                                                                                                                                                                                                                                    byte var308 = var307.equals(
+                                                                                                                                                                                                                                                                                                    byte var308 = (byte)((var307.equals(
                                                                                                                                                                                                                                                                                                         var394
-                                                                                                                                                                                                                                                                                                    );
+                                                                                                                                                                                                                                                                                                    )) ? 1 : 0);
+
+
                                                                                                                                                                                                                                                                                                     if (var308
                                                                                                                                                                                                                                                                                                         != (
                                                                                                                                                                                                                                                                                                             2130277697
@@ -2142,9 +2160,11 @@ public final class Speed extends Module {
                                                                                                                                                                                                                                                                                                         m980(),
                                                                                                                                                                                                                                                                                                         var489
                                                                                                                                                                                                                                                                                                     );
-                                                                                                                                                                                                                                                                                                    byte var317 = var316.equals(
+                                                                                                                                                                                                                                                                                                    byte var317 = (byte)((var316.equals(
                                                                                                                                                                                                                                                                                                         var397
-                                                                                                                                                                                                                                                                                                    );
+                                                                                                                                                                                                                                                                                                    )) ? 1 : 0);
+
+
                                                                                                                                                                                                                                                                                                     if (var317
                                                                                                                                                                                                                                                                                                         != (
                                                                                                                                                                                                                                                                                                             121600368
@@ -2252,9 +2272,11 @@ public final class Speed extends Module {
                                                                                                                                                                                                                                                                                                         m980(),
                                                                                                                                                                                                                                                                                                         var489
                                                                                                                                                                                                                                                                                                     );
-                                                                                                                                                                                                                                                                                                    byte var314 = var313.equals(
+                                                                                                                                                                                                                                                                                                    byte var314 = (byte)((var313.equals(
                                                                                                                                                                                                                                                                                                         var396
-                                                                                                                                                                                                                                                                                                    );
+                                                                                                                                                                                                                                                                                                    )) ? 1 : 0);
+
+
                                                                                                                                                                                                                                                                                                     if (var314
                                                                                                                                                                                                                                                                                                         != (
                                                                                                                                                                                                                                                                                                             1877250763
@@ -2372,9 +2394,11 @@ public final class Speed extends Module {
                                                                                                                                                                                                                                                                                                         m980(),
                                                                                                                                                                                                                                                                                                         var489
                                                                                                                                                                                                                                                                                                     );
-                                                                                                                                                                                                                                                                                                    byte var36 = var35.equals(
+                                                                                                                                                                                                                                                                                                    byte var36 = (byte)((var35.equals(
                                                                                                                                                                                                                                                                                                         var332
-                                                                                                                                                                                                                                                                                                    );
+                                                                                                                                                                                                                                                                                                    )) ? 1 : 0);
+
+
                                                                                                                                                                                                                                                                                                     if (var36
                                                                                                                                                                                                                                                                                                         != (
                                                                                                                                                                                                                                                                                                             1932069295
@@ -2629,9 +2653,11 @@ public final class Speed extends Module {
                                                                                                                                                                                                                                                                                                                 m980(),
                                                                                                                                                                                                                                                                                                                 var489
                                                                                                                                                                                                                                                                                                             );
-                                                                                                                                                                                                                                                                                                            byte var86 = var85.equals(
+                                                                                                                                                                                                                                                                                                            byte var86 = (byte)((var85.equals(
                                                                                                                                                                                                                                                                                                                 var340
-                                                                                                                                                                                                                                                                                                            );
+                                                                                                                                                                                                                                                                                                            )) ? 1 : 0);
+
+
                                                                                                                                                                                                                                                                                                             if (var86
                                                                                                                                                                                                                                                                                                                 != (
                                                                                                                                                                                                                                                                                                                     550721850
@@ -2709,9 +2735,11 @@ public final class Speed extends Module {
                                                                                                                                                                                                                                                                                                                 m980(),
                                                                                                                                                                                                                                                                                                                 var489
                                                                                                                                                                                                                                                                                                             );
-                                                                                                                                                                                                                                                                                                            byte var46 = var45.equals(
+                                                                                                                                                                                                                                                                                                            byte var46 = (byte)((var45.equals(
                                                                                                                                                                                                                                                                                                                 var333
-                                                                                                                                                                                                                                                                                                            );
+                                                                                                                                                                                                                                                                                                            )) ? 1 : 0);
+
+
                                                                                                                                                                                                                                                                                                             if (var46
                                                                                                                                                                                                                                                                                                                 != (
                                                                                                                                                                                                                                                                                                                     1048837765
@@ -2931,7 +2959,7 @@ public final class Speed extends Module {
 
                                                                                                                                                                                                                                                                                                                 var489 = 2051489491
                                                                                                                                                                                                                                                                                                                     ^ var489;
-                                                                                                                                                                                                                                                                                                                byte var51 = MovementUtils.isMoving();
+                                                                                                                                                                                                                                                                                                                byte var51 = (byte)((MovementUtils.isMoving()) ? 1 : 0);
                                                                                                                                                                                                                                                                                                                 if (var51
                                                                                                                                                                                                                                                                                                                     != (
                                                                                                                                                                                                                                                                                                                         1795776404
@@ -2952,7 +2980,7 @@ public final class Speed extends Module {
                                                                                                                                                                                                                                                                                                                         ^ var489;
                                                                                                                                                                                                                                                                                                                     Minecraft var54 = mc;
                                                                                                                                                                                                                                                                                                                     EntityPlayerSP var55 = var54.thePlayer;
-                                                                                                                                                                                                                                                                                                                    byte var56 = var55.onGround;
+                                                                                                                                                                                                                                                                                                                    byte var56 = (byte)((var55.onGround) ? 1 : 0);
                                                                                                                                                                                                                                                                                                                     if (var56
                                                                                                                                                                                                                                                                                                                         != (
                                                                                                                                                                                                                                                                                                                             765708241
@@ -3231,7 +3259,7 @@ public final class Speed extends Module {
                                                                                                                                                                                                                                                                                                                 }
 
                                                                                                                                                                                                                                                                                                                 var489 ^= 25418829;
-                                                                                                                                                                                                                                                                                                                byte var66 = MovementUtils.isMoving();
+                                                                                                                                                                                                                                                                                                                byte var66 = (byte)((MovementUtils.isMoving()) ? 1 : 0);
                                                                                                                                                                                                                                                                                                                 if (var66
                                                                                                                                                                                                                                                                                                                     != (
                                                                                                                                                                                                                                                                                                                         1214511160
@@ -3252,7 +3280,7 @@ public final class Speed extends Module {
                                                                                                                                                                                                                                                                                                                         ^ var489;
                                                                                                                                                                                                                                                                                                                     Minecraft var69 = mc;
                                                                                                                                                                                                                                                                                                                     EntityPlayerSP var70 = var69.thePlayer;
-                                                                                                                                                                                                                                                                                                                    byte var71 = var70.onGround;
+                                                                                                                                                                                                                                                                                                                    byte var71 = (byte)((var70.onGround) ? 1 : 0);
                                                                                                                                                                                                                                                                                                                     if (var71
                                                                                                                                                                                                                                                                                                                         != (
                                                                                                                                                                                                                                                                                                                             1732812830
@@ -3290,7 +3318,7 @@ public final class Speed extends Module {
                                                                                                                                                                                                                                                                                                                             1571721233
                                                                                                                                                                                                                                                                                                                                 ^ var489
                                                                                                                                                                                                                                                                                                                         );
-                                                                                                                                                                                                                                                                                                                        var84.f1157 = (boolean)var339;
+                                                                                                                                                                                                                                                                                                                        var84.f1157 = (var339 != 0);
                                                                                                                                                                                                                                                                                                                         if (xrwijzytesdfpioq.ziwgrbydnjojekxy(
                                                                                                                                                                                                                                                                                                                                 var489
                                                                                                                                                                                                                                                                                                                             )
@@ -3403,7 +3431,7 @@ public final class Speed extends Module {
                                                                                                                                                                                                                                                                                                                         }
 
                                                                                                                                                                                                                                                                                                                         Speed var72 = this;
-                                                                                                                                                                                                                                                                                                                        byte var73 = var72.f1157;
+                                                                                                                                                                                                                                                                                                                        byte var73 = (byte)((var72.f1157) ? 1 : 0);
                                                                                                                                                                                                                                                                                                                         if (var73
                                                                                                                                                                                                                                                                                                                             != (
                                                                                                                                                                                                                                                                                                                                 857059368
@@ -3424,7 +3452,7 @@ public final class Speed extends Module {
                                                                                                                                                                                                                                                                                                                                 ^ var489;
                                                                                                                                                                                                                                                                                                                             Minecraft var74 = mc;
                                                                                                                                                                                                                                                                                                                             EntityPlayerSP var75 = var74.thePlayer;
-                                                                                                                                                                                                                                                                                                                            byte var76 = var75.isCollidedHorizontally;
+                                                                                                                                                                                                                                                                                                                            byte var76 = (byte)((var75.isCollidedHorizontally) ? 1 : 0);
                                                                                                                                                                                                                                                                                                                             if (var76
                                                                                                                                                                                                                                                                                                                                 == (
                                                                                                                                                                                                                                                                                                                                     1318924259
@@ -3470,7 +3498,7 @@ public final class Speed extends Module {
                                                                                                                                                                                                                                                                                                                                 1846808951
                                                                                                                                                                                                                                                                                                                                     ^ var489
                                                                                                                                                                                                                                                                                                                             );
-                                                                                                                                                                                                                                                                                                                            var79.f1157 = (boolean)var338;
+                                                                                                                                                                                                                                                                                                                            var79.f1157 = (var338 != 0);
                                                                                                                                                                                                                                                                                                                             if (xrwijzytesdfpioq.ziwgrbydnjojekxy(
                                                                                                                                                                                                                                                                                                                                     var489
                                                                                                                                                                                                                                                                                                                                 )
@@ -3797,7 +3825,7 @@ public final class Speed extends Module {
                                                                                                                                                                                                                                                                                                         var489,
                                                                                                                                                                                                                                                                                                         1113646715
                                                                                                                                                                                                                                                                                                     );
-                                                                                                                                                                                                                                                                                                    byte var159 = MovementUtils.isMoving();
+                                                                                                                                                                                                                                                                                                    byte var159 = (byte)((MovementUtils.isMoving()) ? 1 : 0);
                                                                                                                                                                                                                                                                                                     if (var159
                                                                                                                                                                                                                                                                                                         == (
                                                                                                                                                                                                                                                                                                             1418098294
@@ -3823,7 +3851,7 @@ public final class Speed extends Module {
                                                                                                                                                                                                                                                                                                         ^ var489;
                                                                                                                                                                                                                                                                                                     Minecraft var160 = mc;
                                                                                                                                                                                                                                                                                                     EntityPlayerSP var161 = var160.thePlayer;
-                                                                                                                                                                                                                                                                                                    byte var162 = var161.onGround;
+                                                                                                                                                                                                                                                                                                    byte var162 = (byte)((var161.onGround) ? 1 : 0);
                                                                                                                                                                                                                                                                                                     if (var162
                                                                                                                                                                                                                                                                                                         != (
                                                                                                                                                                                                                                                                                                             2057828118
@@ -4260,9 +4288,11 @@ public final class Speed extends Module {
                                                                                                                                                                                                                                                                                                                 m980(),
                                                                                                                                                                                                                                                                                                                 var489
                                                                                                                                                                                                                                                                                                             );
-                                                                                                                                                                                                                                                                                                            byte var157 = var156.equals(
+                                                                                                                                                                                                                                                                                                            byte var157 = (byte)((var156.equals(
                                                                                                                                                                                                                                                                                                                 var350
-                                                                                                                                                                                                                                                                                                            );
+                                                                                                                                                                                                                                                                                                            )) ? 1 : 0);
+
+
                                                                                                                                                                                                                                                                                                             if (var157
                                                                                                                                                                                                                                                                                                                 != (
                                                                                                                                                                                                                                                                                                                     1389226186
@@ -4320,9 +4350,11 @@ public final class Speed extends Module {
                                                                                                                                                                                                                                                                                                                 m980(),
                                                                                                                                                                                                                                                                                                                 var489
                                                                                                                                                                                                                                                                                                             );
-                                                                                                                                                                                                                                                                                                            byte var139 = var138.equals(
+                                                                                                                                                                                                                                                                                                            byte var139 = (byte)((var138.equals(
                                                                                                                                                                                                                                                                                                                 var345
-                                                                                                                                                                                                                                                                                                            );
+                                                                                                                                                                                                                                                                                                            )) ? 1 : 0);
+
+
                                                                                                                                                                                                                                                                                                             if (var139
                                                                                                                                                                                                                                                                                                                 != (
                                                                                                                                                                                                                                                                                                                     111856062
@@ -4461,7 +4493,7 @@ public final class Speed extends Module {
                                                                                                                                                                                                                                                                                                             );
                                                                                                                                                                                                                                                                                                             Minecraft var151 = mc;
                                                                                                                                                                                                                                                                                                             EntityPlayerSP var152 = var151.thePlayer;
-                                                                                                                                                                                                                                                                                                            byte var153 = var152.onGround;
+                                                                                                                                                                                                                                                                                                            byte var153 = (byte)((var152.onGround) ? 1 : 0);
                                                                                                                                                                                                                                                                                                             if (var153
                                                                                                                                                                                                                                                                                                                 != (
                                                                                                                                                                                                                                                                                                                     1079013211
@@ -4520,7 +4552,7 @@ public final class Speed extends Module {
                                                                                                                                                                                                                                                                                                             );
                                                                                                                                                                                                                                                                                                             Minecraft var142 = mc;
                                                                                                                                                                                                                                                                                                             EntityPlayerSP var143 = var142.thePlayer;
-                                                                                                                                                                                                                                                                                                            byte var144 = var143.onGround;
+                                                                                                                                                                                                                                                                                                            byte var144 = (byte)((var143.onGround) ? 1 : 0);
                                                                                                                                                                                                                                                                                                             if (var144
                                                                                                                                                                                                                                                                                                                 == (
                                                                                                                                                                                                                                                                                                                     898381499
@@ -4778,7 +4810,7 @@ public final class Speed extends Module {
 
                                                                                                                                                                                                                                                                                                     var489 = 570651645
                                                                                                                                                                                                                                                                                                         ^ var489;
-                                                                                                                                                                                                                                                                                                    byte var123 = MovementUtils.isMoving();
+                                                                                                                                                                                                                                                                                                    byte var123 = (byte)((MovementUtils.isMoving()) ? 1 : 0);
                                                                                                                                                                                                                                                                                                     if (var123
                                                                                                                                                                                                                                                                                                         == (
                                                                                                                                                                                                                                                                                                             744300590
@@ -4804,7 +4836,7 @@ public final class Speed extends Module {
                                                                                                                                                                                                                                                                                                         ^ var489;
                                                                                                                                                                                                                                                                                                     Minecraft var124 = mc;
                                                                                                                                                                                                                                                                                                     EntityPlayerSP var125 = var124.thePlayer;
-                                                                                                                                                                                                                                                                                                    byte var126 = var125.onGround;
+                                                                                                                                                                                                                                                                                                    byte var126 = (byte)((var125.onGround) ? 1 : 0);
                                                                                                                                                                                                                                                                                                     if (var126
                                                                                                                                                                                                                                                                                                         != (
                                                                                                                                                                                                                                                                                                             242157794
@@ -4934,7 +4966,7 @@ public final class Speed extends Module {
                                                                                                                                                                                                                                                                                                         var489,
                                                                                                                                                                                                                                                                                                         361832672
                                                                                                                                                                                                                                                                                                     );
-                                                                                                                                                                                                                                                                                                    byte var108 = MovementUtils.isMoving();
+                                                                                                                                                                                                                                                                                                    byte var108 = (byte)((MovementUtils.isMoving()) ? 1 : 0);
                                                                                                                                                                                                                                                                                                     if (var108
                                                                                                                                                                                                                                                                                                         == (
                                                                                                                                                                                                                                                                                                             58175725
@@ -4981,7 +5013,7 @@ public final class Speed extends Module {
                                                                                                                                                                                                                                                                                                     var489 ^= 1484982383;
                                                                                                                                                                                                                                                                                                     Minecraft var116 = mc;
                                                                                                                                                                                                                                                                                                     EntityPlayerSP var117 = var116.thePlayer;
-                                                                                                                                                                                                                                                                                                    byte var118 = var117.onGround;
+                                                                                                                                                                                                                                                                                                    byte var118 = (byte)((var117.onGround) ? 1 : 0);
                                                                                                                                                                                                                                                                                                     if (var118
                                                                                                                                                                                                                                                                                                         == (
                                                                                                                                                                                                                                                                                                             747481268
@@ -5139,7 +5171,7 @@ public final class Speed extends Module {
                                                                                                                                                                                                                                                                                                         ^ var489;
                                                                                                                                                                                                                                                                                                     Minecraft var184 = mc;
                                                                                                                                                                                                                                                                                                     EntityPlayerSP var185 = var184.thePlayer;
-                                                                                                                                                                                                                                                                                                    byte var186 = var185.onGround;
+                                                                                                                                                                                                                                                                                                    byte var186 = (byte)((var185.onGround) ? 1 : 0);
                                                                                                                                                                                                                                                                                                     if (var186
                                                                                                                                                                                                                                                                                                         == (
                                                                                                                                                                                                                                                                                                             97149986
@@ -5171,10 +5203,13 @@ public final class Speed extends Module {
                                                                                                                                                                                                                                                                                                         1864881288
                                                                                                                                                                                                                                                                                                             ^ var489
                                                                                                                                                                                                                                                                                                     );
-                                                                                                                                                                                                                                                                                                    byte var189 = var188.hasTimeElapsed(
+                                                                                                                                                                                                                                                                                                    byte var189 = (byte)((var188.hasTimeElapsed(
                                                                                                                                                                                                                                                                                                         var363,
-                                                                                                                                                                                                                                                                                                        (boolean)var442
-                                                                                                                                                                                                                                                                                                    );
+                                                                                                                                                                                                                                                                                                        (var442 != 0)
+                                                                                                                                                                                                                                                                                                    )) ? 1 : 0);
+
+
+
                                                                                                                                                                                                                                                                                                     if (var189
                                                                                                                                                                                                                                                                                                         != (
                                                                                                                                                                                                                                                                                                             1864881289
@@ -5194,7 +5229,7 @@ public final class Speed extends Module {
                                                                                                                                                                                                                                                                                                         var489 ^= 1572633435;
                                                                                                                                                                                                                                                                                                         Speed var190 = this;
                                                                                                                                                                                                                                                                                                         Speed var365 = this;
-                                                                                                                                                                                                                                                                                                        byte var366 = var365.f1156;
+                                                                                                                                                                                                                                                                                                        byte var366 = (byte)((var365.f1156) ? 1 : 0);
                                                                                                                                                                                                                                                                                                         byte var399;
                                                                                                                                                                                                                                                                                                         if (var366
                                                                                                                                                                                                                                                                                                             == (
@@ -5314,7 +5349,7 @@ public final class Speed extends Module {
                                                                                                                                                                                                                                                                                                                 ^ var489;
                                                                                                                                                                                                                                                                                                         }
 
-                                                                                                                                                                                                                                                                                                        var190.f1156 = (boolean)var399;
+                                                                                                                                                                                                                                                                                                        var190.f1156 = (var399 != 0);
                                                                                                                                                                                                                                                                                                         if (xrwijzytesdfpioq.ziwgrbydnjojekxy(
                                                                                                                                                                                                                                                                                                                 var489
                                                                                                                                                                                                                                                                                                             )
@@ -5372,7 +5407,7 @@ public final class Speed extends Module {
                                                                                                                                                                                                                                                                                                     }
 
                                                                                                                                                                                                                                                                                                     Speed var191 = this;
-                                                                                                                                                                                                                                                                                                    byte var192 = var191.f1156;
+                                                                                                                                                                                                                                                                                                    byte var192 = (byte)((var191.f1156) ? 1 : 0);
                                                                                                                                                                                                                                                                                                     if (var192
                                                                                                                                                                                                                                                                                                         != (
                                                                                                                                                                                                                                                                                                             182777314
@@ -5525,7 +5560,7 @@ public final class Speed extends Module {
                                                                                                                                                                                                                                                                                                         ^ var489;
                                                                                                                                                                                                                                                                                                     Minecraft var90 = mc;
                                                                                                                                                                                                                                                                                                     EntityPlayerSP var91 = var90.thePlayer;
-                                                                                                                                                                                                                                                                                                    byte var92 = var91.onGround;
+                                                                                                                                                                                                                                                                                                    byte var92 = (byte)((var91.onGround) ? 1 : 0);
                                                                                                                                                                                                                                                                                                     if (var92
                                                                                                                                                                                                                                                                                                         != (
                                                                                                                                                                                                                                                                                                             370186292
@@ -5544,7 +5579,7 @@ public final class Speed extends Module {
 
                                                                                                                                                                                                                                                                                                         var489 = 965531857
                                                                                                                                                                                                                                                                                                             ^ var489;
-                                                                                                                                                                                                                                                                                                        byte var100 = MovementUtils.isMoving();
+                                                                                                                                                                                                                                                                                                        byte var100 = (byte)((MovementUtils.isMoving()) ? 1 : 0);
                                                                                                                                                                                                                                                                                                         if (var100
                                                                                                                                                                                                                                                                                                             == (
                                                                                                                                                                                                                                                                                                                 798769381
@@ -5868,7 +5903,7 @@ public final class Speed extends Module {
                                                                                                                                                                                                                                                                                                 case 207528437:
                                                                                                                                                                                                                                                                                                     var489 = 815176237
                                                                                                                                                                                                                                                                                                         ^ var489;
-                                                                                                                                                                                                                                                                                                    byte var195 = MovementUtils.isMoving();
+                                                                                                                                                                                                                                                                                                    byte var195 = (byte)((MovementUtils.isMoving()) ? 1 : 0);
                                                                                                                                                                                                                                                                                                     if (var195
                                                                                                                                                                                                                                                                                                         == (
                                                                                                                                                                                                                                                                                                             644876832
@@ -5994,7 +6029,7 @@ public final class Speed extends Module {
                                                                                                                                                                                                                                                                                                                 var489 ^= 2125349208;
                                                                                                                                                                                                                                                                                                                 Minecraft var251 = mc;
                                                                                                                                                                                                                                                                                                                 EntityPlayerSP var252 = var251.thePlayer;
-                                                                                                                                                                                                                                                                                                                byte var253 = var252.onGround;
+                                                                                                                                                                                                                                                                                                                byte var253 = (byte)((var252.onGround) ? 1 : 0);
                                                                                                                                                                                                                                                                                                                 if (var253
                                                                                                                                                                                                                                                                                                                     != (
                                                                                                                                                                                                                                                                                                                         115536269
@@ -6164,7 +6199,7 @@ public final class Speed extends Module {
                                                                                                                                                                                                                                                                                                                     var489 ^= 1161166841;
                                                                                                                                                                                                                                                                                                                     Minecraft var263 = mc;
                                                                                                                                                                                                                                                                                                                     EntityPlayerSP var264 = var263.thePlayer;
-                                                                                                                                                                                                                                                                                                                    byte var265 = var264.isCollidedHorizontally;
+                                                                                                                                                                                                                                                                                                                    byte var265 = (byte)((var264.isCollidedHorizontally) ? 1 : 0);
                                                                                                                                                                                                                                                                                                                     if (var265
                                                                                                                                                                                                                                                                                                                         == (
                                                                                                                                                                                                                                                                                                                             1750477882
@@ -6427,7 +6462,7 @@ public final class Speed extends Module {
 
                                                                                                                                                                                                                                                                                                     Minecraft var210 = mc;
                                                                                                                                                                                                                                                                                                     EntityPlayerSP var211 = var210.thePlayer;
-                                                                                                                                                                                                                                                                                                    byte var212 = var211.onGround;
+                                                                                                                                                                                                                                                                                                    byte var212 = (byte)((var211.onGround) ? 1 : 0);
                                                                                                                                                                                                                                                                                                     if (var212
                                                                                                                                                                                                                                                                                                         != (
                                                                                                                                                                                                                                                                                                             507871813
@@ -6719,7 +6754,7 @@ public final class Speed extends Module {
                                                                                                                                                                                                                                                                                                         ^ var489;
                                                                                                                                                                                                                                                                                                     Minecraft var271 = mc;
                                                                                                                                                                                                                                                                                                     EntityPlayerSP var272 = var271.thePlayer;
-                                                                                                                                                                                                                                                                                                    byte var273 = var272.onGround;
+                                                                                                                                                                                                                                                                                                    byte var273 = (byte)((var272.onGround) ? 1 : 0);
                                                                                                                                                                                                                                                                                                     if (var273
                                                                                                                                                                                                                                                                                                         != (
                                                                                                                                                                                                                                                                                                             2097381072
@@ -6738,7 +6773,7 @@ public final class Speed extends Module {
 
                                                                                                                                                                                                                                                                                                         var489 = 615775030
                                                                                                                                                                                                                                                                                                             ^ var489;
-                                                                                                                                                                                                                                                                                                        byte var274 = MovementUtils.isMoving();
+                                                                                                                                                                                                                                                                                                        byte var274 = (byte)((MovementUtils.isMoving()) ? 1 : 0);
                                                                                                                                                                                                                                                                                                         if (var274
                                                                                                                                                                                                                                                                                                             == (
                                                                                                                                                                                                                                                                                                                 1504740838
@@ -7073,9 +7108,11 @@ public final class Speed extends Module {
                                                                                                                                                                                                                                                                                                                 m980(),
                                                                                                                                                                                                                                                                                                                 var489
                                                                                                                                                                                                                                                                                                             );
-                                                                                                                                                                                                                                                                                                            byte var247 = var246.equals(
+                                                                                                                                                                                                                                                                                                            byte var247 = (byte)((var246.equals(
                                                                                                                                                                                                                                                                                                                 var378
-                                                                                                                                                                                                                                                                                                            );
+                                                                                                                                                                                                                                                                                                            )) ? 1 : 0);
+
+
                                                                                                                                                                                                                                                                                                             if (var247
                                                                                                                                                                                                                                                                                                                 != (
                                                                                                                                                                                                                                                                                                                     1259176951
@@ -7310,9 +7347,11 @@ public final class Speed extends Module {
                                                                                                                                                                                                                                                                                                                 m980(),
                                                                                                                                                                                                                                                                                                                 var489
                                                                                                                                                                                                                                                                                                             );
-                                                                                                                                                                                                                                                                                                            byte var244 = var243.equals(
+                                                                                                                                                                                                                                                                                                            byte var244 = (byte)((var243.equals(
                                                                                                                                                                                                                                                                                                                 var377
-                                                                                                                                                                                                                                                                                                            );
+                                                                                                                                                                                                                                                                                                            )) ? 1 : 0);
+
+
                                                                                                                                                                                                                                                                                                             if (var244
                                                                                                                                                                                                                                                                                                                 != (
                                                                                                                                                                                                                                                                                                                     780277378
@@ -7365,9 +7404,11 @@ public final class Speed extends Module {
                                                                                                                                                                                                                                                                                                                 m980(),
                                                                                                                                                                                                                                                                                                                 var489
                                                                                                                                                                                                                                                                                                             );
-                                                                                                                                                                                                                                                                                                            byte var228 = var227.equals(
+                                                                                                                                                                                                                                                                                                            byte var228 = (byte)((var227.equals(
                                                                                                                                                                                                                                                                                                                 var375
-                                                                                                                                                                                                                                                                                                            );
+                                                                                                                                                                                                                                                                                                            )) ? 1 : 0);
+
+
                                                                                                                                                                                                                                                                                                             if (var228
                                                                                                                                                                                                                                                                                                                 != (
                                                                                                                                                                                                                                                                                                                     1517054704
@@ -7607,7 +7648,7 @@ public final class Speed extends Module {
 
                                                                                                                                                                                                                                                                                                             var489 = 253351894
                                                                                                                                                                                                                                                                                                                 ^ var489;
-                                                                                                                                                                                                                                                                                                            byte var233 = MovementUtils.isMoving();
+                                                                                                                                                                                                                                                                                                            byte var233 = (byte)((MovementUtils.isMoving()) ? 1 : 0);
                                                                                                                                                                                                                                                                                                             if (var233
                                                                                                                                                                                                                                                                                                                 != (
                                                                                                                                                                                                                                                                                                                     735494000
@@ -7703,7 +7744,7 @@ public final class Speed extends Module {
                                                                                                                                                                                                                                                                                                                         ^ var489;
                                                                                                                                                                                                                                                                                                                     Minecraft var238 = mc;
                                                                                                                                                                                                                                                                                                                     EntityPlayerSP var239 = var238.thePlayer;
-                                                                                                                                                                                                                                                                                                                    byte var240 = var239.onGround;
+                                                                                                                                                                                                                                                                                                                    byte var240 = (byte)((var239.onGround) ? 1 : 0);
                                                                                                                                                                                                                                                                                                                     if (var240
                                                                                                                                                                                                                                                                                                                         != (
                                                                                                                                                                                                                                                                                                                             1634307542
@@ -11064,7 +11105,7 @@ public final class Speed extends Module {
         throw new IllegalAccessException("double");
     }
 
-    @Override
+
     public void onMoveEvent(SmoothVector3f par0) {
         int var124;
         label508: {
@@ -11085,7 +11126,7 @@ public final class Speed extends Module {
                                                         Speed var2 = this;
                                                         ModeSetting var12 = var2.f1142;
                                                         String var3 = fftklnrkue(m1009(), m980(), var124);
-                                                        byte var13 = var12.is(var3);
+                                                        byte var13 = (byte)((var12.is(var3)) ? 1 : 0);
                                                         if (var13 != (1368473689 ^ var124)) {
                                                             if (xrwijzytesdfpioq.ziwgrbydnjojekxy(var124)
                                                                 != -1937112374) {
@@ -11109,7 +11150,7 @@ public final class Speed extends Module {
                                                                     var124 = m1023(var124, 673888641);
                                                                     String var57 = var10;
                                                                     String var73 = fftklnrkue(m1007(), m980(), var124);
-                                                                    byte var58 = var57.equals(var73);
+                                                                    byte var58 = (byte)((var57.equals(var73)) ? 1 : 0);
                                                                     if (var58 == (151925499 ^ var124)) {
                                                                         var124 = m1023(var124, 1103271516);
                                                                         break;
@@ -11180,7 +11221,7 @@ public final class Speed extends Module {
                                                                     var124 = m1023(var124, 480185170);
                                                                     String var20 = var10;
                                                                     String var60 = fftklnrkue(m1008(), m980(), var124);
-                                                                    byte var21 = var20.equals(var60);
+                                                                    byte var21 = (byte)((var20.equals(var60)) ? 1 : 0);
                                                                     if (var21 != (1035698216 ^ var124)) {
                                                                         if (xrwijzytesdfpioq.ziwgrbydnjojekxy(var124)
                                                                             != -304348863) {
@@ -11225,7 +11266,7 @@ public final class Speed extends Module {
                                                             switch (xrwijzytesdfpioq.yepwdmrfzvverunt(var126)) {
                                                                 case 218904525:
                                                                     var124 = m1023(var124, 1994590811);
-                                                                    byte var24 = MovementUtils.isMoving();
+                                                                    byte var24 = (byte)((MovementUtils.isMoving()) ? 1 : 0);
                                                                     if (var24 != (1043312380 ^ var124)) {
                                                                         if (xrwijzytesdfpioq.ziwgrbydnjojekxy(var124)
                                                                             != -243435551) {
@@ -11235,7 +11276,7 @@ public final class Speed extends Module {
                                                                         var124 ^= 62322057;
                                                                         Minecraft var25 = mc;
                                                                         EntityPlayerSP var26 = var25.thePlayer;
-                                                                        byte var27 = var26.onGround;
+                                                                        byte var27 = (byte)((var26.onGround) ? 1 : 0);
                                                                         if (var27 != (1033460597 ^ var124)) {
                                                                             if (xrwijzytesdfpioq.ziwgrbydnjojekxy(
                                                                                     var124
@@ -11421,7 +11462,7 @@ public final class Speed extends Module {
                                                                     var124 = m1023(var124, 2130610320);
                                                                     Minecraft var35 = mc;
                                                                     EntityPlayerSP var36 = var35.thePlayer;
-                                                                    byte var37 = var36.onGround;
+                                                                    byte var37 = (byte)((var36.onGround) ? 1 : 0);
                                                                     if (var37 != (909257783 ^ var124)) {
                                                                         if (xrwijzytesdfpioq.ziwgrbydnjojekxy(var124)
                                                                             != -1315872327) {
@@ -11429,7 +11470,7 @@ public final class Speed extends Module {
                                                                         }
 
                                                                         var124 ^= 999435272;
-                                                                        byte var38 = MovementUtils.isMoving();
+                                                                        byte var38 = (byte)((MovementUtils.isMoving()) ? 1 : 0);
                                                                         if (var38 != (228589631 ^ var124)) {
                                                                             if (xrwijzytesdfpioq.ziwgrbydnjojekxy(
                                                                                     var124
@@ -11475,7 +11516,7 @@ public final class Speed extends Module {
                                                                                 var124 ^= 560795390;
                                                                                 Minecraft var43 = mc;
                                                                                 EntityPlayerSP var44 = var43.thePlayer;
-                                                                                byte var45 = var44.isCollidedHorizontally;
+                                                                                byte var45 = (byte)((var44.isCollidedHorizontally) ? 1 : 0);
                                                                                 if (var45 == (521984322 ^ var124)) {
                                                                                     if (xrwijzytesdfpioq.ziwgrbydnjojekxy(
                                                                                             var124
@@ -11485,7 +11526,7 @@ public final class Speed extends Module {
                                                                                     }
 
                                                                                     var124 = 1943974297 ^ var124;
-                                                                                    byte var46 = Step.isStepping;
+                                                                                    byte var46 = (byte)((Step.isStepping) ? 1 : 0);
                                                                                     if (var46 == (1824680155 ^ var124)) {
                                                                                         if (xrwijzytesdfpioq.ziwgrbydnjojekxy(
                                                                                                 var124
@@ -11520,7 +11561,7 @@ public final class Speed extends Module {
                                                                                             var124 = 1583371854
                                                                                                 ^ var124;
                                                                                             Speed var47 = this;
-                                                                                            byte var48 = var47.f1156;
+                                                                                            byte var48 = (byte)((var47.f1156) ? 1 : 0);
                                                                                             if (var48
                                                                                                 == (849493653 ^ var124)
                                                                                                 )
@@ -11611,7 +11652,7 @@ public final class Speed extends Module {
                                                                                                 var81,
                                                                                                 var99,
                                                                                                 var111,
-                                                                                                (boolean)var120
+                                                                                                (var120 != 0)
                                                                                             );
                                                                                             PacketUtils.sendPacket(var55);
                                                                                             if (xrwijzytesdfpioq.ziwgrbydnjojekxy(
@@ -11987,7 +12028,7 @@ public final class Speed extends Module {
         throw new IOException("double");
     }
 
-    @Override
+
     public void onPlayerMoveUpdateEvent(PlayerRotation par0) {
         int var164;
         label1101: {
@@ -12023,7 +12064,7 @@ public final class Speed extends Module {
                                                                                         String var3 = fftklnrkue(
                                                                                             m1013(), m980(), var164
                                                                                         );
-                                                                                        byte var12 = var11.is(var3);
+                                                                                        byte var12 = (byte)((var11.is(var3)) ? 1 : 0);
                                                                                         if (var12
                                                                                             == (933820557 ^ var164)) {
                                                                                             var164 = 1436547950
@@ -12066,7 +12107,7 @@ public final class Speed extends Module {
                                                                                         String var73 = fftklnrkue(
                                                                                             m1015(), m980(), var164
                                                                                         );
-                                                                                        byte var15 = var14.is(var73);
+                                                                                        byte var15 = (byte)((var14.is(var73)) ? 1 : 0);
                                                                                         if (var15
                                                                                             == (1899493514 ^ var164)) {
                                                                                             if (xrwijzytesdfpioq.ziwgrbydnjojekxy(
@@ -12082,7 +12123,7 @@ public final class Speed extends Module {
                                                                                             String var74 = fftklnrkue(
                                                                                                 m1016(), m980(), var164
                                                                                             );
-                                                                                            byte var18 = var17.is(var74);
+                                                                                            byte var18 = (byte)((var17.is(var74)) ? 1 : 0);
                                                                                             if (var18
                                                                                                 == (1645882949 ^ var164)
                                                                                                 )
@@ -12125,9 +12166,11 @@ public final class Speed extends Module {
                                                                                                     m980(),
                                                                                                     var164
                                                                                                 );
-                                                                                                byte var21 = var20.is(
+                                                                                                byte var21 = (byte)((var20.is(
                                                                                                     var75
-                                                                                                );
+                                                                                                )) ? 1 : 0);
+
+
                                                                                                 if (var21
                                                                                                     == (
                                                                                                         294875203
@@ -12197,9 +12240,11 @@ public final class Speed extends Module {
                                                                                             Minecraft var26 = mc;
                                                                                             EntityPlayerSP var27 = var26.thePlayer;
                                                                                             Potion var77 = Potion.jump;
-                                                                                            byte var28 = var27.isPotionActive(
+                                                                                            byte var28 = (byte)((var27.isPotionActive(
                                                                                                 var77
-                                                                                            );
+                                                                                            )) ? 1 : 0);
+
+
                                                                                             if (var28
                                                                                                 != (1036947725 ^ var164)
                                                                                                 )
@@ -12231,7 +12276,7 @@ public final class Speed extends Module {
                                                                                             }
 
                                                                                             var164 ^= 24223457;
-                                                                                            byte var29 = MovementUtils.isMoving();
+                                                                                            byte var29 = (byte)((MovementUtils.isMoving()) ? 1 : 0);
                                                                                             if (var29
                                                                                                 == (1019154412 ^ var164)
                                                                                                 )
@@ -12314,9 +12359,11 @@ public final class Speed extends Module {
                                                                                                         m980(),
                                                                                                         var164
                                                                                                     );
-                                                                                                    byte var71 = var70.equals(
+                                                                                                    byte var71 = (byte)((var70.equals(
                                                                                                         var125
-                                                                                                    );
+                                                                                                    )) ? 1 : 0);
+
+
                                                                                                     if (var71
                                                                                                         != (
                                                                                                             1094259285
@@ -12449,9 +12496,11 @@ public final class Speed extends Module {
                                                                                                         m980(),
                                                                                                         var164
                                                                                                     );
-                                                                                                    byte var68 = var67.equals(
+                                                                                                    byte var68 = (byte)((var67.equals(
                                                                                                         var124
-                                                                                                    );
+                                                                                                    )) ? 1 : 0);
+
+
                                                                                                     if (var68
                                                                                                         != (
                                                                                                             1137585302
@@ -12532,9 +12581,11 @@ public final class Speed extends Module {
                                                                                                         m980(),
                                                                                                         var164
                                                                                                     );
-                                                                                                    byte var38 = var37.equals(
+                                                                                                    byte var38 = (byte)((var37.equals(
                                                                                                         var80
-                                                                                                    );
+                                                                                                    )) ? 1 : 0);
+
+
                                                                                                     if (var38
                                                                                                         != (
                                                                                                             354269076
@@ -12713,7 +12764,7 @@ public final class Speed extends Module {
 
                                                                                                         Minecraft var41 = mc;
                                                                                                         EntityPlayerSP var42 = var41.thePlayer;
-                                                                                                        byte var43 = var42.onGround;
+                                                                                                        byte var43 = (byte)((var42.onGround) ? 1 : 0);
                                                                                                         if (var43
                                                                                                             != (
                                                                                                                 1373159116
@@ -12755,7 +12806,7 @@ public final class Speed extends Module {
                                                                                                                 173331068
                                                                                                                     ^ var164
                                                                                                             );
-                                                                                                            var45.f1157 = (boolean)var87;
+                                                                                                            var45.f1157 = (var87 != 0);
                                                                                                             if (xrwijzytesdfpioq.ziwgrbydnjojekxy(
                                                                                                                     var164
                                                                                                                 )
@@ -12885,7 +12936,7 @@ public final class Speed extends Module {
                                                                                                             }
 
                                                                                                             Speed var55 = this;
-                                                                                                            byte var56 = var55.f1157;
+                                                                                                            byte var56 = (byte)((var55.f1157) ? 1 : 0);
                                                                                                             if (var56
                                                                                                                 != (
                                                                                                                     760514801
@@ -12968,7 +13019,7 @@ public final class Speed extends Module {
                                                                                                                     171301324
                                                                                                                         ^ var164
                                                                                                                 );
-                                                                                                                var60.f1157 = (boolean)var113;
+                                                                                                                var60.f1157 = (var113 != 0);
                                                                                                                 if (xrwijzytesdfpioq.ziwgrbydnjojekxy(
                                                                                                                         var164
                                                                                                                     )
@@ -13031,7 +13082,7 @@ public final class Speed extends Module {
                                                                                                                 );
                                                                                                                 Speed var57 = this;
                                                                                                                 double var100 = var57.f1159;
-                                                                                                                byte var135 = TargetStrafe.canStrafe();
+                                                                                                                byte var135 = (byte)((TargetStrafe.canStrafe()) ? 1 : 0);
                                                                                                                 double var139;
                                                                                                                 if (var135
                                                                                                                     != (
@@ -13198,7 +13249,7 @@ public final class Speed extends Module {
                                                                                                         label1020: {
                                                                                                             Minecraft var46 = mc;
                                                                                                             EntityPlayerSP var47 = var46.thePlayer;
-                                                                                                            byte var48 = var47.isInWater();
+                                                                                                            byte var48 = (byte)((var47.isInWater()) ? 1 : 0);
                                                                                                             if (var48
                                                                                                                 == (
                                                                                                                     2126560905
@@ -13217,7 +13268,7 @@ public final class Speed extends Module {
                                                                                                                     ^ var164;
                                                                                                                 Minecraft var49 = mc;
                                                                                                                 EntityPlayerSP var50 = var49.thePlayer;
-                                                                                                                byte var51 = var50.isInLava();
+                                                                                                                byte var51 = (byte)((var50.isInLava()) ? 1 : 0);
                                                                                                                 if (var51
                                                                                                                     == (
                                                                                                                         1425241089
@@ -13442,7 +13493,7 @@ public final class Speed extends Module {
 
                                                                                                 Minecraft var61 = mc;
                                                                                                 EntityPlayerSP var62 = var61.thePlayer;
-                                                                                                byte var63 = var62.onGround;
+                                                                                                byte var63 = (byte)((var62.onGround) ? 1 : 0);
                                                                                                 if (var63
                                                                                                     != (
                                                                                                         8703652
@@ -14144,7 +14195,7 @@ public final class Speed extends Module {
         }
     }
 
-    @Override
+
     public void onPacketReceiveEvent(ReceivePacketEvent par0) {
         int var28;
         label176: {
@@ -14155,7 +14206,7 @@ public final class Speed extends Module {
                         var28 ^= 582545491;
                         ReceivePacketEvent var2 = par0;
                         Packet var6 = var2.getPacket();
-                        byte var7 = var6 instanceof S08PacketPlayerPosLook;
+                        byte var7 = (byte)((var6 instanceof S08PacketPlayerPosLook) ? 1 : 0);
                         if (var7 == (426059647 ^ var28)) {
                             var28 = m1023(var28, 1089058361);
                             return;
@@ -14168,7 +14219,7 @@ public final class Speed extends Module {
                         var28 ^= 2056014683;
                         Speed var8 = this;
                         BooleanSetting var9 = var8.f1146;
-                        byte var10 = var9.isEnabled();
+                        byte var10 = (byte)((var9.isEnabled()) ? 1 : 0);
                         if (var10 == (1676241956 ^ var28)) {
                             var28 = m1023(var28, 979762530);
                             return;
@@ -14388,14 +14439,14 @@ public final class Speed extends Module {
                     var18 = 530400804 ^ var18;
                     Client var1 = Client.INSTANCE;
                     Class<Speed> var2 = Speed.class;
-                    byte var3 = var1.isEnabled(var2);
+                    byte var3 = (byte)((var1.isEnabled(var2)) ? 1 : 0);
                     if (var3 != (2100627680 ^ var18)) {
                         if (xrwijzytesdfpioq.ziwgrbydnjojekxy(var18) != -374847741) {
                             break label149;
                         }
 
                         var18 ^= 640592528;
-                        byte var4 = MovementUtils.isMoving();
+                        byte var4 = (byte)((MovementUtils.isMoving()) ? 1 : 0);
                         label141:
                         if (var4 != (1528537712 ^ var18)) {
                             if (xrwijzytesdfpioq.ziwgrbydnjojekxy(var18) != -656600190) {
@@ -14406,7 +14457,7 @@ public final class Speed extends Module {
                             Speed var5 = this;
                             ModeSetting var6 = var5.f1142;
                             String var12 = fftklnrkue(m1022(), m980(), var18);
-                            byte var7 = var6.is(var12);
+                            byte var7 = (byte)((var6.is(var12)) ? 1 : 0);
                             if (var7 != (1704375747 ^ var18)) {
                                 if (xrwijzytesdfpioq.ziwgrbydnjojekxy(var18) != 750104091) {
                                     while (true) {
@@ -14428,7 +14479,7 @@ public final class Speed extends Module {
                                 Speed var8 = this;
                                 ModeSetting var9 = var8.f1143;
                                 String var13 = fftklnrkue(m1021(), m980(), var18);
-                                byte var10 = var9.is(var13);
+                                byte var10 = (byte)((var9.is(var13)) ? 1 : 0);
                                 if (var10 != (2044727481 ^ var18)) {
                                     var18 = m1023(var18, 833110022);
                                     break label141;
@@ -14477,14 +14528,14 @@ public final class Speed extends Module {
                                 switch (xrwijzytesdfpioq.yepwdmrfzvverunt(var18)) {
                                     case 228608422:
                                         var18 = 1112681947 ^ var18;
-                                        return (boolean)var33;
+                                        return (var33 != 0);
                                     case 1214817993:
                                         break;
                                     case 1465276345:
                                     default:
                                         break label125;
                                     case 1588260085:
-                                        return (boolean)var33;
+                                        return (var33 != 0);
                                 }
                             }
                         } else {
@@ -14497,7 +14548,7 @@ public final class Speed extends Module {
                     byte var11 = (byte)(1212698815 ^ var18);
                     if (xrwijzytesdfpioq.ziwgrbydnjojekxy(var18) == 1111655930) {
                         var18 = 1808101830 ^ var18;
-                        return (boolean)var11;
+                        return (var11 != 0);
                     }
                     break label157;
                 }

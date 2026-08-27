@@ -9,7 +9,7 @@ public class NoHurtCam extends Module {
         super("NoHurtCam", Category.RENDER, "removes shaking after being hit");
     }
 
-    @Override
+
     public void onHurtCamEvent(HurtCamEvent par0) {
         par0.cancel();
     }

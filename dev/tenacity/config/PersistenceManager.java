@@ -43,7 +43,7 @@ public class PersistenceManager {
         if (xrwijzytesdfpioq.ziwgrbydnjojekxy(var5) == -815701600) {
             var5 = 544905366 ^ var5;
             byte var2 = (byte)(966177955 ^ var5);
-            f715 = (boolean)var2;
+            f715 = (var2 != 0);
             if (xrwijzytesdfpioq.ziwgrbydnjojekxy(var5) == -860510959) {
                 var5 = 1711787883 ^ var5;
             } else {
@@ -80,7 +80,7 @@ public class PersistenceManager {
         if (xrwijzytesdfpioq.ziwgrbydnjojekxy(var5) == 910175458) {
             var5 ^= 1285110834;
             byte var2 = (byte)(173095343 ^ var5);
-            f716 = (boolean)var2;
+            f716 = (var2 != 0);
             if (xrwijzytesdfpioq.ziwgrbydnjojekxy(var5) == 1384762736) {
                 var5 = 175951322 ^ var5;
                 return;
@@ -110,7 +110,7 @@ public class PersistenceManager {
         if (xrwijzytesdfpioq.ziwgrbydnjojekxy(var5) == 1210424258) {
             var5 ^= 588808119;
             byte var2 = (byte)(1780272334 ^ var5);
-            f717 = (boolean)var2;
+            f717 = (var2 != 0);
             if (xrwijzytesdfpioq.ziwgrbydnjojekxy(var5) == 1357276795) {
                 var5 = 6377591 ^ var5;
                 return;
@@ -147,7 +147,7 @@ public class PersistenceManager {
                 label118:
                 if (xrwijzytesdfpioq.ziwgrbydnjojekxy(var36) == -1900187565) {
                     var36 ^= 857584795;
-                    byte var6 = f715;
+                    byte var6 = (byte)((f715) ? 1 : 0);
                     if (var6 != (1120541329 ^ var36)) {
                         if (xrwijzytesdfpioq.ziwgrbydnjojekxy(var36) != 374396042) {
                             break label118;
@@ -206,7 +206,7 @@ public class PersistenceManager {
                         }
                     }
 
-                    byte var12 = f716;
+                    byte var12 = (byte)((f716) ? 1 : 0);
                     if (var12 != (364962876 ^ var36)) {
                         if (xrwijzytesdfpioq.ziwgrbydnjojekxy(var36) != -1375264288) {
                             break label118;
@@ -238,7 +238,7 @@ public class PersistenceManager {
                         var36 ^= 902834613;
                     }
 
-                    byte var18 = f717;
+                    byte var18 = (byte)((f717) ? 1 : 0);
                     if (var18 == (537972105 ^ var36)) {
                         var36 = 1631048972 ^ var36;
                         return;
@@ -340,7 +340,7 @@ public class PersistenceManager {
         label91: {
             var6 = 16864446 ^ 464037019 ^ 1952221268;
             var6 = 1158908114 ^ var6;
-            byte var0 = f715;
+            byte var0 = (byte)((f715) ? 1 : 0);
             if (var0 != (736555171 ^ var6)) {
                 if (xrwijzytesdfpioq.ziwgrbydnjojekxy(var6) != 1597474073) {
                     break label91;
@@ -364,7 +364,7 @@ public class PersistenceManager {
             }
 
             label93: {
-                byte var1 = f716;
+                byte var1 = (byte)((f716) ? 1 : 0);
                 if (var1 != (555844886 ^ var6)) {
                     if (xrwijzytesdfpioq.ziwgrbydnjojekxy(var6) != 151791793) {
                         do {
@@ -387,7 +387,7 @@ public class PersistenceManager {
                     var6 = m512(var6, 1738885591);
                 }
 
-                byte var2 = f717;
+                byte var2 = (byte)((f717) ? 1 : 0);
                 if (var2 == (1183108289 ^ var6)) {
                     var6 = m512(var6, 934047395);
                     return;
@@ -495,7 +495,7 @@ public class PersistenceManager {
                     if (xrwijzytesdfpioq.ziwgrbydnjojekxy(var8) == -1954937853) {
                         var8 ^= 480292430;
                         byte var5 = (byte)(1842343630 ^ var8);
-                        f715 = (boolean)var5;
+                        f715 = (var5 != 0);
                         if (xrwijzytesdfpioq.ziwgrbydnjojekxy(var8) == 1853847155) {
                             var8 = 819572249 ^ var8;
                             return;
@@ -557,7 +557,7 @@ public class PersistenceManager {
 
             var4 = 697448681 ^ var4;
             byte var1 = (byte)(548077045 ^ var4);
-            f716 = (boolean)var1;
+            f716 = (var1 != 0);
             if (xrwijzytesdfpioq.ziwgrbydnjojekxy(var4) != 89649065) {
                 while (true) {
                     while (xrwijzytesdfpioq.ziwgrbydnjojekxy(var4) != 89649065) {
@@ -597,7 +597,7 @@ public class PersistenceManager {
 
             var4 = 462404442 ^ var4;
             byte var1 = (byte)(226497615 ^ var4);
-            f717 = (boolean)var1;
+            f717 = (var1 != 0);
             if (xrwijzytesdfpioq.ziwgrbydnjojekxy(var4) != 1811980920) {
                 while (true) {
                     while (xrwijzytesdfpioq.ziwgrbydnjojekxy(var4) != -1011103750) {

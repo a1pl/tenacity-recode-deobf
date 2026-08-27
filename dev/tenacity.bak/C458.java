@@ -14,9 +14,9 @@ import net.minecraft.item.ItemStack;
 import thpirxhcgbnlbfjy.xrwijzytesdfpioq;
 
 public final class C458 extends C73 {
-    private final C61 f2946;
-    private final C297 f2947;
-    private final C297 f2948;
+    private C61 f2946;
+    private C297 f2947;
+    private C297 f2948;
     private static int f2949;
     private transient int f2950;
     private static byte[] f2951 = m3116();

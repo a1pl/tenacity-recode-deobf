@@ -33,10 +33,10 @@ import org.apache.logging.log4j.LogManager;
 import thpirxhcgbnlbfjy.xrwijzytesdfpioq;
 
 public class TenacityViaPlatform implements ViaPlatform<UUID> {
-    private final Logger f367;
-    private final TenacityViaConfig f368;
-    private final File f369;
-    private final ViaAPI<UUID> f370;
+    private Logger f367;
+    private TenacityViaConfig f368;
+    private File f369;
+    private ViaAPI<UUID> f370;
     private static int f371;
     private transient int f372;
     private static byte[] f373 = m261();
@@ -209,7 +209,7 @@ public class TenacityViaPlatform implements ViaPlatform<UUID> {
                 if (xrwijzytesdfpioq.ziwgrbydnjojekxy(var7x) == -1258605631) {
                     var7x = 1159552391 ^ var7x;
                     Throwable var1 = par0x;
-                    byte var2 = var1 instanceof CancellationException;
+                    byte var2 = (byte)((var1 instanceof CancellationException) ? 1 : 0);
                     if (var2 == (1937914879 ^ var7x)) {
                         if (xrwijzytesdfpioq.ziwgrbydnjojekxy(var7x) == -1676550149) {
                             var7x ^= 1744589579;
@@ -420,7 +420,7 @@ public class TenacityViaPlatform implements ViaPlatform<UUID> {
                 if (xrwijzytesdfpioq.ziwgrbydnjojekxy(var9) == 1424835041) {
                     var9 ^= 1690095646;
                     Future var1 = par0;
-                    byte var2 = var1.isCancelled();
+                    byte var2 = (byte)((var1.isCancelled()) ? 1 : 0);
                     if (var2 == (1310816290 ^ var9)) {
                         if (xrwijzytesdfpioq.ziwgrbydnjojekxy(var9) == 1896595730) {
                             var9 ^= 374835055;
@@ -587,7 +587,7 @@ public class TenacityViaPlatform implements ViaPlatform<UUID> {
         int var6 = 1943261327 ^ 1437558528 ^ 1231600581;
         if (xrwijzytesdfpioq.ziwgrbydnjojekxy(var6) == 2023776851) {
             var6 = 235985949 ^ var6;
-            return (boolean)((byte)(1627705431 ^ var6));
+            return (((byte)(1627705431 ^ var6)) != 0);
         }
 
         while (true) {
@@ -609,7 +609,7 @@ public class TenacityViaPlatform implements ViaPlatform<UUID> {
         int var4 = 515239903 ^ 541423047 ^ 1231600581;
         if (xrwijzytesdfpioq.ziwgrbydnjojekxy(var4) == -1128198421) {
             var4 = 1408453776 ^ var4;
-            return (boolean)((byte)(611020108 ^ var4));
+            return (((byte)(611020108 ^ var4)) != 0);
         }
 
         while (true) {
@@ -778,7 +778,7 @@ public class TenacityViaPlatform implements ViaPlatform<UUID> {
         int var4 = 975911264 ^ 619647966 ^ 1231600581;
         if (xrwijzytesdfpioq.ziwgrbydnjojekxy(var4) == -1117484070) {
             var4 = 1380319300 ^ var4;
-            return (boolean)((byte)(99258686 ^ var4));
+            return (((byte)(99258686 ^ var4)) != 0);
         }
 
         while (true) {
@@ -800,7 +800,7 @@ public class TenacityViaPlatform implements ViaPlatform<UUID> {
         int var5 = 1483035658 ^ 303954236 ^ 1231600581;
         if (xrwijzytesdfpioq.ziwgrbydnjojekxy(var5) == 411088792) {
             var5 = 796972392 ^ var5;
-            return (boolean)((byte)(747684763 ^ var5));
+            return (((byte)(747684763 ^ var5)) != 0);
         }
 
         while (true) {

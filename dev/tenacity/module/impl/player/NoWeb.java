@@ -16,7 +16,7 @@ import net.minecraft.client.entity.EntityPlayerSP;
 import thpirxhcgbnlbfjy.xrwijzytesdfpioq;
 
 public class NoWeb extends Module {
-    private final ModeSetting f1311;
+    private ModeSetting f1311;
     private boolean f1312;
     public int tick;
     public boolean block;
@@ -84,7 +84,7 @@ public class NoWeb extends Module {
                         var25 = 933098838 ^ var25;
                         Minecraft var2 = mc;
                         EntityPlayerSP var4 = var2.thePlayer;
-                        byte var5 = var4.isInWeb;
+                        byte var5 = (byte)((var4.isInWeb) ? 1 : 0);
                         if (var5 == (1309640598 ^ var25)) {
                             while (true) {
                                 switch (xrwijzytesdfpioq.yepwdmrfzvverunt(var25)) {
@@ -115,13 +115,13 @@ public class NoWeb extends Module {
                         Minecraft var6 = mc;
                         EntityPlayerSP var7 = var6.thePlayer;
                         byte var3 = (byte)(1343792069 ^ var25);
-                        var7.isInWeb = (boolean)var3;
+                        var7.isInWeb = (var3 != 0);
                         if (xrwijzytesdfpioq.ziwgrbydnjojekxy(var25) != -2134565334) {
                             break label191;
                         }
 
                         var25 = 1858706648 ^ var25;
-                        byte var8 = MovementUtils.isMoving();
+                        byte var8 = (byte)((MovementUtils.isMoving()) ? 1 : 0);
                         if (var8 == (1053900573 ^ var25)) {
                             var25 = m1101(var25, 716520823);
                             return;
@@ -134,7 +134,7 @@ public class NoWeb extends Module {
                         var25 = 1589683832 ^ var25;
                         Minecraft var9 = mc;
                         EntityPlayerSP var10 = var9.thePlayer;
-                        byte var11 = var10.onGround;
+                        byte var11 = (byte)((var10.onGround) ? 1 : 0);
                         if (var11 == (1611766117 ^ var25)) {
                             var25 = 1953864463 ^ var25;
                             return;

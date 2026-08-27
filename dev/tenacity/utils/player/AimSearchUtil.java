@@ -1082,7 +1082,7 @@ public final class AimSearchUtil {
 
                                                                                                                                     while (true) {
                                                                                                                                         Iterator var99 = var396;
-                                                                                                                                        byte var100 = var99.hasNext();
+                                                                                                                                        byte var100 = (byte)((var99.hasNext()) ? 1 : 0);
                                                                                                                                         if (var100
                                                                                                                                             == (
                                                                                                                                                 1430802568
@@ -1307,9 +1307,11 @@ public final class AimSearchUtil {
                                                                                                                                                 ^ var437;
                                                                                                                                             BlockPos var113 = var42;
                                                                                                                                             BlockPos var166 = par1;
-                                                                                                                                            byte var114 = var113.equals(
+                                                                                                                                            byte var114 = (byte)((var113.equals(
                                                                                                                                                 var166
-                                                                                                                                            );
+                                                                                                                                            )) ? 1 : 0);
+
+
                                                                                                                                             if (var114
                                                                                                                                                 == (
                                                                                                                                                     1588202595
@@ -1388,7 +1390,7 @@ public final class AimSearchUtil {
                                                                                                                                             } else {
                                                                                                                                                 var437 = 210636213
                                                                                                                                                     ^ var437;
-                                                                                                                                                byte var115 = par7;
+                                                                                                                                                byte var115 = (byte)((par7) ? 1 : 0);
                                                                                                                                                 if (var115
                                                                                                                                                     == (
                                                                                                                                                         1378091478
@@ -4788,10 +4790,10 @@ public final class AimSearchUtil {
     }
 
     public static final class AimResult {
-        public final BlockPos blockPos;
-        public final EnumFacing face;
-        public final float yaw;
-        public final float pitch;
+        public BlockPos blockPos;
+        public EnumFacing face;
+        public float yaw;
+        public float pitch;
         private static int f1969;
         private transient int f1970;
         private static String[] f1971 = new String[13];
@@ -4848,9 +4850,9 @@ public final class AimSearchUtil {
     }
 
     private static final class Candidate {
-        final double cost;
-        final float yaw;
-        final float pitch;
+        double cost;
+        float yaw;
+        float pitch;
         private static int f2528;
         private transient int f2529;
         private static String[] f2530 = new String[17];

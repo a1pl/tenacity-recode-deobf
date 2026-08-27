@@ -71,7 +71,7 @@ public class BlockBreakUtil {
                             if (var15 == var22) {
                                 if (xrwijzytesdfpioq.ziwgrbydnjojekxy(var33) == 44320962) {
                                     var33 = 347411805 ^ var33;
-                                    return (boolean)((byte)(1424071749 ^ var33));
+                                    return (((byte)(1424071749 ^ var33)) != 0);
                                 }
 
                                 do {
@@ -84,7 +84,7 @@ public class BlockBreakUtil {
                             }
 
                             var33 = m2076(var33, 2013864518);
-                            byte var17 = par2;
+                            byte var17 = (byte)((par2) ? 1 : 0);
                             if (var17 != (945662814 ^ var33)) {
                                 if (xrwijzytesdfpioq.ziwgrbydnjojekxy(var33) == -1024632079) {
                                     var33 ^= 663031765;
@@ -236,7 +236,7 @@ public class BlockBreakUtil {
                             Block var27 = var21;
                             World var64 = par3;
                             BlockPos var11 = par4;
-                            byte var28 = var27.isReplaceable(var64, var11);
+                            byte var28 = (byte)((var27.isReplaceable(var64, var11)) ? 1 : 0);
                             if (var28 == (290692997 ^ var176)) {
                                 if (xrwijzytesdfpioq.ziwgrbydnjojekxy(var176) != -1969423320) {
                                     break label318;
@@ -261,7 +261,7 @@ public class BlockBreakUtil {
                             if (var32 == (628106920 ^ var176)) {
                                 if (xrwijzytesdfpioq.ziwgrbydnjojekxy(var176) == 729888065) {
                                     var176 = 2030314690 ^ var176;
-                                    return (boolean)((byte)(1551106666 ^ var176));
+                                    return (((byte)(1551106666 ^ var176)) != 0);
                                 }
                                 break label306;
                             }
@@ -271,11 +271,11 @@ public class BlockBreakUtil {
                             BlockPos var66 = par4;
                             EnumFacing var90 = par5;
                             ItemStack var12 = par1;
-                            byte var34 = var33.canPlayerEdit(var66, var90, var12);
+                            byte var34 = (byte)((var33.canPlayerEdit(var66, var90, var12)) ? 1 : 0);
                             if (var34 == (1664701526 ^ var176)) {
                                 if (xrwijzytesdfpioq.ziwgrbydnjojekxy(var176) == 432710323) {
                                     var176 = 1282829063 ^ var176;
-                                    return (boolean)((byte)(793722705 ^ var176));
+                                    return (((byte)(793722705 ^ var176)) != 0);
                                 }
                                 break label318;
                             }
@@ -289,12 +289,14 @@ public class BlockBreakUtil {
                             EnumFacing var13 = par5;
                             Object var14 = null;
                             ItemStack var15 = par1;
-                            byte var36 = var35.canBlockBePlaced(
-                                var68, var91, (boolean)var104, var13, (Entity)var14, var15
-                            );
+                            byte var36 = (byte)((var35.canBlockBePlaced(
+                                var68, var91, (var104 != 0), var13, (Entity)var14, var15
+                            )) ? 1 : 0);
+
+
                             if (var36 == (564243515 ^ var176)) {
                                 var176 = m2076(var176, 1053833069);
-                                return (boolean)((byte)(527539030 ^ var176));
+                                return (((byte)(527539030 ^ var176)) != 0);
                             }
 
                             if (xrwijzytesdfpioq.ziwgrbydnjojekxy(var176) != 218980825) {
@@ -341,10 +343,10 @@ public class BlockBreakUtil {
                             BlockPos var72 = par4;
                             IBlockState var93 = var23;
                             byte var106 = (byte)(94398036 ^ var176);
-                            byte var44 = var43.setBlockState(var72, var93, var106);
+                            byte var44 = (byte)((var43.setBlockState(var72, var93, var106)) ? 1 : 0);
                             if (var44 == (94398039 ^ var176)) {
                                 var176 = 217100370 ^ var176;
-                                return (boolean)((byte)(156292612 ^ var176));
+                                return (((byte)(156292612 ^ var176)) != 0);
                             }
 
                             label280:
@@ -440,7 +442,7 @@ public class BlockBreakUtil {
 
                                 Set var53 = Flight.hiddenBlocks;
                                 BlockPos var78 = par4;
-                                byte var54 = var53.contains(var78);
+                                byte var54 = (byte)((var53.contains(var78)) ? 1 : 0);
                                 if (var54 == (1330029113 ^ var176)) {
                                     if (xrwijzytesdfpioq.ziwgrbydnjojekxy(var176) != 2050298314) {
                                         break label307;
@@ -482,7 +484,7 @@ public class BlockBreakUtil {
                                         float var135 = 0.8F;
                                         float var131 = var130 * var135;
                                         byte var136 = (byte)(120730598 ^ var176);
-                                        var58.playSoundAtPos(var81, var101, var114, var131, (boolean)var136);
+                                        var58.playSoundAtPos(var81, var101, var114, var131, (var136 != 0));
                                         if (xrwijzytesdfpioq.ziwgrbydnjojekxy(var176) != 965844784) {
                                             break label336;
                                         }
@@ -587,7 +589,7 @@ public class BlockBreakUtil {
                                 var59.stackSize = var83;
                                 if (xrwijzytesdfpioq.ziwgrbydnjojekxy(var176) == 724325739) {
                                     var176 = 1815436456 ^ var176;
-                                    return (boolean)((byte)(156292612 ^ var176));
+                                    return (((byte)(156292612 ^ var176)) != 0);
                                 }
                             }
                         }

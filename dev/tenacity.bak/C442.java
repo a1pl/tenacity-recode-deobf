@@ -35,12 +35,12 @@ import thpirxhcgbnlbfjy.xrwijzytesdfpioq;
 
 public class C442 extends C73 {
     private static final Minecraft f2773;
-    public final C61 minDelay;
-    public final C61 maxDelay;
-    public final C61 range;
-    public final C297 weaponsOnly;
-    public final C297 allowTools;
-    public final C53 showPosition;
+    public C61 minDelay;
+    public C61 maxDelay;
+    public C61 range;
+    public C297 weaponsOnly;
+    public C297 allowTools;
+    public C53 showPosition;
     private C74.BlockHandle f2774;
     private int f2775;
     private Vec3 f2776;

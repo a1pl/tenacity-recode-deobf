@@ -722,10 +722,10 @@ public final class C74 implements C389 {
     }
 
     public static final class BlockHandle {
-        private final C74.DirectionalBlockage f408;
-        private final Object f409;
-        private final int f410;
-        private final Predicate<Packet<?>> f411;
+        private C74.DirectionalBlockage f408;
+        private Object f409;
+        private int f410;
+        private Predicate<Packet<?>> f411;
         private boolean f412;
         private static int f413;
         private transient int f414;
@@ -1298,9 +1298,9 @@ public final class C74 implements C389 {
     }
 
     private static final class DirectionalBlockage {
-        private final boolean f1061;
-        private final List<C74.BlockHandle> f1062;
-        private final Deque<C74.QueuedPacket> f1063;
+        private boolean f1061;
+        private List<C74.BlockHandle> f1062;
+        private Deque<C74.QueuedPacket> f1063;
         private static int f1064;
         private transient int f1065;
         private static String[] f1066 = new String[13];
@@ -2855,9 +2855,9 @@ public final class C74 implements C389 {
     }
 
     private static final class QueuedPacket {
-        private final Packet<?> f1390;
-        private final long f1391;
-        private final List<C74.BlockHandle> f1392;
+        private Packet<?> f1390;
+        private long f1391;
+        private List<C74.BlockHandle> f1392;
         private boolean f1393;
         private static int f1394;
         private transient int f1395;

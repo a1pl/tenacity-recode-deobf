@@ -76,51 +76,51 @@ public class KillAura extends Module {
     public static boolean attacking;
     private static final int f495 = 1;
     private List<EntityLivingBase> f496;
-    private final TimerUtil f497;
+    private TimerUtil f497;
     private int f498;
     private long f499;
     private float f500;
     private float f501;
     private float[] f502;
-    private final BlockingManager f503;
-    private final TimerUtil f504;
+    private BlockingManager f503;
+    private TimerUtil f504;
     private float f505;
     private float f506;
     private float f507;
     private float f508;
     private float f509;
     private float f510;
-    public final ModeSetting auraMode;
-    public final BooleanSetting raycast;
-    public final NumberSetting switchDelay;
-    public final NumberSetting attackRange;
-    public final BooleanSetting watchdogKeepSprint;
-    public final BooleanSetting disableKeepSprintOnKB;
-    public final ModeSetting autoBlockMode;
-    public final NumberSetting autoBlockCPS;
-    public final ModeSetting rotation;
-    public final NumberSetting rotationSpeed;
-    public final BooleanSetting gcdFix;
-    public final ModeSetting bodyPart;
-    public final ModeSetting noiseMode;
+    public ModeSetting auraMode;
+    public BooleanSetting raycast;
+    public NumberSetting switchDelay;
+    public NumberSetting attackRange;
+    public BooleanSetting watchdogKeepSprint;
+    public BooleanSetting disableKeepSprintOnKB;
+    public ModeSetting autoBlockMode;
+    public NumberSetting autoBlockCPS;
+    public ModeSetting rotation;
+    public NumberSetting rotationSpeed;
+    public BooleanSetting gcdFix;
+    public ModeSetting bodyPart;
+    public ModeSetting noiseMode;
     private static final float f511 = 0.08F;
     private static final float f512 = 0.02F;
     private static final float f513 = 1.2F;
     private static final float f514 = 0.75F;
-    public final NumberSetting minCPS;
-    public final NumberSetting maxCPS;
-    public final ModeSetting critMode;
-    public final BooleanSetting criticalSprint;
-    public final BooleanSetting advanced;
-    public final BooleanSetting throughWalls;
-    public final BooleanSetting monsters;
-    public final BooleanSetting animals;
-    public final BooleanSetting invisible;
-    public final MultipleBoolSetting targets;
-    public final BooleanSetting esp;
-    private final GradientColorWheel f515;
-    private final ModeSetting f516;
-    private final Animation f517;
+    public NumberSetting minCPS;
+    public NumberSetting maxCPS;
+    public ModeSetting critMode;
+    public BooleanSetting criticalSprint;
+    public BooleanSetting advanced;
+    public BooleanSetting throughWalls;
+    public BooleanSetting monsters;
+    public BooleanSetting animals;
+    public BooleanSetting invisible;
+    public MultipleBoolSetting targets;
+    public BooleanSetting esp;
+    private GradientColorWheel f515;
+    private ModeSetting f516;
+    private Animation f517;
     private EntityLivingBase f518;
     private static int f519;
     private transient int f520;
@@ -466,7 +466,7 @@ public class KillAura extends Module {
                                 var7x ^= 826012483;
                                 ModeSetting var1x = par0;
                                 String var2x = vitxpxksan(m349(), var7x);
-                                byte var3x = var1x.is(var2x);
+                                byte var3x = (byte)((var1x.is(var2x)) ? 1 : 0);
                                 if (var3x == (33903829 ^ var7x)) {
                                     if (xrwijzytesdfpioq.ziwgrbydnjojekxy(var7x) != 271230632) {
                                         do {
@@ -514,7 +514,7 @@ public class KillAura extends Module {
                                             }
 
                                             var7x = 1551189800 ^ var7x;
-                                            return (boolean)var19x;
+                                            return (var19x != 0);
                                         }
                                     }
                                     break label124;
@@ -539,7 +539,7 @@ public class KillAura extends Module {
                                 byte var4x = (byte)(1312141257 ^ var7x);
                                 if (xrwijzytesdfpioq.ziwgrbydnjojekxy(var7x) == 1907195466) {
                                     var7x = 135436740 ^ var7x;
-                                    return (boolean)var4x;
+                                    return (var4x != 0);
                                 }
                                 break label124;
                             }
@@ -588,7 +588,7 @@ public class KillAura extends Module {
                                 var7x = 1980887116 ^ var7x;
                                 ModeSetting var1x = par0;
                                 String var2x = vitxpxksan(m348(), var7x);
-                                byte var3x = var1x.is(var2x);
+                                byte var3x = (byte)((var1x.is(var2x)) ? 1 : 0);
                                 label105:
                                 if (var3x == (329993516 ^ var7x)) {
                                     if (xrwijzytesdfpioq.ziwgrbydnjojekxy(var7x) != -1655019168) {
@@ -642,7 +642,7 @@ public class KillAura extends Module {
 
                                     if (xrwijzytesdfpioq.ziwgrbydnjojekxy(var7x) == 319179216) {
                                         var7x = m362(var7x, 2026210956);
-                                        return (boolean)var18x;
+                                        return (var18x != 0);
                                     }
                                     break label122;
                                 } else {
@@ -655,7 +655,7 @@ public class KillAura extends Module {
                                                 byte var4x = (byte)(1616396405 ^ var7x);
                                                 if (xrwijzytesdfpioq.ziwgrbydnjojekxy(var7x) == 46269355) {
                                                     var7x = 452792259 ^ var7x;
-                                                    return (boolean)var4x;
+                                                    return (var4x != 0);
                                                 }
                                                 break label109;
                                             case 368653350:
@@ -727,13 +727,13 @@ public class KillAura extends Module {
                                 var9x = 1553429521 ^ var9x;
                                 ModeSetting var1x = par0;
                                 String var2x = vitxpxksan(m347(), var9x);
-                                byte var3x = var1x.is(var2x);
+                                byte var3x = (byte)((var1x.is(var2x)) ? 1 : 0);
                                 if (var3x != (1978252137 ^ var9x)) {
                                     var9x = m362(var9x, 353523209);
                                     byte var19x = (byte)(1627123040 ^ var9x);
                                     if (xrwijzytesdfpioq.ziwgrbydnjojekxy(var9x) == 132082435) {
                                         var9x = 844059318 ^ var9x;
-                                        return (boolean)var19x;
+                                        return (var19x != 0);
                                     }
                                 } else {
                                     if (xrwijzytesdfpioq.ziwgrbydnjojekxy(var9x) != -1353852085) {
@@ -789,9 +789,9 @@ public class KillAura extends Module {
                                         switch (xrwijzytesdfpioq.yepwdmrfzvverunt(var9x)) {
                                             case 119729415:
                                                 var9x = 637474220 ^ var9x;
-                                                return (boolean)var4x;
+                                                return (var4x != 0);
                                             case 244971259:
-                                                return (boolean)var4x;
+                                                return (var4x != 0);
                                             case 667223289:
                                             default:
                                                 break label100;
@@ -848,13 +848,13 @@ public class KillAura extends Module {
                                 var9x = 919487591 ^ var9x;
                                 ModeSetting var1x = par0;
                                 String var2x = vitxpxksan(m346(), var9x);
-                                byte var3x = var1x.is(var2x);
+                                byte var3x = (byte)((var1x.is(var2x)) ? 1 : 0);
                                 if (var3x != (1125373194 ^ var9x)) {
                                     var9x ^= 1243937823;
                                     byte var20x = (byte)(154609941 ^ var9x);
                                     if (xrwijzytesdfpioq.ziwgrbydnjojekxy(var9x) == 1236879528) {
                                         var9x = 790472937 ^ var9x;
-                                        return (boolean)var20x;
+                                        return (var20x != 0);
                                     }
                                     break label88;
                                 }
@@ -892,7 +892,7 @@ public class KillAura extends Module {
 
                                 if (xrwijzytesdfpioq.ziwgrbydnjojekxy(var9x) == -1744203864) {
                                     var9x = 892055561 ^ var9x;
-                                    return (boolean)var4x;
+                                    return (var4x != 0);
                                 }
                             }
 
@@ -954,7 +954,7 @@ public class KillAura extends Module {
                             label123: {
                                 var9x = 2099751586 ^ var9x;
                                 BooleanSetting var2x = par0;
-                                byte var3x = var2x.isEnabled();
+                                byte var3x = (byte)((var2x.isEnabled()) ? 1 : 0);
                                 if (var3x != (1993917941 ^ var9x)) {
                                     if (xrwijzytesdfpioq.ziwgrbydnjojekxy(var9x) != -1228525653) {
                                         break label123;
@@ -962,7 +962,7 @@ public class KillAura extends Module {
 
                                     var9x ^= 645368721;
                                     KillAura var4x = this;
-                                    byte var5x = var4x.m334();
+                                    byte var5x = (byte)((var4x.m334()) ? 1 : 0);
                                     if (var5x != (1353666148 ^ var9x)) {
                                         if (xrwijzytesdfpioq.ziwgrbydnjojekxy(var9x) != -2055572702) {
                                             do {
@@ -1017,9 +1017,9 @@ public class KillAura extends Module {
                                             switch (xrwijzytesdfpioq.yepwdmrfzvverunt(var9x)) {
                                                 case 47014335:
                                                     var9x = 1911277438 ^ var9x;
-                                                    return (boolean)var6x;
+                                                    return (var6x != 0);
                                                 case 92306251:
-                                                    return (boolean)var6x;
+                                                    return (var6x != 0);
                                                 case 920243718:
                                                     break;
                                                 case 1413226177:
@@ -1058,7 +1058,7 @@ public class KillAura extends Module {
                                 byte var21x = (byte)(712828648 ^ var9x);
                                 if (xrwijzytesdfpioq.ziwgrbydnjojekxy(var9x) == 1407661889) {
                                     var9x = 261222654 ^ var9x;
-                                    return (boolean)var21x;
+                                    return (var21x != 0);
                                 }
                             }
 
@@ -1254,11 +1254,11 @@ public class KillAura extends Module {
 
             var22 = 306018461 ^ var22;
             byte var5 = (byte)(1044955822 ^ var22);
-            blocking = (boolean)var5;
+            blocking = (var5 != 0);
             if (xrwijzytesdfpioq.ziwgrbydnjojekxy(var22) == -230288015) {
                 var22 = 120755778 ^ var22;
                 byte var6 = (byte)(964318444 ^ var22);
-                attacking = (boolean)var6;
+                attacking = (var6 != 0);
                 if (xrwijzytesdfpioq.ziwgrbydnjojekxy(var22) == -875387039) {
                     var22 = 531778426 ^ var22;
                     KillAura var7 = this;
@@ -1399,7 +1399,7 @@ public class KillAura extends Module {
                     if (xrwijzytesdfpioq.ziwgrbydnjojekxy(var14) == -1566460997) {
                         var14 = 927254781 ^ var14;
                         byte var7 = (byte)(1125187210 ^ var14);
-                        blocking = (boolean)var7;
+                        blocking = (var7 != 0);
                         if (xrwijzytesdfpioq.ziwgrbydnjojekxy(var14) != 411563090) {
                             do {
                                 while (xrwijzytesdfpioq.ziwgrbydnjojekxy(var14) != 411563090) {
@@ -1412,7 +1412,7 @@ public class KillAura extends Module {
 
                         var14 = 1688797576 ^ var14;
                         byte var8 = (byte)(666500866 ^ var14);
-                        attacking = (boolean)var8;
+                        attacking = (var8 != 0);
                         if (xrwijzytesdfpioq.ziwgrbydnjojekxy(var14) == 1037039633) {
                             var14 = 1475101842 ^ var14;
                             KillAura var9 = this;
@@ -1480,7 +1480,7 @@ public class KillAura extends Module {
         if (xrwijzytesdfpioq.ziwgrbydnjojekxy(var12) == -1986008647) {
             var12 ^= 2036983884;
             KillAura var2 = this;
-            byte var3 = var2.isEnabled();
+            byte var3 = (byte)((var2.isEnabled()) ? 1 : 0);
             if (var3 == (1213863291 ^ var12)) {
                 var12 = 919668790 ^ var12;
                 return;
@@ -1497,7 +1497,7 @@ public class KillAura extends Module {
                                 var12 ^= 1031746289;
                             case 1265585123:
                                 TickEvent var6 = par0;
-                                byte var7 = var6.isPost();
+                                byte var7 = (byte)((var6.isPost()) ? 1 : 0);
                                 if (var7 == (770304542 ^ var12)) {
                                     var12 = m362(var12, 1676724556);
                                     return;
@@ -1561,7 +1561,7 @@ public class KillAura extends Module {
         }
     }
 
-    @Override
+
     public void onMotionEvent(Location par0) {
         int var45;
         label319: {
@@ -1599,7 +1599,7 @@ public class KillAura extends Module {
 
                                     var45 ^= 502441439;
                                     KillAura var7 = this;
-                                    byte var8 = var7.isEnabled();
+                                    byte var8 = (byte)((var7.isEnabled()) ? 1 : 0);
                                     if (var8 == (1334004257 ^ var45)) {
                                         if (xrwijzytesdfpioq.ziwgrbydnjojekxy(var45) == 2082099466) {
                                             var45 = 162384244 ^ var45;
@@ -1648,7 +1648,7 @@ public class KillAura extends Module {
 
                                     Client var11 = Client.INSTANCE;
                                     Class<Scaffold> var3 = Scaffold.class;
-                                    byte var12 = var11.isEnabled(var3);
+                                    byte var12 = (byte)((var11.isEnabled(var3)) ? 1 : 0);
                                     if (var12 != (1201618181 ^ var45)) {
                                         if (xrwijzytesdfpioq.ziwgrbydnjojekxy(var45) == 1023010858) {
                                             var45 = 38853185 ^ var45;
@@ -1669,7 +1669,7 @@ public class KillAura extends Module {
 
                                     var45 = 2074548406 ^ var45;
                                     byte var14 = (byte)(1187170424 ^ var45);
-                                    attacking = (boolean)var14;
+                                    attacking = (var14 != 0);
                                     if (xrwijzytesdfpioq.ziwgrbydnjojekxy(var45) != 907428802) {
                                         while (true) {
                                             while (xrwijzytesdfpioq.ziwgrbydnjojekxy(var45) != -953337286) {
@@ -1709,7 +1709,7 @@ public class KillAura extends Module {
                                         var45 ^= 173266442;
                                         Minecraft var17 = mc;
                                         GuiScreen var18 = var17.currentScreen;
-                                        byte var19 = var18 instanceof GuiContainer;
+                                        byte var19 = (byte)((var18 instanceof GuiContainer) ? 1 : 0);
                                         if (var19 == (563496858 ^ var45)) {
                                             var45 ^= 1418543711;
                                             KillAura var20 = this;
@@ -1775,7 +1775,7 @@ public class KillAura extends Module {
                                     var45 = 556386566 ^ var45;
                                     Minecraft var23 = mc;
                                     GuiScreen var24 = var23.currentScreen;
-                                    byte var25 = var24 instanceof GuiContainer;
+                                    byte var25 = (byte)((var24 instanceof GuiContainer) ? 1 : 0);
                                     if (var25 != (646680950 ^ var45)) {
                                         if (xrwijzytesdfpioq.ziwgrbydnjojekxy(var45) != 878480305) {
                                             break label284;
@@ -2029,7 +2029,7 @@ public class KillAura extends Module {
                                             KillAura var10 = this;
                                             ModeSetting var11 = var10.auraMode;
                                             String var59 = vitxpxksan(m351(), var110);
-                                            byte var12 = var11.is(var59);
+                                            byte var12 = (byte)((var11.is(var59)) ? 1 : 0);
                                             if (var12 == (1710262852 ^ var110)) {
                                                 var110 = m362(var110, 617717302);
                                             } else {
@@ -2107,7 +2107,7 @@ public class KillAura extends Module {
 
                                                     while (true) {
                                                         Iterator var20 = var8;
-                                                        byte var21 = var20.hasNext();
+                                                        byte var21 = (byte)((var20.hasNext()) ? 1 : 0);
                                                         if (var21 == (1596805356 ^ var110)) {
                                                             var110 = m362(var110, 2055702789);
                                                             KillAura var29 = this;
@@ -2141,7 +2141,7 @@ public class KillAura extends Module {
                                                         Double var63 = var62.getValue();
                                                         double var64 = var63;
                                                         float var66 = (float)var64;
-                                                        byte var26 = AuraTargetUtils.isEntityWithinRange(var25, var66);
+                                                        byte var26 = (byte)((AuraTargetUtils.isEntityWithinRange(var25, var66)) ? 1 : 0);
                                                         if (var26 != (591825284 ^ var110)) {
                                                             if (xrwijzytesdfpioq.ziwgrbydnjojekxy(var110) != 439634977) {
                                                                 break label499;
@@ -2225,7 +2225,7 @@ public class KillAura extends Module {
 
                                             KillAura var30 = this;
                                             List var31 = var30.f496;
-                                            byte var32 = var31.isEmpty();
+                                            byte var32 = (byte)((var31.isEmpty()) ? 1 : 0);
                                             if (var32 != (1092686962 ^ var110)) {
                                                 if (xrwijzytesdfpioq.ziwgrbydnjojekxy(var110) != 151561106) {
                                                     do {
@@ -2262,7 +2262,7 @@ public class KillAura extends Module {
                                             KillAura var35 = this;
                                             ModeSetting var36 = var35.auraMode;
                                             String var70 = vitxpxksan(m352(), var110);
-                                            byte var37 = var36.is(var70);
+                                            byte var37 = (byte)((var36.is(var70)) ? 1 : 0);
                                             if (var37 == (1328880930 ^ var110)) {
                                                 var110 = 1895127655 ^ var110;
                                                 KillAura var43 = this;
@@ -2306,7 +2306,7 @@ public class KillAura extends Module {
                                                 Double var79 = var78.getValue();
                                                 double var80 = var79;
                                                 long var82 = (long)var80;
-                                                byte var48 = var47.hasTimeElapsed(var82);
+                                                byte var48 = (byte)((var47.hasTimeElapsed(var82)) ? 1 : 0);
                                                 if (var48 != (71203743 ^ var110)) {
                                                     if (xrwijzytesdfpioq.ziwgrbydnjojekxy(var110) != 569629944) {
                                                         break label445;
@@ -2720,7 +2720,7 @@ public class KillAura extends Module {
                                                                                     label1027: {
                                                                                         var130 = 341762061 ^ var130;
                                                                                         KillAura var25 = this;
-                                                                                        byte var26 = var25.m334();
+                                                                                        byte var26 = (byte)((var25.m334()) ? 1 : 0);
                                                                                         if (var26
                                                                                             != (811848719 ^ var130)) {
                                                                                             if (xrwijzytesdfpioq.ziwgrbydnjojekxy(
@@ -2970,7 +2970,7 @@ public class KillAura extends Module {
                                                                                     }
 
                                                                                     KillAura var33 = this;
-                                                                                    byte var34 = var33.m334();
+                                                                                    byte var34 = (byte)((var33.m334()) ? 1 : 0);
                                                                                     float var86;
                                                                                     if (var34 == (1108751675 ^ var130)) {
                                                                                         var130 = 1095358589 ^ var130;
@@ -3069,7 +3069,7 @@ public class KillAura extends Module {
 
                                                                                     var130 ^= 2101863553;
                                                                                     KillAura var36 = this;
-                                                                                    byte var37 = var36.m334();
+                                                                                    byte var37 = (byte)((var36.m334()) ? 1 : 0);
                                                                                     float var40;
                                                                                     if (var37 != (1639799679 ^ var130)) {
                                                                                         if (xrwijzytesdfpioq.ziwgrbydnjojekxy(
@@ -3233,11 +3233,11 @@ public class KillAura extends Module {
 
                                                                                     var130 = 1154321658 ^ var130;
                                                                                     KillAura var41 = this;
-                                                                                    byte var42 = var41.m326();
+                                                                                    byte var42 = (byte)((var41.m326()) ? 1 : 0);
                                                                                     if (var42 == (1287838522 ^ var130)) {
                                                                                         var130 = 2085992036 ^ var130;
                                                                                         KillAura var48 = this;
-                                                                                        byte var49 = var48.m325();
+                                                                                        byte var49 = (byte)((var48.m325()) ? 1 : 0);
                                                                                         byte var12 = var49;
                                                                                         if (xrwijzytesdfpioq.ziwgrbydnjojekxy(
                                                                                                 var130
@@ -3470,9 +3470,11 @@ public class KillAura extends Module {
                                                                                                 String var101 = vitxpxksan(
                                                                                                     m353(), var130
                                                                                                 );
-                                                                                                byte var57 = var56.is(
+                                                                                                byte var57 = (byte)((var56.is(
                                                                                                     var101
-                                                                                                );
+                                                                                                )) ? 1 : 0);
+
+
                                                                                                 if (var57
                                                                                                     == (
                                                                                                         1952278495
@@ -3489,7 +3491,7 @@ public class KillAura extends Module {
                                                                                                         ^ var130;
                                                                                                     KillAura var58 = this;
                                                                                                     BlockingManager var59 = var58.f503;
-                                                                                                    byte var60 = var59.canAutoBlock();
+                                                                                                    byte var60 = (byte)((var59.canAutoBlock()) ? 1 : 0);
                                                                                                     if (var60
                                                                                                         != (
                                                                                                             1711553287
@@ -3813,7 +3815,7 @@ public class KillAura extends Module {
                                                                                                 byte var114 = var13;
                                                                                                 BlockingManager.PreResult var69 = var68.runPre(
                                                                                                     var104,
-                                                                                                    (boolean)var114
+                                                                                                    (var114 != 0)
                                                                                                 );
                                                                                                 var118 = var69;
                                                                                                 if (xrwijzytesdfpioq.ziwgrbydnjojekxy(
@@ -3930,9 +3932,11 @@ public class KillAura extends Module {
                                                                                                     KillAura var71 = this;
                                                                                                     float var105 = var10;
                                                                                                     float var115 = var11;
-                                                                                                    byte var72 = var71.m327(
+                                                                                                    byte var72 = (byte)((var71.m327(
                                                                                                         var105, var115
-                                                                                                    );
+                                                                                                    )) ? 1 : 0);
+
+
                                                                                                     if (var72
                                                                                                         != (
                                                                                                             1620295608
@@ -3950,7 +3954,7 @@ public class KillAura extends Module {
                                                                                                         var130 = 1494898403
                                                                                                             ^ var130;
                                                                                                         KillAura var73 = this;
-                                                                                                        byte var74 = var73.m329();
+                                                                                                        byte var74 = (byte)((var73.m329()) ? 1 : 0);
                                                                                                         if (var74
                                                                                                             != (
                                                                                                                 965339483
@@ -4109,7 +4113,7 @@ public class KillAura extends Module {
                                                                                             float var8 = var11;
                                                                                             var77.runPost(
                                                                                                 var106,
-                                                                                                (boolean)var116,
+                                                                                                (var116 != 0),
                                                                                                 var117,
                                                                                                 var7,
                                                                                                 var8
@@ -4221,7 +4225,7 @@ public class KillAura extends Module {
                                                                                         byte var47 = (byte)(
                                                                                             82978096 ^ var130
                                                                                         );
-                                                                                        blocking = (boolean)var47;
+                                                                                        blocking = (var47 != 0);
                                                                                         if (xrwijzytesdfpioq.ziwgrbydnjojekxy(
                                                                                                 var130
                                                                                             )
@@ -4671,14 +4675,14 @@ public class KillAura extends Module {
             if (xrwijzytesdfpioq.ziwgrbydnjojekxy(var7) == -935026215) {
                 label159: {
                     var7 ^= 867680334;
-                    byte var1 = ItemComponent.isEating();
+                    byte var1 = (byte)((ItemComponent.isEating()) ? 1 : 0);
                     if (var1 == (180311157 ^ var7)) {
                         if (xrwijzytesdfpioq.ziwgrbydnjojekxy(var7) != 1442489256) {
                             break label162;
                         }
 
                         var7 ^= 591606154;
-                        byte var2 = ItemComponent.isUsingBow();
+                        byte var2 = (byte)((ItemComponent.isUsingBow()) ? 1 : 0);
                         if (var2 == (704407039 ^ var7)) {
                             while (true) {
                                 switch (xrwijzytesdfpioq.yepwdmrfzvverunt(var7)) {
@@ -4731,13 +4735,13 @@ public class KillAura extends Module {
                         }
                     }
 
-                    byte var3 = PlayerUtils.isUsingItem();
+                    byte var3 = (byte)((PlayerUtils.isUsingItem()) ? 1 : 0);
                     if (var3 != (1213394792 ^ var7)) {
                         var7 ^= 967479563;
                         byte var20 = (byte)(1912110691 ^ var7);
                         if (xrwijzytesdfpioq.ziwgrbydnjojekxy(var7) == -1882983653) {
                             var7 = 1390743308 ^ var7;
-                            return (boolean)var20;
+                            return (var20 != 0);
                         }
                         break label132;
                     }
@@ -4796,7 +4800,7 @@ public class KillAura extends Module {
 
                 if (xrwijzytesdfpioq.ziwgrbydnjojekxy(var7) == 339247416) {
                     var7 = 563765576 ^ var7;
-                    return (boolean)var4;
+                    return (var4 != 0);
                 }
             }
 
@@ -4864,7 +4868,7 @@ public class KillAura extends Module {
                             }
 
                             var13 ^= 1917388140;
-                            byte var5 = ItemComponent.isHoldingSword();
+                            byte var5 = (byte)((ItemComponent.isHoldingSword()) ? 1 : 0);
                             if (var5 != (2035973549 ^ var13)) {
                                 if (xrwijzytesdfpioq.ziwgrbydnjojekxy(var13) != -892080789) {
                                     break label154;
@@ -4879,7 +4883,7 @@ public class KillAura extends Module {
                                 }
 
                                 var13 ^= 779550846;
-                                byte var9 = var8.isKeyDown();
+                                byte var9 = (byte)((var8.isKeyDown()) ? 1 : 0);
                                 if (var9 != (1935336931 ^ var13)) {
                                     if (xrwijzytesdfpioq.ziwgrbydnjojekxy(var13) != -1697173733) {
                                         while (true) {
@@ -4925,7 +4929,7 @@ public class KillAura extends Module {
 
                                         if (xrwijzytesdfpioq.ziwgrbydnjojekxy(var13) == -280672151) {
                                             var13 = 878121079 ^ var13;
-                                            return (boolean)var10;
+                                            return (var10 != 0);
                                         }
                                         break label147;
                                     }
@@ -4960,7 +4964,7 @@ public class KillAura extends Module {
                     byte var29 = (byte)(242366549 ^ var13);
                     if (xrwijzytesdfpioq.ziwgrbydnjojekxy(var13) == 1938932392) {
                         var13 = 130908463 ^ var13;
-                        return (boolean)var29;
+                        return (var29 != 0);
                     }
                 }
 
@@ -5032,11 +5036,11 @@ public class KillAura extends Module {
                 Double var33 = var32.getValue();
                 double var34 = var33;
                 float var36 = (float)var34;
-                byte var7 = AuraTargetUtils.isEntityWithinRange(var3, var36);
+                byte var7 = (byte)((AuraTargetUtils.isEntityWithinRange(var3, var36)) ? 1 : 0);
                 if (var7 == (1832568101 ^ var53)) {
                     if (xrwijzytesdfpioq.ziwgrbydnjojekxy(var53) == 1775642923) {
                         var53 = 1239632052 ^ var53;
-                        return (boolean)((byte)(618237329 ^ var53));
+                        return (((byte)(618237329 ^ var53)) != 0);
                     }
                     break label230;
                 }
@@ -5044,7 +5048,7 @@ public class KillAura extends Module {
                 var53 = 1145613551 ^ var53;
                 KillAura var9 = this;
                 BooleanSetting var10 = var9.raycast;
-                byte var11 = var10.isEnabled();
+                byte var11 = (byte)((var10.isEnabled()) ? 1 : 0);
                 if (var11 != (695364042 ^ var53)) {
                     if (xrwijzytesdfpioq.ziwgrbydnjojekxy(var53) != 1267945041) {
                         do {
@@ -5075,7 +5079,7 @@ public class KillAura extends Module {
                     if (var14 == null) {
                         if (xrwijzytesdfpioq.ziwgrbydnjojekxy(var53) == -1388278352) {
                             var53 = 1992347565 ^ var53;
-                            return (boolean)((byte)(1667816987 ^ var53));
+                            return (((byte)(1667816987 ^ var53)) != 0);
                         }
                         break label229;
                     }
@@ -5088,7 +5092,7 @@ public class KillAura extends Module {
                 KillAura var15 = this;
                 ModeSetting var16 = var15.critMode;
                 String var39 = vitxpxksan(m354(), var53);
-                byte var17 = var16.is(var39);
+                byte var17 = (byte)((var16.is(var39)) ? 1 : 0);
                 if (var17 != (708592652 ^ var53)) {
                     if (xrwijzytesdfpioq.ziwgrbydnjojekxy(var53) != 1373773921) {
                         while (true) {
@@ -5113,11 +5117,11 @@ public class KillAura extends Module {
                     var53 = 609653759 ^ var53;
                     Minecraft var18 = mc;
                     EntityPlayerSP var19 = var18.thePlayer;
-                    byte var20 = var19.onGround;
+                    byte var20 = (byte)((var19.onGround) ? 1 : 0);
                     if (var20 != (241883123 ^ var53)) {
                         if (xrwijzytesdfpioq.ziwgrbydnjojekxy(var53) == 1935064984) {
                             var53 = 621202712 ^ var53;
-                            return (boolean)((byte)(728505067 ^ var53));
+                            return (((byte)(728505067 ^ var53)) != 0);
                         }
                         break label230;
                     }
@@ -5132,7 +5136,7 @@ public class KillAura extends Module {
                         KillAura var22 = this;
                         ModeSetting var23 = var22.critMode;
                         String var40 = vitxpxksan(m356(), var53);
-                        byte var24 = var23.is(var40);
+                        byte var24 = (byte)((var23.is(var40)) ? 1 : 0);
                         if (var24 == (327813324 ^ var53)) {
                             if (xrwijzytesdfpioq.ziwgrbydnjojekxy(var53) != -1672460704) {
                                 do {
@@ -5148,7 +5152,7 @@ public class KillAura extends Module {
                             KillAura var25 = this;
                             ModeSetting var26 = var25.critMode;
                             String var41 = vitxpxksan(m355(), var53);
-                            byte var27 = var26.is(var41);
+                            byte var27 = (byte)((var26.is(var41)) ? 1 : 0);
                             if (var27 == (1814480082 ^ var53)) {
                                 var53 = 1164586629 ^ var53;
                                 break label237;
@@ -5173,13 +5177,13 @@ public class KillAura extends Module {
                         var53 = 1884307204 ^ var53;
                         boolean var44 = var43.isEnabled();
                         byte var45 = (byte)(1045248380 ^ var53);
-                        byte var29 = var28.m331(var44, (boolean)var45);
+                        byte var29 = (byte)((var28.m331(var44, (var45 != 0))) ? 1 : 0);
                         if (var29 != (1045248381 ^ var53)) {
                             var53 = 1471400435 ^ var53;
                             byte var83 = (byte)(1778315406 ^ var53);
                             if (xrwijzytesdfpioq.ziwgrbydnjojekxy(var53) == 1341621363) {
                                 var53 = 1427035630 ^ var53;
-                                return (boolean)var83;
+                                return (var83 != 0);
                             }
                             break label230;
                         }
@@ -5231,7 +5235,7 @@ public class KillAura extends Module {
 
                     if (xrwijzytesdfpioq.ziwgrbydnjojekxy(var53) == 933401410) {
                         var53 = 2047112968 ^ var53;
-                        return (boolean)var30;
+                        return (var30 != 0);
                     }
                 }
 
@@ -5306,7 +5310,7 @@ public class KillAura extends Module {
             var19 = 1839589364 ^ var19;
             KillAura var1 = this;
             BlockingManager var3 = var1.f503;
-            byte var4 = var3.isBlockingIntent();
+            byte var4 = (byte)((var3.isBlockingIntent()) ? 1 : 0);
             if (var4 != (1559298491 ^ var19)) {
                 if (xrwijzytesdfpioq.ziwgrbydnjojekxy(var19) == -410513958) {
                     var19 = 900228081 ^ var19;
@@ -5436,7 +5440,7 @@ public class KillAura extends Module {
                         KillAura var5 = this;
                         List var6 = var5.f496;
                         EntityLivingBase var9 = par0;
-                        byte var7 = var6.contains(var9);
+                        byte var7 = (byte)((var6.contains(var9)) ? 1 : 0);
                         if (var7 != (820908596 ^ var12)) {
                             if (xrwijzytesdfpioq.ziwgrbydnjojekxy(var12) == -2022665823) {
                                 var12 = 1899641884 ^ var12;
@@ -5474,7 +5478,7 @@ public class KillAura extends Module {
 
                                 if (xrwijzytesdfpioq.ziwgrbydnjojekxy(var12) == 1705946586) {
                                     var12 = m362(var12, 1951672400);
-                                    return (boolean)var8;
+                                    return (var8 != 0);
                                 }
                             }
                             break label136;
@@ -5505,7 +5509,7 @@ public class KillAura extends Module {
                 byte var26 = (byte)(2041616695 ^ var12);
                 if (xrwijzytesdfpioq.ziwgrbydnjojekxy(var12) == -846935621) {
                     var12 = 1095853276 ^ var12;
-                    return (boolean)var26;
+                    return (var26 != 0);
                 }
                 break label136;
             }
@@ -5563,15 +5567,15 @@ public class KillAura extends Module {
                 var33 = 1154293994 ^ var33;
                 Client var1 = Client.INSTANCE;
                 PlayerStateManager var6 = var1.getPlayerStateManager();
-                byte var7 = var6.digging;
+                byte var7 = (byte)((var6.digging) ? 1 : 0);
                 if (var7 != (1928830708 ^ var33)) {
                     while (true) {
                         switch (xrwijzytesdfpioq.yepwdmrfzvverunt(var33)) {
                             case 13868440:
-                                return (boolean)((byte)(234092860 ^ var33));
+                                return (((byte)(234092860 ^ var33)) != 0);
                             case 247443727:
                                 var33 ^= 2130995144;
-                                return (boolean)((byte)(234092860 ^ var33));
+                                return (((byte)(234092860 ^ var33)) != 0);
                             case 803601544:
                             default:
                                 do {
@@ -5604,11 +5608,11 @@ public class KillAura extends Module {
 
                 var33 = 1513766534 ^ var33;
                 PlayerStateManager var9 = var8.getPlayerStateManager();
-                byte var10 = var9.placing;
+                byte var10 = (byte)((var9.placing) ? 1 : 0);
                 if (var10 != (80316711 ^ var33)) {
                     if (xrwijzytesdfpioq.ziwgrbydnjojekxy(var33) == 642533688) {
                         var33 ^= 154824731;
-                        return (boolean)((byte)(234092860 ^ var33));
+                        return (((byte)(234092860 ^ var33)) != 0);
                     }
                     break label145;
                 }
@@ -5616,7 +5620,7 @@ public class KillAura extends Module {
                 var33 = m362(var33, 1646102391);
                 KillAura var11 = this;
                 BlockingManager var12 = var11.f503;
-                byte var13 = var12.isPlayerBlocking();
+                byte var13 = (byte)((var12.isPlayerBlocking()) ? 1 : 0);
                 if (var13 != (1725173328 ^ var33)) {
                     if (xrwijzytesdfpioq.ziwgrbydnjojekxy(var33) != 916484739) {
                         break label144;
@@ -5626,11 +5630,11 @@ public class KillAura extends Module {
                     KillAura var14 = this;
                     ModeSetting var15 = var14.autoBlockMode;
                     String var2 = vitxpxksan(m357(), var33);
-                    byte var16 = var15.is(var2);
+                    byte var16 = (byte)((var15.is(var2)) ? 1 : 0);
                     if (var16 == (743486284 ^ var33)) {
                         if (xrwijzytesdfpioq.ziwgrbydnjojekxy(var33) == 1652922977) {
                             var33 = 1190326426 ^ var33;
-                            return (boolean)((byte)(1789019094 ^ var33));
+                            return (((byte)(1789019094 ^ var33)) != 0);
                         }
 
                         do {
@@ -5655,7 +5659,7 @@ public class KillAura extends Module {
                 if (var21 > (650328069 ^ var33)) {
                     if (xrwijzytesdfpioq.ziwgrbydnjojekxy(var33) == 907657257) {
                         var33 = 2123377957 ^ var33;
-                        return (boolean)((byte)(1481839904 ^ var33));
+                        return (((byte)(1481839904 ^ var33)) != 0);
                     }
 
                     while (true) {
@@ -5745,7 +5749,7 @@ public class KillAura extends Module {
                                                                     var51 ^= 204154898;
                                                                     Minecraft var19x = mc;
                                                                     EntityPlayerSP var20 = var19x.thePlayer;
-                                                                    byte var21x = var20.isSprinting();
+                                                                    byte var21x = (byte)((var20.isSprinting()) ? 1 : 0);
                                                                     byte var6x = var21x;
                                                                     if (xrwijzytesdfpioq.ziwgrbydnjojekxy(var51)
                                                                         != -2042652840) {
@@ -5794,7 +5798,7 @@ public class KillAura extends Module {
 
                                                                     var51 = 2141725604 ^ var51;
                                                                     KillAura var31 = this;
-                                                                    byte var32x = var31.m330();
+                                                                    byte var32x = (byte)((var31.m330()) ? 1 : 0);
                                                                     if (var32x != (559027464 ^ var51)) {
                                                                         if (xrwijzytesdfpioq.ziwgrbydnjojekxy(var51)
                                                                             != 177252417) {
@@ -5847,7 +5851,7 @@ public class KillAura extends Module {
                                                                             Minecraft var38x = mc;
                                                                             EntityPlayerSP var39x = var38x.thePlayer;
                                                                             byte var48x = (byte)(114412533 ^ var51);
-                                                                            var39x.setSprinting((boolean)var48x);
+                                                                            var39x.setSprinting((var48x != 0));
                                                                             if (xrwijzytesdfpioq.ziwgrbydnjojekxy(var51)
                                                                                 != 915300256) {
                                                                                 break label178;
@@ -5879,7 +5883,7 @@ public class KillAura extends Module {
                                                                 }
 
                                                                 byte var40x = (byte)(351051117 ^ var51);
-                                                                attacking = (boolean)var40x;
+                                                                attacking = (var40x != 0);
                                                                 if (xrwijzytesdfpioq.ziwgrbydnjojekxy(var51)
                                                                     == -1486558368) {
                                                                     var51 = 1111155625 ^ var51;
@@ -6066,7 +6070,7 @@ public class KillAura extends Module {
                 var13 = 1591722396 ^ var13;
                 KillAura var1 = this;
                 BooleanSetting var2 = var1.watchdogKeepSprint;
-                byte var3 = var2.isEnabled();
+                byte var3 = (byte)((var2.isEnabled()) ? 1 : 0);
                 label117:
                 if (var3 != (1129439992 ^ var13)) {
                     if (xrwijzytesdfpioq.ziwgrbydnjojekxy(var13) != 445585346) {
@@ -6087,7 +6091,7 @@ public class KillAura extends Module {
                     }
 
                     var13 = 1896112086 ^ var13;
-                    byte var6 = var5.isEnabled();
+                    byte var6 = (byte)((var5.isEnabled()) ? 1 : 0);
                     if (var6 != (494444987 ^ var13)) {
                         if (xrwijzytesdfpioq.ziwgrbydnjojekxy(var13) != -339407400) {
                             break label132;
@@ -6136,7 +6140,7 @@ public class KillAura extends Module {
 
                         if (xrwijzytesdfpioq.ziwgrbydnjojekxy(var13) == 1091885843) {
                             var13 = 1312981577 ^ var13;
-                            return (boolean)var30;
+                            return (var30 != 0);
                         }
                     }
                     break label132;
@@ -6147,7 +6151,7 @@ public class KillAura extends Module {
                 byte var10 = (byte)(1595934312 ^ var13);
                 if (xrwijzytesdfpioq.ziwgrbydnjojekxy(var13) == -117427390) {
                     var13 = 2034245443 ^ var13;
-                    return (boolean)var10;
+                    return (var10 != 0);
                 }
             }
 
@@ -6217,10 +6221,10 @@ public class KillAura extends Module {
                                         var41 = 151512843 ^ var41;
                                         Minecraft var3 = mc;
                                         EntityPlayerSP var5 = var3.thePlayer;
-                                        byte var6 = var5.onGround;
+                                        byte var6 = (byte)((var5.onGround) ? 1 : 0);
                                         if (var6 != (74367193 ^ var41)) {
                                             var41 = 647017548 ^ var41;
-                                            return (boolean)((byte)(587101333 ^ var41));
+                                            return (((byte)(587101333 ^ var41)) != 0);
                                         }
 
                                         if (xrwijzytesdfpioq.ziwgrbydnjojekxy(var41) != 594937544) {
@@ -6235,10 +6239,10 @@ public class KillAura extends Module {
                                         }
 
                                         var41 ^= 143729511;
-                                        byte var9 = var8.isOnLadder();
+                                        byte var9 = (byte)((var8.isOnLadder()) ? 1 : 0);
                                         if (var9 != (1885575535 ^ var41)) {
                                             var41 = m362(var41, 1386081786);
-                                            return (boolean)((byte)(587101333 ^ var41));
+                                            return (((byte)(587101333 ^ var41)) != 0);
                                         }
 
                                         if (xrwijzytesdfpioq.ziwgrbydnjojekxy(var41) != -2095264901) {
@@ -6253,17 +6257,17 @@ public class KillAura extends Module {
                                         }
 
                                         var41 ^= 2040582215;
-                                        byte var12 = var11.isInWater();
+                                        byte var12 = (byte)((var11.isInWater()) ? 1 : 0);
                                         if (var12 != (403077867 ^ var41)) {
                                             while (true) {
                                                 switch (xrwijzytesdfpioq.yepwdmrfzvverunt(var41)) {
                                                     case 244094497:
                                                         var41 ^= 989335166;
-                                                        return (boolean)((byte)(587101333 ^ var41));
+                                                        return (((byte)(587101333 ^ var41)) != 0);
                                                     case 966563607:
                                                         break;
                                                     case 1085593571:
-                                                        return (boolean)((byte)(587101333 ^ var41));
+                                                        return (((byte)(587101333 ^ var41)) != 0);
                                                     case 1358537174:
                                                     default:
                                                         break label327;
@@ -6290,10 +6294,10 @@ public class KillAura extends Module {
                                         }
 
                                         var41 = 290264740 ^ var41;
-                                        byte var15 = var14.isInsideOfMaterial(var4);
+                                        byte var15 = (byte)((var14.isInsideOfMaterial(var4)) ? 1 : 0);
                                         if (var15 != (998304261 ^ var41)) {
                                             var41 = m362(var41, 427728528);
-                                            return (boolean)((byte)(587101333 ^ var41));
+                                            return (((byte)(587101333 ^ var41)) != 0);
                                         }
 
                                         if (xrwijzytesdfpioq.ziwgrbydnjojekxy(var41) != -603500503) {
@@ -6309,17 +6313,17 @@ public class KillAura extends Module {
                                         }
 
                                         var41 = 413428953 ^ var41;
-                                        byte var18 = var17.isPotionActive(var33);
+                                        byte var18 = (byte)((var17.isPotionActive(var33)) ? 1 : 0);
                                         if (var18 != (1340495946 ^ var41)) {
                                             while (true) {
                                                 switch (xrwijzytesdfpioq.yepwdmrfzvverunt(var41)) {
                                                     case 181273833:
                                                         var41 ^= 1830300895;
-                                                        return (boolean)((byte)(587101333 ^ var41));
+                                                        return (((byte)(587101333 ^ var41)) != 0);
                                                     case 189349502:
                                                         break;
                                                     case 277910757:
-                                                        return (boolean)((byte)(587101333 ^ var41));
+                                                        return (((byte)(587101333 ^ var41)) != 0);
                                                     case 1623286315:
                                                     default:
                                                         break label359;
@@ -6338,14 +6342,14 @@ public class KillAura extends Module {
                                                     switch (xrwijzytesdfpioq.yepwdmrfzvverunt(var41)) {
                                                         case 69181323:
                                                             var41 ^= 1984685732;
-                                                            return (boolean)((byte)(587101333 ^ var41));
+                                                            return (((byte)(587101333 ^ var41)) != 0);
                                                         case 465419648:
                                                         default:
                                                             break label329;
                                                         case 1191783434:
                                                             break;
                                                         case 1987747565:
-                                                            return (boolean)((byte)(587101333 ^ var41));
+                                                            return (((byte)(587101333 ^ var41)) != 0);
                                                     }
                                                 }
                                             }
@@ -6363,7 +6367,7 @@ public class KillAura extends Module {
                                             }
 
                                             var41 ^= 1213232246;
-                                            byte var22 = par1;
+                                            byte var22 = (byte)((par1) ? 1 : 0);
                                             if (var22 != (484828743 ^ var41)) {
                                                 if (xrwijzytesdfpioq.ziwgrbydnjojekxy(var41) != -416337352) {
                                                     break label329;
@@ -6386,11 +6390,11 @@ public class KillAura extends Module {
                                                                 break label311;
                                                             case 164112186:
                                                                 var41 ^= 472158340;
-                                                                return (boolean)((byte)(587101333 ^ var41));
+                                                                return (((byte)(587101333 ^ var41)) != 0);
                                                             case 650408204:
                                                                 break;
                                                             case 675006257:
-                                                                return (boolean)((byte)(587101333 ^ var41));
+                                                                return (((byte)(587101333 ^ var41)) != 0);
                                                         }
                                                     }
                                                 }
@@ -6404,7 +6408,7 @@ public class KillAura extends Module {
                                                 var41 = m362(var41, 698490716);
                                             }
 
-                                            byte var27 = par0;
+                                            byte var27 = (byte)((par0) ? 1 : 0);
                                             if (var27 != (893909275 ^ var41)) {
                                                 if (xrwijzytesdfpioq.ziwgrbydnjojekxy(var41) != -1438660391) {
                                                     break label328;
@@ -6413,13 +6417,13 @@ public class KillAura extends Module {
                                                 var41 = 522751258 ^ var41;
                                                 Minecraft var28 = mc;
                                                 EntityPlayerSP var29 = var28.thePlayer;
-                                                byte var30 = var29.isSprinting();
+                                                byte var30 = (byte)((var29.isSprinting()) ? 1 : 0);
                                                 if (var30 != (711947265 ^ var41)) {
                                                     var41 = 816222252 ^ var41;
                                                     byte var32 = (byte)(449438765 ^ var41);
                                                     if (xrwijzytesdfpioq.ziwgrbydnjojekxy(var41) == -699457176) {
                                                         var41 = 1825864367 ^ var41;
-                                                        return (boolean)var32;
+                                                        return (var32 != 0);
                                                     }
                                                     break label311;
                                                 }
@@ -6478,7 +6482,7 @@ public class KillAura extends Module {
                                                                 )
                                                              {
                                                                 var41 = 1158150047 ^ var41;
-                                                                return (boolean)var66;
+                                                                return (var66 != 0);
                                                             }
                                                             break label358;
                                                         case 1419397168:
@@ -6968,7 +6972,7 @@ public class KillAura extends Module {
                                                         KillAura var27 = this;
                                                         ModeSetting var28 = var27.noiseMode;
                                                         String var3 = vitxpxksan(m359(), var194);
-                                                        byte var29 = var28.is(var3);
+                                                        byte var29 = (byte)((var28.is(var3)) ? 1 : 0);
                                                         float[] var180;
                                                         if (var29 != (150641944 ^ var194)) {
                                                             if (xrwijzytesdfpioq.ziwgrbydnjojekxy(var194) != 1205135552
@@ -6984,7 +6988,7 @@ public class KillAura extends Module {
                                                             short var136 = (short)(511650446 ^ var194);
                                                             int var110 = MathUtils.getRandomInRange(var109, var136);
                                                             long var111 = var110;
-                                                            byte var69 = var68.hasTimeElapsed(var111);
+                                                            byte var69 = (byte)((var68.hasTimeElapsed(var111)) ? 1 : 0);
                                                             if (var69 != (511650374 ^ var194)) {
                                                                 if (xrwijzytesdfpioq.ziwgrbydnjojekxy(var194)
                                                                     != -201764304) {
@@ -7113,7 +7117,7 @@ public class KillAura extends Module {
                                                             KillAura var30 = this;
                                                             ModeSetting var31 = var30.noiseMode;
                                                             String var79 = vitxpxksan(m360(), var194);
-                                                            byte var32 = var31.is(var79);
+                                                            byte var32 = (byte)((var31.is(var79)) ? 1 : 0);
                                                             if (var32 != (1995534533 ^ var194)) {
                                                                 if (xrwijzytesdfpioq.ziwgrbydnjojekxy(var194)
                                                                     != -1215592917) {
@@ -7124,7 +7128,7 @@ public class KillAura extends Module {
                                                                 KillAura var33 = this;
                                                                 TimerUtil var34 = var33.f504;
                                                                 long var80 = 350L;
-                                                                byte var35 = var34.hasTimeElapsed(var80);
+                                                                byte var35 = (byte)((var34.hasTimeElapsed(var80)) ? 1 : 0);
                                                                 if (var35 != (223407 ^ var194)) {
                                                                     if (xrwijzytesdfpioq.ziwgrbydnjojekxy(var194)
                                                                         != 1787256) {
@@ -7319,7 +7323,7 @@ public class KillAura extends Module {
                                                         var194 = 1279354951 ^ var194;
                                                         KillAura var48 = this;
                                                         BooleanSetting var49 = var48.gcdFix;
-                                                        byte var50 = var49.isEnabled();
+                                                        byte var50 = (byte)((var49.isEnabled()) ? 1 : 0);
                                                         if (var50 != (802725205 ^ var194)) {
                                                             if (xrwijzytesdfpioq.ziwgrbydnjojekxy(var194) != 2126834345
                                                                 )
@@ -7699,7 +7703,7 @@ public class KillAura extends Module {
         }
     }
 
-    @Override
+
     public void onMoveInputEvent(MoveInputEvent par0) {
         int var17;
         label144: {
@@ -7707,7 +7711,7 @@ public class KillAura extends Module {
             if (xrwijzytesdfpioq.ziwgrbydnjojekxy(var17) == 1012926507) {
                 var17 ^= 1249997729;
                 KillAura var2 = this;
-                byte var4 = var2.isEnabled();
+                byte var4 = (byte)((var2.isEnabled()) ? 1 : 0);
                 if (var4 == (755856036 ^ var17)) {
                     var17 = 2045957526 ^ var17;
                     return;
@@ -7730,14 +7734,14 @@ public class KillAura extends Module {
 
                 var17 = m362(var17, 2023890132);
                 KillAura var7 = this;
-                byte var8 = var7.m334();
+                byte var8 = (byte)((var7.m334()) ? 1 : 0);
                 if (var8 != (304657325 ^ var17)) {
                     if (xrwijzytesdfpioq.ziwgrbydnjojekxy(var17) != -1857708696) {
                         break label144;
                     }
 
                     var17 = 1666528936 ^ var17;
-                    byte var9 = FakeRotationUtil.isActived();
+                    byte var9 = (byte)((FakeRotationUtil.isActived()) ? 1 : 0);
                     if (var9 == (1904051461 ^ var17)) {
                         var17 = 1615825306 ^ var17;
                         return;
@@ -7760,7 +7764,7 @@ public class KillAura extends Module {
                     }
 
                     var17 = 2037465104 ^ var17;
-                    byte var10 = FakeRotationUtil.isMovementBypassed();
+                    byte var10 = (byte)((FakeRotationUtil.isMovementBypassed()) ? 1 : 0);
                     if (var10 != (135054613 ^ var17)) {
                         var17 = m362(var17, 423545226);
                         return;
@@ -7873,13 +7877,13 @@ public class KillAura extends Module {
         }
     }
 
-    @Override
+
     public void onPacketSendEvent(SendPacketEvent par0) {
         int var12 = 1127628089 ^ 605898891 ^ 192584808;
         if (xrwijzytesdfpioq.ziwgrbydnjojekxy(var12) == 1653558995) {
             var12 = 904469765 ^ var12;
             KillAura var2 = this;
-            byte var4 = var2.isEnabled();
+            byte var4 = (byte)((var2.isEnabled()) ? 1 : 0);
             if (var4 != (1505293535 ^ var12)) {
                 if (xrwijzytesdfpioq.ziwgrbydnjojekxy(var12) == -842553606) {
                     var12 ^= 242509;
@@ -7935,13 +7939,13 @@ public class KillAura extends Module {
         }
     }
 
-    @Override
+
     public void onCancelUseEvent(CancelUseEvent par0) {
         int var10 = 1930383326 ^ 1530593795 ^ 192584808;
         if (xrwijzytesdfpioq.ziwgrbydnjojekxy(var10) == 443977129) {
             var10 ^= 54682044;
             KillAura var2 = this;
-            byte var3 = var2.isEnabled();
+            byte var3 = (byte)((var2.isEnabled()) ? 1 : 0);
             if (var3 == (537702409 ^ var10)) {
                 var10 = m362(var10, 1678497024);
                 return;
@@ -7951,7 +7955,7 @@ public class KillAura extends Module {
                 var10 ^= 507502537;
                 KillAura var4 = this;
                 BlockingManager var5 = var4.f503;
-                byte var6 = var5.isBlockingIntent();
+                byte var6 = (byte)((var5.isBlockingIntent()) ? 1 : 0);
                 if (var6 == (1043558336 ^ var10)) {
                     var10 = m362(var10, 2050230985);
                     return;
@@ -7996,13 +8000,13 @@ public class KillAura extends Module {
         }
     }
 
-    @Override
+
     public void onClickEvent(ClickEvent par0) {
         int var7 = 1131544822 ^ 1904397732 ^ 192584808;
         if (xrwijzytesdfpioq.ziwgrbydnjojekxy(var7) == -867005999) {
             var7 ^= 499248529;
             KillAura var2 = this;
-            byte var3 = var2.m338();
+            byte var3 = (byte)((var2.m338()) ? 1 : 0);
             if (var3 != (608943275 ^ var7)) {
                 if (xrwijzytesdfpioq.ziwgrbydnjojekxy(var7) == 576578905) {
                     var7 ^= 1172278531;
@@ -8055,13 +8059,13 @@ public class KillAura extends Module {
         }
     }
 
-    @Override
+
     public void onClickEventRight(ClickEventRight par0) {
         int var9 = 1774537398 ^ 1233577448 ^ 192584808;
         if (xrwijzytesdfpioq.ziwgrbydnjojekxy(var9) == 1506384305) {
             var9 = 410451895 ^ var9;
             KillAura var2 = this;
-            byte var3 = var2.m326();
+            byte var3 = (byte)((var2.m326()) ? 1 : 0);
             if (var3 != (860867713 ^ var9)) {
                 var9 = m362(var9, 1270762505);
                 return;
@@ -8079,7 +8083,7 @@ public class KillAura extends Module {
 
             var9 = 951037755 ^ var9;
             KillAura var4 = this;
-            byte var5 = var4.m338();
+            byte var5 = (byte)((var4.m338()) ? 1 : 0);
             if (var5 == (199254970 ^ var9)) {
                 var9 = 1930552114 ^ var9;
                 return;
@@ -8119,13 +8123,13 @@ public class KillAura extends Module {
         }
     }
 
-    @Override
+
     public void onBlockEvent(BlockEvent par0) {
         int var10 = 494943914 ^ 1061274836 ^ 192584808;
         if (xrwijzytesdfpioq.ziwgrbydnjojekxy(var10) == 1306210481) {
             var10 ^= 2131836070;
             KillAura var2 = this;
-            byte var3 = var2.isEnabled();
+            byte var3 = (byte)((var2.isEnabled()) ? 1 : 0);
             if (var3 == (1454004912 ^ var10)) {
                 var10 = m362(var10, 523210987);
                 return;
@@ -8135,7 +8139,7 @@ public class KillAura extends Module {
                 var10 = 414858219 ^ var10;
                 KillAura var4 = this;
                 BlockingManager var5 = var4.f503;
-                byte var6 = var5.isBlockingIntent();
+                byte var6 = (byte)((var5.isBlockingIntent()) ? 1 : 0);
                 if (var6 != (1309696347 ^ var10)) {
                     if (xrwijzytesdfpioq.ziwgrbydnjojekxy(var10) != 1887636186) {
                         while (true) {
@@ -8199,11 +8203,11 @@ public class KillAura extends Module {
                     var13 = 1646180609 ^ var13;
                     KillAura var1 = this;
                     BlockingManager var2 = var1.f503;
-                    byte var3 = var2.isBlockingIntent();
+                    byte var3 = (byte)((var2.isBlockingIntent()) ? 1 : 0);
                     if (var3 != (1776097804 ^ var13)) {
                         if (xrwijzytesdfpioq.ziwgrbydnjojekxy(var13) == 1323880547) {
                             var13 = 1868918299 ^ var13;
-                            return (boolean)((byte)(112751638 ^ var13));
+                            return (((byte)(112751638 ^ var13)) != 0);
                         }
 
                         do {
@@ -8232,7 +8236,7 @@ public class KillAura extends Module {
                     }
 
                     KillAura var4 = this;
-                    byte var5 = var4.isEnabled();
+                    byte var5 = (byte)((var4.isEnabled()) ? 1 : 0);
                     if (var5 == (1864134357 ^ var13)) {
                         var13 = 750374211 ^ var13;
                         break label183;
@@ -8248,7 +8252,7 @@ public class KillAura extends Module {
                         if (xrwijzytesdfpioq.ziwgrbydnjojekxy(var13) == -797039519) {
                             var13 = 1033416945 ^ var13;
                             KillAura var7 = this;
-                            byte var8 = var7.m325();
+                            byte var8 = (byte)((var7.m325()) ? 1 : 0);
                             if (var8 != (127366269 ^ var13)) {
                                 if (xrwijzytesdfpioq.ziwgrbydnjojekxy(var13) != 1018930152) {
                                     do {
@@ -8317,7 +8321,7 @@ public class KillAura extends Module {
                                                 }
 
                                                 var13 = m362(var13, 2061153455);
-                                                return (boolean)var9;
+                                                return (var9 != 0);
                                             }
                                         case 1309970174:
                                     }
@@ -8393,11 +8397,11 @@ public class KillAura extends Module {
             throw new IOException("double");
         } else {
             var13 = 296542957 ^ var13;
-            return (boolean)var33;
+            return (var33 != 0);
         }
     }
 
-    @Override
+
     public void onRender3DEvent(Render3DEvent par0) {
         int var45;
         label292: {
@@ -8409,7 +8413,7 @@ public class KillAura extends Module {
                         if (xrwijzytesdfpioq.ziwgrbydnjojekxy(var45) == 361369282) {
                             var45 ^= 1784723377;
                             KillAura var2 = this;
-                            byte var9 = var2.isEnabled();
+                            byte var9 = (byte)((var2.isEnabled()) ? 1 : 0);
                             if (var9 == (684848745 ^ var45)) {
                                 if (xrwijzytesdfpioq.ziwgrbydnjojekxy(var45) == 1183822665) {
                                     var45 = 581179107 ^ var45;
@@ -8421,7 +8425,7 @@ public class KillAura extends Module {
                             var45 = m362(var45, 1242097540);
                             KillAura var10 = this;
                             BooleanSetting var11 = var10.esp;
-                            byte var12 = var11.isEnabled();
+                            byte var12 = (byte)((var11.isEnabled()) ? 1 : 0);
                             if (var12 == (1658393069 ^ var45)) {
                                 if (xrwijzytesdfpioq.ziwgrbydnjojekxy(var45) == 382242667) {
                                     var45 ^= 1716670797;
@@ -8542,7 +8546,7 @@ public class KillAura extends Module {
                             KillAura var18 = this;
                             Animation var19 = var18.f517;
                             Direction var33 = Direction.BACKWARDS;
-                            byte var20 = var19.finished(var33);
+                            byte var20 = (byte)((var19.finished(var33)) ? 1 : 0);
                             if (var20 != (2061502599 ^ var45)) {
                                 if (xrwijzytesdfpioq.ziwgrbydnjojekxy(var45) != -687848389) {
                                     break label292;

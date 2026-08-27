@@ -23,7 +23,7 @@ import thpirxhcgbnlbfjy.xrwijzytesdfpioq;
 
 @Sharable
 public class ViaEncoder extends MessageToMessageEncoder<ByteBuf> {
-    private final UserConnection f2187;
+    private UserConnection f2187;
     private boolean f2188;
     private static int f2189;
     private transient int f2190;
@@ -69,7 +69,7 @@ public class ViaEncoder extends MessageToMessageEncoder<ByteBuf> {
                     var47 = 2109460301 ^ var47;
                     ViaEncoder var4 = this;
                     UserConnection var10 = var4.f2187;
-                    byte var11 = var10.checkOutgoingPacket();
+                    byte var11 = (byte)((var10.checkOutgoingPacket()) ? 1 : 0);
                     if (var11 == (1575308880 ^ var47)) {
                         if (xrwijzytesdfpioq.ziwgrbydnjojekxy(var47) == -282430846) {
                             var47 = 1290946686 ^ var47;
@@ -82,7 +82,7 @@ public class ViaEncoder extends MessageToMessageEncoder<ByteBuf> {
                             var47 = m2214(var47, 1522739979);
                             ViaEncoder var14 = this;
                             UserConnection var15 = var14.f2187;
-                            byte var16 = var15.shouldTransformPacket();
+                            byte var16 = (byte)((var15.shouldTransformPacket()) ? 1 : 0);
                             if (var16 == (119956827 ^ var47)) {
                                 if (xrwijzytesdfpioq.ziwgrbydnjojekxy(var47) != 959654616) {
                                     break label388;
@@ -132,9 +132,11 @@ public class ViaEncoder extends MessageToMessageEncoder<ByteBuf> {
                                                                                             ViaEncoder var23 = this;
                                                                                             ChannelHandlerContext var39 = par0;
                                                                                             ByteBuf var6 = var7;
-                                                                                            byte var24 = var23.m2204(
+                                                                                            byte var24 = (byte)((var23.m2204(
                                                                                                 var39, var6
-                                                                                            );
+                                                                                            )) ? 1 : 0);
+
+
                                                                                             byte var8 = var24;
                                                                                             if (xrwijzytesdfpioq.ziwgrbydnjojekxy(
                                                                                                     var47
@@ -567,11 +569,11 @@ public class ViaEncoder extends MessageToMessageEncoder<ByteBuf> {
                 if (xrwijzytesdfpioq.ziwgrbydnjojekxy(var63) == -190167423) {
                     var63 ^= 1982686420;
                     ViaEncoder var3 = this;
-                    byte var10 = var3.f2188;
+                    byte var10 = (byte)((var3.f2188) ? 1 : 0);
                     if (var10 != (1220029444 ^ var63)) {
                         if (xrwijzytesdfpioq.ziwgrbydnjojekxy(var63) == 1170300962) {
                             var63 = 1413625481 ^ var63;
-                            return (boolean)((byte)(486152845 ^ var63));
+                            return (((byte)(486152845 ^ var63)) != 0);
                         }
                     } else {
                         var63 = m2214(var63, 2014791620);
@@ -591,7 +593,7 @@ public class ViaEncoder extends MessageToMessageEncoder<ByteBuf> {
                         if (var16 == var41) {
                             if (xrwijzytesdfpioq.ziwgrbydnjojekxy(var63) == -546155895) {
                                 var63 = 437203042 ^ var63;
-                                return (boolean)((byte)(568425011 ^ var63));
+                                return (((byte)(568425011 ^ var63)) != 0);
                             }
 
                             while (true) {
@@ -612,7 +614,7 @@ public class ViaEncoder extends MessageToMessageEncoder<ByteBuf> {
                         var63 = m2214(var63, 117481308);
                         ViaEncoder var17 = this;
                         byte var42 = (byte)(1022285068 ^ var63);
-                        var17.f2188 = (boolean)var42;
+                        var17.f2188 = (var42 != 0);
                         if (xrwijzytesdfpioq.ziwgrbydnjojekxy(var63) != -411654039) {
                             break label158;
                         }
@@ -626,7 +628,7 @@ public class ViaEncoder extends MessageToMessageEncoder<ByteBuf> {
                         int var46 = var45.indexOf(var5);
                         if (var18 <= var46) {
                             var63 = m2214(var63, 1506040375);
-                            return (boolean)((byte)(229722264 ^ var63));
+                            return (((byte)(229722264 ^ var63)) != 0);
                         }
 
                         if (xrwijzytesdfpioq.ziwgrbydnjojekxy(var63) != -1549232774) {
@@ -693,7 +695,7 @@ public class ViaEncoder extends MessageToMessageEncoder<ByteBuf> {
                                         ChannelPipeline var37 = var36.addAfter(var53, var55, var56);
                                         if (xrwijzytesdfpioq.ziwgrbydnjojekxy(var63) == -1669135590) {
                                             var63 = 1331282469 ^ var63;
-                                            return (boolean)((byte)(482976327 ^ var63));
+                                            return (((byte)(482976327 ^ var63)) != 0);
                                         }
 
                                         do {
@@ -786,7 +788,7 @@ public class ViaEncoder extends MessageToMessageEncoder<ByteBuf> {
             var11 ^= 2059706351;
             Throwable var3 = par1;
             Class<CancelCodecException> var4 = CancelCodecException.class;
-            byte var6 = PipelineUtil.containsCause(var3, var4);
+            byte var6 = (byte)((PipelineUtil.containsCause(var3, var4)) ? 1 : 0);
             if (var6 == (421919279 ^ var11)) {
                 label45:
                 while (true) {

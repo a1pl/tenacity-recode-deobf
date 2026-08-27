@@ -12,7 +12,7 @@ import net.minecraft.util.FoodStats;
 import thpirxhcgbnlbfjy.xrwijzytesdfpioq;
 
 public class C333 extends C73 {
-    private final C297 f2075;
+    private C297 f2075;
     private static int f2076;
     private transient int f2077;
     private static byte[] f2078 = m2108();

@@ -55,14 +55,14 @@ import net.minecraft.util.Vec3;
 import thpirxhcgbnlbfjy.xrwijzytesdfpioq;
 
 public final class Flight extends Module {
-    private final ModeSetting f553;
-    private final NumberSetting f554;
-    private final NumberSetting f555;
-    private final NumberSetting f556;
-    private final NumberSetting f557;
-    private final NumberSetting f558;
-    private final BooleanSetting f559;
-    private final BooleanSetting f560;
+    private ModeSetting f553;
+    private NumberSetting f554;
+    private NumberSetting f555;
+    private NumberSetting f556;
+    private NumberSetting f557;
+    private NumberSetting f558;
+    private BooleanSetting f559;
+    private BooleanSetting f560;
     private int f561;
     private int f562;
     private boolean f563;
@@ -72,14 +72,14 @@ public final class Flight extends Module {
     private double f567;
     private double f568;
     private double f569;
-    private final CopyOnWriteArrayList<Packet> f570;
+    private CopyOnWriteArrayList<Packet> f570;
     private boolean f571;
     private int f572;
     private double f573;
     private float f574;
     private double f575;
     private int f576;
-    private final TimerUtil f577;
+    private TimerUtil f577;
     public static final Set<BlockPos> hiddenBlocks;
     private boolean f578;
     private boolean f579;
@@ -91,11 +91,11 @@ public final class Flight extends Module {
     public double moveSpeed2;
     public double lastDist;
     public int stage3;
-    private final BooleanSetting f585;
-    private final ModeSetting f586;
-    private final NumberSetting f587;
-    private final BooleanSetting f588;
-    private final NumberSetting f589;
+    private BooleanSetting f585;
+    private ModeSetting f586;
+    private NumberSetting f587;
+    private BooleanSetting f588;
+    private NumberSetting f589;
     private static int f590;
     private transient int f591;
     private static byte[] f592 = m391();
@@ -594,7 +594,7 @@ public final class Flight extends Module {
         }
     }
 
-    @Override
+
     public void onMoveEvent(SmoothVector3f par0) {
         int var68 = 1735887935 ^ 1399283595 ^ 1293103880;
         if (xrwijzytesdfpioq.ziwgrbydnjojekxy(var68) == -937490973) {
@@ -637,7 +637,7 @@ public final class Flight extends Module {
                                                                                         String var63 = eiufgpohnw(
                                                                                             m404(), var68
                                                                                         );
-                                                                                        byte var32 = var31.equals(var63);
+                                                                                        byte var32 = (byte)((var31.equals(var63)) ? 1 : 0);
                                                                                         if (var32
                                                                                             != (808310961 ^ var68)) {
                                                                                             if (xrwijzytesdfpioq.ziwgrbydnjojekxy(
@@ -698,7 +698,7 @@ public final class Flight extends Module {
                                                                             var68 = m429(var68, 718683662);
                                                                             String var11 = var4;
                                                                             String var3 = eiufgpohnw(m400(), var68);
-                                                                            byte var12 = var11.equals(var3);
+                                                                            byte var12 = (byte)((var11.equals(var3)) ? 1 : 0);
                                                                             if (var12 != (2006292427 ^ var68)) {
                                                                                 if (xrwijzytesdfpioq.ziwgrbydnjojekxy(
                                                                                         var68
@@ -779,7 +779,7 @@ public final class Flight extends Module {
 
                                                                             String var34 = var4;
                                                                             String var64 = eiufgpohnw(m403(), var68);
-                                                                            byte var35 = var34.equals(var64);
+                                                                            byte var35 = (byte)((var34.equals(var64)) ? 1 : 0);
                                                                             if (var35 != (2137770642 ^ var68)) {
                                                                                 if (xrwijzytesdfpioq.ziwgrbydnjojekxy(
                                                                                         var68
@@ -894,7 +894,7 @@ public final class Flight extends Module {
                                                                             var68 = m429(var68, 1705239943);
                                                                             String var37 = var4;
                                                                             String var65 = eiufgpohnw(m401(), var68);
-                                                                            byte var38 = var37.equals(var65);
+                                                                            byte var38 = (byte)((var37.equals(var65)) ? 1 : 0);
                                                                             if (var38 != (954223682 ^ var68)) {
                                                                                 if (xrwijzytesdfpioq.ziwgrbydnjojekxy(
                                                                                         var68
@@ -973,7 +973,7 @@ public final class Flight extends Module {
                                                                             var68 = m429(var68, 1024128140);
                                                                             String var28 = var4;
                                                                             String var62 = eiufgpohnw(m402(), var68);
-                                                                            byte var29 = var28.equals(var62);
+                                                                            byte var29 = (byte)((var28.equals(var62)) ? 1 : 0);
                                                                             if (var29 != (1615420745 ^ var68)) {
                                                                                 if (xrwijzytesdfpioq.ziwgrbydnjojekxy(
                                                                                         var68
@@ -1060,7 +1060,7 @@ public final class Flight extends Module {
                                                                         case 52389990:
                                                                             var68 ^= 1250067599;
                                                                             Flight var16 = this;
-                                                                            byte var17 = var16.f579;
+                                                                            byte var17 = (byte)((var16.f579) ? 1 : 0);
                                                                             if (var17 != (775400290 ^ var68)) {
                                                                                 var68 = 974715162 ^ var68;
                                                                                 return;
@@ -1503,7 +1503,7 @@ public final class Flight extends Module {
                                                                         case 52389998:
                                                                             var68 = m429(var68, 289819493);
                                                                             SmoothVector3f var20 = par0;
-                                                                            byte var46 = MovementUtils.isMoving();
+                                                                            byte var46 = (byte)((MovementUtils.isMoving()) ? 1 : 0);
                                                                             double var47;
                                                                             if (var46 != (1978885256 ^ var68)) {
                                                                                 if (xrwijzytesdfpioq.ziwgrbydnjojekxy(
@@ -2059,7 +2059,7 @@ public final class Flight extends Module {
         }
     }
 
-    @Override
+
     public void onMotionEvent(Location par0) {
         int var625 = 95547548 ^ 1349731570 ^ 1293103880;
         if (xrwijzytesdfpioq.ziwgrbydnjojekxy(var625) == -963888336) {
@@ -2112,7 +2112,7 @@ public final class Flight extends Module {
                                                                                                                                         ^ var625;
                                                                                                                                     Flight var22 = this;
                                                                                                                                     BooleanSetting var23 = var22.f559;
-                                                                                                                                    byte var24 = var23.isEnabled();
+                                                                                                                                    byte var24 = (byte)((var23.isEnabled()) ? 1 : 0);
                                                                                                                                     if (var24
                                                                                                                                         != (
                                                                                                                                             1542192653
@@ -2302,9 +2302,11 @@ public final class Flight extends Module {
                                                                                                                                                                                                                                                                                                     m406(),
                                                                                                                                                                                                                                                                                                     var625
                                                                                                                                                                                                                                                                                                 );
-                                                                                                                                                                                                                                                                                                byte var283 = var282.equals(
+                                                                                                                                                                                                                                                                                                byte var283 = (byte)((var282.equals(
                                                                                                                                                                                                                                                                                                     var430
-                                                                                                                                                                                                                                                                                                );
+                                                                                                                                                                                                                                                                                                )) ? 1 : 0);
+
+
                                                                                                                                                                                                                                                                                                 if (var283
                                                                                                                                                                                                                                                                                                     != (
                                                                                                                                                                                                                                                                                                         1638113830
@@ -2423,9 +2425,11 @@ public final class Flight extends Module {
                                                                                                                                                                                                                                                                                                     m414(),
                                                                                                                                                                                                                                                                                                     var625
                                                                                                                                                                                                                                                                                                 );
-                                                                                                                                                                                                                                                                                                byte var277 = var276.equals(
+                                                                                                                                                                                                                                                                                                byte var277 = (byte)((var276.equals(
                                                                                                                                                                                                                                                                                                     var428
-                                                                                                                                                                                                                                                                                                );
+                                                                                                                                                                                                                                                                                                )) ? 1 : 0);
+
+
                                                                                                                                                                                                                                                                                                 if (var277
                                                                                                                                                                                                                                                                                                     != (
                                                                                                                                                                                                                                                                                                         1531887076
@@ -2557,9 +2561,11 @@ public final class Flight extends Module {
                                                                                                                                                                                                                                                                                                     m416(),
                                                                                                                                                                                                                                                                                                     var625
                                                                                                                                                                                                                                                                                                 );
-                                                                                                                                                                                                                                                                                                byte var265 = var264.equals(
+                                                                                                                                                                                                                                                                                                byte var265 = (byte)((var264.equals(
                                                                                                                                                                                                                                                                                                     var424
-                                                                                                                                                                                                                                                                                                );
+                                                                                                                                                                                                                                                                                                )) ? 1 : 0);
+
+
                                                                                                                                                                                                                                                                                                 if (var265
                                                                                                                                                                                                                                                                                                     != (
                                                                                                                                                                                                                                                                                                         1329959834
@@ -2685,9 +2691,11 @@ public final class Flight extends Module {
                                                                                                                                                                                                                                                                                                     m415(),
                                                                                                                                                                                                                                                                                                     var625
                                                                                                                                                                                                                                                                                                 );
-                                                                                                                                                                                                                                                                                                byte var259 = var258.equals(
+                                                                                                                                                                                                                                                                                                byte var259 = (byte)((var258.equals(
                                                                                                                                                                                                                                                                                                     var422
-                                                                                                                                                                                                                                                                                                );
+                                                                                                                                                                                                                                                                                                )) ? 1 : 0);
+
+
                                                                                                                                                                                                                                                                                                 if (var259
                                                                                                                                                                                                                                                                                                     != (
                                                                                                                                                                                                                                                                                                         873923307
@@ -2813,9 +2821,11 @@ public final class Flight extends Module {
                                                                                                                                                                                                                                                                                                     m412(),
                                                                                                                                                                                                                                                                                                     var625
                                                                                                                                                                                                                                                                                                 );
-                                                                                                                                                                                                                                                                                                byte var268 = var267.equals(
+                                                                                                                                                                                                                                                                                                byte var268 = (byte)((var267.equals(
                                                                                                                                                                                                                                                                                                     var425
-                                                                                                                                                                                                                                                                                                );
+                                                                                                                                                                                                                                                                                                )) ? 1 : 0);
+
+
                                                                                                                                                                                                                                                                                                 if (var268
                                                                                                                                                                                                                                                                                                     != (
                                                                                                                                                                                                                                                                                                         36085743
@@ -2942,9 +2952,11 @@ public final class Flight extends Module {
                                                                                                                                                                                                                                                                                                     m408(),
                                                                                                                                                                                                                                                                                                     var625
                                                                                                                                                                                                                                                                                                 );
-                                                                                                                                                                                                                                                                                                byte var271 = var270.equals(
+                                                                                                                                                                                                                                                                                                byte var271 = (byte)((var270.equals(
                                                                                                                                                                                                                                                                                                     var426
-                                                                                                                                                                                                                                                                                                );
+                                                                                                                                                                                                                                                                                                )) ? 1 : 0);
+
+
                                                                                                                                                                                                                                                                                                 if (var271
                                                                                                                                                                                                                                                                                                     != (
                                                                                                                                                                                                                                                                                                         1318919028
@@ -3062,9 +3074,11 @@ public final class Flight extends Module {
                                                                                                                                                                                                                                                                                                     m407(),
                                                                                                                                                                                                                                                                                                     var625
                                                                                                                                                                                                                                                                                                 );
-                                                                                                                                                                                                                                                                                                byte var35 = var34.equals(
+                                                                                                                                                                                                                                                                                                byte var35 = (byte)((var34.equals(
                                                                                                                                                                                                                                                                                                     var299
-                                                                                                                                                                                                                                                                                                );
+                                                                                                                                                                                                                                                                                                )) ? 1 : 0);
+
+
                                                                                                                                                                                                                                                                                                 if (var35
                                                                                                                                                                                                                                                                                                     != (
                                                                                                                                                                                                                                                                                                         1394876064
@@ -3203,9 +3217,11 @@ public final class Flight extends Module {
                                                                                                                                                                                                                                                                                                     m405(),
                                                                                                                                                                                                                                                                                                     var625
                                                                                                                                                                                                                                                                                                 );
-                                                                                                                                                                                                                                                                                                byte var274 = var273.equals(
+                                                                                                                                                                                                                                                                                                byte var274 = (byte)((var273.equals(
                                                                                                                                                                                                                                                                                                     var427
-                                                                                                                                                                                                                                                                                                );
+                                                                                                                                                                                                                                                                                                )) ? 1 : 0);
+
+
                                                                                                                                                                                                                                                                                                 if (var274
                                                                                                                                                                                                                                                                                                     != (
                                                                                                                                                                                                                                                                                                         882586180
@@ -3321,9 +3337,11 @@ public final class Flight extends Module {
                                                                                                                                                                                                                                                                                                     m413(),
                                                                                                                                                                                                                                                                                                     var625
                                                                                                                                                                                                                                                                                                 );
-                                                                                                                                                                                                                                                                                                byte var289 = var288.equals(
+                                                                                                                                                                                                                                                                                                byte var289 = (byte)((var288.equals(
                                                                                                                                                                                                                                                                                                     var432
-                                                                                                                                                                                                                                                                                                );
+                                                                                                                                                                                                                                                                                                )) ? 1 : 0);
+
+
                                                                                                                                                                                                                                                                                                 if (var289
                                                                                                                                                                                                                                                                                                     != (
                                                                                                                                                                                                                                                                                                         1733296200
@@ -3480,9 +3498,11 @@ public final class Flight extends Module {
                                                                                                                                                                                                                                                                                                     m409(),
                                                                                                                                                                                                                                                                                                     var625
                                                                                                                                                                                                                                                                                                 );
-                                                                                                                                                                                                                                                                                                byte var286 = var285.equals(
+                                                                                                                                                                                                                                                                                                byte var286 = (byte)((var285.equals(
                                                                                                                                                                                                                                                                                                     var431
-                                                                                                                                                                                                                                                                                                );
+                                                                                                                                                                                                                                                                                                )) ? 1 : 0);
+
+
                                                                                                                                                                                                                                                                                                 if (var286
                                                                                                                                                                                                                                                                                                     != (
                                                                                                                                                                                                                                                                                                         2123629149
@@ -3629,9 +3649,11 @@ public final class Flight extends Module {
                                                                                                                                                                                                                                                                                                     m411(),
                                                                                                                                                                                                                                                                                                     var625
                                                                                                                                                                                                                                                                                                 );
-                                                                                                                                                                                                                                                                                                byte var280 = var279.equals(
+                                                                                                                                                                                                                                                                                                byte var280 = (byte)((var279.equals(
                                                                                                                                                                                                                                                                                                     var429
-                                                                                                                                                                                                                                                                                                );
+                                                                                                                                                                                                                                                                                                )) ? 1 : 0);
+
+
                                                                                                                                                                                                                                                                                                 if (var280
                                                                                                                                                                                                                                                                                                     != (
                                                                                                                                                                                                                                                                                                         1309766670
@@ -3693,9 +3715,11 @@ public final class Flight extends Module {
                                                                                                                                                                                                                                                                                                     m410(),
                                                                                                                                                                                                                                                                                                     var625
                                                                                                                                                                                                                                                                                                 );
-                                                                                                                                                                                                                                                                                                byte var262 = var261.equals(
+                                                                                                                                                                                                                                                                                                byte var262 = (byte)((var261.equals(
                                                                                                                                                                                                                                                                                                     var423
-                                                                                                                                                                                                                                                                                                );
+                                                                                                                                                                                                                                                                                                )) ? 1 : 0);
+
+
                                                                                                                                                                                                                                                                                                 if (var262
                                                                                                                                                                                                                                                                                                     != (
                                                                                                                                                                                                                                                                                                         799716529
@@ -3966,7 +3990,7 @@ public final class Flight extends Module {
                                                                                                                                                                                                                                                                                                             ^ var625
                                                                                                                                                                                                                                                                                                     );
                                                                                                                                                                                                                                                                                                     var189.setOnGround(
-                                                                                                                                                                                                                                                                                                        (boolean)var389
+                                                                                                                                                                                                                                                                                                        (var389 != 0)
                                                                                                                                                                                                                                                                                                     );
                                                                                                                                                                                                                                                                                                     if (xrwijzytesdfpioq.ziwgrbydnjojekxy(
                                                                                                                                                                                                                                                                                                             var625
@@ -4147,7 +4171,7 @@ public final class Flight extends Module {
                                                                                                                                                                                                                                                                                                         Minecraft var45 = mc;
                                                                                                                                                                                                                                                                                                         GameSettings var46 = var45.gameSettings;
                                                                                                                                                                                                                                                                                                         KeyBinding var47 = var46.keyBindJump;
-                                                                                                                                                                                                                                                                                                        byte var48 = var47.isKeyDown();
+                                                                                                                                                                                                                                                                                                        byte var48 = (byte)((var47.isKeyDown()) ? 1 : 0);
                                                                                                                                                                                                                                                                                                         if (var48
                                                                                                                                                                                                                                                                                                             == (
                                                                                                                                                                                                                                                                                                                 432511752
@@ -4167,7 +4191,7 @@ public final class Flight extends Module {
                                                                                                                                                                                                                                                                                                             var625 ^= 1304908375;
                                                                                                                                                                                                                                                                                                             Minecraft var61 = mc;
                                                                                                                                                                                                                                                                                                             EntityPlayerSP var62 = var61.thePlayer;
-                                                                                                                                                                                                                                                                                                            byte var63 = var62.onGround;
+                                                                                                                                                                                                                                                                                                            byte var63 = (byte)((var62.onGround) ? 1 : 0);
                                                                                                                                                                                                                                                                                                             if (var63
                                                                                                                                                                                                                                                                                                                 != (
                                                                                                                                                                                                                                                                                                                     1409337695
@@ -4246,7 +4270,7 @@ public final class Flight extends Module {
                                                                                                                                                                                                                                                                                                                     1176796857
                                                                                                                                                                                                                                                                                                                         ^ var625
                                                                                                                                                                                                                                                                                                                 );
-                                                                                                                                                                                                                                                                                                                var66.f580 = (boolean)var329;
+                                                                                                                                                                                                                                                                                                                var66.f580 = (var329 != 0);
                                                                                                                                                                                                                                                                                                                 if (xrwijzytesdfpioq.ziwgrbydnjojekxy(
                                                                                                                                                                                                                                                                                                                         var625
                                                                                                                                                                                                                                                                                                                     )
@@ -4393,7 +4417,7 @@ public final class Flight extends Module {
                                                                                                                                                                                                                                                                                                                 }
 
                                                                                                                                                                                                                                                                                                                 Flight var67 = this;
-                                                                                                                                                                                                                                                                                                                byte var68 = var67.f580;
+                                                                                                                                                                                                                                                                                                                byte var68 = (byte)((var67.f580) ? 1 : 0);
                                                                                                                                                                                                                                                                                                                 if (var68
                                                                                                                                                                                                                                                                                                                     != (
                                                                                                                                                                                                                                                                                                                         1490153383
@@ -4414,7 +4438,7 @@ public final class Flight extends Module {
                                                                                                                                                                                                                                                                                                                         ^ var625;
                                                                                                                                                                                                                                                                                                                     Minecraft var69 = mc;
                                                                                                                                                                                                                                                                                                                     EntityPlayerSP var70 = var69.thePlayer;
-                                                                                                                                                                                                                                                                                                                    byte var71 = var70.isCollidedHorizontally;
+                                                                                                                                                                                                                                                                                                                    byte var71 = (byte)((var70.isCollidedHorizontally) ? 1 : 0);
                                                                                                                                                                                                                                                                                                                     if (var71
                                                                                                                                                                                                                                                                                                                         == (
                                                                                                                                                                                                                                                                                                                             1594527153
@@ -4481,7 +4505,7 @@ public final class Flight extends Module {
                                                                                                                                                                                                                                                                                                                         1244571574
                                                                                                                                                                                                                                                                                                                             ^ var625
                                                                                                                                                                                                                                                                                                                     );
-                                                                                                                                                                                                                                                                                                                    var74.f580 = (boolean)var332;
+                                                                                                                                                                                                                                                                                                                    var74.f580 = (var332 != 0);
                                                                                                                                                                                                                                                                                                                     if (xrwijzytesdfpioq.ziwgrbydnjojekxy(
                                                                                                                                                                                                                                                                                                                             var625
                                                                                                                                                                                                                                                                                                                         )
@@ -4696,7 +4720,7 @@ public final class Flight extends Module {
                                                                                                                                                                                                                                                                                                         Minecraft var55 = mc;
                                                                                                                                                                                                                                                                                                         GameSettings var56 = var55.gameSettings;
                                                                                                                                                                                                                                                                                                         KeyBinding var57 = var56.keyBindJump;
-                                                                                                                                                                                                                                                                                                        byte var58 = var57.isKeyDown();
+                                                                                                                                                                                                                                                                                                        byte var58 = (byte)((var57.isKeyDown()) ? 1 : 0);
                                                                                                                                                                                                                                                                                                         double var59;
                                                                                                                                                                                                                                                                                                         if (var58
                                                                                                                                                                                                                                                                                                             != (
@@ -4906,7 +4930,7 @@ public final class Flight extends Module {
                                                                                                                                                                                                                                                                                                     Minecraft var378 = mc;
                                                                                                                                                                                                                                                                                                     GameSettings var379 = var378.gameSettings;
                                                                                                                                                                                                                                                                                                     KeyBinding var380 = var379.keyBindJump;
-                                                                                                                                                                                                                                                                                                    byte var381 = var380.isKeyDown();
+                                                                                                                                                                                                                                                                                                    byte var381 = (byte)((var380.isKeyDown()) ? 1 : 0);
                                                                                                                                                                                                                                                                                                     double var433;
                                                                                                                                                                                                                                                                                                     if (var381
                                                                                                                                                                                                                                                                                                         != (
@@ -5034,7 +5058,7 @@ public final class Flight extends Module {
                                                                                                                                                                                                                                                                                                         Minecraft var383 = mc;
                                                                                                                                                                                                                                                                                                         GameSettings var384 = var383.gameSettings;
                                                                                                                                                                                                                                                                                                         KeyBinding var385 = var384.keyBindSneak;
-                                                                                                                                                                                                                                                                                                        byte var386 = var385.isKeyDown();
+                                                                                                                                                                                                                                                                                                        byte var386 = (byte)((var385.isKeyDown()) ? 1 : 0);
                                                                                                                                                                                                                                                                                                         if (var386
                                                                                                                                                                                                                                                                                                             != (
                                                                                                                                                                                                                                                                                                                 819453068
@@ -5142,7 +5166,7 @@ public final class Flight extends Module {
                                                                                                                                                                                                                                                                                                                 ^ var625
                                                                                                                                                                                                                                                                                                         );
                                                                                                                                                                                                                                                                                                         var182.setOnGround(
-                                                                                                                                                                                                                                                                                                            (boolean)var382
+                                                                                                                                                                                                                                                                                                            (var382 != 0)
                                                                                                                                                                                                                                                                                                         );
                                                                                                                                                                                                                                                                                                         if (xrwijzytesdfpioq.ziwgrbydnjojekxy(
                                                                                                                                                                                                                                                                                                                 var625
@@ -5618,7 +5642,7 @@ public final class Flight extends Module {
                                                                                                                                                                                                                                                                                                                     var500,
                                                                                                                                                                                                                                                                                                                     var558,
                                                                                                                                                                                                                                                                                                                     var579,
-                                                                                                                                                                                                                                                                                                                    (boolean)var599
+                                                                                                                                                                                                                                                                                                                    (var599 != 0)
                                                                                                                                                                                                                                                                                                                 );
                                                                                                                                                                                                                                                                                                                 PacketUtils.sendPacketNoEvent(
                                                                                                                                                                                                                                                                                                                     var231
@@ -5795,7 +5819,7 @@ public final class Flight extends Module {
                                                                                                                                                                                                                                                                                                                                 ^ var625
                                                                                                                                                                                                                                                                                                                         );
                                                                                                                                                                                                                                                                                                                         var198.setOnGround(
-                                                                                                                                                                                                                                                                                                                            (boolean)var394
+                                                                                                                                                                                                                                                                                                                            (var394 != 0)
                                                                                                                                                                                                                                                                                                                         );
                                                                                                                                                                                                                                                                                                                         if (xrwijzytesdfpioq.ziwgrbydnjojekxy(
                                                                                                                                                                                                                                                                                                                                 var625
@@ -6068,14 +6092,21 @@ public final class Flight extends Module {
                                                                                                                                                                                                                                                                                                                 Vec3 var586 = new Vec3(
                                                                                                                                                                                                                                                                                                                     var600
                                                                                                                                                                                                                                                                                                                 );
-                                                                                                                                                                                                                                                                                                                byte var243 = var242.onPlayerRightClick(
+                                                                                                                                                                                                                                                                                                                byte var243 = (byte)((var242.onPlayerRightClick(
                                                                                                                                                                                                                                                                                                                     var417,
                                                                                                                                                                                                                                                                                                                     var508,
                                                                                                                                                                                                                                                                                                                     var536,
                                                                                                                                                                                                                                                                                                                     var565,
                                                                                                                                                                                                                                                                                                                     var573,
                                                                                                                                                                                                                                                                                                                     var586
-                                                                                                                                                                                                                                                                                                                );
+                                                                                                                                                                                                                                                                                                                )) ? 1 : 0);
+
+
+
+
+
+
+
                                                                                                                                                                                                                                                                                                                 if (var243
                                                                                                                                                                                                                                                                                                                     != (
                                                                                                                                                                                                                                                                                                                         2108324332
@@ -6169,7 +6200,7 @@ public final class Flight extends Module {
 
                                                                                                                                                                                                                                                                                                                 Minecraft var253 = mc;
                                                                                                                                                                                                                                                                                                                 EntityPlayerSP var254 = var253.thePlayer;
-                                                                                                                                                                                                                                                                                                                byte var255 = var254.onGround;
+                                                                                                                                                                                                                                                                                                                byte var255 = (byte)((var254.onGround) ? 1 : 0);
                                                                                                                                                                                                                                                                                                                 if (var255
                                                                                                                                                                                                                                                                                                                     == (
                                                                                                                                                                                                                                                                                                                         1010352005
@@ -6306,7 +6337,7 @@ public final class Flight extends Module {
                                                                                                                                                                                                                                                                                                                 ^ var625
                                                                                                                                                                                                                                                                                                         );
                                                                                                                                                                                                                                                                                                         var248.setOnGround(
-                                                                                                                                                                                                                                                                                                            (boolean)var419
+                                                                                                                                                                                                                                                                                                            (var419 != 0)
                                                                                                                                                                                                                                                                                                         );
                                                                                                                                                                                                                                                                                                         if (xrwijzytesdfpioq.ziwgrbydnjojekxy(
                                                                                                                                                                                                                                                                                                                 var625
@@ -6479,7 +6510,7 @@ public final class Flight extends Module {
                                                                                                                                                                                                                                                                                                                 var625 ^= 562710031;
                                                                                                                                                                                                                                                                                                                 Flight var80 = this;
                                                                                                                                                                                                                                                                                                                 BooleanSetting var81 = var80.f585;
-                                                                                                                                                                                                                                                                                                                byte var82 = var81.isEnabled();
+                                                                                                                                                                                                                                                                                                                byte var82 = (byte)((var81.isEnabled()) ? 1 : 0);
                                                                                                                                                                                                                                                                                                                 if (var82
                                                                                                                                                                                                                                                                                                                     != (
                                                                                                                                                                                                                                                                                                                         1434552024
@@ -6573,7 +6604,7 @@ public final class Flight extends Module {
                                                                                                                                                                                                                                                                                                         var625 ^= 360880714;
                                                                                                                                                                                                                                                                                                         Flight var90 = this;
                                                                                                                                                                                                                                                                                                         BooleanSetting var91 = var90.f588;
-                                                                                                                                                                                                                                                                                                        byte var92 = var91.isEnabled();
+                                                                                                                                                                                                                                                                                                        byte var92 = (byte)((var91.isEnabled()) ? 1 : 0);
                                                                                                                                                                                                                                                                                                         if (var92
                                                                                                                                                                                                                                                                                                             == (
                                                                                                                                                                                                                                                                                                                 1209500727
@@ -6690,7 +6721,7 @@ public final class Flight extends Module {
                                                                                                                                                                                                                                                                                                         var625,
                                                                                                                                                                                                                                                                                                         486848728
                                                                                                                                                                                                                                                                                                     );
-                                                                                                                                                                                                                                                                                                    byte var38 = TargetStrafe.canStrafe();
+                                                                                                                                                                                                                                                                                                    byte var38 = (byte)((TargetStrafe.canStrafe()) ? 1 : 0);
                                                                                                                                                                                                                                                                                                     if (var38
                                                                                                                                                                                                                                                                                                         != (
                                                                                                                                                                                                                                                                                                             441037242
@@ -6713,7 +6744,7 @@ public final class Flight extends Module {
                                                                                                                                                                                                                                                                                                         EntityPlayerSP var40 = var39.thePlayer;
                                                                                                                                                                                                                                                                                                         Flight var300 = this;
                                                                                                                                                                                                                                                                                                         BooleanSetting var301 = var300.f560;
-                                                                                                                                                                                                                                                                                                        byte var302 = var301.isEnabled();
+                                                                                                                                                                                                                                                                                                        byte var302 = (byte)((var301.isEnabled()) ? 1 : 0);
                                                                                                                                                                                                                                                                                                         double var303;
                                                                                                                                                                                                                                                                                                         if (var302
                                                                                                                                                                                                                                                                                                             != (
@@ -6923,7 +6954,7 @@ public final class Flight extends Module {
                                                                                                                                                                                                                                                                                                     Minecraft var305 = mc;
                                                                                                                                                                                                                                                                                                     GameSettings var306 = var305.gameSettings;
                                                                                                                                                                                                                                                                                                     KeyBinding var307 = var306.keyBindJump;
-                                                                                                                                                                                                                                                                                                    byte var308 = var307.isKeyDown();
+                                                                                                                                                                                                                                                                                                    byte var308 = (byte)((var307.isKeyDown()) ? 1 : 0);
                                                                                                                                                                                                                                                                                                     double var435;
                                                                                                                                                                                                                                                                                                     if (var308
                                                                                                                                                                                                                                                                                                         != (
@@ -7090,7 +7121,7 @@ public final class Flight extends Module {
                                                                                                                                                                                                                                                                                                         Minecraft var312 = mc;
                                                                                                                                                                                                                                                                                                         GameSettings var313 = var312.gameSettings;
                                                                                                                                                                                                                                                                                                         KeyBinding var314 = var313.keyBindSneak;
-                                                                                                                                                                                                                                                                                                        byte var315 = var314.isKeyDown();
+                                                                                                                                                                                                                                                                                                        byte var315 = (byte)((var314.isKeyDown()) ? 1 : 0);
                                                                                                                                                                                                                                                                                                         if (var315
                                                                                                                                                                                                                                                                                                             != (
                                                                                                                                                                                                                                                                                                                 805427017
@@ -7202,7 +7233,7 @@ public final class Flight extends Module {
                                                                                                                                                                                                                                                                                                             );
                                                                                                                                                                                                                                                                                                             Flight var321 = this;
                                                                                                                                                                                                                                                                                                             BooleanSetting var322 = var321.f560;
-                                                                                                                                                                                                                                                                                                            byte var323 = var322.isEnabled();
+                                                                                                                                                                                                                                                                                                            byte var323 = (byte)((var322.isEnabled()) ? 1 : 0);
                                                                                                                                                                                                                                                                                                             if (var323
                                                                                                                                                                                                                                                                                                                 != (
                                                                                                                                                                                                                                                                                                                     328364715
@@ -7421,7 +7452,7 @@ public final class Flight extends Module {
                                                                                                                                                                                                                                                                                                         841684194
                                                                                                                                                                                                                                                                                                     );
                                                                                                                                                                                                                                                                                                     Flight var98 = this;
-                                                                                                                                                                                                                                                                                                    byte var99 = var98.f579;
+                                                                                                                                                                                                                                                                                                    byte var99 = (byte)((var98.f579) ? 1 : 0);
                                                                                                                                                                                                                                                                                                     if (var99
                                                                                                                                                                                                                                                                                                         != (
                                                                                                                                                                                                                                                                                                             895884672
@@ -7446,7 +7477,7 @@ public final class Flight extends Module {
                                                                                                                                                                                                                                                                                                                 ^ var625
                                                                                                                                                                                                                                                                                                         );
                                                                                                                                                                                                                                                                                                         var100.setOnGround(
-                                                                                                                                                                                                                                                                                                            (boolean)var340
+                                                                                                                                                                                                                                                                                                            (var340 != 0)
                                                                                                                                                                                                                                                                                                         );
                                                                                                                                                                                                                                                                                                         if (xrwijzytesdfpioq.ziwgrbydnjojekxy(
                                                                                                                                                                                                                                                                                                                 var625
@@ -7494,7 +7525,7 @@ public final class Flight extends Module {
 
                                                                                                                                                                                                                                                                                                         label3628: {
                                                                                                                                                                                                                                                                                                             var625 ^= 915369796;
-                                                                                                                                                                                                                                                                                                            byte var103 = MovementUtils.isMoving();
+                                                                                                                                                                                                                                                                                                            byte var103 = (byte)((MovementUtils.isMoving()) ? 1 : 0);
                                                                                                                                                                                                                                                                                                             if (var103
                                                                                                                                                                                                                                                                                                                 != (
                                                                                                                                                                                                                                                                                                                     1177945282
@@ -7515,7 +7546,7 @@ public final class Flight extends Module {
                                                                                                                                                                                                                                                                                                                     ^ var625;
                                                                                                                                                                                                                                                                                                                 Minecraft var104 = mc;
                                                                                                                                                                                                                                                                                                                 EntityPlayerSP var105 = var104.thePlayer;
-                                                                                                                                                                                                                                                                                                                byte var106 = var105.isCollidedHorizontally;
+                                                                                                                                                                                                                                                                                                                byte var106 = (byte)((var105.isCollidedHorizontally) ? 1 : 0);
                                                                                                                                                                                                                                                                                                                 if (var106
                                                                                                                                                                                                                                                                                                                     == (
                                                                                                                                                                                                                                                                                                                         1254571420
@@ -7724,7 +7755,7 @@ public final class Flight extends Module {
 
                                                                                                                                                                                                                                                                                                             var625 = 893664815
                                                                                                                                                                                                                                                                                                                 ^ var625;
-                                                                                                                                                                                                                                                                                                            byte var117 = MovementUtils.isMoving();
+                                                                                                                                                                                                                                                                                                            byte var117 = (byte)((MovementUtils.isMoving()) ? 1 : 0);
                                                                                                                                                                                                                                                                                                             if (var117
                                                                                                                                                                                                                                                                                                                 != (
                                                                                                                                                                                                                                                                                                                     1718578525
@@ -7997,7 +8028,7 @@ public final class Flight extends Module {
                                                                                                                                                                                                                                                                                                     );
                                                                                                                                                                                                                                                                                                     Minecraft var126 = mc;
                                                                                                                                                                                                                                                                                                     EntityPlayerSP var127 = var126.thePlayer;
-                                                                                                                                                                                                                                                                                                    byte var128 = var127.onGround;
+                                                                                                                                                                                                                                                                                                    byte var128 = (byte)((var127.onGround) ? 1 : 0);
                                                                                                                                                                                                                                                                                                     if (var128
                                                                                                                                                                                                                                                                                                         == (
                                                                                                                                                                                                                                                                                                             260350722
@@ -8052,7 +8083,7 @@ public final class Flight extends Module {
                                                                                                                                                                                                                                                                                                         1318604521
                                                                                                                                                                                                                                                                                                             ^ var625
                                                                                                                                                                                                                                                                                                     );
-                                                                                                                                                                                                                                                                                                    var132.f579 = (boolean)var358;
+                                                                                                                                                                                                                                                                                                    var132.f579 = (var358 != 0);
                                                                                                                                                                                                                                                                                                     if (xrwijzytesdfpioq.ziwgrbydnjojekxy(
                                                                                                                                                                                                                                                                                                             var625
                                                                                                                                                                                                                                                                                                         )
@@ -8233,7 +8264,7 @@ public final class Flight extends Module {
 
                                                                                                                                                                                                                                                                                                     var625 = 1427804630
                                                                                                                                                                                                                                                                                                         ^ var625;
-                                                                                                                                                                                                                                                                                                    byte var137 = MovementUtils.isMoving();
+                                                                                                                                                                                                                                                                                                    byte var137 = (byte)((MovementUtils.isMoving()) ? 1 : 0);
                                                                                                                                                                                                                                                                                                     if (var137
                                                                                                                                                                                                                                                                                                         == (
                                                                                                                                                                                                                                                                                                             1617560266
@@ -8401,7 +8432,7 @@ public final class Flight extends Module {
                                                                                                                                                                                                                                                                                                             var465,
                                                                                                                                                                                                                                                                                                             var551,
                                                                                                                                                                                                                                                                                                             var7,
-                                                                                                                                                                                                                                                                                                            (boolean)var9
+                                                                                                                                                                                                                                                                                                            (var9 != 0)
                                                                                                                                                                                                                                                                                                         );
                                                                                                                                                                                                                                                                                                         PacketUtils.sendPacketNoEvent(
                                                                                                                                                                                                                                                                                                             var152
@@ -11777,7 +11808,7 @@ public final class Flight extends Module {
         }
     }
 
-    @Override
+
     public void onPacketSendEvent(SendPacketEvent par0) {
         int var32;
         label164: {
@@ -11785,7 +11816,7 @@ public final class Flight extends Module {
             if (xrwijzytesdfpioq.ziwgrbydnjojekxy(var32) == -218060270) {
                 var32 ^= 58030619;
                 Minecraft var2 = mc;
-                byte var4 = var2.isSingleplayer();
+                byte var4 = (byte)((var2.isSingleplayer()) ? 1 : 0);
                 if (var4 != (1561685849 ^ var32)) {
                     var32 = m429(var32, 484017566);
                     return;
@@ -11806,7 +11837,7 @@ public final class Flight extends Module {
                             Flight var7 = this;
                             ModeSetting var8 = var7.f553;
                             String var3 = eiufgpohnw(m417(), var32);
-                            byte var9 = var8.is(var3);
+                            byte var9 = (byte)((var8.is(var3)) ? 1 : 0);
                             if (var9 != (296708969 ^ var32)) {
                                 if (xrwijzytesdfpioq.ziwgrbydnjojekxy(var32) != -1921295544) {
                                     break label163;
@@ -11824,7 +11855,7 @@ public final class Flight extends Module {
                                     var32 ^= 1334178939;
                                     SendPacketEvent var12 = par0;
                                     Packet var13 = var12.getPacket();
-                                    byte var14 = PacketUtils.isPacketValid(var13);
+                                    byte var14 = (byte)((PacketUtils.isPacketValid(var13)) ? 1 : 0);
                                     if (var14 != (1964537036 ^ var32)) {
                                         if (xrwijzytesdfpioq.ziwgrbydnjojekxy(var32) != -1463572893) {
                                             break label163;
@@ -11895,7 +11926,7 @@ public final class Flight extends Module {
                             Flight var19 = this;
                             ModeSetting var20 = var19.f553;
                             String var29 = eiufgpohnw(m418(), var32);
-                            byte var21 = var20.is(var29);
+                            byte var21 = (byte)((var20.is(var29)) ? 1 : 0);
                             if (var21 == (1777530967 ^ var32)) {
                                 var32 = m429(var32, 13887074);
                                 return;
@@ -11908,7 +11939,7 @@ public final class Flight extends Module {
                             var32 ^= 845647079;
                             SendPacketEvent var22 = par0;
                             Packet var23 = var22.getPacket();
-                            byte var24 = var23 instanceof C03PacketPlayer;
+                            byte var24 = (byte)((var23 instanceof C03PacketPlayer) ? 1 : 0);
                             if (var24 == (1536521392 ^ var32)) {
                                 var32 = 850684549 ^ var32;
                                 return;
@@ -11993,7 +12024,7 @@ public final class Flight extends Module {
         }
     }
 
-    @Override
+
     public void onBoundingBoxEvent(BoundingBoxEvent par0) {
         int var43;
         label95: {
@@ -12004,7 +12035,7 @@ public final class Flight extends Module {
                 Flight var2 = this;
                 ModeSetting var17 = var2.f553;
                 String var3 = eiufgpohnw(m419(), var43);
-                byte var18 = var17.is(var3);
+                byte var18 = (byte)((var17.is(var3)) ? 1 : 0);
                 if (var18 == (638232841 ^ var43)) {
                     if (xrwijzytesdfpioq.ziwgrbydnjojekxy(var43) != 810895433) {
                         break label77;
@@ -12014,7 +12045,7 @@ public final class Flight extends Module {
                     Flight var19 = this;
                     ModeSetting var20 = var19.f553;
                     String var27 = eiufgpohnw(m420(), var43);
-                    byte var21 = var20.is(var27);
+                    byte var21 = (byte)((var20.is(var27)) ? 1 : 0);
                     if (var21 == (809777960 ^ var43)) {
                         while (true) {
                             switch (xrwijzytesdfpioq.yepwdmrfzvverunt(var43)) {
@@ -12129,19 +12160,19 @@ public final class Flight extends Module {
         }
     }
 
-    @Override
+
     public void onPacketReceiveEvent(ReceivePacketEvent par0) {
         int var15 = 1767955546 ^ 1330366859 ^ 1293103880;
         if (xrwijzytesdfpioq.ziwgrbydnjojekxy(var15) == 1505834699) {
             var15 = 287097657 ^ var15;
             ReceivePacketEvent var2 = par0;
             Packet var5 = var2.getPacket();
-            byte var6 = var5 instanceof S08PacketPlayerPosLook;
+            byte var6 = (byte)((var5 instanceof S08PacketPlayerPosLook) ? 1 : 0);
             if (var6 != (2049238496 ^ var15)) {
                 if (xrwijzytesdfpioq.ziwgrbydnjojekxy(var15) == -785961213) {
                     var15 = 1428395839 ^ var15;
                     Flight var7 = this;
-                    byte var8 = var7.f578;
+                    byte var8 = (byte)((var7.f578) ? 1 : 0);
                     if (var8 != (789017311 ^ var15)) {
                         var15 = m429(var15, 624571264);
                         return;
@@ -12165,7 +12196,7 @@ public final class Flight extends Module {
                         var15 ^= 989067073;
                         Flight var12 = this;
                         byte var3 = (byte)(977975061 ^ var15);
-                        var12.f578 = (boolean)var3;
+                        var12.f578 = (var3 != 0);
                         if (xrwijzytesdfpioq.ziwgrbydnjojekxy(var15) == -766134111) {
                             var15 = 813168203 ^ var15;
                             return;
@@ -12221,13 +12252,13 @@ public final class Flight extends Module {
                                                     var78 = 1532752246 ^ var78;
                                                     Flight var1 = this;
                                                     byte var2 = (byte)(1882806468 ^ var78);
-                                                    var1.f579 = (boolean)var2;
+                                                    var1.f579 = (var2 != 0);
                                                     label383:
                                                     if (xrwijzytesdfpioq.ziwgrbydnjojekxy(var78) == -2117417437) {
                                                         var78 = 1031626443 ^ var78;
                                                         Flight var5 = this;
                                                         byte var40 = (byte)(1296303631 ^ var78);
-                                                        var5.f563 = (boolean)var40;
+                                                        var5.f563 = (var40 != 0);
                                                         if (xrwijzytesdfpioq.ziwgrbydnjojekxy(var78) != 1780494458) {
                                                             break label431;
                                                         }
@@ -12267,7 +12298,7 @@ public final class Flight extends Module {
                                                         var78 ^= 232530040;
                                                         Flight var10 = this;
                                                         byte var45 = (byte)(1463611008 ^ var78);
-                                                        var10.f571 = (boolean)var45;
+                                                        var10.f571 = (var45 != 0);
                                                         if (xrwijzytesdfpioq.ziwgrbydnjojekxy(var78) != -1176013822) {
                                                             break label410;
                                                         }
@@ -12307,7 +12338,7 @@ public final class Flight extends Module {
                                                         var78 ^= 2119671577;
                                                         Flight var17 = this;
                                                         byte var49 = (byte)(332357081 ^ var78);
-                                                        var17.f578 = (boolean)var49;
+                                                        var17.f578 = (var49 != 0);
                                                         if (xrwijzytesdfpioq.ziwgrbydnjojekxy(var78) != -1636110648) {
                                                             break label457;
                                                         }
@@ -12385,7 +12416,7 @@ public final class Flight extends Module {
                                                             Flight var25 = this;
                                                             ModeSetting var26 = var25.f553;
                                                             String var68 = eiufgpohnw(m422(), var78);
-                                                            byte var27 = var26.is(var68);
+                                                            byte var27 = (byte)((var26.is(var68)) ? 1 : 0);
                                                             if (var27 != (1714193156 ^ var78)) {
                                                                 if (xrwijzytesdfpioq.ziwgrbydnjojekxy(var78)
                                                                     != 828643363) {
@@ -12451,7 +12482,7 @@ public final class Flight extends Module {
                                                                 Flight var30 = this;
                                                                 ModeSetting var31 = var30.f553;
                                                                 String var71 = eiufgpohnw(m421(), var78);
-                                                                byte var32 = var31.is(var71);
+                                                                byte var32 = (byte)((var31.is(var71)) ? 1 : 0);
                                                                 if (var32 != (156343072 ^ var78)) {
                                                                     if (xrwijzytesdfpioq.ziwgrbydnjojekxy(var78)
                                                                         != 1250744576) {
@@ -12854,7 +12885,7 @@ public final class Flight extends Module {
                     Flight var1 = this;
                     ModeSetting var5 = var1.f553;
                     String var2 = eiufgpohnw(m425(), var33);
-                    byte var6 = var5.is(var2);
+                    byte var6 = (byte)((var5.is(var2)) ? 1 : 0);
                     if (var6 == (119931098 ^ var33)) {
                         if (xrwijzytesdfpioq.ziwgrbydnjojekxy(var33) != 959448784) {
                             break label147;
@@ -12864,7 +12895,7 @@ public final class Flight extends Module {
                         Flight var7 = this;
                         ModeSetting var8 = var7.f553;
                         String var25 = eiufgpohnw(m426(), var33);
-                        byte var9 = var8.is(var25);
+                        byte var9 = (byte)((var8.is(var25)) ? 1 : 0);
                         if (var9 == (1800090222 ^ var33)) {
                             if (xrwijzytesdfpioq.ziwgrbydnjojekxy(var33) != 1515819891) {
                                 break label147;
@@ -12874,7 +12905,7 @@ public final class Flight extends Module {
                             Flight var10 = this;
                             ModeSetting var11 = var10.f553;
                             String var26 = eiufgpohnw(m428(), var33);
-                            byte var12 = var11.is(var26);
+                            byte var12 = (byte)((var11.is(var26)) ? 1 : 0);
                             if (var12 == (1561860164 ^ var33)) {
                                 if (xrwijzytesdfpioq.ziwgrbydnjojekxy(var33) != -390020574) {
                                     break label147;
@@ -12884,7 +12915,7 @@ public final class Flight extends Module {
                                 Flight var13 = this;
                                 ModeSetting var14 = var13.f553;
                                 String var27 = eiufgpohnw(m427(), var33);
-                                byte var15 = var14.is(var27);
+                                byte var15 = (byte)((var14.is(var27)) ? 1 : 0);
                                 if (var15 == (142120302 ^ var33)) {
                                     var33 = m429(var33, 830616824);
                                     break label148;

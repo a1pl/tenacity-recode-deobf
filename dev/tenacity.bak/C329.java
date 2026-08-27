@@ -2368,10 +2368,10 @@ public final class C329 {
     }
 
     public static final class Lease {
-        private final Object f2473;
-        private final int f2474;
-        private final C329.Mode f2475;
-        private final int f2476;
+        private Object f2473;
+        private int f2474;
+        private C329.Mode f2475;
+        private int f2476;
         private boolean f2477;
         private static int f2478;
         private transient int f2479;

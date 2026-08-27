@@ -16,9 +16,9 @@ import net.minecraft.util.EnumChatFormatting;
 import thpirxhcgbnlbfjy.xrwijzytesdfpioq;
 
 public class C183 extends C73 {
-    private final C99 f1072;
-    private final C313 f1073;
-    private final C216 f1074;
+    private C99 f1072;
+    private C313 f1073;
+    private C216 f1074;
     private static int f1075;
     private transient int f1076;
     private static String[] f1077 = new String[19];

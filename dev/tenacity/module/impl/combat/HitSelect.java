@@ -39,16 +39,16 @@ public final class HitSelect extends Module {
     private static final int f1924 = 8;
     private static final int f1925 = 16;
     private static final int f1926 = 32;
-    private final NumberSetting f1927;
-    private final ModeSetting f1928;
-    private final NumberSetting f1929;
-    private final BooleanSetting f1930;
-    private final BooleanSetting f1931;
-    private final BooleanSetting f1932;
-    private final BooleanSetting f1933;
-    private final NumberSetting f1934;
-    private final NumberSetting f1935;
-    private final Map<Integer, HitSelect.TargetState> f1936;
+    private NumberSetting f1927;
+    private ModeSetting f1928;
+    private NumberSetting f1929;
+    private BooleanSetting f1930;
+    private BooleanSetting f1931;
+    private BooleanSetting f1932;
+    private BooleanSetting f1933;
+    private NumberSetting f1934;
+    private NumberSetting f1935;
+    private Map<Integer, HitSelect.TargetState> f1936;
     private EntityPlayer f1937;
     private int f1938;
     private boolean f1939;
@@ -313,7 +313,7 @@ public final class HitSelect extends Module {
         if (xrwijzytesdfpioq.ziwgrbydnjojekxy(var28) == -2113747669) {
             var28 ^= 1267375926;
             TickEvent var2 = par0;
-            byte var5 = var2.isPre();
+            byte var5 = (byte)((var2.isPre()) ? 1 : 0);
             if (var5 == (1003145107 ^ var28)) {
                 if (xrwijzytesdfpioq.ziwgrbydnjojekxy(var28) == -564773735) {
                     var28 = 1052690464 ^ var28;
@@ -335,7 +335,7 @@ public final class HitSelect extends Module {
 
                 var28 = 453202840 ^ var28;
                 HitSelect var7 = this;
-                byte var8 = var7.m1887();
+                byte var8 = (byte)((var7.m1887()) ? 1 : 0);
                 if (var8 == (2008092074 ^ var28)) {
                     if (xrwijzytesdfpioq.ziwgrbydnjojekxy(var28) != -1115132589) {
                         do {
@@ -389,7 +389,7 @@ public final class HitSelect extends Module {
                         HitSelect var11 = this;
                         double var17 = 9.0;
                         byte var4 = (byte)(386356695 ^ var28);
-                        EntityPlayer var19 = TargetUtils.findTarget(var17, (boolean)var4);
+                        EntityPlayer var19 = TargetUtils.findTarget(var17, (var4 != 0));
                         HitSelect var24 = this;
                         int var25 = var24.f1943;
                         var11.m1891(var19, var25);
@@ -455,7 +455,7 @@ public final class HitSelect extends Module {
         }
     }
 
-    @Override
+
     public void onAttackAttemptEvent(AttackTargetEvent par0) {
         int var102;
         label585: {
@@ -478,7 +478,7 @@ public final class HitSelect extends Module {
                                                              {
                                                                 var102 = 476573419 ^ var102;
                                                                 AttackTargetEvent var2 = par0;
-                                                                byte var13 = var2.isPost();
+                                                                byte var13 = (byte)((var2.isPost()) ? 1 : 0);
                                                                 if (var13 != (1358144629 ^ var102)) {
                                                                     if (xrwijzytesdfpioq.ziwgrbydnjojekxy(var102)
                                                                         == -2019744854) {
@@ -606,7 +606,7 @@ public final class HitSelect extends Module {
 
                                                                 var102 = 275078745 ^ var102;
                                                                 HitSelect var20 = this;
-                                                                byte var21 = var20.m1887();
+                                                                byte var21 = (byte)((var20.m1887()) ? 1 : 0);
                                                                 if (var21 == (185732403 ^ var102)) {
                                                                     if (xrwijzytesdfpioq.ziwgrbydnjojekxy(var102)
                                                                         == 1485859224) {
@@ -683,7 +683,7 @@ public final class HitSelect extends Module {
                                                                     double var78 = Math.random();
                                                                     double var6 = 100.0;
                                                                     double var80 = var78 * var6;
-                                                                    byte var31 = shouldCancel(var29, var80);
+                                                                    byte var31 = (byte)((shouldCancel(var29, var80)) ? 1 : 0);
                                                                     if (var31 == (2124043655 ^ var102)) {
                                                                         while (true) {
                                                                             switch (xrwijzytesdfpioq.yepwdmrfzvverunt(
@@ -725,7 +725,7 @@ public final class HitSelect extends Module {
                                                                 double var66 = 9.0;
                                                                 byte var5 = (byte)(1445733808 ^ var102);
                                                                 EntityPlayer var35 = TargetUtils.asValidPlayer(
-                                                                    var34, var66, (boolean)var5
+                                                                    var34, var66, (var5 != 0)
                                                                 );
                                                                 EntityPlayer var9 = var35;
                                                                 if (xrwijzytesdfpioq.ziwgrbydnjojekxy(var102)
@@ -878,9 +878,11 @@ public final class HitSelect extends Module {
                                                                             }
 
                                                                             var102 = 1947928732 ^ var102;
-                                                                            byte var47 = var46.m1900(
+                                                                            byte var47 = (byte)((var46.m1900(
                                                                                 var73, var89, var96
-                                                                            );
+                                                                            )) ? 1 : 0);
+
+
                                                                             if (var47 == (398714132 ^ var102)) {
                                                                                 var102 = m1910(var102, 492286155);
                                                                                 var58 = (byte)(177493471 ^ var102);
@@ -1040,7 +1042,7 @@ public final class HitSelect extends Module {
                                                                     double var90 = Math.random();
                                                                     double var97 = 100.0;
                                                                     double var92 = var90 * var97;
-                                                                    byte var54 = shouldCancel(var52, var92);
+                                                                    byte var54 = (byte)((shouldCancel(var52, var92)) ? 1 : 0);
                                                                     if (var54 != (428550171 ^ var102)) {
                                                                         if (xrwijzytesdfpioq.ziwgrbydnjojekxy(var102)
                                                                             != -866565928) {
@@ -1490,7 +1492,7 @@ public final class HitSelect extends Module {
                 if (var8 <= (1232060866 ^ var23)) {
                     if (xrwijzytesdfpioq.ziwgrbydnjojekxy(var23) == 1266552338) {
                         var23 = 2113891585 ^ var23;
-                        return (boolean)((byte)(881896643 ^ var23));
+                        return (((byte)(881896643 ^ var23)) != 0);
                     }
                 } else {
                     label138:
@@ -1506,7 +1508,7 @@ public final class HitSelect extends Module {
                                 if (var12 >= (2088491993 ^ var23)) {
                                     if (xrwijzytesdfpioq.ziwgrbydnjojekxy(var23) == -471933237) {
                                         var23 = 1631558646 ^ var23;
-                                        return (boolean)((byte)(491012142 ^ var23));
+                                        return (((byte)(491012142 ^ var23)) != 0);
                                     }
                                     break label148;
                                 }
@@ -1521,7 +1523,7 @@ public final class HitSelect extends Module {
                                     byte var45 = (byte)(1240125720 ^ var23);
                                     if (xrwijzytesdfpioq.ziwgrbydnjojekxy(var23) == 1331071170) {
                                         var23 = 1014815528 ^ var23;
-                                        return (boolean)var45;
+                                        return (var45 != 0);
                                     }
                                     break label148;
                                 }
@@ -1563,7 +1565,7 @@ public final class HitSelect extends Module {
                                             }
 
                                             var23 = m1910(var23, 38746720);
-                                            return (boolean)var17;
+                                            return (var17 != 0);
                                         }
                                     }
                                 }
@@ -1689,7 +1691,7 @@ public final class HitSelect extends Module {
 
                             if (xrwijzytesdfpioq.ziwgrbydnjojekxy(var8) == -636772950) {
                                 var8 = m1910(var8, 686348386);
-                                return (boolean)var5;
+                                return (var5 != 0);
                             }
                         }
                         break label133;
@@ -1732,7 +1734,7 @@ public final class HitSelect extends Module {
                 }
 
                 var8 = 1459649623 ^ var8;
-                return (boolean)var22;
+                return (var22 != 0);
             }
 
             while (true) {
@@ -1816,7 +1818,7 @@ public final class HitSelect extends Module {
 
                                     if (xrwijzytesdfpioq.ziwgrbydnjojekxy(var11) == 786981634) {
                                         var11 = 1011153285 ^ var11;
-                                        return (boolean)var7;
+                                        return (var7 != 0);
                                     }
                                     break label113;
                                 }
@@ -1846,7 +1848,7 @@ public final class HitSelect extends Module {
                     byte var22 = (byte)(1722708130 ^ var11);
                     if (xrwijzytesdfpioq.ziwgrbydnjojekxy(var11) == 896763155) {
                         var11 = 523732295 ^ var11;
-                        return (boolean)var22;
+                        return (var22 != 0);
                     }
                     break label120;
                 }
@@ -1928,7 +1930,7 @@ public final class HitSelect extends Module {
                         var11 = 808346960 ^ var11;
                         Minecraft var5 = mc;
                         EntityPlayerSP var6 = var5.thePlayer;
-                        byte var7 = var6.isDead;
+                        byte var7 = (byte)((var6.isDead) ? 1 : 0);
                         if (var7 == (1457945401 ^ var11)) {
                             if (xrwijzytesdfpioq.ziwgrbydnjojekxy(var11) != -1221338678) {
                                 do {
@@ -1983,7 +1985,7 @@ public final class HitSelect extends Module {
                                 }
 
                                 var11 = 1819198231 ^ var11;
-                                return (boolean)var8;
+                                return (var8 != 0);
                             }
                         }
 
@@ -2012,7 +2014,7 @@ public final class HitSelect extends Module {
                 byte var27 = (byte)(473467777 ^ var11);
                 if (xrwijzytesdfpioq.ziwgrbydnjojekxy(var11) == -507225080) {
                     var11 = 157186380 ^ var11;
-                    return (boolean)var27;
+                    return (var27 != 0);
                 }
             }
 
@@ -2131,7 +2133,7 @@ public final class HitSelect extends Module {
                     Entity var14 = var13.getTargetEntity();
                     double var18 = 9.0;
                     byte var4 = (byte)(1580724644 ^ var21);
-                    EntityPlayer var15 = TargetUtils.asValidPlayer(var14, var18, (boolean)var4);
+                    EntityPlayer var15 = TargetUtils.asValidPlayer(var14, var18, (var4 != 0));
                     if (var15 == null) {
                         var21 = 272687217 ^ var21;
                         HitSelect.ClickType var42 = HitSelect.ClickType.MISSED_SWING;
@@ -2242,7 +2244,7 @@ public final class HitSelect extends Module {
                 var12 = 1691720621 ^ var12;
                 HitSelect var2 = this;
                 BooleanSetting var3 = var2.f1933;
-                byte var4 = var3.isEnabled();
+                byte var4 = (byte)((var3.isEnabled()) ? 1 : 0);
                 if (var4 != (313788870 ^ var12)) {
                     if (xrwijzytesdfpioq.ziwgrbydnjojekxy(var12) != -1784656336) {
                         break label73;
@@ -2250,7 +2252,7 @@ public final class HitSelect extends Module {
 
                     var12 = 760421275 ^ var12;
                     HitSelect var5 = this;
-                    byte var6 = var5.m1887();
+                    byte var6 = (byte)((var5.m1887()) ? 1 : 0);
                     if (var6 != (1072108125 ^ var12)) {
                         if (xrwijzytesdfpioq.ziwgrbydnjojekxy(var12) != -13069591) {
                             do {
@@ -2329,7 +2331,7 @@ public final class HitSelect extends Module {
                                     Minecraft var1 = mc;
                                     EntityPlayerSP var6 = var1.thePlayer;
                                     Potion var2 = Potion.digSpeed;
-                                    byte var7 = var6.isPotionActive(var2);
+                                    byte var7 = (byte)((var6.isPotionActive(var2)) ? 1 : 0);
                                     int var26;
                                     if (var7 != (1571253635 ^ var49)) {
                                         if (xrwijzytesdfpioq.ziwgrbydnjojekxy(var49) != -314872806) {
@@ -2440,7 +2442,7 @@ public final class HitSelect extends Module {
                                         }
 
                                         var49 = 191117572 ^ var49;
-                                        byte var10 = var9.isPotionActive(var27);
+                                        byte var10 = (byte)((var9.isPotionActive(var27)) ? 1 : 0);
                                         if (var10 != (1033707950 ^ var49)) {
                                             if (xrwijzytesdfpioq.ziwgrbydnjojekxy(var49) != -320270991) {
                                                 do {
@@ -2532,7 +2534,7 @@ public final class HitSelect extends Module {
                                     var49 = 826976139 ^ var49;
                                     Minecraft var11 = mc;
                                     EntityPlayerSP var12 = var11.thePlayer;
-                                    byte var13 = var12.isSwingInProgress;
+                                    byte var13 = (byte)((var12.isSwingInProgress) ? 1 : 0);
                                     if (var13 != (191781157 ^ var49)) {
                                         if (xrwijzytesdfpioq.ziwgrbydnjojekxy(var49) != 1534249256) {
                                             break label312;
@@ -2600,7 +2602,7 @@ public final class HitSelect extends Module {
                                         Minecraft var22 = mc;
                                         EntityPlayerSP var23 = var22.thePlayer;
                                         byte var31 = (byte)(220293659 ^ var49);
-                                        var23.isSwingInProgress = (boolean)var31;
+                                        var23.isSwingInProgress = (var31 != 0);
                                         if (xrwijzytesdfpioq.ziwgrbydnjojekxy(var49) != 1762349264) {
                                             do {
                                                 while (xrwijzytesdfpioq.ziwgrbydnjojekxy(var49) != 1762349264) {
@@ -2721,7 +2723,7 @@ public final class HitSelect extends Module {
                 var32 = 1120072185 ^ var32;
                 HitSelect var3 = this;
                 EntityPlayer var4 = par0;
-                byte var6 = var3.m1902(var4);
+                byte var6 = (byte)((var3.m1902(var4)) ? 1 : 0);
                 if (var6 != (939361172 ^ var32)) {
                     if (xrwijzytesdfpioq.ziwgrbydnjojekxy(var32) != -1075045215) {
                         do {
@@ -2838,7 +2840,7 @@ public final class HitSelect extends Module {
                                 } else {
                                     var32 = 1336712246 ^ var32;
                                     HitSelect var13 = this;
-                                    byte var14 = var13.f1940;
+                                    byte var14 = (byte)((var13.f1940) ? 1 : 0);
                                     if (var14 == (1672359301 ^ var32)) {
                                         if (xrwijzytesdfpioq.ziwgrbydnjojekxy(var32) != 493972523) {
                                             do {
@@ -2853,7 +2855,7 @@ public final class HitSelect extends Module {
                                         var32 = 1235318789 ^ var32;
                                         HitSelect var15 = this;
                                         byte var25 = (byte)(705648001 ^ var32);
-                                        var15.f1940 = (boolean)var25;
+                                        var15.f1940 = (var25 != 0);
                                         if (xrwijzytesdfpioq.ziwgrbydnjojekxy(var32) != 1350216705) {
                                             break label262;
                                         }
@@ -2875,7 +2877,7 @@ public final class HitSelect extends Module {
                                         var32 = 624693741 ^ var32;
                                         HitSelect var17 = this;
                                         byte var27 = (byte)(777355586 ^ var32);
-                                        var17.f1942 = (boolean)var27;
+                                        var17.f1942 = (var27 != 0);
                                         if (xrwijzytesdfpioq.ziwgrbydnjojekxy(var32) != 1923877393) {
                                             break label264;
                                         }
@@ -3143,7 +3145,7 @@ public final class HitSelect extends Module {
 
                                             var43 ^= 1971028747;
                                             HitSelect var12 = this;
-                                            byte var13 = var12.f1940;
+                                            byte var13 = (byte)((var12.f1940) ? 1 : 0);
                                             if (var13 != (1312625494 ^ var43)) {
                                                 if (xrwijzytesdfpioq.ziwgrbydnjojekxy(var43) != 1911069362) {
                                                     break label287;
@@ -3151,7 +3153,7 @@ public final class HitSelect extends Module {
 
                                                 var43 = 2127324515 ^ var43;
                                                 HitSelect var14 = this;
-                                                byte var15 = var14.f1942;
+                                                byte var15 = (byte)((var14.f1942) ? 1 : 0);
                                                 if (var15 == (821130805 ^ var43)) {
                                                     if (xrwijzytesdfpioq.ziwgrbydnjojekxy(var43) != -2020888151) {
                                                         break label290;
@@ -3160,7 +3162,7 @@ public final class HitSelect extends Module {
                                                     var43 = 1687611083 ^ var43;
                                                     HitSelect var16 = this;
                                                     byte var32 = (byte)(1416073471 ^ var43);
-                                                    var16.f1942 = (boolean)var32;
+                                                    var16.f1942 = (var32 != 0);
                                                     if (xrwijzytesdfpioq.ziwgrbydnjojekxy(var43) != -1556314126) {
                                                         break label287;
                                                     }
@@ -3175,7 +3177,7 @@ public final class HitSelect extends Module {
 
                                             HitSelect var17 = this;
                                             byte var33 = (byte)(1100670576 ^ var43);
-                                            var17.f1939 = (boolean)var33;
+                                            var17.f1939 = (var33 != 0);
                                             if (xrwijzytesdfpioq.ziwgrbydnjojekxy(var43) != 215430026) {
                                                 break label291;
                                             }
@@ -3195,7 +3197,7 @@ public final class HitSelect extends Module {
                                                 int var4 = par0;
                                                 HitSelect.TargetState var21 = var20.m1904(var35, var4);
                                                 byte var36 = (byte)(894748321 ^ var43);
-                                                boolean var22 = HitSelect.TargetState.access$002(var21, (boolean)var36);
+                                                boolean var22 = HitSelect.TargetState.access$002(var21, (var36 != 0));
                                                 if (xrwijzytesdfpioq.ziwgrbydnjojekxy(var43) != -1431948031) {
                                                     break label289;
                                                 }
@@ -3222,7 +3224,7 @@ public final class HitSelect extends Module {
                                         }
 
                                         HitSelect var23 = this;
-                                        byte var24 = var23.f1939;
+                                        byte var24 = (byte)((var23.f1939) ? 1 : 0);
                                         if (var24 != (1398476565 ^ var43)) {
                                             if (xrwijzytesdfpioq.ziwgrbydnjojekxy(var43) != -1697089366) {
                                                 break label289;
@@ -3231,7 +3233,7 @@ public final class HitSelect extends Module {
                                             var43 ^= 989641122;
                                             Minecraft var25 = mc;
                                             EntityPlayerSP var26 = var25.thePlayer;
-                                            byte var27 = var26.onGround;
+                                            byte var27 = (byte)((var26.onGround) ? 1 : 0);
                                             if (var27 != (1772598967 ^ var43)) {
                                                 if (xrwijzytesdfpioq.ziwgrbydnjojekxy(var43) != 1295889851) {
                                                     do {
@@ -3255,7 +3257,7 @@ public final class HitSelect extends Module {
                                                     var43 = 1435898633 ^ var43;
                                                     HitSelect var29 = this;
                                                     byte var37 = (byte)(1694587005 ^ var43);
-                                                    var29.f1939 = (boolean)var37;
+                                                    var29.f1939 = (var37 != 0);
                                                     if (xrwijzytesdfpioq.ziwgrbydnjojekxy(var43) != 671794155) {
                                                         break label286;
                                                     }
@@ -3431,7 +3433,7 @@ public final class HitSelect extends Module {
                             var51 = 1002691829 ^ var51;
                             HitSelect var8 = this;
                             BooleanSetting var9 = var8.f1932;
-                            byte var10 = var9.isEnabled();
+                            byte var10 = (byte)((var9.isEnabled()) ? 1 : 0);
                             if (var10 == (1436046387 ^ var51)) {
                                 if (xrwijzytesdfpioq.ziwgrbydnjojekxy(var51) == -1396530790) {
                                     var51 = 561040205 ^ var51;
@@ -3741,7 +3743,7 @@ public final class HitSelect extends Module {
 
                             HitSelect var10 = this;
                             BooleanSetting var11 = var10.f1930;
-                            byte var12 = var11.isEnabled();
+                            byte var12 = (byte)((var11.isEnabled()) ? 1 : 0);
                             if (var12 == (471510163 ^ var33)) {
                                 var33 ^= 644034608;
                             } else {
@@ -3757,7 +3759,7 @@ public final class HitSelect extends Module {
 
                                 var33 ^= 997727275;
                                 HitSelect var13 = this;
-                                byte var14 = var13.m1899();
+                                byte var14 = (byte)((var13.m1899()) ? 1 : 0);
                                 if (var14 != (660779192 ^ var33)) {
                                     if (xrwijzytesdfpioq.ziwgrbydnjojekxy(var33) == 991266241) {
                                         var33 = 1520245325 ^ var33;
@@ -3791,7 +3793,7 @@ public final class HitSelect extends Module {
 
                             HitSelect var16 = this;
                             int var4 = par1;
-                            byte var17 = var16.m1897(var4);
+                            byte var17 = (byte)((var16.m1897(var4)) ? 1 : 0);
                             byte var25;
                             if (var17 != (981048483 ^ var33)) {
                                 if (xrwijzytesdfpioq.ziwgrbydnjojekxy(var33) != -741546727) {
@@ -3888,7 +3890,7 @@ public final class HitSelect extends Module {
                                 var33 ^= 1086096677;
                                 HitSelect var20 = this;
                                 HitSelect.TargetState var28 = par0;
-                                byte var21 = var20.m1896(var28);
+                                byte var21 = (byte)((var20.m1896(var28)) ? 1 : 0);
                                 if (var21 == (687794203 ^ var33)) {
                                     var33 = 889427066 ^ var33;
                                     return var30;
@@ -3997,7 +3999,7 @@ public final class HitSelect extends Module {
                             var36 = 431249149 ^ var36;
                             HitSelect var3 = this;
                             BooleanSetting var7 = var3.f1932;
-                            byte var8 = var7.isEnabled();
+                            byte var8 = (byte)((var7.isEnabled()) ? 1 : 0);
                             if (var8 != (1675765422 ^ var36)) {
                                 if (xrwijzytesdfpioq.ziwgrbydnjojekxy(var36) != 521221491) {
                                     break label283;
@@ -4008,7 +4010,7 @@ public final class HitSelect extends Module {
                                 int var10 = HitSelect.TargetState.access$300(var9);
                                 int var4 = par1;
                                 byte var5 = (byte)(976359307 ^ var36);
-                                byte var11 = isCooldownActive(var10, var4, var5);
+                                byte var11 = (byte)((isCooldownActive(var10, var4, var5)) ? 1 : 0);
                                 if (var11 == (976359297 ^ var36)) {
                                     while (true) {
                                         switch (xrwijzytesdfpioq.yepwdmrfzvverunt(var36)) {
@@ -4085,7 +4087,7 @@ public final class HitSelect extends Module {
                             HitSelect.TargetState var12 = par0;
                             int var13 = HitSelect.TargetState.access$600(var12);
                             int var27 = par1;
-                            byte var14 = isWindowActive(var13, var27);
+                            byte var14 = (byte)((isWindowActive(var13, var27)) ? 1 : 0);
                             if (var14 == (1432870761 ^ var36)) {
                                 if (xrwijzytesdfpioq.ziwgrbydnjojekxy(var36) == -1421935798) {
                                     var36 = 1604858903 ^ var36;
@@ -4296,10 +4298,10 @@ public final class HitSelect extends Module {
             HitSelect var2 = this;
             ModeSetting var4 = var2.f1928;
             String var3 = nigxfskeqo(m1909(), m1908(), var27);
-            byte var5 = var4.is(var3);
+            byte var5 = (byte)((var4.is(var3)) ? 1 : 0);
             if (var5 == (506039982 ^ var27)) {
                 var27 = m1910(var27, 1957427934);
-                return (boolean)((byte)(1786934384 ^ var27));
+                return (((byte)(1786934384 ^ var27)) != 0);
             }
 
             label201: {
@@ -4308,11 +4310,11 @@ public final class HitSelect extends Module {
                         var27 = 1528499292 ^ var27;
                         Minecraft var6 = mc;
                         EntityPlayerSP var7 = var6.thePlayer;
-                        byte var8 = var7.onGround;
+                        byte var8 = (byte)((var7.onGround) ? 1 : 0);
                         if (var8 != (1160938226 ^ var27)) {
                             if (xrwijzytesdfpioq.ziwgrbydnjojekxy(var27) == 697571218) {
                                 var27 = 800126594 ^ var27;
-                                return (boolean)((byte)(1786934384 ^ var27));
+                                return (((byte)(1786934384 ^ var27)) != 0);
                             }
                             break label201;
                         }
@@ -4320,7 +4322,7 @@ public final class HitSelect extends Module {
                         var27 ^= 311640347;
                         HitSelect var9 = this;
                         BooleanSetting var10 = var9.f1931;
-                        byte var11 = var10.isEnabled();
+                        byte var11 = (byte)((var10.isEnabled()) ? 1 : 0);
                         if (var11 != (1470219241 ^ var27)) {
                             if (xrwijzytesdfpioq.ziwgrbydnjojekxy(var27) != -1123147958) {
                                 break label200;
@@ -4332,7 +4334,7 @@ public final class HitSelect extends Module {
                             if (var13 == (1627492045 ^ var27)) {
                                 if (xrwijzytesdfpioq.ziwgrbydnjojekxy(var27) == 135034475) {
                                     var27 = 338120570 ^ var27;
-                                    return (boolean)((byte)(1965474231 ^ var27));
+                                    return (((byte)(1965474231 ^ var27)) != 0);
                                 }
                                 break label200;
                             }
@@ -4344,7 +4346,7 @@ public final class HitSelect extends Module {
 
                         HitSelect var15 = this;
                         BooleanSetting var16 = var15.f1930;
-                        byte var17 = var16.isEnabled();
+                        byte var17 = (byte)((var16.isEnabled()) ? 1 : 0);
                         if (var17 != (1743876897 ^ var27)) {
                             if (xrwijzytesdfpioq.ziwgrbydnjojekxy(var27) != 1066113291) {
                                 break label200;
@@ -4352,11 +4354,11 @@ public final class HitSelect extends Module {
 
                             var27 ^= 761763009;
                             HitSelect var18 = this;
-                            byte var19 = var18.m1899();
+                            byte var19 = (byte)((var18.m1899()) ? 1 : 0);
                             if (var19 != (1251403744 ^ var27)) {
                                 if (xrwijzytesdfpioq.ziwgrbydnjojekxy(var27) == 1421295362) {
                                     var27 = 304554072 ^ var27;
-                                    return (boolean)((byte)(1488046008 ^ var27));
+                                    return (((byte)(1488046008 ^ var27)) != 0);
                                 }
                                 break label200;
                             }
@@ -4381,7 +4383,7 @@ public final class HitSelect extends Module {
                         }
 
                         HitSelect var21 = this;
-                        byte var22 = var21.m1898();
+                        byte var22 = (byte)((var21.m1898()) ? 1 : 0);
                         if (var22 == (1869921655 ^ var27)) {
                             if (xrwijzytesdfpioq.ziwgrbydnjojekxy(var27) == 2074471355) {
                                 var27 = 1626387560 ^ var27;
@@ -4444,7 +4446,7 @@ public final class HitSelect extends Module {
                                                 }
 
                                                 var27 = m1910(var27, 21479949);
-                                                return (boolean)var53;
+                                                return (var53 != 0);
                                             }
                                         case 898698177:
                                         default:
@@ -4466,7 +4468,7 @@ public final class HitSelect extends Module {
                         byte var23 = (byte)(2037178042 ^ var27);
                         if (xrwijzytesdfpioq.ziwgrbydnjojekxy(var27) == -882444845) {
                             var27 = 689897949 ^ var27;
-                            return (boolean)var23;
+                            return (var23 != 0);
                         }
                     }
 
@@ -4557,7 +4559,7 @@ public final class HitSelect extends Module {
                             int var11 = (var57 = var9 - var4) == 0.0 ? 0 : (var57 < 0.0 ? -1 : 1);
                             if (var11 <= (499828446 ^ var39)) {
                                 var39 = 1885409454 ^ var39;
-                                return (boolean)((byte)(1839978096 ^ var39));
+                                return (((byte)(1839978096 ^ var39)) != 0);
                             }
 
                             if (xrwijzytesdfpioq.ziwgrbydnjojekxy(var39) != -296339728) {
@@ -4569,7 +4571,7 @@ public final class HitSelect extends Module {
                             EntityPlayer var13 = var12.f1937;
                             if (var13 == null) {
                                 var39 = 1807731417 ^ var39;
-                                return (boolean)((byte)(1839978096 ^ var39));
+                                return (((byte)(1839978096 ^ var39)) != 0);
                             }
 
                             if (xrwijzytesdfpioq.ziwgrbydnjojekxy(var39) != 815850824) {
@@ -4584,7 +4586,7 @@ public final class HitSelect extends Module {
 
                             var39 = 445055692 ^ var39;
                             HitSelect var14 = this;
-                            byte var15 = var14.f1940;
+                            byte var15 = (byte)((var14.f1940) ? 1 : 0);
                             if (var15 != (479403621 ^ var39)) {
                                 if (xrwijzytesdfpioq.ziwgrbydnjojekxy(var39) != -459738328) {
                                     break label220;
@@ -4592,10 +4594,10 @@ public final class HitSelect extends Module {
 
                                 var39 = 1578764319 ^ var39;
                                 HitSelect var16 = this;
-                                byte var17 = var16.f1942;
+                                byte var17 = (byte)((var16.f1942) ? 1 : 0);
                                 if (var17 != (1116280442 ^ var39)) {
                                     var39 = m1910(var39, 790806538);
-                                    return (boolean)((byte)(1839978096 ^ var39));
+                                    return (((byte)(1839978096 ^ var39)) != 0);
                                 }
 
                                 if (xrwijzytesdfpioq.ziwgrbydnjojekxy(var39) != 340308946) {
@@ -4608,7 +4610,7 @@ public final class HitSelect extends Module {
                                 if (var19 < (399356764 ^ var39)) {
                                     if (xrwijzytesdfpioq.ziwgrbydnjojekxy(var39) == -1100113184) {
                                         var39 = 2053530924 ^ var39;
-                                        return (boolean)((byte)(1839978096 ^ var39));
+                                        return (((byte)(1839978096 ^ var39)) != 0);
                                     }
                                     break label233;
                                 }
@@ -4674,9 +4676,9 @@ public final class HitSelect extends Module {
                                                         switch (xrwijzytesdfpioq.yepwdmrfzvverunt(var39)) {
                                                             case 52130722:
                                                                 var39 = 966327786 ^ var39;
-                                                                return (boolean)var30;
+                                                                return (var30 != 0);
                                                             case 109188404:
-                                                                return (boolean)var30;
+                                                                return (var30 != 0);
                                                             case 194219097:
                                                             default:
                                                                 break label246;
@@ -4713,7 +4715,7 @@ public final class HitSelect extends Module {
                                 byte var58 = (byte)(498621334 ^ var39);
                                 if (xrwijzytesdfpioq.ziwgrbydnjojekxy(var39) == -305996624) {
                                     var39 = 771490862 ^ var39;
-                                    return (boolean)var58;
+                                    return (var58 != 0);
                                 }
                                 break label246;
                             }
@@ -4722,14 +4724,14 @@ public final class HitSelect extends Module {
                                 switch (xrwijzytesdfpioq.yepwdmrfzvverunt(var39)) {
                                     case 123541104:
                                         var39 ^= 1899546645;
-                                        return (boolean)((byte)(1839978096 ^ var39));
+                                        return (((byte)(1839978096 ^ var39)) != 0);
                                     case 1082705120:
                                         break;
                                     case 1358182605:
                                     default:
                                         break label220;
                                     case 1702281499:
-                                        return (boolean)((byte)(1839978096 ^ var39));
+                                        return (((byte)(1839978096 ^ var39)) != 0);
                                 }
                             }
                         }
@@ -4837,7 +4839,7 @@ public final class HitSelect extends Module {
                                 var30 = 770136310 ^ var30;
                                 Minecraft var6 = mc;
                                 EntityPlayerSP var7 = var6.thePlayer;
-                                byte var8 = var7.onGround;
+                                byte var8 = (byte)((var7.onGround) ? 1 : 0);
                                 if (var8 == (1002527413 ^ var30)) {
                                     if (xrwijzytesdfpioq.ziwgrbydnjojekxy(var30) != -569715287) {
                                         do {
@@ -4857,7 +4859,7 @@ public final class HitSelect extends Module {
                                     }
 
                                     var30 ^= 770457138;
-                                    byte var11 = var10.isOnLadder();
+                                    byte var11 = (byte)((var10.isOnLadder()) ? 1 : 0);
                                     if (var11 == (355310828 ^ var30)) {
                                         if (xrwijzytesdfpioq.ziwgrbydnjojekxy(var30) != -1452480672) {
                                             break label227;
@@ -4871,7 +4873,7 @@ public final class HitSelect extends Module {
                                         }
 
                                         var30 = 128978541 ^ var30;
-                                        byte var14 = var13.isInWater();
+                                        byte var14 = (byte)((var13.isInWater()) ? 1 : 0);
                                         if (var14 == (1804957475 ^ var30)) {
                                             if (xrwijzytesdfpioq.ziwgrbydnjojekxy(var30) != 1554757915) {
                                                 do {
@@ -4894,7 +4896,7 @@ public final class HitSelect extends Module {
                                             }
 
                                             var30 ^= 1755592749;
-                                            byte var17 = var16.isPotionActive(var22);
+                                            byte var17 = (byte)((var16.isPotionActive(var22)) ? 1 : 0);
                                             if (var17 == (109552643 ^ var30)) {
                                                 if (xrwijzytesdfpioq.ziwgrbydnjojekxy(var30) != 876421144) {
                                                     do {
@@ -4965,9 +4967,9 @@ public final class HitSelect extends Module {
                                                         switch (xrwijzytesdfpioq.yepwdmrfzvverunt(var30)) {
                                                             case 114473251:
                                                                 var30 = 1200079980 ^ var30;
-                                                                return (boolean)var21;
+                                                                return (var21 != 0);
                                                             case 1245029638:
-                                                                return (boolean)var21;
+                                                                return (var21 != 0);
                                                             case 1375041239:
                                                             default:
                                                                 break label197;
@@ -5022,7 +5024,7 @@ public final class HitSelect extends Module {
                             byte var49 = (byte)(1719692184 ^ var30);
                             if (xrwijzytesdfpioq.ziwgrbydnjojekxy(var30) == 872635587) {
                                 var30 = 1998448152 ^ var30;
-                                return (boolean)var49;
+                                return (var49 != 0);
                             }
                             break label255;
                         }
@@ -5109,7 +5111,7 @@ public final class HitSelect extends Module {
         if (xrwijzytesdfpioq.ziwgrbydnjojekxy(var9) == -27728790) {
             var9 = 1342567781 ^ var9;
             HitSelect var1 = this;
-            byte var2 = var1.f1939;
+            byte var2 = (byte)((var1.f1939) ? 1 : 0);
             label104:
             if (var2 == (265218536 ^ var9)) {
                 if (xrwijzytesdfpioq.ziwgrbydnjojekxy(var9) == 2121748288) {
@@ -5136,7 +5138,7 @@ public final class HitSelect extends Module {
                     byte var6 = (byte)(708007802 ^ var9);
                     if (xrwijzytesdfpioq.ziwgrbydnjojekxy(var9) == 1369095121) {
                         var9 = 1940447159 ^ var9;
-                        return (boolean)var6;
+                        return (var6 != 0);
                     }
                 }
 
@@ -5186,7 +5188,7 @@ public final class HitSelect extends Module {
 
                 if (xrwijzytesdfpioq.ziwgrbydnjojekxy(var9) == 57879522) {
                     var9 = m1910(var9, 435547569);
-                    return (boolean)var24;
+                    return (var24 != 0);
                 }
             }
 
@@ -5248,7 +5250,7 @@ public final class HitSelect extends Module {
                                             int var41 = HitSelect.TargetState.access$502(var40, var54);
                                             if (xrwijzytesdfpioq.ziwgrbydnjojekxy(var64) == -1230454502) {
                                                 var64 = 1383664593 ^ var64;
-                                                return (boolean)((byte)(78386162 ^ var64));
+                                                return (((byte)(78386162 ^ var64)) != 0);
                                             }
                                         }
                                     } else {
@@ -5286,7 +5288,7 @@ public final class HitSelect extends Module {
                                                     int var36 = HitSelect.TargetState.access$502(var35, var52);
                                                     if (xrwijzytesdfpioq.ziwgrbydnjojekxy(var64) == -715948583) {
                                                         var64 = 1116249244 ^ var64;
-                                                        return (boolean)((byte)(2015556391 ^ var64));
+                                                        return (((byte)(2015556391 ^ var64)) != 0);
                                                     }
                                                     break label379;
                                                 }
@@ -5532,7 +5534,7 @@ public final class HitSelect extends Module {
 
                                                 if (xrwijzytesdfpioq.ziwgrbydnjojekxy(var64) == 1249100066) {
                                                     var64 = 821206128 ^ var64;
-                                                    return (boolean)var43;
+                                                    return (var43 != 0);
                                                 }
                                             }
                                         }
@@ -5642,7 +5644,7 @@ public final class HitSelect extends Module {
                 }
 
                 var64 = 954535313 ^ var64;
-                return (boolean)var92;
+                return (var92 != 0);
             }
 
             do {
@@ -5692,7 +5694,7 @@ public final class HitSelect extends Module {
                     var34 = 1900119450 ^ var34;
                     HitSelect var9 = this;
                     BooleanSetting var10 = var9.f1932;
-                    byte var11 = var10.isEnabled();
+                    byte var11 = (byte)((var10.isEnabled()) ? 1 : 0);
                     if (var11 != (1922897329 ^ var34)) {
                         if (xrwijzytesdfpioq.ziwgrbydnjojekxy(var34) == -1796690549) {
                             var34 = 771566422 ^ var34;
@@ -5786,7 +5788,7 @@ public final class HitSelect extends Module {
                             HitSelect.TargetState var12 = var6;
                             int var13 = HitSelect.TargetState.access$600(var12);
                             int var24 = par1;
-                            byte var14 = isWindowActive(var13, var24);
+                            byte var14 = (byte)((isWindowActive(var13, var24)) ? 1 : 0);
                             if (var14 != (198522220 ^ var34)) {
                                 var34 = m1910(var34, 407219502);
                                 return;
@@ -5971,7 +5973,7 @@ public final class HitSelect extends Module {
 
                                         if (xrwijzytesdfpioq.ziwgrbydnjojekxy(var20) == 807990426) {
                                             var20 = m1910(var20, 1257298873);
-                                            return (boolean)var12;
+                                            return (var12 != 0);
                                         }
                                         break label267;
                                     }
@@ -6002,7 +6004,7 @@ public final class HitSelect extends Module {
                                     byte var44 = (byte)(1084790772 ^ var20);
                                     if (xrwijzytesdfpioq.ziwgrbydnjojekxy(var20) == 88391586) {
                                         var20 = 1281184478 ^ var20;
-                                        return (boolean)var44;
+                                        return (var44 != 0);
                                     }
                                 }
                                 break label229;
@@ -6038,7 +6040,7 @@ public final class HitSelect extends Module {
                             byte var43 = (byte)(1044964383 ^ var20);
                             if (xrwijzytesdfpioq.ziwgrbydnjojekxy(var20) == -230219527) {
                                 var20 = 429715013 ^ var20;
-                                return (boolean)var43;
+                                return (var43 != 0);
                             }
                             break label267;
                         }
@@ -6078,7 +6080,7 @@ public final class HitSelect extends Module {
                                     }
 
                                     var20 = m1910(var20, 1636996158);
-                                    return (boolean)var11;
+                                    return (var11 != 0);
                                 }
                             }
                             break label242;
@@ -6174,7 +6176,7 @@ public final class HitSelect extends Module {
             var9 = 2058506872 ^ var9;
             HitSelect var1 = this;
             byte var2 = (byte)(1097201393 ^ var9);
-            var1.f1940 = (boolean)var2;
+            var1.f1940 = (var2 != 0);
             if (xrwijzytesdfpioq.ziwgrbydnjojekxy(var9) == 187676554) {
                 var9 = 1094080670 ^ var9;
                 HitSelect var3 = this;
@@ -6193,7 +6195,7 @@ public final class HitSelect extends Module {
                 var9 = 1780887377 ^ var9;
                 HitSelect var4 = this;
                 byte var6 = (byte)(1786085694 ^ var9);
-                var4.f1942 = (boolean)var6;
+                var4.f1942 = (var6 != 0);
                 if (xrwijzytesdfpioq.ziwgrbydnjojekxy(var9) == 1403783667) {
                     var9 = 505987282 ^ var9;
                     return;
@@ -6284,7 +6286,7 @@ public final class HitSelect extends Module {
                         var31 ^= 1507910677;
                         HitSelect var12 = this;
                         BooleanSetting var13 = var12.f1932;
-                        byte var14 = var13.isEnabled();
+                        byte var14 = (byte)((var13.isEnabled()) ? 1 : 0);
                         if (var14 != (374389669 ^ var31)) {
                             if (xrwijzytesdfpioq.ziwgrbydnjojekxy(var31) != -1299849944) {
                                 break label120;
@@ -6405,7 +6407,7 @@ public final class HitSelect extends Module {
                         label205:
                         while (true) {
                             Iterator var9 = var3;
-                            byte var10 = var9.hasNext();
+                            byte var10 = (byte)((var9.hasNext()) ? 1 : 0);
                             if (var10 == (1946309413 ^ var32)) {
                                 var32 = m1910(var32, 1609643276);
                                 return;
@@ -6446,7 +6448,7 @@ public final class HitSelect extends Module {
                             label214: {
                                 var32 ^= 1653523102;
                                 Entity var17 = var5;
-                                byte var18 = var17 instanceof EntityPlayer;
+                                byte var18 = (byte)((var17 instanceof EntityPlayer) ? 1 : 0);
                                 if (var18 != (1023324680 ^ var32)) {
                                     if (xrwijzytesdfpioq.ziwgrbydnjojekxy(var32) != -403337151) {
                                         break label232;
@@ -6454,7 +6456,7 @@ public final class HitSelect extends Module {
 
                                     var32 ^= 1968707527;
                                     Entity var19 = var5;
-                                    byte var20 = var19.isDead;
+                                    byte var20 = (byte)((var19.isDead) ? 1 : 0);
                                     if (var20 == (1235658191 ^ var32)) {
                                         if (xrwijzytesdfpioq.ziwgrbydnjojekxy(var32) != 1295330938) {
                                             break;
@@ -6710,7 +6712,7 @@ public final class HitSelect extends Module {
                         var13 ^= 671022851;
                         HitSelect var6 = this;
                         byte var10 = (byte)(623972217 ^ var13);
-                        var6.f1939 = (boolean)var10;
+                        var6.f1939 = (var10 != 0);
                         if (xrwijzytesdfpioq.ziwgrbydnjojekxy(var13) == 696810441) {
                             var13 = 1537491525 ^ var13;
                             HitSelect var7 = this;

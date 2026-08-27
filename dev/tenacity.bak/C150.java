@@ -9,7 +9,7 @@ import net.minecraft.util.ResourceLocation;
 
 public class C150 implements C389 {
     public static final String BUG = "a";
-    public static final String LIST = "b";
+    public static String LIST = "b";
     public static final String BOMB = "c";
     public static final String EYE = "d";
     public static final String PERSON = "e";
@@ -37,7 +37,7 @@ public class C150 implements C389 {
     public static final String PIN = "s";
     public static final String EDIT = "A";
     public static final String SEARCH = "B";
-    public static final String UPLOAD = "C";
+    public static String UPLOAD = "C";
     public static final String REFRESH = "D";
     public static final String ADD_FILE = "E";
     public static final String STAR_OUTLINE = "F";

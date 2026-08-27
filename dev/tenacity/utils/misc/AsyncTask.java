@@ -10,7 +10,7 @@ import java.util.concurrent.Future;
 import thpirxhcgbnlbfjy.xrwijzytesdfpioq;
 
 public class AsyncTask implements PlatformTask<Future<?>> {
-    private final Future<?> f989;
+    private Future<?> f989;
     private static int f990;
     private transient int f991;
     private static String f992 = ByteBuffer.wrap(m897()).asCharBuffer().toString();
@@ -75,7 +75,7 @@ public class AsyncTask implements PlatformTask<Future<?>> {
             AsyncTask var1 = this;
             Future var3 = var1.f989;
             byte var2 = (byte)(157229933 ^ var7);
-            boolean var4 = var3.cancel((boolean)var2);
+            boolean var4 = var3.cancel((var2 != 0));
             if (xrwijzytesdfpioq.ziwgrbydnjojekxy(var7) == 1257839464) {
                 var7 = 632455817 ^ var7;
             } else {

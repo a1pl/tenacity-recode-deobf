@@ -124,7 +124,7 @@ public class GlowESP extends Module {
         this.outlineFrameBuffer = RenderUtil.createFrameBuffer(this.outlineFrameBuffer);
     }
 
-    @Override
+
     public void onRenderChestEvent(RenderChestEvent par0) {
         if (this.f1220.getSetting("Chests").isEnabled() && this.framebuffer != null) {
             this.framebuffer.bindFramebuffer(false);
@@ -140,7 +140,7 @@ public class GlowESP extends Module {
         }
     }
 
-    @Override
+
     public void onRenderModelEvent(RenderModelEvent par0) {
         if (par0.isPost() && this.framebuffer != null) {
             if (!this.f1236.contains(par0.getEntity())) {
@@ -165,7 +165,7 @@ public class GlowESP extends Module {
         }
     }
 
-    @Override
+
     public void onRender2DEvent(LockedResolution par0) {
         this.createFrameBuffers();
         this.collectEntities();

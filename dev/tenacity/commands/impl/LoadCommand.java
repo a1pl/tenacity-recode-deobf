@@ -190,7 +190,7 @@ public class LoadCommand extends Command {
                                             byte var43 = (byte)(243721234 ^ var64);
                                             String var23x = var22x[var43];
                                             String var44 = eegfmgiiik(m142(), var64);
-                                            byte var24x = var23x.equals(var44);
+                                            byte var24x = (byte)((var23x.equals(var44)) ? 1 : 0);
                                             byte var8x = var24x;
                                             if (xrwijzytesdfpioq.ziwgrbydnjojekxy(var64) != 1949769880) {
                                                 break label338;
@@ -222,7 +222,7 @@ public class LoadCommand extends Command {
                                                 ConfigManager var35 = var34.getConfigManager();
                                                 String var47 = var9x;
                                                 byte var56 = (byte)(1317252600 ^ var64);
-                                                byte var36 = var35.loadConfig(var47, (boolean)var56);
+                                                byte var36 = (byte)((var35.loadConfig(var47, (var56 != 0))) ? 1 : 0);
                                                 if (var36 == (1317252600 ^ var64)) {
                                                     var64 = m154(var64, 1839817610);
                                                     LoadCommand var38 = this;

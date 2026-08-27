@@ -18,13 +18,13 @@ import net.minecraft.client.network.NetworkPlayerInfo;
 import thpirxhcgbnlbfjy.xrwijzytesdfpioq;
 
 public class C271 extends C73 {
-    public final C469 username;
-    private final C53 f1617;
-    private final C53 f1618;
-    private final C53 f1619;
-    private final C53 f1620;
-    private final C61 f1621;
-    private final C313 f1622;
+    public C469 username;
+    private C53 f1617;
+    private C53 f1618;
+    private C53 f1619;
+    private C53 f1620;
+    private C61 f1621;
+    private C313 f1622;
     boolean reset;
     private static int f1623;
     private transient int f1624;

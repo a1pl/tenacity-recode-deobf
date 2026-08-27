@@ -12,8 +12,8 @@ import net.minecraft.network.play.server.S08PacketPlayerPosLook;
 import thpirxhcgbnlbfjy.xrwijzytesdfpioq;
 
 public final class C317 extends C73 {
-    private final C53 f1949;
-    private final C297 f1950;
+    private C53 f1949;
+    private C297 f1950;
     private static int f1951;
     private transient int f1952;
     private static String[] f1953 = new String[17];

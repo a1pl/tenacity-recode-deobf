@@ -3,7 +3,7 @@
 # Run from the `decompiled` directory.
 set -e
 
-find dev de net thpirxhcgbnlbfjy -name "*.java" | grep -v "\.bak" > sources.txt
+find dev de net thpirxhcgbnlbfjy novoline -name "*.java" | grep -v "\.bak" > sources.txt
 find unobf/src/java/org -name "*.java" >> sources.txt
 
 rm -rf out && mkdir out

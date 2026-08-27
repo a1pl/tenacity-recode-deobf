@@ -530,7 +530,7 @@ public class EntityRabbit extends EntityAnimal {
         SPRINT(1.75F, 0.4F, 1, 8),
         ATTACK(2.0F, 0.7F, 7, 8);
 
-        private final float speed;
+        private float speed;
         private final float field_180077_g;
         private final int duration;
         private final int field_180085_i;

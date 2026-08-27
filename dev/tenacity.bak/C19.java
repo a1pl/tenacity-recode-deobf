@@ -15714,12 +15714,12 @@ public class C19 {
     }
 
     private static class RefreshClient {
-        private final String f2043;
-        private final String f2044;
-        private final String f2045;
-        private final String f2046;
-        private final String f2047;
-        private final boolean f2048;
+        private String f2043;
+        private String f2044;
+        private String f2045;
+        private String f2046;
+        private String f2047;
+        private boolean f2048;
         private static int f2049;
         private transient int f2050;
         private static String[] f2051 = new String[15];
@@ -15890,8 +15890,8 @@ public class C19 {
     }
 
     private static class RefreshResult {
-        private final C19.RefreshClient f815;
-        private final C19.AuthTokenResponse f816;
+        private C19.RefreshClient f815;
+        private C19.AuthTokenResponse f816;
         private static int f817;
         private transient int f818;
         private static byte[] f819 = m610();

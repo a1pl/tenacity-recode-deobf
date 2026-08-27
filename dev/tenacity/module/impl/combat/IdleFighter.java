@@ -37,12 +37,12 @@ import thpirxhcgbnlbfjy.xrwijzytesdfpioq;
 
 public final class IdleFighter extends Module {
     private EntityLivingBase f641;
-    private final List<EntityLivingBase> f642;
-    private final MultipleBoolSetting f643;
-    private final NumberSetting f644;
-    private final NumberSetting f645;
-    private final NumberSetting f646;
-    private final TimerUtil f647;
+    private List<EntityLivingBase> f642;
+    private MultipleBoolSetting f643;
+    private NumberSetting f644;
+    private NumberSetting f645;
+    private NumberSetting f646;
+    private TimerUtil f647;
     private static int f648;
     private transient int f649;
     private static String[] f650 = new String[17];
@@ -145,7 +145,7 @@ public final class IdleFighter extends Module {
         var79 = 1154627270 ^ var79;
     }
 
-    @Override
+
     public void onMotionEvent(Location par0) {
         int var153;
         label551: {
@@ -298,7 +298,7 @@ public final class IdleFighter extends Module {
                                                 var153 = 283085609 ^ var153;
                                             }
 
-                                            var22.pressed = (boolean)var71;
+                                            var22.pressed = (var71 != 0);
                                             if (xrwijzytesdfpioq.ziwgrbydnjojekxy(var153) != -1032711080) {
                                                 do {
                                                     while (xrwijzytesdfpioq.ziwgrbydnjojekxy(var153) != -1032711080) {
@@ -320,7 +320,7 @@ public final class IdleFighter extends Module {
                                                 var25 = var24.keyBindJump;
                                                 Minecraft var72 = mc;
                                                 EntityPlayerSP var73 = var72.thePlayer;
-                                                byte var74 = var73.isCollidedHorizontally;
+                                                byte var74 = (byte)((var73.isCollidedHorizontally) ? 1 : 0);
                                                 if (var74 == (128913144 ^ var153)) {
                                                     if (xrwijzytesdfpioq.ziwgrbydnjojekxy(var153) != 1031305152) {
                                                         break label493;
@@ -329,7 +329,7 @@ public final class IdleFighter extends Module {
                                                     var153 = 2056997169 ^ var153;
                                                     Minecraft var75 = mc;
                                                     EntityPlayerSP var76 = var75.thePlayer;
-                                                    byte var77 = var76.isInWater();
+                                                    byte var77 = (byte)((var76.isInWater()) ? 1 : 0);
                                                     if (var77 == (2100578249 ^ var153)) {
                                                         label481:
                                                         while (true) {
@@ -409,7 +409,7 @@ public final class IdleFighter extends Module {
                                                 }
                                             }
 
-                                            var25.pressed = (boolean)var95;
+                                            var25.pressed = (var95 != 0);
                                             if (xrwijzytesdfpioq.ziwgrbydnjojekxy(var153) != -159558424) {
                                                 break label547;
                                             }
@@ -436,7 +436,7 @@ public final class IdleFighter extends Module {
                                             var153 = 1653371584 ^ var153;
                                             IdleFighter var29 = this;
                                             List var30 = var29.f642;
-                                            byte var31 = var30.isEmpty();
+                                            byte var31 = (byte)((var30.isEmpty()) ? 1 : 0);
                                             if (var31 != (278015622 ^ var153)) {
                                                 var153 = 1345690944 ^ var153;
                                                 IdleFighter var56 = this;
@@ -581,7 +581,7 @@ public final class IdleFighter extends Module {
                                                         double var140 = var139;
                                                         double var126 = MathUtils.getRandomInRange(var124, var140);
                                                         double var90 = var88 / var126;
-                                                        byte var50 = var49.hasTimeElapsed(var90);
+                                                        byte var50 = (byte)((var49.hasTimeElapsed(var90)) ? 1 : 0);
                                                         if (var50 != (1957900586 ^ var153)) {
                                                             if (xrwijzytesdfpioq.ziwgrbydnjojekxy(var153)
                                                                 != -1516664493) {
@@ -947,7 +947,7 @@ public final class IdleFighter extends Module {
                 GameSettings var4 = var3.gameSettings;
                 KeyBinding var5 = var4.keyBindForward;
                 byte var9 = (byte)(1951840174 ^ var12);
-                var5.pressed = (boolean)var9;
+                var5.pressed = (var9 != 0);
                 if (xrwijzytesdfpioq.ziwgrbydnjojekxy(var12) == -1565147789) {
                     var12 ^= 284466515;
                     IdleFighter var6 = this;
@@ -1025,7 +1025,7 @@ public final class IdleFighter extends Module {
                                 label219:
                                 while (true) {
                                     Iterator var11 = var3;
-                                    byte var12 = var11.hasNext();
+                                    byte var12 = (byte)((var11.hasNext()) ? 1 : 0);
                                     if (var12 == (944957882 ^ var41)) {
                                         var41 = m458(var41, 243613919);
                                         IdleFighter var13 = this;
@@ -1058,7 +1058,7 @@ public final class IdleFighter extends Module {
 
                                     var41 ^= 872816530;
                                     Entity var18 = var4;
-                                    byte var19 = var18 instanceof EntityLivingBase;
+                                    byte var19 = (byte)((var18 instanceof EntityLivingBase) ? 1 : 0);
                                     if (var19 != (605493721 ^ var41)) {
                                         if (xrwijzytesdfpioq.ziwgrbydnjojekxy(var41) != 548982473) {
                                             break;
@@ -1075,7 +1075,7 @@ public final class IdleFighter extends Module {
                                         var41 = 455103583 ^ var41;
                                         IdleFighter var22 = this;
                                         Entity var35 = var4;
-                                        byte var23 = var22.m450(var35);
+                                        byte var23 = (byte)((var22.m450(var35)) ? 1 : 0);
                                         if (var23 == (515640006 ^ var41)) {
                                             var41 = m458(var41, 1776973628);
                                         } else {
@@ -1095,7 +1095,7 @@ public final class IdleFighter extends Module {
                                                 var41 = 335855320 ^ var41;
                                                 EntityLivingBase var26 = var5;
                                                 String var27 = var26.getName();
-                                                byte var28 = FriendCommand.isFriend(var27);
+                                                byte var28 = (byte)((FriendCommand.isFriend(var27)) ? 1 : 0);
                                                 if (var28 == (2111581045 ^ var41)) {
                                                     if (xrwijzytesdfpioq.ziwgrbydnjojekxy(var41) != -287220821) {
                                                         break label248;
@@ -1310,7 +1310,7 @@ public final class IdleFighter extends Module {
                 if (xrwijzytesdfpioq.ziwgrbydnjojekxy(var49) == 1923687210) {
                     var49 ^= 1952292894;
                     Entity var2 = par0;
-                    byte var4 = var2 instanceof EntityPlayer;
+                    byte var4 = (byte)((var2 instanceof EntityPlayer) ? 1 : 0);
                     if (var4 != (973636731 ^ var49)) {
                         if (xrwijzytesdfpioq.ziwgrbydnjojekxy(var49) != -800840743) {
                             break label280;
@@ -1321,7 +1321,7 @@ public final class IdleFighter extends Module {
                         MultipleBoolSetting var6 = var5.f643;
                         String var3 = erpycuvvca(m454(), m452(), var49);
                         BooleanSetting var7 = var6.getSetting(var3);
-                        byte var8 = var7.isEnabled();
+                        byte var8 = (byte)((var7.isEnabled()) ? 1 : 0);
                         if (var8 != (566482422 ^ var49)) {
                             if (xrwijzytesdfpioq.ziwgrbydnjojekxy(var49) != 236892081) {
                                 break label257;
@@ -1329,11 +1329,11 @@ public final class IdleFighter extends Module {
 
                             var49 ^= 491957972;
                             Entity var9 = par0;
-                            byte var10 = var9.isInvisible();
+                            byte var10 = (byte)((var9.isInvisible()) ? 1 : 0);
                             if (var10 == (1016167202 ^ var49)) {
                                 if (xrwijzytesdfpioq.ziwgrbydnjojekxy(var49) == -460596975) {
                                     var49 = 1649140659 ^ var49;
-                                    return (boolean)((byte)(1591384208 ^ var49));
+                                    return (((byte)(1591384208 ^ var49)) != 0);
                                 }
                                 break label280;
                             }
@@ -1399,7 +1399,7 @@ public final class IdleFighter extends Module {
                     }
 
                     Entity var12 = par0;
-                    byte var13 = var12 instanceof EntityPlayer;
+                    byte var13 = (byte)((var12 instanceof EntityPlayer) ? 1 : 0);
                     if (var13 != (203857510 ^ var49)) {
                         if (xrwijzytesdfpioq.ziwgrbydnjojekxy(var49) != 1630860080) {
                             break label257;
@@ -1410,7 +1410,7 @@ public final class IdleFighter extends Module {
                         MultipleBoolSetting var15 = var14.f643;
                         String var43 = erpycuvvca(m457(), m452(), var49);
                         BooleanSetting var16 = var15.getSetting(var43);
-                        byte var17 = var16.isEnabled();
+                        byte var17 = (byte)((var16.isEnabled()) ? 1 : 0);
                         if (var17 != (766736986 ^ var49)) {
                             if (xrwijzytesdfpioq.ziwgrbydnjojekxy(var49) != 1838928593) {
                                 do {
@@ -1424,11 +1424,11 @@ public final class IdleFighter extends Module {
 
                             var49 = 1263648787 ^ var49;
                             Entity var18 = par0;
-                            byte var19 = var18.isInvisible();
+                            byte var19 = (byte)((var18.isInvisible()) ? 1 : 0);
                             if (var19 != (1726134857 ^ var49)) {
                                 if (xrwijzytesdfpioq.ziwgrbydnjojekxy(var49) == 924176971) {
                                     var49 = 242205783 ^ var49;
-                                    return (boolean)((byte)(1754103327 ^ var49));
+                                    return (((byte)(1754103327 ^ var49)) != 0);
                                 }
                                 break label257;
                             }
@@ -1443,7 +1443,7 @@ public final class IdleFighter extends Module {
 
                     label264: {
                         Entity var21 = par0;
-                        byte var22 = var21 instanceof EntityAnimal;
+                        byte var22 = (byte)((var21 instanceof EntityAnimal) ? 1 : 0);
                         if (var22 != (160402568 ^ var49)) {
                             if (xrwijzytesdfpioq.ziwgrbydnjojekxy(var49) != 1283220544) {
                                 break label280;
@@ -1454,11 +1454,11 @@ public final class IdleFighter extends Module {
                             MultipleBoolSetting var24 = var23.f643;
                             String var44 = erpycuvvca(m453(), m452(), var49);
                             BooleanSetting var25 = var24.getSetting(var44);
-                            byte var26 = var25.isEnabled();
+                            byte var26 = (byte)((var25.isEnabled()) ? 1 : 0);
                             if (var26 != (1311572213 ^ var49)) {
                                 if (xrwijzytesdfpioq.ziwgrbydnjojekxy(var49) == 1902643114) {
                                     var49 = 1167468054 ^ var49;
-                                    return (boolean)((byte)(196814562 ^ var49));
+                                    return (((byte)(196814562 ^ var49)) != 0);
                                 }
                                 break label264;
                             }
@@ -1483,7 +1483,7 @@ public final class IdleFighter extends Module {
                         }
 
                         Entity var28 = par0;
-                        byte var29 = var28 instanceof EntityMob;
+                        byte var29 = (byte)((var28 instanceof EntityMob) ? 1 : 0);
                         if (var29 != (1523004173 ^ var49)) {
                             if (xrwijzytesdfpioq.ziwgrbydnjojekxy(var49) != -700868502) {
                                 break label280;
@@ -1494,11 +1494,11 @@ public final class IdleFighter extends Module {
                             MultipleBoolSetting var31 = var30.f643;
                             String var45 = erpycuvvca(m455(), m452(), var49);
                             BooleanSetting var32 = var31.getSetting(var45);
-                            byte var33 = var32.isEnabled();
+                            byte var33 = (byte)((var32.isEnabled()) ? 1 : 0);
                             if (var33 != (655289653 ^ var49)) {
                                 if (xrwijzytesdfpioq.ziwgrbydnjojekxy(var49) == 947349929) {
                                     var49 = 502407850 ^ var49;
-                                    return (boolean)((byte)(989646750 ^ var49));
+                                    return (((byte)(989646750 ^ var49)) != 0);
                                 }
                                 break label264;
                             }
@@ -1509,10 +1509,10 @@ public final class IdleFighter extends Module {
                         }
 
                         Entity var35 = par0;
-                        byte var36 = var35.isInvisible();
+                        byte var36 = (byte)((var35.isInvisible()) ? 1 : 0);
                         if (var36 == (579987174 ^ var49)) {
                             var49 = 1705243768 ^ var49;
-                            return (boolean)((byte)(1194463902 ^ var49));
+                            return (((byte)(1194463902 ^ var49)) != 0);
                         }
 
                         if (xrwijzytesdfpioq.ziwgrbydnjojekxy(var49) != 344930097) {
@@ -1536,13 +1536,13 @@ public final class IdleFighter extends Module {
                         MultipleBoolSetting var38 = var37.f643;
                         String var46 = erpycuvvca(m456(), m452(), var49);
                         BooleanSetting var39 = var38.getSetting(var46);
-                        byte var40 = var39.isEnabled();
+                        byte var40 = (byte)((var39.isEnabled()) ? 1 : 0);
                         if (var40 == (708180302 ^ var49)) {
                             while (true) {
                                 switch (xrwijzytesdfpioq.yepwdmrfzvverunt(var49)) {
                                     case 29931826:
                                         var49 ^= 1829235664;
-                                        return (boolean)((byte)(1194463902 ^ var49));
+                                        return (((byte)(1194463902 ^ var49)) != 0);
                                     case 395164506:
                                     default:
                                         do {
@@ -1553,7 +1553,7 @@ public final class IdleFighter extends Module {
                                         int var72 = 2098763896 ^ var49;
                                         throw new IOException("double");
                                     case 1166502858:
-                                        return (boolean)((byte)(1194463902 ^ var49));
+                                        return (((byte)(1194463902 ^ var49)) != 0);
                                     case 1361543958:
                                 }
                             }
@@ -1561,7 +1561,7 @@ public final class IdleFighter extends Module {
 
                         if (xrwijzytesdfpioq.ziwgrbydnjojekxy(var49) == 1370475121) {
                             var49 = 593103471 ^ var49;
-                            return (boolean)((byte)(158331680 ^ var49));
+                            return (((byte)(158331680 ^ var49)) != 0);
                         }
                         break label280;
                     }

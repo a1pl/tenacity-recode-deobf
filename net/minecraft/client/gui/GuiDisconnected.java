@@ -14,7 +14,7 @@ import net.minecraft.client.resources.I18n;
 import net.minecraft.util.IChatComponent;
 
 public class GuiDisconnected extends GuiScreen {
-    private final String reason;
+    private String reason;
     private final IChatComponent message;
     private List<String> multilineMessage;
     private final GuiScreen parentScreen;

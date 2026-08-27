@@ -11,7 +11,7 @@ import net.minecraft.network.play.client.C0APacketAnimation;
 import thpirxhcgbnlbfjy.xrwijzytesdfpioq;
 
 public final class C27 extends C73 {
-    private final C61 f112;
+    private C61 f112;
     private static int f113;
     private transient int f114;
     private static String[] f115 = new String[19];

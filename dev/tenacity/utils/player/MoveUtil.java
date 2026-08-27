@@ -131,7 +131,7 @@ public class MoveUtil implements Utils {
     }
 
     public void forward(final double speed) {
-        final double yaw = direction();
+        double yaw = direction();
 
         mc.thePlayer.motionX = -Math.sin(yaw) * speed;
         mc.thePlayer.motionZ = Math.cos(yaw) * speed;
@@ -168,7 +168,7 @@ public class MoveUtil implements Utils {
             return;
         }
 
-        final double yaw = direction();
+        double yaw = direction();
         mc.thePlayer.motionX = -MathHelper.sin((float) yaw) * speed;
         mc.thePlayer.motionZ = MathHelper.cos((float) yaw) * speed;
     }
@@ -525,7 +525,7 @@ public class MoveUtil implements Utils {
 
     public void moveFlying(double increase) {
         if (!MoveUtil.isMoving()) return;
-        final double yaw = MoveUtil.direction();
+        double yaw = MoveUtil.direction();
         mc.thePlayer.motionX += -MathHelper.sin((float) yaw) * increase;
         mc.thePlayer.motionZ += MathHelper.cos((float) yaw) * increase;
     }

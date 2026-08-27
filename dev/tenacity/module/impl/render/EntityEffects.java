@@ -54,7 +54,7 @@ public class EntityEffects extends Module {
         }
     }
 
-    @Override
+
     public void onRender3DEvent(Render3DEvent par0) {
         this.f1613.clear();
 
@@ -65,7 +65,7 @@ public class EntityEffects extends Module {
         }
     }
 
-    @Override
+
     public void onRenderModelEvent(RenderModelEvent par0) {
         if (par0.isPost() && this.f1613.contains(par0.getEntity())) {
             this.f1612.bindFramebuffer(false);
@@ -95,7 +95,7 @@ public class EntityEffects extends Module {
         }
     }
 
-    @Override
+
     public void onRender2DEvent(LockedResolution par0) {
         this.f1612 = RenderUtil.createFrameBuffer(this.f1612);
         this.f1612.framebufferClear();

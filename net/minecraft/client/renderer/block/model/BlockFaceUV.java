@@ -11,7 +11,7 @@ import net.minecraft.util.JsonUtils;
 
 public class BlockFaceUV {
     public float[] uvs;
-    public final int rotation;
+    public int rotation;
 
     public BlockFaceUV(float[] par0, int par1) {
         this.uvs = par0;

@@ -185,7 +185,7 @@ public class CloudDataAPI {
                             var33 ^= 767069759;
                             JsonObject var15 = var8;
                             String var27 = mftoqltuxl(m1661(), m1659(), var33);
-                            byte var16 = var15.has(var27);
+                            byte var16 = (byte)((var15.has(var27)) ? 1 : 0);
                             if (var16 == (2077030017 ^ var33)) {
                                 var33 = m1740(var33, 1519488548);
                                 return null;
@@ -413,7 +413,7 @@ public class CloudDataAPI {
                                 var32 = 2116087169 ^ var32;
                                 JsonObject var13 = var6;
                                 String var26 = mftoqltuxl(m1665(), m1659(), var32);
-                                byte var14 = var13.has(var26);
+                                byte var14 = (byte)((var13.has(var26)) ? 1 : 0);
                                 if (var14 != (2028361240 ^ var32)) {
                                     if (xrwijzytesdfpioq.ziwgrbydnjojekxy(var32) == -952979261) {
                                         var32 ^= 1457211033;
@@ -629,10 +629,10 @@ public class CloudDataAPI {
                                     var26 ^= 10227605;
                                     JsonObject var14 = var8;
                                     String var22 = mftoqltuxl(m1667(), m1659(), var26);
-                                    byte var15 = var14.has(var22);
+                                    byte var15 = (byte)((var14.has(var22)) ? 1 : 0);
                                     if (var15 == (1366502971 ^ var26)) {
                                         var26 = m1740(var26, 165365407);
-                                        return (boolean)((byte)(1487431844 ^ var26));
+                                        return (((byte)(1487431844 ^ var26)) != 0);
                                     }
 
                                     if (xrwijzytesdfpioq.ziwgrbydnjojekxy(var26) == -1952878118) {
@@ -662,7 +662,7 @@ public class CloudDataAPI {
                                 }
                             } else {
                                 var26 = 155666698 ^ var26;
-                                return (boolean)((byte)(1487431844 ^ var26));
+                                return (((byte)(1487431844 ^ var26)) != 0);
                             }
                         }
 
@@ -769,7 +769,7 @@ public class CloudDataAPI {
                         var19 ^= 1475771453;
                         JsonObject var8 = var3;
                         String var15 = mftoqltuxl(m1668(), m1659(), var19);
-                        byte var9 = var8.has(var15);
+                        byte var9 = (byte)((var8.has(var15)) ? 1 : 0);
                         if (var9 != (1862364524 ^ var19)) {
                             if (xrwijzytesdfpioq.ziwgrbydnjojekxy(var19) == 2014014307) {
                                 var19 = 1583541438 ^ var19;
@@ -3562,7 +3562,7 @@ public class CloudDataAPI {
                             var44 = 918034389 ^ var44;
                             JsonObject var16 = var3;
                             String var33 = mftoqltuxl(m1689(), m1659(), var44);
-                            byte var17 = var16.has(var33);
+                            byte var17 = (byte)((var16.has(var33)) ? 1 : 0);
                             if (var17 != (1387575509 ^ var44)) {
                                 if (xrwijzytesdfpioq.ziwgrbydnjojekxy(var44) != -1784297814) {
                                     break label228;
@@ -4016,7 +4016,7 @@ public class CloudDataAPI {
 
                             var68 = 891212078 ^ var68;
                             JsonElement var20 = var8;
-                            byte var21 = var20.isJsonObject();
+                            byte var21 = (byte)((var20.isJsonObject()) ? 1 : 0);
                             if (var21 == (55146513 ^ var68)) {
                                 var68 = m1740(var68, 677884346);
                                 return null;
@@ -4041,7 +4041,7 @@ public class CloudDataAPI {
                                 JsonObject var24 = var9;
                                 String var31 = mftoqltuxl(m1692(), m1659(), var68);
                                 JsonElement var25 = var24.get(var31);
-                                byte var26 = var25.getAsBoolean();
+                                byte var26 = (byte)((var25.getAsBoolean()) ? 1 : 0);
                                 if (var26 != (342392947 ^ var68)) {
                                     if (xrwijzytesdfpioq.ziwgrbydnjojekxy(var68) == -1555823720) {
                                         var68 = 1875717104 ^ var68;

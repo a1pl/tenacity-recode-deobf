@@ -81,7 +81,7 @@ public class ItemComponent {
                                     if (xrwijzytesdfpioq.ziwgrbydnjojekxy(var38) == -874236045) {
                                         var38 ^= 2111052708;
                                         Item var7 = var3;
-                                        byte var8 = var7 instanceof ItemBlock;
+                                        byte var8 = (byte)((var7 instanceof ItemBlock) ? 1 : 0);
                                         if (var8 != (78159178 ^ var38)) {
                                             if (xrwijzytesdfpioq.ziwgrbydnjojekxy(var38) != 625273424) {
                                                 break label370;
@@ -90,13 +90,13 @@ public class ItemComponent {
                                             var38 = 1739154409 ^ var38;
                                             Item var26 = var3;
                                             ItemBlock var27 = (ItemBlock)var26;
-                                            byte var28 = isContainerBlock(var27);
+                                            byte var28 = (byte)((isContainerBlock(var27)) ? 1 : 0);
                                             if (var28 != (1661075107 ^ var38)) {
                                                 var38 = 1733573270 ^ var38;
                                                 byte var80 = (byte)(72729653 ^ var38);
                                                 if (xrwijzytesdfpioq.ziwgrbydnjojekxy(var38) == 581837224) {
                                                     var38 = 226917446 ^ var38;
-                                                    return (boolean)var80;
+                                                    return (var80 != 0);
                                                 }
                                                 break label334;
                                             }
@@ -156,9 +156,9 @@ public class ItemComponent {
                                                     switch (xrwijzytesdfpioq.yepwdmrfzvverunt(var38)) {
                                                         case 91826414:
                                                             var38 = 444915921 ^ var38;
-                                                            return (boolean)var29;
+                                                            return (var29 != 0);
                                                         case 1041568258:
-                                                            return (boolean)var29;
+                                                            return (var29 != 0);
                                                         case 1167538079:
                                                         default:
                                                             do {
@@ -183,7 +183,7 @@ public class ItemComponent {
 
                                         var38 = m371(var38, 269808330);
                                         Item var9 = var3;
-                                        byte var10 = var9 instanceof ItemPotion;
+                                        byte var10 = (byte)((var9 instanceof ItemPotion) ? 1 : 0);
                                         if (var10 != (347893632 ^ var38)) {
                                             if (xrwijzytesdfpioq.ziwgrbydnjojekxy(var38) != -1511818240) {
                                                 break label334;
@@ -229,18 +229,18 @@ public class ItemComponent {
                                             label353: {
                                                 var38 = 1701086902 ^ var38;
                                                 Item var17 = var3;
-                                                byte var18 = var17 instanceof ItemEnderPearl;
+                                                byte var18 = (byte)((var17 instanceof ItemEnderPearl) ? 1 : 0);
                                                 if (var18 != (1910040886 ^ var38)) {
                                                     if (xrwijzytesdfpioq.ziwgrbydnjojekxy(var38) == -1899542093) {
                                                         var38 = 1137338561 ^ var38;
-                                                        return (boolean)((byte)(840073719 ^ var38));
+                                                        return (((byte)(840073719 ^ var38)) != 0);
                                                     }
                                                     break label335;
                                                 }
 
                                                 var38 = 1083972074 ^ var38;
                                                 Item var19 = var3;
-                                                byte var20 = var19 instanceof ItemFood;
+                                                byte var20 = (byte)((var19 instanceof ItemFood) ? 1 : 0);
                                                 if (var20 != (826601692 ^ var38)) {
                                                     if (xrwijzytesdfpioq.ziwgrbydnjojekxy(var38) != -1977121055) {
                                                         break label353;
@@ -252,7 +252,7 @@ public class ItemComponent {
                                                     if (var21 != var33) {
                                                         if (xrwijzytesdfpioq.ziwgrbydnjojekxy(var38) == -1860206992) {
                                                             var38 = 1430225559 ^ var38;
-                                                            return (boolean)((byte)(1193045337 ^ var38));
+                                                            return (((byte)(1193045337 ^ var38)) != 0);
                                                         }
                                                         break label371;
                                                     }
@@ -335,7 +335,7 @@ public class ItemComponent {
                                                                     if (xrwijzytesdfpioq.ziwgrbydnjojekxy(var38)
                                                                         == 770922496) {
                                                                         var38 = m371(var38, 1445020055);
-                                                                        return (boolean)var79;
+                                                                        return (var79 != 0);
                                                                     }
                                                                     break label274;
                                                                 case 556198720:
@@ -385,7 +385,7 @@ public class ItemComponent {
                                                 byte var23 = (byte)(715287791 ^ var38);
                                                 if (xrwijzytesdfpioq.ziwgrbydnjojekxy(var38) == 1427335033) {
                                                     var38 = 2034058872 ^ var38;
-                                                    return (boolean)var23;
+                                                    return (var23 != 0);
                                                 }
                                                 break label370;
                                             }
@@ -487,7 +487,7 @@ public class ItemComponent {
 
             if (xrwijzytesdfpioq.ziwgrbydnjojekxy(var38) == 1821542168) {
                 var38 = 770919176 ^ var38;
-                return (boolean)((byte)(543235051 ^ var38));
+                return (((byte)(543235051 ^ var38)) != 0);
             }
         }
 
@@ -540,7 +540,7 @@ public class ItemComponent {
                         }
 
                         var17 = 1329768561 ^ var17;
-                        return (boolean)((byte)(1875403350 ^ var17));
+                        return (((byte)(1875403350 ^ var17)) != 0);
                     }
 
                     var17 = 1196895208 ^ var17;
@@ -553,10 +553,10 @@ public class ItemComponent {
 
                     var17 ^= 1221634107;
                     Item var8 = var3;
-                    byte var9 = var8 instanceof ItemBlock;
+                    byte var9 = (byte)((var8 instanceof ItemBlock) ? 1 : 0);
                     if (var9 == (789400052 ^ var17)) {
                         var17 = m371(var17, 1034230);
-                        return (boolean)((byte)(788696578 ^ var17));
+                        return (((byte)(788696578 ^ var17)) != 0);
                     }
 
                     if (xrwijzytesdfpioq.ziwgrbydnjojekxy(var17) == 2020233121) {
@@ -571,9 +571,9 @@ public class ItemComponent {
                         switch (xrwijzytesdfpioq.yepwdmrfzvverunt(var17)) {
                             case 129184105:
                                 var17 ^= 1676875819;
-                                return (boolean)((byte)(1875403350 ^ var17));
+                                return (((byte)(1875403350 ^ var17)) != 0);
                             case 843154657:
-                                return (boolean)((byte)(1875403350 ^ var17));
+                                return (((byte)(1875403350 ^ var17)) != 0);
                             case 976705969:
                             default:
                                 break label90;
@@ -655,7 +655,7 @@ public class ItemComponent {
                     if (xrwijzytesdfpioq.ziwgrbydnjojekxy(var22) == 2063357930) {
                         var22 ^= 1937839198;
                         Block var1 = par0;
-                        byte var2 = var1 instanceof BlockChest;
+                        byte var2 = (byte)((var1 instanceof BlockChest) ? 1 : 0);
                         if (var2 == (1021222563 ^ var22)) {
                             if (xrwijzytesdfpioq.ziwgrbydnjojekxy(var22) != -420154087) {
                                 break label216;
@@ -663,7 +663,7 @@ public class ItemComponent {
 
                             var22 ^= 1435409201;
                             Block var3 = par0;
-                            byte var4 = var3 instanceof BlockWorkbench;
+                            byte var4 = (byte)((var3 instanceof BlockWorkbench) ? 1 : 0);
                             if (var4 == (1766851986 ^ var22)) {
                                 if (xrwijzytesdfpioq.ziwgrbydnjojekxy(var22) != 1249914003) {
                                     break label217;
@@ -671,7 +671,7 @@ public class ItemComponent {
 
                                 var22 ^= 1406208204;
                                 Block var5 = par0;
-                                byte var6 = var5 instanceof BlockEnchantmentTable;
+                                byte var6 = (byte)((var5 instanceof BlockEnchantmentTable) ? 1 : 0);
                                 if (var6 == (981536094 ^ var22)) {
                                     if (xrwijzytesdfpioq.ziwgrbydnjojekxy(var22) != -737645839) {
                                         break label216;
@@ -679,7 +679,7 @@ public class ItemComponent {
 
                                     var22 ^= 1057271250;
                                     Block var7 = par0;
-                                    byte var8 = var7 instanceof BlockFurnace;
+                                    byte var8 = (byte)((var7 instanceof BlockFurnace) ? 1 : 0);
                                     if (var8 == (92643468 ^ var22)) {
                                         if (xrwijzytesdfpioq.ziwgrbydnjojekxy(var22) != 741147744) {
                                             break label215;
@@ -687,7 +687,7 @@ public class ItemComponent {
 
                                         var22 ^= 945189751;
                                         Block var9 = par0;
-                                        byte var10 = var9 instanceof BlockAnvil;
+                                        byte var10 = (byte)((var9 instanceof BlockAnvil) ? 1 : 0);
                                         if (var10 == (1037292539 ^ var22)) {
                                             if (xrwijzytesdfpioq.ziwgrbydnjojekxy(var22) != -291594279) {
                                                 break label218;
@@ -695,7 +695,7 @@ public class ItemComponent {
 
                                             var22 ^= 788523805;
                                             Block var11 = par0;
-                                            byte var12 = var11 instanceof BlockBeacon;
+                                            byte var12 = (byte)((var11 instanceof BlockBeacon) ? 1 : 0);
                                             if (var12 == (321665254 ^ var22)) {
                                                 if (xrwijzytesdfpioq.ziwgrbydnjojekxy(var22) != -1721645264) {
                                                     break label216;
@@ -703,7 +703,7 @@ public class ItemComponent {
 
                                                 var22 ^= 1436696388;
                                                 Block var13 = par0;
-                                                byte var14 = var13 instanceof BlockDoor;
+                                                byte var14 = (byte)((var13 instanceof BlockDoor) ? 1 : 0);
                                                 if (var14 == (1183713186 ^ var22)) {
                                                     if (xrwijzytesdfpioq.ziwgrbydnjojekxy(var22) != 879770898) {
                                                         break label216;
@@ -711,7 +711,7 @@ public class ItemComponent {
 
                                                     var22 ^= 1429936966;
                                                     Block var15 = par0;
-                                                    byte var16 = var15 instanceof BlockDispenser;
+                                                    byte var16 = (byte)((var15 instanceof BlockDispenser) ? 1 : 0);
                                                     if (var16 == (330636516 ^ var22)) {
                                                         if (xrwijzytesdfpioq.ziwgrbydnjojekxy(var22) != -1649875168) {
                                                             break label216;
@@ -719,13 +719,13 @@ public class ItemComponent {
 
                                                         var22 ^= 2096114255;
                                                         Block var17 = par0;
-                                                        byte var18 = var17 instanceof BlockHopper;
+                                                        byte var18 = (byte)((var17 instanceof BlockHopper) ? 1 : 0);
                                                         if (var18 == (1866806955 ^ var22)) {
                                                             var22 = m371(var22, 1365441395);
                                                             byte var19 = (byte)(1042795992 ^ var22);
                                                             if (xrwijzytesdfpioq.ziwgrbydnjojekxy(var22) == -247566655) {
                                                                 var22 = 820544778 ^ var22;
-                                                                return (boolean)var19;
+                                                                return (var19 != 0);
                                                             }
                                                             break label217;
                                                         }
@@ -835,9 +835,9 @@ public class ItemComponent {
                                             switch (xrwijzytesdfpioq.yepwdmrfzvverunt(var22)) {
                                                 case 110236263:
                                                     var22 = 1905007049 ^ var22;
-                                                    return (boolean)var41;
+                                                    return (var41 != 0);
                                                 case 262379860:
-                                                    return (boolean)var41;
+                                                    return (var41 != 0);
                                                 case 1235504098:
                                                     break;
                                                 case 1554973868:
@@ -957,7 +957,7 @@ public class ItemComponent {
                         var12 = 1186419122 ^ var12;
                         Block var1 = par0;
                         Material var3 = var1.getMaterial();
-                        byte var4 = var3.blocksMovement();
+                        byte var4 = (byte)((var3.blocksMovement()) ? 1 : 0);
                         if (var4 != (1215968017 ^ var12)) {
                             if (xrwijzytesdfpioq.ziwgrbydnjojekxy(var12) != 1137809546) {
                                 break label165;
@@ -977,7 +977,7 @@ public class ItemComponent {
 
                             var12 = 692980932 ^ var12;
                             Material var6 = var5.getMaterial();
-                            byte var7 = var6.isOpaque();
+                            byte var7 = (byte)((var6.isOpaque()) ? 1 : 0);
                             if (var7 != (1358466943 ^ var12)) {
                                 if (xrwijzytesdfpioq.ziwgrbydnjojekxy(var12) != -2017166342) {
                                     do {
@@ -1032,12 +1032,12 @@ public class ItemComponent {
                                         switch (xrwijzytesdfpioq.yepwdmrfzvverunt(var12)) {
                                             case 99446935:
                                                 var12 = 1471148022 ^ var12;
-                                                return (boolean)var9;
+                                                return (var9 != 0);
                                             case 534648359:
                                             default:
                                                 break label140;
                                             case 632233823:
-                                                return (boolean)var9;
+                                                return (var9 != 0);
                                             case 2072303769:
                                         }
                                     }
@@ -1054,7 +1054,7 @@ public class ItemComponent {
                         byte var29 = (byte)(1837820400 ^ var12);
                         if (xrwijzytesdfpioq.ziwgrbydnjojekxy(var12) == 1817661315) {
                             var12 = 1414322293 ^ var12;
-                            return (boolean)var29;
+                            return (var29 != 0);
                         }
                     }
 
@@ -1132,14 +1132,14 @@ public class ItemComponent {
                                     if (var11 == null) {
                                         if (xrwijzytesdfpioq.ziwgrbydnjojekxy(var66) == 1298016362) {
                                             var66 = 781804350 ^ var66;
-                                            return (boolean)((byte)(1731372595 ^ var66));
+                                            return (((byte)(1731372595 ^ var66)) != 0);
                                         }
                                         break label286;
                                     }
 
                                     var66 = m371(var66, 1642878843);
                                     ItemStack var13 = var4;
-                                    byte var14 = var13.hasTagCompound();
+                                    byte var14 = (byte)((var13.hasTagCompound()) ? 1 : 0);
                                     if (var14 != (675779190 ^ var66)) {
                                         if (xrwijzytesdfpioq.ziwgrbydnjojekxy(var66) != 1111266225) {
                                             while (true) {
@@ -1175,7 +1175,7 @@ public class ItemComponent {
                                         var66 = 1980349964 ^ var66;
                                         NBTTagCompound var17 = var5;
                                         String var1 = cdzdcepuol(m368(), var66);
-                                        byte var18 = var17.hasKey(var1);
+                                        byte var18 = (byte)((var17.hasKey(var1)) ? 1 : 0);
                                         if (var18 != (19401581 ^ var66)) {
                                             if (xrwijzytesdfpioq.ziwgrbydnjojekxy(var66) != 155212648) {
                                                 break label321;
@@ -1201,7 +1201,7 @@ public class ItemComponent {
                                             var66 = 810521842 ^ var66;
                                             NBTTagCompound var21 = var6;
                                             String var55 = cdzdcepuol(m366(), var66);
-                                            byte var22 = var21.hasKey(var55);
+                                            byte var22 = (byte)((var21.hasKey(var55)) ? 1 : 0);
                                             if (var22 != (787768880 ^ var66)) {
                                                 if (xrwijzytesdfpioq.ziwgrbydnjojekxy(var66) != 2007183745) {
                                                     do {
@@ -1232,7 +1232,7 @@ public class ItemComponent {
                                                 int var28 = (var102 = var26 - var2) == 0L ? 0 : (var102 < 0L ? -1 : 1);
                                                 if (var28 == (1695865117 ^ var66)) {
                                                     var66 = 753528421 ^ var66;
-                                                    return (boolean)((byte)(1241331577 ^ var66));
+                                                    return (((byte)(1241331577 ^ var66)) != 0);
                                                 }
 
                                                 if (xrwijzytesdfpioq.ziwgrbydnjojekxy(var66) != 682019051) {
@@ -1267,7 +1267,7 @@ public class ItemComponent {
                                                 if (var31 == (114999204 ^ var66)) {
                                                     if (xrwijzytesdfpioq.ziwgrbydnjojekxy(var66) == 919993632) {
                                                         var66 = 1327991004 ^ var66;
-                                                        return (boolean)((byte)(1241331577 ^ var66));
+                                                        return (((byte)(1241331577 ^ var66)) != 0);
                                                     }
                                                     break label283;
                                                 }
@@ -1294,7 +1294,7 @@ public class ItemComponent {
 
                                         NBTTagCompound var33 = var5;
                                         String var57 = cdzdcepuol(m367(), var66);
-                                        byte var34 = var33.hasKey(var57);
+                                        byte var34 = (byte)((var33.hasKey(var57)) ? 1 : 0);
                                         if (var34 != (975545632 ^ var66)) {
                                             if (xrwijzytesdfpioq.ziwgrbydnjojekxy(var66) != -785569535) {
                                                 do {
@@ -1316,7 +1316,7 @@ public class ItemComponent {
 
                                             var66 ^= 1710015460;
                                             Item var36 = var35.getItem();
-                                            byte var37 = var36 instanceof ItemSpade;
+                                            byte var37 = (byte)((var36 instanceof ItemSpade) ? 1 : 0);
                                             if (var37 != (1685952105 ^ var66)) {
                                                 if (xrwijzytesdfpioq.ziwgrbydnjojekxy(var66) != 602714955) {
                                                     break label256;
@@ -1336,7 +1336,7 @@ public class ItemComponent {
                                                 if (var41 == var58) {
                                                     if (xrwijzytesdfpioq.ziwgrbydnjojekxy(var66) == 2112245369) {
                                                         var66 = 41156379 ^ var66;
-                                                        return (boolean)((byte)(768554709 ^ var66));
+                                                        return (((byte)(768554709 ^ var66)) != 0);
                                                     }
                                                     break label321;
                                                 }
@@ -1354,11 +1354,11 @@ public class ItemComponent {
 
                                     ItemStack var43 = var4;
                                     Item var44 = var43.getItem();
-                                    byte var45 = var44 instanceof ItemEnchantedBook;
+                                    byte var45 = (byte)((var44 instanceof ItemEnchantedBook) ? 1 : 0);
                                     if (var45 != (712489475 ^ var66)) {
                                         if (xrwijzytesdfpioq.ziwgrbydnjojekxy(var66) == 1404948505) {
                                             var66 = 361353539 ^ var66;
-                                            return (boolean)((byte)(1073638208 ^ var66));
+                                            return (((byte)(1073638208 ^ var66)) != 0);
                                         }
                                         break label282;
                                     }
@@ -1368,11 +1368,11 @@ public class ItemComponent {
                                     Map var47 = EnchantmentHelper.getEnchantments(var46);
                                     byte var59 = (byte)(1914613508 ^ var66);
                                     Integer var60 = Integer.valueOf(var59);
-                                    byte var48 = var47.containsKey(var60);
+                                    byte var48 = (byte)((var47.containsKey(var60)) ? 1 : 0);
                                     if (var48 != (1914613527 ^ var66)) {
                                         if (xrwijzytesdfpioq.ziwgrbydnjojekxy(var66) == -1862960965) {
                                             var66 = 1316514177 ^ var66;
-                                            return (boolean)((byte)(1013368471 ^ var66));
+                                            return (((byte)(1013368471 ^ var66)) != 0);
                                         }
                                         break label299;
                                     }
@@ -1512,7 +1512,7 @@ public class ItemComponent {
 
             if (xrwijzytesdfpioq.ziwgrbydnjojekxy(var11) == -1866103415) {
                 var11 = 2116676993 ^ var11;
-                return (boolean)((byte)(1278303536 ^ var11));
+                return (((byte)(1278303536 ^ var11)) != 0);
             }
 
             do {
@@ -1558,7 +1558,7 @@ public class ItemComponent {
 
             if (xrwijzytesdfpioq.ziwgrbydnjojekxy(var11) == 464795337) {
                 var11 = 536124534 ^ var11;
-                return (boolean)((byte)(1015159471 ^ var11));
+                return (((byte)(1015159471 ^ var11)) != 0);
             }
         }
 
@@ -1596,18 +1596,18 @@ public class ItemComponent {
                     if (var5 == null) {
                         if (xrwijzytesdfpioq.ziwgrbydnjojekxy(var19) == -1935363551) {
                             var19 = 1165297920 ^ var19;
-                            return (boolean)((byte)(1960943428 ^ var19));
+                            return (((byte)(1960943428 ^ var19)) != 0);
                         }
                     } else {
                         label166: {
                             var19 = 239658843 ^ var19;
                             ItemStack var6 = var2;
                             int var7 = var6.getMetadata();
-                            byte var8 = ItemPotion.isSplash(var7);
+                            byte var8 = (byte)((ItemPotion.isSplash(var7)) ? 1 : 0);
                             if (var8 != (1071411487 ^ var19)) {
                                 if (xrwijzytesdfpioq.ziwgrbydnjojekxy(var19) == -18642695) {
                                     var19 = 1297732817 ^ var19;
-                                    return (boolean)((byte)(1921361358 ^ var19));
+                                    return (((byte)(1921361358 ^ var19)) != 0);
                                 }
                                 break label155;
                             }
@@ -1665,7 +1665,7 @@ public class ItemComponent {
                                     }
 
                                     var19 = 474526724 ^ var19;
-                                    return (boolean)var14;
+                                    return (var14 != 0);
                                 }
 
                                 if (xrwijzytesdfpioq.ziwgrbydnjojekxy(var19) != 1341231753) {
@@ -1702,7 +1702,7 @@ public class ItemComponent {
 
                                 if (xrwijzytesdfpioq.ziwgrbydnjojekxy(var19) == 1816523858) {
                                     var19 = 816605945 ^ var19;
-                                    return (boolean)var41;
+                                    return (var41 != 0);
                                 }
                             }
                         }
@@ -1789,7 +1789,7 @@ public class ItemComponent {
                 if (var4 == null) {
                     if (xrwijzytesdfpioq.ziwgrbydnjojekxy(var11) == -1963069895) {
                         var11 = 638242686 ^ var11;
-                        return (boolean)((byte)(391475897 ^ var11));
+                        return (((byte)(391475897 ^ var11)) != 0);
                     }
                 } else {
                     label45:
@@ -1850,7 +1850,7 @@ public class ItemComponent {
             ItemStack var5 = var2;
             if (var5 == null) {
                 var14 = m371(var14, 716405000);
-                return (boolean)((byte)(168945858 ^ var14));
+                return (((byte)(168945858 ^ var14)) != 0);
             }
 
             if (xrwijzytesdfpioq.ziwgrbydnjojekxy(var14) == 85233233) {
@@ -1867,7 +1867,7 @@ public class ItemComponent {
 
                 if (xrwijzytesdfpioq.ziwgrbydnjojekxy(var14) == 1293224483) {
                     var14 = 1672694150 ^ var14;
-                    return (boolean)((byte)(168945858 ^ var14));
+                    return (((byte)(168945858 ^ var14)) != 0);
                 }
             }
         }

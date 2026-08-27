@@ -89,7 +89,7 @@ public class HideCommand extends Command {
                             byte var3 = (byte)(1702421688 ^ var29);
                             String var7 = var6[var3];
                             String var21 = atlgveshhf(m1148(), m1147(), var29);
-                            byte var8 = var7.equalsIgnoreCase(var21);
+                            byte var8 = (byte)((var7.equalsIgnoreCase(var21)) ? 1 : 0);
                             if (var8 == (1702421688 ^ var29)) {
                                 if (xrwijzytesdfpioq.ziwgrbydnjojekxy(var29) == 734471619) {
                                     var29 ^= 1747947877;
@@ -128,7 +128,7 @@ public class HideCommand extends Command {
                                                 var29 ^= 446210953;
                                             case 205580399:
                                                 DelayRemover var15 = var4;
-                                                byte var16 = var15.isEnabled();
+                                                byte var16 = (byte)((var15.isEnabled()) ? 1 : 0);
                                                 if (var16 == (694530934 ^ var29)) {
                                                     if (xrwijzytesdfpioq.ziwgrbydnjojekxy(var29) != 1261280177) {
                                                         while (true) {

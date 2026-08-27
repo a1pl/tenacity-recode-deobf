@@ -21,10 +21,10 @@ import thpirxhcgbnlbfjy.xrwijzytesdfpioq;
 public final class RawMouseUtil {
     private static final Mouse[] f1398;
     private static final long f1399 = 1L;
-    private final Object f1400;
-    private final AtomicLong f1401;
-    private final Consumer<String> f1402;
-    private final Thread f1403;
+    private Object f1400;
+    private AtomicLong f1401;
+    private Consumer<String> f1402;
+    private Thread f1403;
     private volatile Mouse[] f1404;
     private volatile boolean f1405;
     private volatile boolean f1406;
@@ -112,8 +112,8 @@ public final class RawMouseUtil {
 
                                 var24 = 2011784348 ^ var24;
                                 RawMouseUtil var6 = this;
-                                byte var3 = par0;
-                                var6.f1405 = (boolean)var3;
+                                byte var3 = (byte)((par0) ? 1 : 0);
+                                var6.f1405 = (var3 != 0);
                                 if (xrwijzytesdfpioq.ziwgrbydnjojekxy(var24) != 1607562840) {
                                     while (true) {
                                         while (xrwijzytesdfpioq.ziwgrbydnjojekxy(var24) != 977417795) {
@@ -135,7 +135,7 @@ public final class RawMouseUtil {
                                 }
 
                                 var24 = 480083359 ^ var24;
-                                byte var7 = par0;
+                                byte var7 = (byte)((par0) ? 1 : 0);
                                 if (var7 != (392647508 ^ var24)) {
                                     if (xrwijzytesdfpioq.ziwgrbydnjojekxy(var24) != -1153787232) {
                                         do {
@@ -172,7 +172,7 @@ public final class RawMouseUtil {
                                         var24 = 1745961947 ^ var24;
                                         RawMouseUtil var12 = this;
                                         byte var21 = (byte)(466421774 ^ var24);
-                                        var12.f1407 = (boolean)var21;
+                                        var12.f1407 = (var21 != 0);
                                         if (xrwijzytesdfpioq.ziwgrbydnjojekxy(var24) != -563593096) {
                                             break label230;
                                         }
@@ -399,7 +399,7 @@ public final class RawMouseUtil {
                         var22 = 200556176 ^ var22;
                         RawMouseUtil var6 = this;
                         byte var15 = (byte)(214713309 ^ var22);
-                        var6.f1407 = (boolean)var15;
+                        var6.f1407 = (var15 != 0);
                         if (xrwijzytesdfpioq.ziwgrbydnjojekxy(var22) != 1717706464) {
                             break label164;
                         }
@@ -587,7 +587,7 @@ public final class RawMouseUtil {
                     if (xrwijzytesdfpioq.ziwgrbydnjojekxy(var15) == 1923664363) {
                         var15 = 762126954 ^ var15;
                         RawMouseUtil var1 = this;
-                        byte var2 = var1.f1405;
+                        byte var2 = (byte)((var1.f1405) ? 1 : 0);
                         if (var2 != (1127758679 ^ var15)) {
                             if (xrwijzytesdfpioq.ziwgrbydnjojekxy(var15) != 432134842) {
                                 break label145;
@@ -596,7 +596,7 @@ public final class RawMouseUtil {
                             var15 = 1701514442 ^ var15;
                             RawMouseUtil var3 = this;
                             Thread var4 = var3.f1403;
-                            byte var5 = var4.isAlive();
+                            byte var5 = (byte)((var4.isAlive()) ? 1 : 0);
                             if (var5 != (642987933 ^ var15)) {
                                 if (xrwijzytesdfpioq.ziwgrbydnjojekxy(var15) != 848936169) {
                                     break label132;
@@ -643,12 +643,12 @@ public final class RawMouseUtil {
                                             switch (xrwijzytesdfpioq.yepwdmrfzvverunt(var15)) {
                                                 case 161853387:
                                                     var15 = 1317278551 ^ var15;
-                                                    return (boolean)var9;
+                                                    return (var9 != 0);
                                                 case 647564187:
                                                 default:
                                                     break label139;
                                                 case 1892029711:
-                                                    return (boolean)var9;
+                                                    return (var9 != 0);
                                                 case 2057386249:
                                             }
                                         }
@@ -667,7 +667,7 @@ public final class RawMouseUtil {
                         byte var27 = (byte)(1963076581 ^ var15);
                         if (xrwijzytesdfpioq.ziwgrbydnjojekxy(var15) == -1475256533) {
                             var15 = 1272161287 ^ var15;
-                            return (boolean)var27;
+                            return (var27 != 0);
                         }
                         break label139;
                     }
@@ -855,7 +855,7 @@ public final class RawMouseUtil {
                         if (xrwijzytesdfpioq.ziwgrbydnjojekxy(var19) == 362537904) {
                             var19 ^= 1093635894;
                             RawMouseUtil var1 = this;
-                            byte var4 = var1.f1406;
+                            byte var4 = (byte)((var1.f1406) ? 1 : 0);
                             if (var4 != (1134359360 ^ var19)) {
                                 if (xrwijzytesdfpioq.ziwgrbydnjojekxy(var19) == 484940290) {
                                     var19 = 1321005389 ^ var19;
@@ -883,7 +883,7 @@ public final class RawMouseUtil {
                                                         label216: {
                                                             try {
                                                                 RawMouseUtil var7 = this;
-                                                                byte var8 = var7.f1406;
+                                                                byte var8 = (byte)((var7.f1406) ? 1 : 0);
                                                                 if (var8 == (1990658920 ^ var19)) {
                                                                     if (xrwijzytesdfpioq.ziwgrbydnjojekxy(var19)
                                                                         != -1254597821) {
@@ -893,7 +893,7 @@ public final class RawMouseUtil {
                                                                     var19 ^= 1961890486;
                                                                     RawMouseUtil var9 = this;
                                                                     byte var16 = (byte)(39262687 ^ var19);
-                                                                    var9.f1406 = (boolean)var16;
+                                                                    var9.f1406 = (var16 != 0);
                                                                     if (xrwijzytesdfpioq.ziwgrbydnjojekxy(var19)
                                                                         != 314101488) {
                                                                         break label229;
@@ -1159,7 +1159,7 @@ public final class RawMouseUtil {
                                             label397:
                                             while (true) {
                                                 Thread var1 = Thread.currentThread();
-                                                byte var6 = var1.isInterrupted();
+                                                byte var6 = (byte)((var1.isInterrupted()) ? 1 : 0);
                                                 if (var6 != (668991705 ^ var37)) {
                                                     while (true) {
                                                         switch (xrwijzytesdfpioq.yepwdmrfzvverunt(var37)) {
@@ -1183,7 +1183,7 @@ public final class RawMouseUtil {
 
                                                 var37 ^= 315466060;
                                                 RawMouseUtil var7 = this;
-                                                byte var8 = var7.m1174();
+                                                byte var8 = (byte)((var7.m1174()) ? 1 : 0);
                                                 if (var8 == (892182933 ^ var37)) {
                                                     if (xrwijzytesdfpioq.ziwgrbydnjojekxy(var37) == -1452471127) {
                                                         var37 = 1855812545 ^ var37;
@@ -1208,7 +1208,7 @@ public final class RawMouseUtil {
                                                 }
 
                                                 RawMouseUtil var9 = this;
-                                                byte var10 = var9.f1407;
+                                                byte var10 = (byte)((var9.f1407) ? 1 : 0);
                                                 if (var10 != (578839133 ^ var37)) {
                                                     if (xrwijzytesdfpioq.ziwgrbydnjojekxy(var37) != 335745769) {
                                                         break;
@@ -3203,7 +3203,7 @@ public final class RawMouseUtil {
                                                                     var75 = 257228708 ^ var75;
                                                                     RawMouseUtil var1 = this;
                                                                     byte var2 = (byte)(1248252416 ^ var75);
-                                                                    var1.f1407 = (boolean)var2;
+                                                                    var1.f1407 = (var2 != 0);
                                                                     label547:
                                                                     if (xrwijzytesdfpioq.ziwgrbydnjojekxy(var75)
                                                                         == 1396084738) {
@@ -3232,7 +3232,7 @@ public final class RawMouseUtil {
 
                                                                                 var75 ^= 1229903139;
                                                                                 ControllerEnvironment var13 = var5;
-                                                                                byte var14 = var13.isSupported();
+                                                                                byte var14 = (byte)((var13.isSupported()) ? 1 : 0);
                                                                                 if (var14 == (1071959665 ^ var75)) {
                                                                                     if (xrwijzytesdfpioq.ziwgrbydnjojekxy(
                                                                                             var75
@@ -3443,7 +3443,7 @@ public final class RawMouseUtil {
 
                                                                                                                                                             var75 ^= 481382571;
                                                                                                                                                             Controller var32 = var10;
-                                                                                                                                                            byte var33 = var32 instanceof Mouse;
+                                                                                                                                                            byte var33 = (byte)((var32 instanceof Mouse) ? 1 : 0);
                                                                                                                                                             if (var33
                                                                                                                                                                 == (
                                                                                                                                                                     907643703
@@ -4820,7 +4820,7 @@ public final class RawMouseUtil {
 
                                                             var67 = 865494450 ^ var67;
                                                             Mouse var14 = var7;
-                                                            byte var15 = var14.poll();
+                                                            byte var15 = (byte)((var14.poll()) ? 1 : 0);
                                                             label431:
                                                             if (var15 != (1821546294 ^ var67)) {
                                                                 var67 ^= 450737552;
@@ -5406,7 +5406,7 @@ public final class RawMouseUtil {
                 AtomicLong var22 = var21.f1401;
                 long var28 = var8;
                 long var6 = var10;
-                byte var23 = var22.compareAndSet(var28, var6);
+                byte var23 = (byte)((var22.compareAndSet(var28, var6)) ? 1 : 0);
                 if (var23 != (2028254791 ^ var31)) {
                     if (xrwijzytesdfpioq.ziwgrbydnjojekxy(var31) == -953830853) {
                         var31 = 643460714 ^ var31;
@@ -5628,7 +5628,7 @@ public final class RawMouseUtil {
                                                         String var1 = blzyfndobm(m1185(), var62);
                                                         String var11 = System.getProperty(var0, var1);
                                                         String var40 = blzyfndobm(m1186(), var62);
-                                                        byte var12 = var11.startsWith(var40);
+                                                        byte var12 = (byte)((var11.startsWith(var40)) ? 1 : 0);
                                                         String var39;
                                                         if (var12 != (1103271362 ^ var62)) {
                                                             if (xrwijzytesdfpioq.ziwgrbydnjojekxy(var62) != 236236306) {
@@ -5757,7 +5757,7 @@ public final class RawMouseUtil {
                                                         var62 = 1982426551 ^ var62;
                                                         Constructor var16 = var3;
                                                         byte var43 = (byte)(1338561073 ^ var62);
-                                                        var16.setAccessible((boolean)var43);
+                                                        var16.setAccessible((var43 != 0));
                                                         if (xrwijzytesdfpioq.ziwgrbydnjojekxy(var62) != 2118553986) {
                                                             do {
                                                                 while (

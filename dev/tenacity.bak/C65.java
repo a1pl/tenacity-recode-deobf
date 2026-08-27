@@ -32,10 +32,10 @@ import org.apache.logging.log4j.LogManager;
 import thpirxhcgbnlbfjy.xrwijzytesdfpioq;
 
 public class C65 implements ViaPlatform<UUID> {
-    private final Logger f367;
-    private final C479 f368;
-    private final File f369;
-    private final ViaAPI<UUID> f370;
+    private Logger f367;
+    private C479 f368;
+    private File f369;
+    private ViaAPI<UUID> f370;
     private static int f371;
     private transient int f372;
     private static byte[] f373 = m261();

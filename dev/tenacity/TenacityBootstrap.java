@@ -2907,7 +2907,7 @@ public class TenacityBootstrap {
                                                                                                                                                                         var533 = 985176294
                                                                                                                                                                             ^ var533;
                                                                                                                                                                         File var211 = ConfigManager.defaultConfig;
-                                                                                                                                                                        byte var212 = var211.exists();
+                                                                                                                                                                        byte var212 = (byte)((var211.exists()) ? 1 : 0);
                                                                                                                                                                         if (var212
                                                                                                                                                                             != (
                                                                                                                                                                                 1347606361
@@ -2941,7 +2941,7 @@ public class TenacityBootstrap {
                                                                                                                                                                             );
                                                                                                                                                                             boolean var215 = var214.loadConfig(
                                                                                                                                                                                 var330,
-                                                                                                                                                                                (boolean)var434
+                                                                                                                                                                                (var434 != 0)
                                                                                                                                                                             );
                                                                                                                                                                             if (xrwijzytesdfpioq.ziwgrbydnjojekxy(
                                                                                                                                                                                     var533
@@ -4536,7 +4536,7 @@ public class TenacityBootstrap {
                                                 Client var10 = Client.INSTANCE;
                                                 IntentAccount var11 = var10.getIntentAccount();
                                                 String var12 = var11.discord_id;
-                                                byte var13 = var12.isEmpty();
+                                                byte var13 = (byte)((var12.isEmpty()) ? 1 : 0);
                                                 if (var13 != (158648111 ^ var105)) {
                                                     var105 = m2243(var105, 1538809112);
                                                     return;
@@ -4640,7 +4640,7 @@ public class TenacityBootstrap {
                                                     var105 ^= 6151201;
                                                     JsonObject var29 = var5;
                                                     String var69 = xwtwoptnpu(m2228(), var105);
-                                                    byte var30 = var29.has(var69);
+                                                    byte var30 = (byte)((var29.has(var69)) ? 1 : 0);
                                                     if (var30 != (1979785019 ^ var105)) {
                                                         if (xrwijzytesdfpioq.ziwgrbydnjojekxy(var105) != -1341589029) {
                                                             break label456;
@@ -4650,7 +4650,7 @@ public class TenacityBootstrap {
                                                         JsonObject var31 = var5;
                                                         String var70 = xwtwoptnpu(m2227(), var105);
                                                         JsonElement var32 = var31.get(var70);
-                                                        byte var33 = var32.isJsonNull();
+                                                        byte var33 = (byte)((var32.isJsonNull()) ? 1 : 0);
                                                         String var64;
                                                         if (var33 != (1106456095 ^ var105)) {
                                                             if (xrwijzytesdfpioq.ziwgrbydnjojekxy(var105) != 261714170) {
@@ -4790,7 +4790,7 @@ public class TenacityBootstrap {
 
                                                     JsonObject var43 = var5;
                                                     String var79 = xwtwoptnpu(m2241(), var105);
-                                                    byte var44 = var43.has(var79);
+                                                    byte var44 = (byte)((var43.has(var79)) ? 1 : 0);
                                                     if (var44 != (2076247320 ^ var105)) {
                                                         if (xrwijzytesdfpioq.ziwgrbydnjojekxy(var105) != -569890621) {
                                                             break label483;
@@ -4800,7 +4800,7 @@ public class TenacityBootstrap {
                                                         JsonObject var45 = var5;
                                                         String var80 = xwtwoptnpu(m2242(), var105);
                                                         JsonElement var46 = var45.get(var80);
-                                                        byte var47 = var46.isJsonNull();
+                                                        byte var47 = (byte)((var46.isJsonNull()) ? 1 : 0);
                                                         if (var47 != (796030737 ^ var105)) {
                                                             if (xrwijzytesdfpioq.ziwgrbydnjojekxy(var105) != 2073278601
                                                                 )
@@ -4813,7 +4813,7 @@ public class TenacityBootstrap {
                                                             JsonObject var91 = var5;
                                                             String var1 = xwtwoptnpu(m2230(), var105);
                                                             JsonElement var92 = var91.get(var1);
-                                                            byte var93 = var92.isJsonNull();
+                                                            byte var93 = (byte)((var92.isJsonNull()) ? 1 : 0);
                                                             String var97;
                                                             if (var93 != (1610826818 ^ var105)) {
                                                                 if (xrwijzytesdfpioq.ziwgrbydnjojekxy(var105)

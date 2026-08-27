@@ -17,10 +17,10 @@ import net.minecraft.util.BlockPos;
 import thpirxhcgbnlbfjy.xrwijzytesdfpioq;
 
 public class C310 extends C73 {
-    private final C297 f1880;
-    private final C297 f1881;
-    private final C61 f1882;
-    private final C313 f1883;
+    private C297 f1880;
+    private C297 f1881;
+    private C61 f1882;
+    private C313 f1883;
     private static int f1884;
     private transient int f1885;
     private static String[] f1886 = new String[15];

@@ -7,9 +7,9 @@ import java.util.Random;
 import thpirxhcgbnlbfjy.xrwijzytesdfpioq;
 
 public class C164 {
-    private final String f958;
-    private final String f959;
-    private final String f960;
+    private String f958;
+    private String f959;
+    private String f960;
     private static int f961;
     private transient int f962;
     private static String[] f963 = new String[15];

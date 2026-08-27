@@ -17,12 +17,12 @@ import org.lwjgl.input.Mouse;
 import thpirxhcgbnlbfjy.xrwijzytesdfpioq;
 
 public class C130 extends C73 {
-    private final C61 f772;
-    private final C61 f773;
-    private final C61 f774;
-    private final C297 f775;
-    private final C297 f776;
-    private final C297 f777;
+    private C61 f772;
+    private C61 f773;
+    private C61 f774;
+    private C297 f775;
+    private C297 f776;
+    private C297 f777;
     private C74.BlockHandle f778;
     private boolean f779;
     private static int f780;

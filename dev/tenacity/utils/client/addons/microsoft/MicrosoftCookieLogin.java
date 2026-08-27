@@ -139,7 +139,7 @@ public class MicrosoftCookieLogin {
                                                                                             var119 = 2131089438
                                                                                                 ^ var119;
                                                                                             String var22 = var8;
-                                                                                            byte var23 = var22.isEmpty();
+                                                                                            byte var23 = (byte)((var22.isEmpty()) ? 1 : 0);
                                                                                             if (var23
                                                                                                 != (1888238021 ^ var119)
                                                                                                 )
@@ -488,7 +488,7 @@ public class MicrosoftCookieLogin {
                                                                                                                                                                                                                                                                                                                                                         String var44 = Browser.postExternal(
                                                                                                                                                                                                                                                                                                                                                             var43,
                                                                                                                                                                                                                                                                                                                                                             var91,
-                                                                                                                                                                                                                                                                                                                                                            (boolean)var104
+                                                                                                                                                                                                                                                                                                                                                            (var104 != 0)
                                                                                                                                                                                                                                                                                                                                                         );
                                                                                                                                                                                                                                                                                                                                                         var14 = var44;
                                                                                                                                                                                                                                                                                                                                                         if (xrwijzytesdfpioq.ziwgrbydnjojekxy(
@@ -706,9 +706,11 @@ public class MicrosoftCookieLogin {
                                                                                                                                                                                                                                                                                                                                                             m635(),
                                                                                                                                                                                                                                                                                                                                                             var119
                                                                                                                                                                                                                                                                                                                                                         );
-                                                                                                                                                                                                                                                                                                                                                        byte var50 = var49.has(
+                                                                                                                                                                                                                                                                                                                                                        byte var50 = (byte)((var49.has(
                                                                                                                                                                                                                                                                                                                                                             var92
-                                                                                                                                                                                                                                                                                                                                                        );
+                                                                                                                                                                                                                                                                                                                                                        )) ? 1 : 0);
+
+
                                                                                                                                                                                                                                                                                                                                                         if (var50
                                                                                                                                                                                                                                                                                                                                                             == (
                                                                                                                                                                                                                                                                                                                                                                 1718814462
@@ -1141,9 +1143,11 @@ public class MicrosoftCookieLogin {
                                                                                                                                                                                                                                                                                                                                                                     m632(),
                                                                                                                                                                                                                                                                                                                                                                     var119
                                                                                                                                                                                                                                                                                                                                                                 );
-                                                                                                                                                                                                                                                                                                                                                                byte var70 = var69.has(
+                                                                                                                                                                                                                                                                                                                                                                byte var70 = (byte)((var69.has(
                                                                                                                                                                                                                                                                                                                                                                     var95
-                                                                                                                                                                                                                                                                                                                                                                );
+                                                                                                                                                                                                                                                                                                                                                                )) ? 1 : 0);
+
+
                                                                                                                                                                                                                                                                                                                                                                 if (var70
                                                                                                                                                                                                                                                                                                                                                                     != (
                                                                                                                                                                                                                                                                                                                                                                         102179666
@@ -1166,9 +1170,11 @@ public class MicrosoftCookieLogin {
                                                                                                                                                                                                                                                                                                                                                                         m630(),
                                                                                                                                                                                                                                                                                                                                                                         var119
                                                                                                                                                                                                                                                                                                                                                                     );
-                                                                                                                                                                                                                                                                                                                                                                    byte var72 = var71.has(
+                                                                                                                                                                                                                                                                                                                                                                    byte var72 = (byte)((var71.has(
                                                                                                                                                                                                                                                                                                                                                                         var96
-                                                                                                                                                                                                                                                                                                                                                                    );
+                                                                                                                                                                                                                                                                                                                                                                    )) ? 1 : 0);
+
+
                                                                                                                                                                                                                                                                                                                                                                     if (var72
                                                                                                                                                                                                                                                                                                                                                                         != (
                                                                                                                                                                                                                                                                                                                                                                             230679657
@@ -2632,7 +2638,7 @@ public class MicrosoftCookieLogin {
 
                                                                 var23 ^= 1296697956;
                                                                 String var6 = var4;
-                                                                byte var7 = var6.isEmpty();
+                                                                byte var7 = (byte)((var6.isEmpty()) ? 1 : 0);
                                                                 if (var7 != (799558234 ^ var23)) {
                                                                     if (xrwijzytesdfpioq.ziwgrbydnjojekxy(var23)
                                                                         != 2101498577) {
@@ -3071,7 +3077,7 @@ public class MicrosoftCookieLogin {
 
                                                                 var112 = 204748257 ^ var112;
                                                                 String var13 = var5;
-                                                                byte var14 = var13.isEmpty();
+                                                                byte var14 = (byte)((var13.isEmpty()) ? 1 : 0);
                                                                 if (var14 != (493999092 ^ var112)) {
                                                                     if (xrwijzytesdfpioq.ziwgrbydnjojekxy(var112)
                                                                         == -342974560) {
@@ -3099,7 +3105,7 @@ public class MicrosoftCookieLogin {
 
                                                                 String var15 = var5;
                                                                 String var77 = iwgrhdzvad(m648(), var112);
-                                                                byte var16 = var15.startsWith(var77);
+                                                                byte var16 = (byte)((var15.startsWith(var77)) ? 1 : 0);
                                                                 if (var16 == (1132637084 ^ var112)) {
                                                                     if (xrwijzytesdfpioq.ziwgrbydnjojekxy(var112)
                                                                         != 471162082) {
@@ -3109,7 +3115,7 @@ public class MicrosoftCookieLogin {
                                                                     var112 ^= 1503200617;
                                                                     String var17 = var5;
                                                                     String var78 = iwgrhdzvad(m650(), var112);
-                                                                    byte var18 = var17.startsWith(var78);
+                                                                    byte var18 = (byte)((var17.startsWith(var78)) ? 1 : 0);
                                                                     if (var18 == (438021877 ^ var112)) {
                                                                         var112 ^= 1444922394;
                                                                         String var50 = par0;
@@ -3169,7 +3175,7 @@ public class MicrosoftCookieLogin {
 
                                                                             var112 = 1692412074 ^ var112;
                                                                             String var62 = var108;
-                                                                            byte var63 = var62.isEmpty();
+                                                                            byte var63 = (byte)((var62.isEmpty()) ? 1 : 0);
                                                                             if (var63 != (1732258393 ^ var112)) {
                                                                                 var112 = 490536421 ^ var112;
                                                                             } else {
@@ -3232,7 +3238,7 @@ public class MicrosoftCookieLogin {
                                                                                 String var89 = iwgrhdzvad(
                                                                                     m646(), var112
                                                                                 );
-                                                                                byte var65 = var64.startsWith(var89);
+                                                                                byte var65 = (byte)((var64.startsWith(var89)) ? 1 : 0);
                                                                                 if (var65 != (1827811200 ^ var112)) {
                                                                                     if (xrwijzytesdfpioq.ziwgrbydnjojekxy(
                                                                                             var112
@@ -3378,7 +3384,7 @@ public class MicrosoftCookieLogin {
                                                                                             1408762556 ^ var112
                                                                                         );
                                                                                         String var71 = var70[var92];
-                                                                                        byte var72 = m621(var71);
+                                                                                        byte var72 = (byte)((m621(var71)) ? 1 : 0);
                                                                                         if (var72
                                                                                             != (1408762556 ^ var112)) {
                                                                                             if (xrwijzytesdfpioq.ziwgrbydnjojekxy(
@@ -3610,7 +3616,7 @@ public class MicrosoftCookieLogin {
 
                                                                 var112 ^= 2080292630;
                                                                 JsonElement var21 = var6;
-                                                                byte var22 = var21.isJsonArray();
+                                                                byte var22 = (byte)((var21.isJsonArray()) ? 1 : 0);
                                                                 if (var22 == (185072412 ^ var112)) {
                                                                     if (xrwijzytesdfpioq.ziwgrbydnjojekxy(var112)
                                                                         == 1480579296) {
@@ -3669,7 +3675,7 @@ public class MicrosoftCookieLogin {
                                                                 label853:
                                                                 while (true) {
                                                                     Iterator var27 = var8;
-                                                                    byte var28 = var27.hasNext();
+                                                                    byte var28 = (byte)((var27.hasNext()) ? 1 : 0);
                                                                     if (var28 == (1234442737 ^ var112)) {
                                                                         var112 = m714(var112, 2033659862);
                                                                         LinkedHashMap var29 = var4;
@@ -3693,7 +3699,7 @@ public class MicrosoftCookieLogin {
 
                                                                     var112 = 572092382 ^ var112;
                                                                     JsonElement var34 = var9;
-                                                                    byte var35 = var34.isJsonObject();
+                                                                    byte var35 = (byte)((var34.isJsonObject()) ? 1 : 0);
                                                                     if (var35 == (1126131130 ^ var112)) {
                                                                         if (xrwijzytesdfpioq.ziwgrbydnjojekxy(var112)
                                                                             != 419114450) {
@@ -3869,7 +3875,7 @@ public class MicrosoftCookieLogin {
                                                                         var112 = 1055252029 ^ var112;
                                                                         JsonObject var38 = var10;
                                                                         String var79 = iwgrhdzvad(m656(), var112);
-                                                                        byte var39 = var38.has(var79);
+                                                                        byte var39 = (byte)((var38.has(var79)) ? 1 : 0);
                                                                         if (var39 != (843720240 ^ var112)) {
                                                                             if (xrwijzytesdfpioq.ziwgrbydnjojekxy(
                                                                                     var112
@@ -3881,7 +3887,7 @@ public class MicrosoftCookieLogin {
                                                                             var112 = 443701943 ^ var112;
                                                                             JsonObject var40 = var10;
                                                                             String var80 = iwgrhdzvad(m654(), var112);
-                                                                            byte var41 = var40.has(var80);
+                                                                            byte var41 = (byte)((var40.has(var80)) ? 1 : 0);
                                                                             if (var41 != (674790535 ^ var112)) {
                                                                                 if (xrwijzytesdfpioq.ziwgrbydnjojekxy(
                                                                                         var112
@@ -3895,7 +3901,7 @@ public class MicrosoftCookieLogin {
                                                                                 String var81 = iwgrhdzvad(
                                                                                     m651(), var112
                                                                                 );
-                                                                                byte var43 = var42.has(var81);
+                                                                                byte var43 = (byte)((var42.has(var81)) ? 1 : 0);
                                                                                 if (var43 == (2050157416 ^ var112)) {
                                                                                     if (xrwijzytesdfpioq.ziwgrbydnjojekxy(
                                                                                             var112
@@ -4050,7 +4056,7 @@ public class MicrosoftCookieLogin {
                                                                                     );
                                                                                     JsonElement var45 = var44.get(var82);
                                                                                     String var46 = var45.getAsString();
-                                                                                    byte var47 = m621(var46);
+                                                                                    byte var47 = (byte)((m621(var46)) ? 1 : 0);
                                                                                     if (var47 != (1293828034 ^ var112)) {
                                                                                         if (xrwijzytesdfpioq.ziwgrbydnjojekxy(
                                                                                                 var112
@@ -5153,7 +5159,7 @@ public class MicrosoftCookieLogin {
 
                                             var67 = 1650867973 ^ var67;
                                             Matcher var21 = var8;
-                                            byte var22 = var21.find();
+                                            byte var22 = (byte)((var21.find()) ? 1 : 0);
                                             if (var22 == (51638715 ^ var67)) {
                                                 var67 = 1520669179 ^ var67;
                                                 break label244;
@@ -5162,7 +5168,7 @@ public class MicrosoftCookieLogin {
                                             if (xrwijzytesdfpioq.ziwgrbydnjojekxy(var67) == 413109720) {
                                                 var67 = 1645092085 ^ var67;
                                                 Matcher var23 = var9;
-                                                byte var24 = var23.find();
+                                                byte var24 = (byte)((var23.find()) ? 1 : 0);
                                                 if (var24 == (1629351246 ^ var67)) {
                                                     if (xrwijzytesdfpioq.ziwgrbydnjojekxy(var67) != 149908083) {
                                                         do {
@@ -5591,7 +5597,7 @@ public class MicrosoftCookieLogin {
 
                                                             HttpsURLConnection var25 = var6;
                                                             byte var39 = (byte)(603139313 ^ var64);
-                                                            var25.setInstanceFollowRedirects((boolean)var39);
+                                                            var25.setInstanceFollowRedirects((var39 != 0));
                                                             if (xrwijzytesdfpioq.ziwgrbydnjojekxy(var64) == 530147209) {
                                                                 var64 = 1367056335 ^ var64;
                                                                 HttpsURLConnection var26 = var6;
@@ -5749,7 +5755,7 @@ public class MicrosoftCookieLogin {
             if (xrwijzytesdfpioq.ziwgrbydnjojekxy(var10) == 2062620066) {
                 var10 ^= 1893172894;
                 String var2 = par0;
-                byte var3 = m622(var2);
+                byte var3 = (byte)((m622(var2)) ? 1 : 0);
                 if (var3 == (1065985066 ^ var10)) {
                     var10 = 517704217 ^ var10;
                     Object var20 = null;
@@ -6142,12 +6148,12 @@ public class MicrosoftCookieLogin {
                 if (xrwijzytesdfpioq.ziwgrbydnjojekxy(var22) == -1449819413) {
                     var22 = 1657033160 ^ var22;
                     String var9 = var18;
-                    byte var10 = var9.isEmpty();
+                    byte var10 = (byte)((var9.isEmpty()) ? 1 : 0);
                     if (var10 == (402055573 ^ var22)) {
                         if (xrwijzytesdfpioq.ziwgrbydnjojekxy(var22) == -1078522712) {
                             var22 = 89629241 ^ var22;
                             String var11 = var19;
-                            byte var12 = var11.isEmpty();
+                            byte var12 = (byte)((var11.isEmpty()) ? 1 : 0);
                             if (var12 != (312558508 ^ var22)) {
                                 if (xrwijzytesdfpioq.ziwgrbydnjojekxy(var22) != -1794499232) {
                                     do {
@@ -6280,7 +6286,7 @@ public class MicrosoftCookieLogin {
                     label131:
                     while (true) {
                         Iterator var9 = var4;
-                        byte var10 = var9.hasNext();
+                        byte var10 = (byte)((var9.hasNext()) ? 1 : 0);
                         if (var10 == (835200163 ^ var36)) {
                             var36 = 2122186524 ^ var36;
                             StringJoiner var16 = var3;
@@ -6497,7 +6503,7 @@ public class MicrosoftCookieLogin {
                         var22 = 1324494853 ^ var22;
                         String var5 = var13;
                         String var11 = iwgrhdzvad(m702(), var22);
-                        byte var6 = var5.equals(var11);
+                        byte var6 = (byte)((var5.equals(var11)) ? 1 : 0);
                         if (var6 == (626515241 ^ var22)) {
                             if (xrwijzytesdfpioq.ziwgrbydnjojekxy(var22) != 717154633) {
                                 do {
@@ -6512,7 +6518,7 @@ public class MicrosoftCookieLogin {
                             var22 = 25784613 ^ var22;
                             String var7 = var13;
                             String var12 = iwgrhdzvad(m701(), var22);
-                            byte var8 = var7.endsWith(var12);
+                            byte var8 = (byte)((var7.endsWith(var12)) ? 1 : 0);
                             if (var8 == (618572812 ^ var22)) {
                                 label196:
                                 while (true) {
@@ -6533,7 +6539,7 @@ public class MicrosoftCookieLogin {
                                 byte var10 = (byte)(1921072699 ^ var22);
                                 if (xrwijzytesdfpioq.ziwgrbydnjojekxy(var22) == -1811287589) {
                                     var22 = 641997947 ^ var22;
-                                    return (boolean)var10;
+                                    return (var10 != 0);
                                 }
                                 break label237;
                             }
@@ -6578,7 +6584,7 @@ public class MicrosoftCookieLogin {
 
                             if (xrwijzytesdfpioq.ziwgrbydnjojekxy(var22) == 1101885362) {
                                 var22 = 485527478 ^ var22;
-                                return (boolean)var42;
+                                return (var42 != 0);
                             }
                             break label237;
                         }
@@ -6697,7 +6703,7 @@ public class MicrosoftCookieLogin {
                                                                             if (xrwijzytesdfpioq.ziwgrbydnjojekxy(var47)
                                                                                 == -558431608) {
                                                                                 var47 ^= 415251135;
-                                                                                return (boolean)var7;
+                                                                                return (var7 != 0);
                                                                             }
                                                                             break label582;
                                                                         }
@@ -6772,9 +6778,11 @@ public class MicrosoftCookieLogin {
                                                                                                                                                                                     m707(),
                                                                                                                                                                                     var47
                                                                                                                                                                                 );
-                                                                                                                                                                                byte var13 = var12.equals(
+                                                                                                                                                                                byte var13 = (byte)((var12.equals(
                                                                                                                                                                                     var33
-                                                                                                                                                                                );
+                                                                                                                                                                                )) ? 1 : 0);
+
+
                                                                                                                                                                                 if (var13
                                                                                                                                                                                     != (
                                                                                                                                                                                         136993983
@@ -6800,9 +6808,11 @@ public class MicrosoftCookieLogin {
                                                                                                                                                                                     m705(),
                                                                                                                                                                                     var47
                                                                                                                                                                                 );
-                                                                                                                                                                                byte var15 = var14.endsWith(
+                                                                                                                                                                                byte var15 = (byte)((var14.endsWith(
                                                                                                                                                                                     var34
-                                                                                                                                                                                );
+                                                                                                                                                                                )) ? 1 : 0);
+
+
                                                                                                                                                                                 if (var15
                                                                                                                                                                                     != (
                                                                                                                                                                                         963637917
@@ -6838,9 +6848,11 @@ public class MicrosoftCookieLogin {
                                                                                                                                                                                 }
 
                                                                                                                                                                                 var47 ^= 194834769;
-                                                                                                                                                                                byte var17 = var16.equals(
+                                                                                                                                                                                byte var17 = (byte)((var16.equals(
                                                                                                                                                                                     var35
-                                                                                                                                                                                );
+                                                                                                                                                                                )) ? 1 : 0);
+
+
                                                                                                                                                                                 if (var17
                                                                                                                                                                                     != (
                                                                                                                                                                                         480903238
@@ -6866,9 +6878,11 @@ public class MicrosoftCookieLogin {
                                                                                                                                                                                     m710(),
                                                                                                                                                                                     var47
                                                                                                                                                                                 );
-                                                                                                                                                                                byte var19 = var18.endsWith(
+                                                                                                                                                                                byte var19 = (byte)((var18.endsWith(
                                                                                                                                                                                     var36
-                                                                                                                                                                                );
+                                                                                                                                                                                )) ? 1 : 0);
+
+
                                                                                                                                                                                 if (var19
                                                                                                                                                                                     == (
                                                                                                                                                                                         1250569610
@@ -6901,9 +6915,11 @@ public class MicrosoftCookieLogin {
                                                                                                                                                                                     }
 
                                                                                                                                                                                     var47 ^= 1822171483;
-                                                                                                                                                                                    byte var21 = var20.equals(
+                                                                                                                                                                                    byte var21 = (byte)((var20.equals(
                                                                                                                                                                                         var37
-                                                                                                                                                                                    );
+                                                                                                                                                                                    )) ? 1 : 0);
+
+
                                                                                                                                                                                     if (var21
                                                                                                                                                                                         != (
                                                                                                                                                                                             222636491
@@ -6929,9 +6945,11 @@ public class MicrosoftCookieLogin {
                                                                                                                                                                                         m712(),
                                                                                                                                                                                         var47
                                                                                                                                                                                     );
-                                                                                                                                                                                    byte var23 = var22.endsWith(
+                                                                                                                                                                                    byte var23 = (byte)((var22.endsWith(
                                                                                                                                                                                         var38
-                                                                                                                                                                                    );
+                                                                                                                                                                                    )) ? 1 : 0);
+
+
                                                                                                                                                                                     if (var23
                                                                                                                                                                                         != (
                                                                                                                                                                                             1065579520
@@ -6967,9 +6985,11 @@ public class MicrosoftCookieLogin {
                                                                                                                                                                                     }
 
                                                                                                                                                                                     var47 ^= 1899195412;
-                                                                                                                                                                                    byte var25 = var24.equals(
+                                                                                                                                                                                    byte var25 = (byte)((var24.equals(
                                                                                                                                                                                         var39
-                                                                                                                                                                                    );
+                                                                                                                                                                                    )) ? 1 : 0);
+
+
                                                                                                                                                                                     if (var25
                                                                                                                                                                                         != (
                                                                                                                                                                                             769931068
@@ -6995,9 +7015,11 @@ public class MicrosoftCookieLogin {
                                                                                                                                                                                         m706(),
                                                                                                                                                                                         var47
                                                                                                                                                                                     );
-                                                                                                                                                                                    byte var27 = var26.endsWith(
+                                                                                                                                                                                    byte var27 = (byte)((var26.endsWith(
                                                                                                                                                                                         var40
-                                                                                                                                                                                    );
+                                                                                                                                                                                    )) ? 1 : 0);
+
+
                                                                                                                                                                                     if (var27
                                                                                                                                                                                         != (
                                                                                                                                                                                             1279427928
@@ -7033,9 +7055,11 @@ public class MicrosoftCookieLogin {
                                                                                                                                                                                     }
 
                                                                                                                                                                                     var47 ^= 854119910;
-                                                                                                                                                                                    byte var29 = var28.equals(
+                                                                                                                                                                                    byte var29 = (byte)((var28.equals(
                                                                                                                                                                                         var41
-                                                                                                                                                                                    );
+                                                                                                                                                                                    )) ? 1 : 0);
+
+
                                                                                                                                                                                     if (var29
                                                                                                                                                                                         != (
                                                                                                                                                                                             357735596
@@ -7061,9 +7085,11 @@ public class MicrosoftCookieLogin {
                                                                                                                                                                                         m711(),
                                                                                                                                                                                         var47
                                                                                                                                                                                     );
-                                                                                                                                                                                    byte var31 = var30.endsWith(
+                                                                                                                                                                                    byte var31 = (byte)((var30.endsWith(
                                                                                                                                                                                         var42
-                                                                                                                                                                                    );
+                                                                                                                                                                                    )) ? 1 : 0);
+
+
                                                                                                                                                                                     if (var31
                                                                                                                                                                                         == (
                                                                                                                                                                                             2134002901
@@ -7323,14 +7349,14 @@ public class MicrosoftCookieLogin {
                                                                                                                                                                 case 70954633:
                                                                                                                                                                     var47 = 1830416287
                                                                                                                                                                         ^ var47;
-                                                                                                                                                                    return (boolean)var83;
+                                                                                                                                                                    return (var83 != 0);
                                                                                                                                                                 case 88991183:
                                                                                                                                                                 default:
                                                                                                                                                                     break label578;
                                                                                                                                                                 case 1060930649:
                                                                                                                                                                     break;
                                                                                                                                                                 case 1915020992:
-                                                                                                                                                                    return (boolean)var83;
+                                                                                                                                                                    return (var83 != 0);
                                                                                                                                                             }
                                                                                                                                                         }
                                                                                                                                                     }
@@ -7361,7 +7387,7 @@ public class MicrosoftCookieLogin {
                                                                                                                                             )
                                                                                                                                          {
                                                                                                                                             var47 ^= 150290892;
-                                                                                                                                            return (boolean)var32;
+                                                                                                                                            return (var32 != 0);
                                                                                                                                         }
                                                                                                                                         break label537;
                                                                                                                                     } catch (Exception var50) {
@@ -7496,7 +7522,7 @@ public class MicrosoftCookieLogin {
 
                                                             if (xrwijzytesdfpioq.ziwgrbydnjojekxy(var47) == 1630606962) {
                                                                 var47 = 331286995 ^ var47;
-                                                                return (boolean)((byte)(1603873565 ^ var47));
+                                                                return (((byte)(1603873565 ^ var47)) != 0);
                                                             }
                                                             break label581;
                                                         }

@@ -13,8 +13,8 @@ import net.minecraft.entity.EntityLivingBase;
 import thpirxhcgbnlbfjy.xrwijzytesdfpioq;
 
 public final class C168 extends C73 {
-    private final C53 f994;
-    private final C61 f995;
+    private C53 f994;
+    private C61 f995;
     private int f996;
     private int f997;
     private static int f998;

@@ -73,7 +73,7 @@ public class BedManager extends BackgroundProcess implements Utils {
             if (var1 == null) {
                 if (xrwijzytesdfpioq.ziwgrbydnjojekxy(var45) == -1812109656) {
                     var45 = 1120649343 ^ var45;
-                    return (boolean)((byte)(1354001578 ^ var45));
+                    return (((byte)(1354001578 ^ var45)) != 0);
                 }
             } else {
                 var45 = m3180(var45, 619549858);
@@ -95,17 +95,17 @@ public class BedManager extends BackgroundProcess implements Utils {
                 label153:
                 while (true) {
                     Iterator var15 = var11;
-                    byte var16 = var15.hasNext();
+                    byte var16 = (byte)((var15.hasNext()) ? 1 : 0);
                     if (var16 == (745006026 ^ var45)) {
                         while (true) {
                             switch (xrwijzytesdfpioq.yepwdmrfzvverunt(var45)) {
                                 case 101279024:
                                     var45 ^= 380244429;
-                                    return (boolean)((byte)(986575367 ^ var45));
+                                    return (((byte)(986575367 ^ var45)) != 0);
                                 case 822174296:
                                     break;
                                 case 1635842049:
-                                    return (boolean)((byte)(986575367 ^ var45));
+                                    return (((byte)(986575367 ^ var45)) != 0);
                                 case 1778088559:
                                 default:
                                     break label153;
@@ -178,7 +178,7 @@ public class BedManager extends BackgroundProcess implements Utils {
                     if (var23 < (1487510580 ^ var45)) {
                         if (xrwijzytesdfpioq.ziwgrbydnjojekxy(var45) == -984817246) {
                             var45 = 1721000172 ^ var45;
-                            return (boolean)((byte)(1044249817 ^ var45));
+                            return (((byte)(1044249817 ^ var45)) != 0);
                         }
 
                         do {
@@ -312,7 +312,7 @@ public class BedManager extends BackgroundProcess implements Utils {
                     var7 = 1236636948 ^ var7;
                     BedManager var4 = par0;
                     byte var2 = (byte)(1349063536 ^ var7);
-                    var4.f3035 = (boolean)var2;
+                    var4.f3035 = (var2 != 0);
                     if (xrwijzytesdfpioq.ziwgrbydnjojekxy(var7) == -2092393590) {
                         var7 = 1497564331 ^ var7;
                         return;
@@ -352,14 +352,14 @@ public class BedManager extends BackgroundProcess implements Utils {
         }
     }
 
-    @Override
+
     public void onPacketReceiveEvent(ReceivePacketEvent par0) {
         int var24 = 1202403948 ^ 1598041085 ^ 1561907582;
         if (xrwijzytesdfpioq.ziwgrbydnjojekxy(var24) == 798885754) {
             var24 = 467172940 ^ var24;
             ReceivePacketEvent var2 = par0;
             Packet var5 = var2.getPacket();
-            byte var6 = var5 instanceof S02PacketChat;
+            byte var6 = (byte)((var5 instanceof S02PacketChat) ? 1 : 0);
             if (var6 == (1579925155 ^ var24)) {
                 if (xrwijzytesdfpioq.ziwgrbydnjojekxy(var24) == -245500646) {
                     var24 = 1923439684 ^ var24;
@@ -390,7 +390,7 @@ public class BedManager extends BackgroundProcess implements Utils {
                         var24 = m3180(var24, 1000039058);
                         String var13 = var4;
                         String var3 = zkinraggsn(m3174(), var24);
-                        byte var14 = var13.contains(var3);
+                        byte var14 = (byte)((var13.contains(var3)) ? 1 : 0);
                         if (var14 == (447379594 ^ var24)) {
                             if (xrwijzytesdfpioq.ziwgrbydnjojekxy(var24) != -715930544) {
                                 break label173;
@@ -399,7 +399,7 @@ public class BedManager extends BackgroundProcess implements Utils {
                             var24 ^= 295806713;
                             String var15 = var4;
                             String var20 = zkinraggsn(m3175(), var24);
-                            byte var16 = var15.contains(var20);
+                            byte var16 = (byte)((var15.contains(var20)) ? 1 : 0);
                             if (var16 == (185327219 ^ var24)) {
                                 while (true) {
                                     switch (xrwijzytesdfpioq.yepwdmrfzvverunt(var24)) {
@@ -466,7 +466,7 @@ public class BedManager extends BackgroundProcess implements Utils {
                         var24 = 376478484 ^ var24;
                         BedManager var19 = this;
                         byte var21 = (byte)(1964336216 ^ var24);
-                        var19.f3035 = (boolean)var21;
+                        var19.f3035 = (var21 != 0);
                         if (xrwijzytesdfpioq.ziwgrbydnjojekxy(var24) != -1465179445) {
                             do {
                                 while (xrwijzytesdfpioq.ziwgrbydnjojekxy(var24) != -1465179445) {
@@ -540,7 +540,7 @@ public class BedManager extends BackgroundProcess implements Utils {
                             if (xrwijzytesdfpioq.ziwgrbydnjojekxy(var61) == -1924342791) {
                                 var61 = 1011526406 ^ var61;
                                 BedManager var2 = this;
-                                byte var10 = var2.f3035;
+                                byte var10 = (byte)((var2.f3035) ? 1 : 0);
                                 if (var10 == (232992889 ^ var61)) {
                                     if (xrwijzytesdfpioq.ziwgrbydnjojekxy(var61) == 1863943112) {
                                         var61 = 242415262 ^ var61;
@@ -633,7 +633,7 @@ public class BedManager extends BackgroundProcess implements Utils {
                                         var61 = 296666385 ^ var61;
                                         BedManager var30 = this;
                                         byte var37 = (byte)(543141953 ^ var61);
-                                        var30.f3035 = (boolean)var37;
+                                        var30.f3035 = (var37 != 0);
                                         if (xrwijzytesdfpioq.ziwgrbydnjojekxy(var61) != 50168329) {
                                             break label265;
                                         }
@@ -666,7 +666,7 @@ public class BedManager extends BackgroundProcess implements Utils {
                                         String var46 = var45.toString();
                                         if (xrwijzytesdfpioq.ziwgrbydnjojekxy(var61) == -1306559126) {
                                             var61 ^= 2025418748;
-                                            ChatUtil.print((boolean)var31, var46);
+                                            ChatUtil.print((var31 != 0), var46);
                                             if (xrwijzytesdfpioq.ziwgrbydnjojekxy(var61) == 2010382985) {
                                                 var61 = 1520227731 ^ var61;
                                                 return;
@@ -906,7 +906,7 @@ public class BedManager extends BackgroundProcess implements Utils {
                 var8 = 2135547392 ^ var8;
                 BedManager var5 = this;
                 byte var3 = (byte)(1462095322 ^ var8);
-                var5.f3035 = (boolean)var3;
+                var5.f3035 = (var3 != 0);
                 if (xrwijzytesdfpioq.ziwgrbydnjojekxy(var8) == -1188139310) {
                     var8 = 383083561 ^ var8;
                     return;
@@ -1279,7 +1279,7 @@ public class BedManager extends BackgroundProcess implements Utils {
                                                             BlockPos var85 = var24;
                                                             IBlockState var65 = var64.getBlockState(var85);
                                                             Block var66 = var65.getBlock();
-                                                            byte var67 = var66 instanceof BlockBed;
+                                                            byte var67 = (byte)((var66 instanceof BlockBed) ? 1 : 0);
                                                             if (var67 == (2145094707 ^ var112)) {
                                                                 if (xrwijzytesdfpioq.ziwgrbydnjojekxy(var112)
                                                                     != -19111525) {

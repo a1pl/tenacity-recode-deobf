@@ -22,7 +22,7 @@ import net.minecraft.util.MathHelper;
 import thpirxhcgbnlbfjy.xrwijzytesdfpioq;
 
 public final class C346 extends C73 {
-    private final C53 f2193;
+    private C53 f2193;
     private boolean f2194;
     private boolean f2195;
     private static int f2196;

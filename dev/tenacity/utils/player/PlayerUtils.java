@@ -81,7 +81,7 @@ public class PlayerUtils {
                     GameSettings var3 = var2.gameSettings;
                     KeyBinding var4 = var3.keyBindJump;
                     int var5 = var4.getKeyCode();
-                    byte var6 = ClientBinding.isKeyDown(var5);
+                    byte var6 = (byte)((ClientBinding.isKeyDown(var5)) ? 1 : 0);
                     if (var6 != (1351839017 ^ var12)) {
                         if (xrwijzytesdfpioq.ziwgrbydnjojekxy(var12) != -2070189750) {
                             break label119;
@@ -122,7 +122,7 @@ public class PlayerUtils {
 
                         if (xrwijzytesdfpioq.ziwgrbydnjojekxy(var12) == -1978379422) {
                             var12 = m2254(var12, 2016745993);
-                            return (boolean)var7;
+                            return (var7 != 0);
                         }
                         break label108;
                     }
@@ -149,7 +149,7 @@ public class PlayerUtils {
                 byte var24 = (byte)(2146575921 ^ var12);
                 if (xrwijzytesdfpioq.ziwgrbydnjojekxy(var12) == -7261813) {
                     var12 = 1451603540 ^ var12;
-                    return (boolean)var24;
+                    return (var24 != 0);
                 }
                 break label119;
             }
@@ -212,7 +212,7 @@ public class PlayerUtils {
                     GameSettings var3 = var2.gameSettings;
                     KeyBinding var4 = var3.keyBindSneak;
                     int var5 = var4.getKeyCode();
-                    byte var6 = ClientBinding.isKeyDown(var5);
+                    byte var6 = (byte)((ClientBinding.isKeyDown(var5)) ? 1 : 0);
                     if (var6 != (1902603311 ^ var12)) {
                         if (xrwijzytesdfpioq.ziwgrbydnjojekxy(var12) != -1959042693) {
                             break label112;
@@ -244,7 +244,7 @@ public class PlayerUtils {
 
                             if (xrwijzytesdfpioq.ziwgrbydnjojekxy(var12) == 1558718786) {
                                 var12 = 1936096018 ^ var12;
-                                return (boolean)var7;
+                                return (var7 != 0);
                             }
                             break label112;
                         }
@@ -291,7 +291,7 @@ public class PlayerUtils {
                 byte var22 = (byte)(1944638588 ^ var12);
                 if (xrwijzytesdfpioq.ziwgrbydnjojekxy(var12) == -1622760477) {
                     var12 = 1259579974 ^ var12;
-                    return (boolean)var22;
+                    return (var22 != 0);
                 }
             }
 
@@ -350,7 +350,7 @@ public class PlayerUtils {
                 GameSettings var3 = var2.gameSettings;
                 KeyBinding var4 = var3.keyBindLeft;
                 int var5 = var4.getKeyCode();
-                byte var6 = ClientBinding.isKeyDown(var5);
+                byte var6 = (byte)((ClientBinding.isKeyDown(var5)) ? 1 : 0);
                 if (var6 != (304923739 ^ var12)) {
                     if (xrwijzytesdfpioq.ziwgrbydnjojekxy(var12) != -1855577384) {
                         do {
@@ -388,7 +388,7 @@ public class PlayerUtils {
 
                         if (xrwijzytesdfpioq.ziwgrbydnjojekxy(var12) == 355276361) {
                             var12 = 1217105124 ^ var12;
-                            return (boolean)var7;
+                            return (var7 != 0);
                         }
                     }
 
@@ -446,7 +446,7 @@ public class PlayerUtils {
             }
 
             var12 = 293639506 ^ var12;
-            return (boolean)var23;
+            return (var23 != 0);
         }
 
         do {
@@ -477,7 +477,7 @@ public class PlayerUtils {
                         GameSettings var3 = var2.gameSettings;
                         KeyBinding var4 = var3.keyBindRight;
                         int var5 = var4.getKeyCode();
-                        byte var6 = ClientBinding.isKeyDown(var5);
+                        byte var6 = (byte)((ClientBinding.isKeyDown(var5)) ? 1 : 0);
                         if (var6 != (418912293 ^ var12)) {
                             if (xrwijzytesdfpioq.ziwgrbydnjojekxy(var12) != -943668952) {
                                 break label127;
@@ -524,7 +524,7 @@ public class PlayerUtils {
 
                             if (xrwijzytesdfpioq.ziwgrbydnjojekxy(var12) == -161570023) {
                                 var12 = 679087955 ^ var12;
-                                return (boolean)var7;
+                                return (var7 != 0);
                             }
                             break label127;
                         }
@@ -569,7 +569,7 @@ public class PlayerUtils {
                     byte var22 = (byte)(1863560409 ^ var12);
                     if (xrwijzytesdfpioq.ziwgrbydnjojekxy(var12) == 2023581387) {
                         var12 = 2040690665 ^ var12;
-                        return (boolean)var22;
+                        return (var22 != 0);
                     }
                 }
 
@@ -649,7 +649,7 @@ public class PlayerUtils {
                 GameSettings var3 = var2.gameSettings;
                 KeyBinding var4 = var3.keyBindAttack;
                 int var5 = var4.getKeyCode();
-                byte var6 = ClientBinding.isKeyDown(var5);
+                byte var6 = (byte)((ClientBinding.isKeyDown(var5)) ? 1 : 0);
                 if (var6 != (2033013505 ^ var14)) {
                     if (xrwijzytesdfpioq.ziwgrbydnjojekxy(var14) != -915761141) {
                         do {
@@ -687,7 +687,7 @@ public class PlayerUtils {
 
                         if (xrwijzytesdfpioq.ziwgrbydnjojekxy(var14) == 118955128) {
                             var14 = 1920492119 ^ var14;
-                            return (boolean)var7;
+                            return (var7 != 0);
                         }
                     }
                     break label98;
@@ -701,7 +701,7 @@ public class PlayerUtils {
             byte var25 = (byte)(1522947280 ^ var14);
             if (xrwijzytesdfpioq.ziwgrbydnjojekxy(var14) == -701323646) {
                 var14 = 677172488 ^ var14;
-                return (boolean)var25;
+                return (var25 != 0);
             }
         }
 
@@ -749,7 +749,7 @@ public class PlayerUtils {
                 GameSettings var3 = var2.gameSettings;
                 KeyBinding var4 = var3.keyBindUseItem;
                 int var5 = var4.getKeyCode();
-                byte var6 = ClientBinding.isKeyDown(var5);
+                byte var6 = (byte)((ClientBinding.isKeyDown(var5)) ? 1 : 0);
                 if (var6 != (508958457 ^ var12)) {
                     if (xrwijzytesdfpioq.ziwgrbydnjojekxy(var12) == -223299640) {
                         var12 ^= 459691339;
@@ -791,7 +791,7 @@ public class PlayerUtils {
                                             }
 
                                             var12 = m2254(var12, 2097712256);
-                                            return (boolean)var7;
+                                            return (var7 != 0);
                                         }
                                     case 650743116:
                                     default:
@@ -840,7 +840,7 @@ public class PlayerUtils {
             byte var22 = (byte)(1145845137 ^ var12);
             if (xrwijzytesdfpioq.ziwgrbydnjojekxy(var12) == 576826506) {
                 var12 = 1640340477 ^ var12;
-                return (boolean)var22;
+                return (var22 != 0);
             }
         }
 
@@ -882,7 +882,7 @@ public class PlayerUtils {
                                     Minecraft var1 = f2240;
                                     EntityPlayerSP var8 = var1.thePlayer;
                                     PlayerCapabilities var9 = var8.capabilities;
-                                    byte var10 = var9.allowFlying;
+                                    byte var10 = (byte)((var9.allowFlying) ? 1 : 0);
                                     label335:
                                     if (var10 == (1743913054 ^ var50)) {
                                         if (xrwijzytesdfpioq.ziwgrbydnjojekxy(var50) != 1066402547) {
@@ -893,18 +893,18 @@ public class PlayerUtils {
                                         Minecraft var11 = f2240;
                                         EntityPlayerSP var12 = var11.thePlayer;
                                         PlayerCapabilities var13 = var12.capabilities;
-                                        byte var14 = var13.disableDamage;
+                                        byte var14 = (byte)((var13.disableDamage) ? 1 : 0);
                                         if (var14 != (1761137389 ^ var50)) {
                                             while (true) {
                                                 switch (xrwijzytesdfpioq.yepwdmrfzvverunt(var50)) {
                                                     case 191000659:
                                                         var50 ^= 446299186;
-                                                        return (boolean)((byte)(1918971615 ^ var50));
+                                                        return (((byte)(1918971615 ^ var50)) != 0);
                                                     case 1082735943:
                                                     default:
                                                         break label337;
                                                     case 1471777914:
-                                                        return (boolean)((byte)(1918971615 ^ var50));
+                                                        return (((byte)(1918971615 ^ var50)) != 0);
                                                     case 1517952352:
                                                 }
                                             }
@@ -1048,7 +1048,7 @@ public class PlayerUtils {
                                                 }
 
                                                 var50 ^= 286679713;
-                                                byte var32 = isAirBelow();
+                                                byte var32 = (byte)((isAirBelow()) ? 1 : 0);
                                                 if (var32 == (357027372 ^ var50)) {
                                                     var50 = m2254(var50, 584121765);
                                                     break label353;
@@ -1148,7 +1148,7 @@ public class PlayerUtils {
 
                                             if (xrwijzytesdfpioq.ziwgrbydnjojekxy(var50) == 72085739) {
                                                 var50 = m2254(var50, 515910351);
-                                                return (boolean)var81;
+                                                return (var81 != 0);
                                             }
                                             break label347;
                                         }
@@ -1172,7 +1172,7 @@ public class PlayerUtils {
                                         byte var39 = (byte)(583248017 ^ var50);
                                         if (xrwijzytesdfpioq.ziwgrbydnjojekxy(var50) == 371016841) {
                                             var50 = 1552612419 ^ var50;
-                                            return (boolean)var39;
+                                            return (var39 != 0);
                                         }
                                     } else {
                                         label306:
@@ -1180,9 +1180,9 @@ public class PlayerUtils {
                                             switch (xrwijzytesdfpioq.yepwdmrfzvverunt(var50)) {
                                                 case 157583172:
                                                     var50 ^= 361967233;
-                                                    return (boolean)((byte)(1918971615 ^ var50));
+                                                    return (((byte)(1918971615 ^ var50)) != 0);
                                                 case 728601378:
-                                                    return (boolean)((byte)(1918971615 ^ var50));
+                                                    return (((byte)(1918971615 ^ var50)) != 0);
                                                 case 806461001:
                                                     break;
                                                 case 2145057331:
@@ -1312,10 +1312,10 @@ public class PlayerUtils {
                     Minecraft var1 = f2240;
                     EntityPlayerSP var10 = var1.thePlayer;
                     PlayerCapabilities var11 = var10.capabilities;
-                    byte var12 = var11.allowFlying;
+                    byte var12 = (byte)((var11.allowFlying) ? 1 : 0);
                     if (var12 != (175665357 ^ var47)) {
                         var47 = m2254(var47, 967888003);
-                        return (boolean)((byte)(868793422 ^ var47));
+                        return (((byte)(868793422 ^ var47)) != 0);
                     }
 
                     if (xrwijzytesdfpioq.ziwgrbydnjojekxy(var47) != 1405322856) {
@@ -1326,10 +1326,10 @@ public class PlayerUtils {
                     Minecraft var13 = f2240;
                     EntityPlayerSP var14 = var13.thePlayer;
                     PlayerCapabilities var15 = var14.capabilities;
-                    byte var16 = var15.disableDamage;
+                    byte var16 = (byte)((var15.disableDamage) ? 1 : 0);
                     if (var16 != (1356144700 ^ var47)) {
                         var47 = 1662884978 ^ var47;
-                        return (boolean)((byte)(868793422 ^ var47));
+                        return (((byte)(868793422 ^ var47)) != 0);
                     }
 
                     if (xrwijzytesdfpioq.ziwgrbydnjojekxy(var47) != -2035744286) {
@@ -1387,12 +1387,12 @@ public class PlayerUtils {
                                 switch (xrwijzytesdfpioq.yepwdmrfzvverunt(var47)) {
                                     case 15542048:
                                         var47 ^= 1803597468;
-                                        return (boolean)((byte)(688635314 ^ var47));
+                                        return (((byte)(688635314 ^ var47)) != 0);
                                     case 773795704:
                                     default:
                                         break label287;
                                     case 1502548308:
-                                        return (boolean)((byte)(688635314 ^ var47));
+                                        return (((byte)(688635314 ^ var47)) != 0);
                                     case 2103167015:
                                 }
                             }
@@ -1462,7 +1462,7 @@ public class PlayerUtils {
                                     }
 
                                     var47 = m2254(var47, 1507578405);
-                                    return (boolean)((byte)(688635314 ^ var47));
+                                    return (((byte)(688635314 ^ var47)) != 0);
                                 }
                             }
                             break;
@@ -1515,11 +1515,11 @@ public class PlayerUtils {
 
                         var47 ^= 1382300875;
                         Block var32 = var9;
-                        byte var33 = var32 instanceof BlockAir;
+                        byte var33 = (byte)((var32 instanceof BlockAir) ? 1 : 0);
                         if (var33 == (1721454590 ^ var47)) {
                             if (xrwijzytesdfpioq.ziwgrbydnjojekxy(var47) == 886734835) {
                                 var47 = 593388805 ^ var47;
-                                return (boolean)((byte)(1170549499 ^ var47));
+                                return (((byte)(1170549499 ^ var47)) != 0);
                             }
                             break;
                         }
@@ -1659,7 +1659,7 @@ public class PlayerUtils {
 
         if (xrwijzytesdfpioq.ziwgrbydnjojekxy(var16) == 1715844691) {
             var16 = 625176910 ^ var16;
-            return (boolean)((byte)(1233897348 ^ var16));
+            return (((byte)(1233897348 ^ var16)) != 0);
         }
 
         while (true) {
@@ -1695,7 +1695,7 @@ public class PlayerUtils {
                                 EntityPlayerSP var18 = var1.thePlayer;
                                 if (var18 == null) {
                                     var80 = 900475220 ^ var80;
-                                    return (boolean)((byte)(553422135 ^ var80));
+                                    return (((byte)(553422135 ^ var80)) != 0);
                                 }
 
                                 if (xrwijzytesdfpioq.ziwgrbydnjojekxy(var80) != -1434115304) {
@@ -1713,7 +1713,7 @@ public class PlayerUtils {
                                 WorldClient var20 = var19.theWorld;
                                 if (var20 == null) {
                                     var80 = 15337265 ^ var80;
-                                    return (boolean)((byte)(553422135 ^ var80));
+                                    return (((byte)(553422135 ^ var80)) != 0);
                                 }
 
                                 if (xrwijzytesdfpioq.ziwgrbydnjojekxy(var80) != 11817009) {
@@ -1725,7 +1725,7 @@ public class PlayerUtils {
                                 if (var21 == null) {
                                     if (xrwijzytesdfpioq.ziwgrbydnjojekxy(var80) == -1092996592) {
                                         var80 = 925354869 ^ var80;
-                                        return (boolean)((byte)(553422135 ^ var80));
+                                        return (((byte)(553422135 ^ var80)) != 0);
                                     }
                                     break label424;
                                 }
@@ -1826,9 +1826,9 @@ public class PlayerUtils {
                                                         break;
                                                     case 175707947:
                                                         var80 ^= 1835935619;
-                                                        return (boolean)((byte)(1536824583 ^ var80));
+                                                        return (((byte)(1536824583 ^ var80)) != 0);
                                                     case 733873021:
-                                                        return (boolean)((byte)(1536824583 ^ var80));
+                                                        return (((byte)(1536824583 ^ var80)) != 0);
                                                     case 1824525507:
                                                     default:
                                                         break label425;
@@ -2008,11 +2008,11 @@ public class PlayerUtils {
 
                                                 var80 ^= 1160310666;
                                                 Block var63 = var17;
-                                                byte var64 = var63 instanceof BlockLiquid;
+                                                byte var64 = (byte)((var63 instanceof BlockLiquid) ? 1 : 0);
                                                 if (var64 != (983752503 ^ var80)) {
                                                     if (xrwijzytesdfpioq.ziwgrbydnjojekxy(var80) == -719914567) {
                                                         var80 = 2043810592 ^ var80;
-                                                        return (boolean)((byte)(1131465750 ^ var80));
+                                                        return (((byte)(1131465750 ^ var80)) != 0);
                                                     }
                                                     break label426;
                                                 }
@@ -2447,7 +2447,7 @@ public class PlayerUtils {
                         byte var39 = (byte)(826467821 ^ var29);
                         if (xrwijzytesdfpioq.ziwgrbydnjojekxy(var29) == -1978192023) {
                             var29 = 1447338679 ^ var29;
-                            return (boolean)var39;
+                            return (var39 != 0);
                         }
                         break label98;
                     }
@@ -2486,10 +2486,10 @@ public class PlayerUtils {
                                     case 57600888:
                                         break;
                                     case 60177468:
-                                        return (boolean)var23;
+                                        return (var23 != 0);
                                     case 157524901:
                                         var29 = 812327627 ^ var29;
-                                        return (boolean)var23;
+                                        return (var23 != 0);
                                     case 2050468654:
                                     default:
                                         break label99;
@@ -2583,7 +2583,7 @@ public class PlayerUtils {
                                                                                                                 var243 = 468782342
                                                                                                                     ^ var243;
                                                                                                                 Entity var1 = par0;
-                                                                                                                byte var21 = var1.canAttackWithItem();
+                                                                                                                byte var21 = (byte)((var1.canAttackWithItem()) ? 1 : 0);
                                                                                                                 if (var21
                                                                                                                     == (
                                                                                                                         1106586073
@@ -2607,9 +2607,11 @@ public class PlayerUtils {
                                                                                                                 Entity var22 = par0;
                                                                                                                 Minecraft var2 = f2240;
                                                                                                                 EntityPlayerSP var148 = var2.thePlayer;
-                                                                                                                byte var23 = var22.hitByEntity(
+                                                                                                                byte var23 = (byte)((var22.hitByEntity(
                                                                                                                     var148
-                                                                                                                );
+                                                                                                                )) ? 1 : 0);
+
+
                                                                                                                 if (var23
                                                                                                                     != (
                                                                                                                         985588110
@@ -2734,7 +2736,7 @@ public class PlayerUtils {
                                                                                                                     ^ var243;
                                                                                                                 ItemStack var32 = var31.getHeldItem();
                                                                                                                 Entity var150 = par0;
-                                                                                                                byte var151 = var150 instanceof EntityLivingBase;
+                                                                                                                byte var151 = (byte)((var150 instanceof EntityLivingBase) ? 1 : 0);
                                                                                                                 EnumCreatureAttribute var206;
                                                                                                                 if (var151
                                                                                                                     != (
@@ -2895,7 +2897,7 @@ public class PlayerUtils {
                                                                                                                     ^ var243;
                                                                                                                 Minecraft var37 = f2240;
                                                                                                                 EntityPlayerSP var38 = var37.thePlayer;
-                                                                                                                byte var39 = var38.isSprinting();
+                                                                                                                byte var39 = (byte)((var38.isSprinting()) ? 1 : 0);
                                                                                                                 if (var39
                                                                                                                     != (
                                                                                                                         1703113024
@@ -3066,7 +3068,7 @@ public class PlayerUtils {
                                                                                                                             ^ var243;
                                                                                                                         Minecraft var48 = f2240;
                                                                                                                         EntityPlayerSP var49 = var48.thePlayer;
-                                                                                                                        byte var50 = var49.onGround;
+                                                                                                                        byte var50 = (byte)((var49.onGround) ? 1 : 0);
                                                                                                                         if (var50
                                                                                                                             == (
                                                                                                                                 1754828048
@@ -3120,7 +3122,7 @@ public class PlayerUtils {
 
                                                                                                                             var243 = 2012659994
                                                                                                                                 ^ var243;
-                                                                                                                            byte var53 = var52.isOnLadder();
+                                                                                                                            byte var53 = (byte)((var52.isOnLadder()) ? 1 : 0);
                                                                                                                             if (var53
                                                                                                                                 == (
                                                                                                                                     1150047590
@@ -3214,7 +3216,7 @@ public class PlayerUtils {
 
                                                                                                                                 var243 = 1646268145
                                                                                                                                     ^ var243;
-                                                                                                                                byte var56 = var55.isInWater();
+                                                                                                                                byte var56 = (byte)((var55.isInWater()) ? 1 : 0);
                                                                                                                                 if (var56
                                                                                                                                     == (
                                                                                                                                         1616518017
@@ -3269,9 +3271,11 @@ public class PlayerUtils {
 
                                                                                                                                     var243 = 1929604820
                                                                                                                                         ^ var243;
-                                                                                                                                    byte var59 = var58.isPotionActive(
+                                                                                                                                    byte var59 = (byte)((var58.isPotionActive(
                                                                                                                                         var155
-                                                                                                                                    );
+                                                                                                                                    )) ? 1 : 0);
+
+
                                                                                                                                     if (var59
                                                                                                                                         == (
                                                                                                                                             1682726505
@@ -3628,7 +3632,7 @@ public class PlayerUtils {
                                                                                                                 var243 = 1762469202
                                                                                                                     ^ var243;
                                                                                                                 Entity var74 = par0;
-                                                                                                                byte var75 = var74 instanceof EntityLivingBase;
+                                                                                                                byte var75 = (byte)((var74 instanceof EntityLivingBase) ? 1 : 0);
                                                                                                                 if (var75
                                                                                                                     != (
                                                                                                                         1043800241
@@ -3709,7 +3713,7 @@ public class PlayerUtils {
                                                                                                                         var243 = 962240130
                                                                                                                             ^ var243;
                                                                                                                         Entity var77 = par0;
-                                                                                                                        byte var78 = var77.isBurning();
+                                                                                                                        byte var78 = (byte)((var77.isBurning()) ? 1 : 0);
                                                                                                                         if (var78
                                                                                                                             == (
                                                                                                                                 48659712
@@ -3826,10 +3830,13 @@ public class PlayerUtils {
                                                                                                                     var161
                                                                                                                 );
                                                                                                                 float var3 = var235;
-                                                                                                                byte var91 = var90.attackEntityFrom(
+                                                                                                                byte var91 = (byte)((var90.attackEntityFrom(
                                                                                                                     var162,
                                                                                                                     var3
-                                                                                                                );
+                                                                                                                )) ? 1 : 0);
+
+
+
                                                                                                                 if (var91
                                                                                                                     == (
                                                                                                                         630462820
@@ -4030,7 +4037,7 @@ public class PlayerUtils {
                                                                                                                         var243 = 155122720
                                                                                                                             ^ var243;
                                                                                                                         KeepSprint var99 = var20;
-                                                                                                                        byte var100 = var99.isEnabled();
+                                                                                                                        byte var100 = (byte)((var99.isEnabled()) ? 1 : 0);
                                                                                                                         if (var100
                                                                                                                             != (
                                                                                                                                 153440848
@@ -4255,7 +4262,7 @@ public class PlayerUtils {
                                                                                                                             ^ var243
                                                                                                                     );
                                                                                                                     var144.setSprinting(
-                                                                                                                        (boolean)var203
+                                                                                                                        (var203 != 0)
                                                                                                                     );
                                                                                                                     if (xrwijzytesdfpioq.ziwgrbydnjojekxy(
                                                                                                                             var243
@@ -4276,7 +4283,7 @@ public class PlayerUtils {
                                                                                                                 }
 
                                                                                                                 Entity var101 = par0;
-                                                                                                                byte var102 = var101 instanceof EntityPlayerMP;
+                                                                                                                byte var102 = (byte)((var101 instanceof EntityPlayerMP) ? 1 : 0);
                                                                                                                 if (var102
                                                                                                                     != (
                                                                                                                         39952685
@@ -4294,7 +4301,7 @@ public class PlayerUtils {
                                                                                                                     var243 = 466996896
                                                                                                                         ^ var243;
                                                                                                                     Entity var103 = par0;
-                                                                                                                    byte var104 = var103.velocityChanged;
+                                                                                                                    byte var104 = (byte)((var103.velocityChanged) ? 1 : 0);
                                                                                                                     if (var104
                                                                                                                         != (
                                                                                                                             431255437
@@ -4338,7 +4345,7 @@ public class PlayerUtils {
                                                                                                                             1513195413
                                                                                                                                 ^ var243
                                                                                                                         );
-                                                                                                                        var108.velocityChanged = (boolean)var175;
+                                                                                                                        var108.velocityChanged = (var175 != 0);
                                                                                                                         if (xrwijzytesdfpioq.ziwgrbydnjojekxy(
                                                                                                                                 var243
                                                                                                                             )
@@ -4620,7 +4627,7 @@ public class PlayerUtils {
                                                                                                                 var243 = 2072210511
                                                                                                                     ^ var243;
                                                                                                                 Entity var125 = par0;
-                                                                                                                byte var126 = var125 instanceof EntityLivingBase;
+                                                                                                                byte var126 = (byte)((var125 instanceof EntityLivingBase) ? 1 : 0);
                                                                                                                 if (var126
                                                                                                                     != (
                                                                                                                         649439160
@@ -4679,7 +4686,7 @@ public class PlayerUtils {
 
                                                                                                                 var243 ^= 211686222;
                                                                                                                 Entity var131 = par0;
-                                                                                                                byte var132 = var131 instanceof EntityLivingBase;
+                                                                                                                byte var132 = (byte)((var131 instanceof EntityLivingBase) ? 1 : 0);
                                                                                                                 if (var132
                                                                                                                     != (
                                                                                                                         1628556594
@@ -5844,11 +5851,11 @@ public class PlayerUtils {
                                         switch (xrwijzytesdfpioq.yepwdmrfzvverunt(var55)) {
                                             case 86424774:
                                                 var55 ^= 553093504;
-                                                return (boolean)((byte)(348349016 ^ var55));
+                                                return (((byte)(348349016 ^ var55)) != 0);
                                             case 158950947:
                                                 break;
                                             case 741137053:
-                                                return (boolean)((byte)(348349016 ^ var55));
+                                                return (((byte)(348349016 ^ var55)) != 0);
                                             case 908292429:
                                             default:
                                                 break label264;
@@ -5951,11 +5958,11 @@ public class PlayerUtils {
 
                                     var55 = 1577558435 ^ var55;
                                     Block var35 = var13;
-                                    byte var36 = var35 instanceof BlockLiquid;
+                                    byte var36 = (byte)((var35 instanceof BlockLiquid) ? 1 : 0);
                                     if (var36 != (1744766410 ^ var55)) {
                                         if (xrwijzytesdfpioq.ziwgrbydnjojekxy(var55) == 1073229395) {
                                             var55 = 895738114 ^ var55;
-                                            return (boolean)((byte)(1386013897 ^ var55));
+                                            return (((byte)(1386013897 ^ var55)) != 0);
                                         }
 
                                         do {

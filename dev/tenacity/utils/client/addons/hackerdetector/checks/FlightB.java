@@ -86,7 +86,7 @@ public class FlightB extends Detection {
 
                         var16 ^= 396400453;
                         EntityPlayer var11 = par0;
-                        byte var12 = MovementUtils.isMoving(var11);
+                        byte var12 = (byte)((MovementUtils.isMoving(var11)) ? 1 : 0);
                         if (var12 != (168139236 ^ var16)) {
                             if (xrwijzytesdfpioq.ziwgrbydnjojekxy(var16) != 1345113888) {
                                 break label132;
@@ -127,7 +127,7 @@ public class FlightB extends Detection {
 
                             if (xrwijzytesdfpioq.ziwgrbydnjojekxy(var16) == -824897981) {
                                 var16 = m1533(var16, 1100961039);
-                                return (boolean)var13;
+                                return (var13 != 0);
                             }
                             break label113;
                         }
@@ -155,7 +155,7 @@ public class FlightB extends Detection {
                 byte var32 = (byte)(737435588 ^ var16);
                 if (xrwijzytesdfpioq.ziwgrbydnjojekxy(var16) == 1604517409) {
                     var16 = 330410755 ^ var16;
-                    return (boolean)var32;
+                    return (var32 != 0);
                 }
                 break label132;
             }

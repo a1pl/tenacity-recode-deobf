@@ -22,10 +22,10 @@ import thpirxhcgbnlbfjy.xrwijzytesdfpioq;
 
 public final class C136 extends C73 {
     private static Field f3000;
-    private final C216 f3001;
-    private final C297 f3002;
-    private final C136.RawMouseHelper f3003;
-    private final C238 f3004;
+    private C216 f3001;
+    private C297 f3002;
+    private C136.RawMouseHelper f3003;
+    private C238 f3004;
     private MouseHelper f3005;
     private boolean f3006;
     private static int f3007;
@@ -2085,7 +2085,7 @@ public final class C136 extends C73 {
     }
 
     private static final class RawMouseHelper extends MouseHelper {
-        private final C136 f802;
+        private C136 f802;
         private static int f803;
         private transient int f804;
         private static String[] f805 = new String[13];

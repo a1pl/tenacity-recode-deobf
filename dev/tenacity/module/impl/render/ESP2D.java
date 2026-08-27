@@ -146,14 +146,14 @@ public class ESP2D extends Module {
         }
     }
 
-    @Override
+
     public void onNametagRenderEvent(NametagRenderEvent par0) {
         if (this.f2866.isEnabled()) {
             par0.cancel();
         }
     }
 
-    @Override
+
     public void onRender3DEvent(Render3DEvent par0) {
         this.m3006();
         if (mc.theWorld != null && mc.thePlayer != null) {
@@ -283,7 +283,7 @@ public class ESP2D extends Module {
         }
     }
 
-    @Override
+
     public void onRender2DEvent(LockedResolution par0) {
         if (this.f2858.is("Custom")) {
             if (this.f2859.isRainbow()) {
@@ -537,7 +537,7 @@ public class ESP2D extends Module {
     private static final class EntityRenderEntry {
         Entity entity;
         EntityLivingBase living;
-        final Vector4f pos = new Vector4f();
+        Vector4f pos = new Vector4f();
         String nametagText;
         float nametagTextWidth;
         int healthColorRGB;

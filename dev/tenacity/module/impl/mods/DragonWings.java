@@ -19,7 +19,7 @@ public class DragonWings extends Module {
         this.addSettings(this.f3030, this.f3031);
     }
 
-    @Override
+
     public void onRendererLivingEntityEvent(Vector3d par0) {
         if (par0.isPost() && par0.getEntity() == mc.thePlayer && !mc.thePlayer.isInvisible()) {
             this.f3032.renderWings(mc.thePlayer, par0.getPartialTicks(), this.f3030.getValue(), this.f3031.getColor());

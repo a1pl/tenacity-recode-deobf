@@ -170,7 +170,7 @@ public final class AuraTargetUtils {
                                                                                                 label1347:
                                                                                                 while (true) {
                                                                                                     Iterator var20 = var8;
-                                                                                                    byte var21 = var20.hasNext();
+                                                                                                    byte var21 = (byte)((var20.hasNext()) ? 1 : 0);
                                                                                                     if (var21
                                                                                                         == (
                                                                                                             496037521
@@ -222,7 +222,7 @@ public final class AuraTargetUtils {
 
                                                                                                     var91 ^= 1586157743;
                                                                                                     Entity var25 = var9;
-                                                                                                    byte var26 = var25 instanceof EntityLivingBase;
+                                                                                                    byte var26 = (byte)((var25 instanceof EntityLivingBase) ? 1 : 0);
                                                                                                     if (var26
                                                                                                         == (
                                                                                                             1604395241
@@ -467,7 +467,7 @@ public final class AuraTargetUtils {
                                                                                                                 1176657557
                                                                                                             );
                                                                                                             EntityLivingBase var30 = var10;
-                                                                                                            byte var31 = var30.isDead;
+                                                                                                            byte var31 = (byte)((var30.isDead) ? 1 : 0);
                                                                                                             if (var31
                                                                                                                 == (
                                                                                                                     153708811
@@ -621,7 +621,7 @@ public final class AuraTargetUtils {
                                                                                                                             1622630470
                                                                                                                         );
                                                                                                                         EntityLivingBase var37 = var10;
-                                                                                                                        byte var38 = var37 instanceof EntityArmorStand;
+                                                                                                                        byte var38 = (byte)((var37 instanceof EntityArmorStand) ? 1 : 0);
                                                                                                                         if (var38
                                                                                                                             == (
                                                                                                                                 1448593827
@@ -663,7 +663,7 @@ public final class AuraTargetUtils {
                                                                                                                             var91 = 582094058
                                                                                                                                 ^ var91;
                                                                                                                             EntityLivingBase var39 = var10;
-                                                                                                                            byte var40 = var39 instanceof EntityBat;
+                                                                                                                            byte var40 = (byte)((var39 instanceof EntityBat) ? 1 : 0);
                                                                                                                             if (var40
                                                                                                                                 != (
                                                                                                                                     1961215305
@@ -787,7 +787,7 @@ public final class AuraTargetUtils {
                                                                                                                                 var91 = 340092845
                                                                                                                                     ^ var91;
                                                                                                                                 EntityLivingBase var41 = var10;
-                                                                                                                                byte var42 = var41 instanceof EntityPlayer;
+                                                                                                                                byte var42 = (byte)((var41 instanceof EntityPlayer) ? 1 : 0);
                                                                                                                                 if (var42
                                                                                                                                     != (
                                                                                                                                         1621140196
@@ -865,7 +865,7 @@ public final class AuraTargetUtils {
                                                                                                                                     var91 = 1299481567
                                                                                                                                         ^ var91;
                                                                                                                                     EntityPlayer var69 = var11;
-                                                                                                                                    byte var70 = var69.isInvisible();
+                                                                                                                                    byte var70 = (byte)((var69.isInvisible()) ? 1 : 0);
                                                                                                                                     if (var70
                                                                                                                                         != (
                                                                                                                                             227622383
@@ -906,7 +906,7 @@ public final class AuraTargetUtils {
 
                                                                                                                                         var91 = 1401611531
                                                                                                                                             ^ var91;
-                                                                                                                                        byte var71 = par2;
+                                                                                                                                        byte var71 = (byte)((par2) ? 1 : 0);
                                                                                                                                         if (var71
                                                                                                                                             == (
                                                                                                                                                 1578883300
@@ -1059,9 +1059,11 @@ public final class AuraTargetUtils {
                                                                                                                                     }
 
                                                                                                                                     EntityPlayer var72 = var11;
-                                                                                                                                    byte var73 = Teams.isSameTeam(
+                                                                                                                                    byte var73 = (byte)((Teams.isSameTeam(
                                                                                                                                         var72
-                                                                                                                                    );
+                                                                                                                                    )) ? 1 : 0);
+
+
                                                                                                                                     if (var73
                                                                                                                                         != (
                                                                                                                                             849797543
@@ -1170,9 +1172,11 @@ public final class AuraTargetUtils {
                                                                                                                                         635053330
                                                                                                                                     );
                                                                                                                                     EntityPlayer var74 = var11;
-                                                                                                                                    byte var75 = TeamUtils.isFriend(
+                                                                                                                                    byte var75 = (byte)((TeamUtils.isFriend(
                                                                                                                                         var74
-                                                                                                                                    );
+                                                                                                                                    )) ? 1 : 0);
+
+
                                                                                                                                     if (var75
                                                                                                                                         != (
                                                                                                                                             394052789
@@ -1304,9 +1308,11 @@ public final class AuraTargetUtils {
                                                                                                                                         965964841
                                                                                                                                     );
                                                                                                                                     EntityPlayer var76 = var11;
-                                                                                                                                    byte var77 = AntiBot.isBot(
+                                                                                                                                    byte var77 = (byte)((AntiBot.isBot(
                                                                                                                                         var76
-                                                                                                                                    );
+                                                                                                                                    )) ? 1 : 0);
+
+
                                                                                                                                     if (var77
                                                                                                                                         != (
                                                                                                                                             787460252
@@ -1563,7 +1569,7 @@ public final class AuraTargetUtils {
                                                                                                                                         }
 
                                                                                                                                         EntityLivingBase var43 = var10;
-                                                                                                                                        byte var44 = var43 instanceof EntityAnimal;
+                                                                                                                                        byte var44 = (byte)((var43 instanceof EntityAnimal) ? 1 : 0);
                                                                                                                                         if (var44
                                                                                                                                             == (
                                                                                                                                                 1151828833
@@ -1583,7 +1589,7 @@ public final class AuraTargetUtils {
                                                                                                                                             var91 = 1331041248
                                                                                                                                                 ^ var91;
                                                                                                                                             EntityLivingBase var45 = var10;
-                                                                                                                                            byte var46 = var45 instanceof EntityVillager;
+                                                                                                                                            byte var46 = (byte)((var45 instanceof EntityVillager) ? 1 : 0);
                                                                                                                                             if (var46
                                                                                                                                                 == (
                                                                                                                                                     200380545
@@ -1625,7 +1631,7 @@ public final class AuraTargetUtils {
                                                                                                                                                 var91 = 314690514
                                                                                                                                                     ^ var91;
                                                                                                                                                 EntityLivingBase var47 = var10;
-                                                                                                                                                byte var48 = var47 instanceof EntitySquid;
+                                                                                                                                                byte var48 = (byte)((var47 instanceof EntitySquid) ? 1 : 0);
                                                                                                                                                 if (var48
                                                                                                                                                     == (
                                                                                                                                                         422599507
@@ -1636,7 +1642,7 @@ public final class AuraTargetUtils {
                                                                                                                                                     var91 = 1368239780
                                                                                                                                                         ^ var91;
                                                                                                                                                     EntityLivingBase var49 = var10;
-                                                                                                                                                    byte var50 = var49 instanceof EntityMob;
+                                                                                                                                                    byte var50 = (byte)((var49 instanceof EntityMob) ? 1 : 0);
                                                                                                                                                     if (var50
                                                                                                                                                         == (
                                                                                                                                                             1220408823
@@ -1656,7 +1662,7 @@ public final class AuraTargetUtils {
                                                                                                                                                         var91 = 1942932690
                                                                                                                                                             ^ var91;
                                                                                                                                                         EntityLivingBase var51 = var10;
-                                                                                                                                                        byte var52 = var51 instanceof EntitySlime;
+                                                                                                                                                        byte var52 = (byte)((var51 instanceof EntitySlime) ? 1 : 0);
                                                                                                                                                         if (var52
                                                                                                                                                             == (
                                                                                                                                                                 997407013
@@ -1698,7 +1704,7 @@ public final class AuraTargetUtils {
                                                                                                                                                             var91 = 1212802995
                                                                                                                                                                 ^ var91;
                                                                                                                                                             EntityLivingBase var53 = var10;
-                                                                                                                                                            byte var54 = var53 instanceof EntityIronGolem;
+                                                                                                                                                            byte var54 = (byte)((var53 instanceof EntityIronGolem) ? 1 : 0);
                                                                                                                                                             if (var54
                                                                                                                                                                 == (
                                                                                                                                                                     1933237910
@@ -1759,7 +1765,7 @@ public final class AuraTargetUtils {
                                                                                                                                                         }
                                                                                                                                                     }
 
-                                                                                                                                                    byte var55 = par1;
+                                                                                                                                                    byte var55 = (byte)((par1) ? 1 : 0);
                                                                                                                                                     if (var55
                                                                                                                                                         == (
                                                                                                                                                             371070809
@@ -1936,7 +1942,7 @@ public final class AuraTargetUtils {
                                                                                                                                             }
                                                                                                                                         }
 
-                                                                                                                                        byte var66 = par0;
+                                                                                                                                        byte var66 = (byte)((par0) ? 1 : 0);
                                                                                                                                         if (var66
                                                                                                                                             == (
                                                                                                                                                 442266789
@@ -2033,7 +2039,7 @@ public final class AuraTargetUtils {
                                                                                                                                     }
                                                                                                                                 }
 
-                                                                                                                                byte var56 = par3;
+                                                                                                                                byte var56 = (byte)((par3) ? 1 : 0);
                                                                                                                                 if (var56
                                                                                                                                     == (
                                                                                                                                         1430189500
@@ -2095,9 +2101,11 @@ public final class AuraTargetUtils {
                                                                                                                                     Minecraft var57 = f1196;
                                                                                                                                     EntityPlayerSP var58 = var57.thePlayer;
                                                                                                                                     EntityLivingBase var84 = var10;
-                                                                                                                                    byte var59 = var58.canEntityBeSeen(
+                                                                                                                                    byte var59 = (byte)((var58.canEntityBeSeen(
                                                                                                                                         var84
-                                                                                                                                    );
+                                                                                                                                    )) ? 1 : 0);
+
+
                                                                                                                                     if (var59
                                                                                                                                         == (
                                                                                                                                             1962120746
@@ -3067,7 +3075,7 @@ public final class AuraTargetUtils {
                     throw new IOException("double");
                 } else {
                     var11 = 87373108 ^ var11;
-                    return (boolean)var26;
+                    return (var26 != 0);
                 }
             } else {
                 label100:
@@ -3127,7 +3135,7 @@ public final class AuraTargetUtils {
                         }
 
                         var11 = 830307679 ^ var11;
-                        return (boolean)var7;
+                        return (var7 != 0);
                     }
                 }
 

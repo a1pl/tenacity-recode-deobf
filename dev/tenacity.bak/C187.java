@@ -12,8 +12,8 @@ import thpirxhcgbnlbfjy.xrwijzytesdfpioq;
 
 public class C187 extends Format {
     private static final long serialVersionUID = -4329119827877627683L;
-    private final Format f1095;
-    private final Format f1096;
+    private Format f1095;
+    private Format f1096;
     private static int f1097;
     private transient int f1098;
     private static String[] f1099 = new String[17];

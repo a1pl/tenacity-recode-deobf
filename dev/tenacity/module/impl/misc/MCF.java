@@ -69,7 +69,7 @@ public class MCF extends Module {
                                 if (xrwijzytesdfpioq.ziwgrbydnjojekxy(var75) == -559488213) {
                                     var75 ^= 1328336034;
                                     Minecraft var2 = mc;
-                                    byte var8 = var2.inGameHasFocus;
+                                    byte var8 = (byte)((var2.inGameHasFocus) ? 1 : 0);
                                     if (var8 == (888672455 ^ var75)) {
                                         var75 = m3308(var75, 1179185180);
                                         return;
@@ -80,7 +80,7 @@ public class MCF extends Module {
                                         Minecraft var9 = mc;
                                         GameSettings var10 = var9.gameSettings;
                                         KeyBinding var11 = var10.keyBindPickBlock;
-                                        byte var12 = var11.isKeyDown();
+                                        byte var12 = (byte)((var11.isKeyDown()) ? 1 : 0);
                                         var5 = var12;
                                         label331:
                                         if (xrwijzytesdfpioq.ziwgrbydnjojekxy(var75) == -1752267927) {
@@ -93,7 +93,7 @@ public class MCF extends Module {
 
                                                 var75 ^= 1273136163;
                                                 MCF var14 = this;
-                                                byte var15 = var14.f3121;
+                                                byte var15 = (byte)((var14.f3121) ? 1 : 0);
                                                 if (var15 != (931500363 ^ var75)) {
                                                     while (true) {
                                                         switch (xrwijzytesdfpioq.yepwdmrfzvverunt(var75)) {
@@ -131,7 +131,7 @@ public class MCF extends Module {
                                                 Minecraft var18 = mc;
                                                 MovingObjectPosition var19 = var18.objectMouseOver;
                                                 Entity var20 = var19.entityHit;
-                                                byte var21 = var20 instanceof EntityPlayer;
+                                                byte var21 = (byte)((var20 instanceof EntityPlayer) ? 1 : 0);
                                                 if (var21 == (575769818 ^ var75)) {
                                                     var75 = m3308(var75, 1356950529);
                                                     return;
@@ -171,7 +171,7 @@ public class MCF extends Module {
 
                                                 var75 = 1567285941 ^ var75;
                                                 String var29 = var7;
-                                                byte var30 = FriendCommand.isFriend(var29);
+                                                byte var30 = (byte)((FriendCommand.isFriend(var29)) ? 1 : 0);
                                                 if (var30 != (171664138 ^ var75)) {
                                                     if (xrwijzytesdfpioq.ziwgrbydnjojekxy(var75) != 1373313104) {
                                                         do {
@@ -323,7 +323,7 @@ public class MCF extends Module {
                                                 var75 = 439961545 ^ var75;
                                                 MCF var35 = this;
                                                 byte var42 = (byte)(246046821 ^ var75);
-                                                var35.f3121 = (boolean)var42;
+                                                var35.f3121 = (var42 != 0);
                                                 if (xrwijzytesdfpioq.ziwgrbydnjojekxy(var75) != 1968374560) {
                                                     while (true) {
                                                         while (xrwijzytesdfpioq.ziwgrbydnjojekxy(var75) != 1968374560) {
@@ -446,7 +446,7 @@ public class MCF extends Module {
                                 var75 = 75020556 ^ var75;
                                 MCF var40 = this;
                                 byte var46 = (byte)(1256250042 ^ var75);
-                                var40.f3121 = (boolean)var46;
+                                var40.f3121 = (var46 != 0);
                                 if (xrwijzytesdfpioq.ziwgrbydnjojekxy(var75) != 1460065746) {
                                     do {
                                         while (xrwijzytesdfpioq.ziwgrbydnjojekxy(var75) != 1460065746) {

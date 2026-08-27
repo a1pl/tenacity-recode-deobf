@@ -228,7 +228,7 @@ public class CommandClone extends CommandBase {
     }
 
     static class StaticCloneData {
-        public final BlockPos pos;
+        public BlockPos pos;
         public final IBlockState blockState;
         public final NBTTagCompound compound;
 

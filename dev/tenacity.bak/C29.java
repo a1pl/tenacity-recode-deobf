@@ -17,12 +17,12 @@ import net.minecraft.util.AxisAlignedBB;
 import thpirxhcgbnlbfjy.xrwijzytesdfpioq;
 
 public class C29 extends C73 {
-    private final C53 f128;
-    private final C61 f129;
-    private final C313 f130;
+    private C53 f128;
+    private C61 f129;
+    private C313 f130;
     private boolean f131;
     private double f132;
-    private final List<Packet> f133;
+    private List<Packet> f133;
     private static int f134;
     private transient int f135;
     private static String[] f136 = new String[13];

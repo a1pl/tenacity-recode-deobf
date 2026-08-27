@@ -64,7 +64,7 @@ public class EntityCulling extends Module {
             : shouldPerformCulling && par0.worldObj == mc.thePlayer.worldObj && m1300(par0);
     }
 
-    @Override
+
     public void onRendererLivingEntityEvent(Vector3d par0) {
         if (!par0.isPost() && shouldPerformCulling) {
             EntityLivingBase var2 = par0.getEntity();
@@ -116,7 +116,7 @@ public class EntityCulling extends Module {
         }
     }
 
-    @Override
+
     public void onRenderTickEvent(RenderTickEvent par0) {
         if (par0.isPre()) {
             mc.addScheduledTask(this::m1299);

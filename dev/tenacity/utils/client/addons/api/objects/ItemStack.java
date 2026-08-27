@@ -89,7 +89,7 @@ public class ItemStack {
     }
 
     public List<String> getTooltip() {
-        return this.itemStack.getTooltip(Minecraft.getInstance().player, true);
+        return this.itemStack.getTooltip(Minecraft.getMinecraft().player, true);
     }
 
     public List<Object[]> getEnchantments() {

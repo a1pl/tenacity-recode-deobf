@@ -115,7 +115,7 @@ public class BlockPattern {
     }
 
     public static class PatternHelper {
-        private final BlockPos pos;
+        private BlockPos pos;
         private final EnumFacing finger;
         private final EnumFacing thumb;
         private final LoadingCache<BlockPos, BlockWorldState> lcache;

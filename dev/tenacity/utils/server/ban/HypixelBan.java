@@ -15,10 +15,10 @@ public class HypixelBan {
     private static final SimpleDateFormat f2688;
     @Expose
     @SerializedName("reason")
-    private final HypixelBan.Reason reason;
+    private HypixelBan.Reason reason;
     @Expose
     @SerializedName("unbanDate")
-    private final long unbanDate;
+    private long unbanDate;
     private static int f2689;
     private transient int f2690;
     private static String[] f2691 = new String[15];
@@ -560,7 +560,7 @@ public class HypixelBan {
         @SerializedName("misc")
         MISC;
 
-        private final String f673;
+        private String f673;
 
         public String getName() {
             int var5 = 1343729012 ^ 1004781864 ^ 944032393;

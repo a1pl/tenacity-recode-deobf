@@ -10,8 +10,8 @@ import thpirxhcgbnlbfjy.xrwijzytesdfpioq;
 
 public class FloatSetting extends Setting {
     private float f446;
-    private final float f447;
-    private final float f448;
+    private float f447;
+    private float f448;
     private static int f449;
     private transient int f450;
     private static byte[] f451 = m311();

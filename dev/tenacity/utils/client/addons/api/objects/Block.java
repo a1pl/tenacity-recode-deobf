@@ -8,7 +8,7 @@ import net.minecraft.util.ResourceLocation;
 
 public class Block {
 
-    private static final Minecraft mc = Minecraft.getInstance();
+    private static final Minecraft mc = Minecraft.getMinecraft();
 
     public String type;
     public String name;
@@ -28,7 +28,7 @@ public class Block {
         this.name = registryName == null ? "air" : registryName.getResourcePath();
 
         this.interactable = BlockUtil.isInteractable(blockPos);
-        this.variant = block.getMetaFromState(mc.world.getBlockState(blockPos));
+        this.variant = block.getMetaFromState(mc.theWorld.getBlockState(blockPos));
         this.height = block.getBlockBoundsMaxY() - block.getBlockBoundsMinY();
         this.width = block.getBlockBoundsMaxX() - block.getBlockBoundsMinX();
         this.length = block.getBlockBoundsMaxZ() - block.getBlockBoundsMinZ();
@@ -42,7 +42,7 @@ public class Block {
     }
 
     public Block(int x, int y, int z) {
-        this(mc.world.getBlockState(new BlockPos(x, y, z)), new BlockPos(x, y, z));
+        this(mc.theWorld.getBlockState(new BlockPos(x, y, z)), new BlockPos(x, y, z));
     }
 
     public Block(Vec3 position) {

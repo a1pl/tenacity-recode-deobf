@@ -13,7 +13,7 @@ import net.minecraft.util.IChatComponent;
 import thpirxhcgbnlbfjy.xrwijzytesdfpioq;
 
 public final class C387 extends C73 {
-    private final C53 f2397;
+    private C53 f2397;
     private static int f2398;
     private transient int f2399;
     private static String[] f2400 = new String[15];

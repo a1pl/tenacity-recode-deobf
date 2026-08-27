@@ -40,23 +40,23 @@ import net.minecraft.util.StringUtils;
 import thpirxhcgbnlbfjy.xrwijzytesdfpioq;
 
 public class AutoHypixel extends Module {
-    private final BooleanSetting f1661;
-    private final StringSetting f1662;
-    private final BooleanSetting f1663;
-    private final NumberSetting f1664;
-    private final ModeSetting f1665;
-    private final ModeSetting f1666;
-    private final ModeSetting f1667;
-    private final ModeSetting f1668;
-    private final BooleanSetting f1669;
-    private final BooleanSetting f1670;
+    private BooleanSetting f1661;
+    private StringSetting f1662;
+    private BooleanSetting f1663;
+    private NumberSetting f1664;
+    private ModeSetting f1665;
+    private ModeSetting f1666;
+    private ModeSetting f1667;
+    private ModeSetting f1668;
+    private BooleanSetting f1669;
+    private BooleanSetting f1670;
     private static final String f1671 = "hypixelBookOverride";
     private static final String f1672 = "Please read and agree to our policies and rules to continue playing on the Hypixel Server.";
     private static final String f1673 = "/policies accept";
-    private final TimerUtil f1674;
+    private TimerUtil f1674;
     private String f1675;
-    private final TimerUtil f1676;
-    private final TimerUtil f1677;
+    private TimerUtil f1676;
+    private TimerUtil f1677;
     private GuiScreenBook f1678;
     private static int f1679;
     private transient int f1680;
@@ -519,7 +519,7 @@ public class AutoHypixel extends Module {
         if (xrwijzytesdfpioq.ziwgrbydnjojekxy(var14) == -139422023) {
             var14 ^= 954034439;
             WorldEvent var2 = par0;
-            byte var4 = var2 instanceof WorldEvent.Load;
+            byte var4 = (byte)((var2 instanceof WorldEvent.Load) ? 1 : 0);
             if (var4 == (103513040 ^ var14)) {
                 var14 = 21480887 ^ var14;
                 return;
@@ -601,7 +601,7 @@ public class AutoHypixel extends Module {
                         var33 = 152257672 ^ var33;
                         AutoHypixel var2 = this;
                         BooleanSetting var5 = var2.f1670;
-                        byte var6 = var5.isEnabled();
+                        byte var6 = (byte)((var5.isEnabled()) ? 1 : 0);
                         if (var6 == (1324536684 ^ var33)) {
                             if (xrwijzytesdfpioq.ziwgrbydnjojekxy(var33) == 2006358882) {
                                 var33 = 1235384510 ^ var33;
@@ -642,7 +642,7 @@ public class AutoHypixel extends Module {
                         AutoHypixel var8 = this;
                         TimerUtil var9 = var8.f1677;
                         long var23 = 1000L;
-                        byte var10 = var9.hasTimeElapsed(var23);
+                        byte var10 = (byte)((var9.hasTimeElapsed(var23)) ? 1 : 0);
                         if (var10 == (908863954 ^ var33)) {
                             if (xrwijzytesdfpioq.ziwgrbydnjojekxy(var33) == -1319022959) {
                                 var33 = 2128263667 ^ var33;
@@ -654,7 +654,7 @@ public class AutoHypixel extends Module {
                         var33 = m1527(var33, 1460348562);
                         Minecraft var11 = mc;
                         GuiScreen var12 = var11.currentScreen;
-                        byte var13 = var12 instanceof GuiScreenBook;
+                        byte var13 = (byte)((var12 instanceof GuiScreenBook) ? 1 : 0);
                         if (var13 == (1629949760 ^ var33)) {
                             if (xrwijzytesdfpioq.ziwgrbydnjojekxy(var33) == 154696195) {
                                 var33 = 1016438481 ^ var33;
@@ -702,7 +702,7 @@ public class AutoHypixel extends Module {
                                     case 783420045:
                                         AutoHypixel var18 = this;
                                         GuiScreenBook var27 = var4;
-                                        byte var19 = var18.m1468(var27);
+                                        byte var19 = (byte)((var18.m1468(var27)) ? 1 : 0);
                                         if (var19 == (2052589231 ^ var33)) {
                                             var33 = 111391861 ^ var33;
                                             return;
@@ -823,7 +823,7 @@ public class AutoHypixel extends Module {
         }
     }
 
-    @Override
+
     public void onMotionEvent(Location par0) {
         int var35;
         label108: {
@@ -876,7 +876,7 @@ public class AutoHypixel extends Module {
                             TimerUtil var20 = var19.f1674;
                             double var3 = var7;
                             long var27 = (long)var3;
-                            byte var21 = var20.hasTimeElapsed(var27);
+                            byte var21 = (byte)((var20.hasTimeElapsed(var27)) ? 1 : 0);
                             if (var21 == (140212357 ^ var35)) {
                                 var35 = 1913771152 ^ var35;
                                 return;
@@ -990,7 +990,7 @@ public class AutoHypixel extends Module {
                                 var78 = 968208274 ^ 857605343 ^ 1259346097;
                                 if (xrwijzytesdfpioq.ziwgrbydnjojekxy(var78) == 232628194) {
                                     var78 = 1080565009 ^ var78;
-                                    byte var2 = ServerUtils.isGeniuneHypixel();
+                                    byte var2 = (byte)((ServerUtils.isGeniuneHypixel()) ? 1 : 0);
                                     if (var2 == (30650093 ^ var78)) {
                                         while (true) {
                                             switch (xrwijzytesdfpioq.yepwdmrfzvverunt(var78)) {
@@ -1036,7 +1036,7 @@ public class AutoHypixel extends Module {
                                     var78 ^= 1696525584;
                                     AutoHypixel var14 = this;
                                     BooleanSetting var15 = var14.f1669;
-                                    byte var16 = var15.isEnabled();
+                                    byte var16 = (byte)((var15.isEnabled()) ? 1 : 0);
                                     if (var16 == (615898596 ^ var78)) {
                                         var78 = m1527(var78, 863958971);
                                     } else {
@@ -1047,7 +1047,7 @@ public class AutoHypixel extends Module {
                                         var78 = 425713890 ^ var78;
                                         String var17 = var5;
                                         String var3 = kxzvjphbro(m1483(), var78);
-                                        byte var18 = var17.equals(var3);
+                                        byte var18 = (byte)((var17.equals(var3)) ? 1 : 0);
                                         if (var18 != (1038761222 ^ var78)) {
                                             if (xrwijzytesdfpioq.ziwgrbydnjojekxy(var78) == -279844815) {
                                                 var78 = 719607184 ^ var78;
@@ -1090,7 +1090,7 @@ public class AutoHypixel extends Module {
 
                                     AutoHypixel var19 = this;
                                     BooleanSetting var20 = var19.f1661;
-                                    byte var21 = var20.isEnabled();
+                                    byte var21 = (byte)((var20.isEnabled()) ? 1 : 0);
                                     if (var21 != (399190623 ^ var78)) {
                                         if (xrwijzytesdfpioq.ziwgrbydnjojekxy(var78) != -1101442312) {
                                             do {
@@ -1105,7 +1105,7 @@ public class AutoHypixel extends Module {
                                         var78 = 27885766 ^ var78;
                                         AutoHypixel var22 = this;
                                         String var53 = var5;
-                                        byte var23 = var22.m1465(var53);
+                                        byte var23 = (byte)((var22.m1465(var53)) ? 1 : 0);
                                         if (var23 != (375564953 ^ var78)) {
                                             if (xrwijzytesdfpioq.ziwgrbydnjojekxy(var78) != -1290447672) {
                                                 do {
@@ -1123,7 +1123,7 @@ public class AutoHypixel extends Module {
                                             AutoHypixel var24 = this;
                                             TimerUtil var25 = var24.f1676;
                                             long var54 = 5000L;
-                                            byte var26 = var25.hasTimeElapsed(var54);
+                                            byte var26 = (byte)((var25.hasTimeElapsed(var54)) ? 1 : 0);
                                             if (var26 != (1183786853 ^ var78)) {
                                                 if (xrwijzytesdfpioq.ziwgrbydnjojekxy(var78) != 880360234) {
                                                     do {
@@ -1172,7 +1172,7 @@ public class AutoHypixel extends Module {
 
                                     AutoHypixel var33 = this;
                                     BooleanSetting var34 = var33.f1663;
-                                    byte var35 = var34.isEnabled();
+                                    byte var35 = (byte)((var34.isEnabled()) ? 1 : 0);
                                     if (var35 == (821309481 ^ var78)) {
                                         var78 = m1527(var78, 1874481481);
                                         return;
@@ -1211,7 +1211,7 @@ public class AutoHypixel extends Module {
                                         AutoHypixel var41 = this;
                                         ModeSetting var42 = var41.f1665;
                                         String var62 = kxzvjphbro(m1478(), var78);
-                                        byte var43 = var42.is(var62);
+                                        byte var43 = (byte)((var42.is(var62)) ? 1 : 0);
                                         if (var43 != (1772348864 ^ var78)) {
                                             while (true) {
                                                 switch (xrwijzytesdfpioq.yepwdmrfzvverunt(var78)) {
@@ -1232,7 +1232,7 @@ public class AutoHypixel extends Module {
                                             var78 = 426122230 ^ var78;
                                             AutoHypixel var44 = this;
                                             String var63 = var5;
-                                            byte var45 = var44.m1465(var63);
+                                            byte var45 = (byte)((var44.m1465(var63)) ? 1 : 0);
                                             if (var45 == (1892023862 ^ var78)) {
                                                 var78 = m1527(var78, 797679446);
                                                 return;
@@ -1477,7 +1477,7 @@ public class AutoHypixel extends Module {
                             label169:
                             while (true) {
                                 Iterator var14 = var5;
-                                byte var15 = var14.hasNext();
+                                byte var15 = (byte)((var14.hasNext()) ? 1 : 0);
                                 if (var15 == (1872264274 ^ var29)) {
                                     var29 = m1527(var29, 686007984);
                                     return null;
@@ -1772,7 +1772,7 @@ public class AutoHypixel extends Module {
                                         var26 ^= 1150536591;
                                         String var19 = var18.getValue();
                                         String var23 = kxzvjphbro(m1484(), var26);
-                                        byte var20 = var19.startsWith(var23);
+                                        byte var20 = (byte)((var19.startsWith(var23)) ? 1 : 0);
                                         if (var20 == (1843054949 ^ var26)) {
                                             var26 = 2092862214 ^ var26;
                                             return null;
@@ -1866,7 +1866,7 @@ public class AutoHypixel extends Module {
             if (var2 == null) {
                 if (xrwijzytesdfpioq.ziwgrbydnjojekxy(var46) == -2100131941) {
                     var46 = 1123382890 ^ var46;
-                    return (boolean)((byte)(850339481 ^ var46));
+                    return (((byte)(850339481 ^ var46)) != 0);
                 }
 
                 do {
@@ -1894,7 +1894,7 @@ public class AutoHypixel extends Module {
                                                     var46 = 1870438758 ^ var46;
                                                     String var7 = var4;
                                                     String var3 = kxzvjphbro(m1496(), var46);
-                                                    byte var8 = var7.contains(var3);
+                                                    byte var8 = (byte)((var7.contains(var3)) ? 1 : 0);
                                                     if (var8 == (341154341 ^ var46)) {
                                                         if (xrwijzytesdfpioq.ziwgrbydnjojekxy(var46) != -1565732568) {
                                                             break label405;
@@ -1908,7 +1908,7 @@ public class AutoHypixel extends Module {
                                                         }
 
                                                         var46 = 1134213337 ^ var46;
-                                                        byte var10 = var9.contains(var33);
+                                                        byte var10 = (byte)((var9.contains(var33)) ? 1 : 0);
                                                         if (var10 == (932937196 ^ var46)) {
                                                             if (xrwijzytesdfpioq.ziwgrbydnjojekxy(var46) != -1126437023
                                                                 )
@@ -1938,7 +1938,7 @@ public class AutoHypixel extends Module {
                                                             }
 
                                                             var46 ^= 1546641347;
-                                                            byte var12 = var11.contains(var34);
+                                                            byte var12 = (byte)((var11.contains(var34)) ? 1 : 0);
                                                             if (var12 == (228120334 ^ var46)) {
                                                                 if (xrwijzytesdfpioq.ziwgrbydnjojekxy(var46)
                                                                     != 1824962672) {
@@ -1954,7 +1954,7 @@ public class AutoHypixel extends Module {
                                                                 }
 
                                                                 var46 = 1335860875 ^ var46;
-                                                                byte var14 = var13.contains(var35);
+                                                                byte var14 = (byte)((var13.contains(var35)) ? 1 : 0);
                                                                 if (var14 == (211959841 ^ var46)) {
                                                                     if (xrwijzytesdfpioq.ziwgrbydnjojekxy(var46)
                                                                         != 1695678728) {
@@ -1982,7 +1982,7 @@ public class AutoHypixel extends Module {
                                                                     }
 
                                                                     var46 = 1091793520 ^ var46;
-                                                                    byte var16 = var15.contains(var36);
+                                                                    byte var16 = (byte)((var15.contains(var36)) ? 1 : 0);
                                                                     if (var16 == (1442708271 ^ var46)) {
                                                                         if (xrwijzytesdfpioq.ziwgrbydnjojekxy(var46)
                                                                             != -1343235718) {
@@ -2012,7 +2012,7 @@ public class AutoHypixel extends Module {
                                                                         }
 
                                                                         var46 ^= 1515690659;
-                                                                        byte var18 = var17.contains(var37);
+                                                                        byte var18 = (byte)((var17.contains(var37)) ? 1 : 0);
                                                                         if (var18 == (601465063 ^ var46)) {
                                                                             if (xrwijzytesdfpioq.ziwgrbydnjojekxy(var46)
                                                                                 != 516753209) {
@@ -2028,7 +2028,7 @@ public class AutoHypixel extends Module {
                                                                             }
 
                                                                             var46 = 1175223850 ^ var46;
-                                                                            byte var20 = var19.contains(var38);
+                                                                            byte var20 = (byte)((var19.contains(var38)) ? 1 : 0);
                                                                             if (var20 == (161474733 ^ var46)) {
                                                                                 if (xrwijzytesdfpioq.ziwgrbydnjojekxy(
                                                                                         var46
@@ -2066,7 +2066,7 @@ public class AutoHypixel extends Module {
                                                                                 }
 
                                                                                 var46 ^= 1217905928;
-                                                                                byte var22 = var21.contains(var39);
+                                                                                byte var22 = (byte)((var21.contains(var39)) ? 1 : 0);
                                                                                 if (var22 == (850781098 ^ var46)) {
                                                                                     if (xrwijzytesdfpioq.ziwgrbydnjojekxy(
                                                                                             var46
@@ -2106,7 +2106,7 @@ public class AutoHypixel extends Module {
                                                                                     }
 
                                                                                     var46 = 2018734182 ^ var46;
-                                                                                    byte var24 = var23.contains(var40);
+                                                                                    byte var24 = (byte)((var23.contains(var40)) ? 1 : 0);
                                                                                     if (var24 == (1634189579 ^ var46)) {
                                                                                         if (xrwijzytesdfpioq.ziwgrbydnjojekxy(
                                                                                                 var46
@@ -2128,9 +2128,11 @@ public class AutoHypixel extends Module {
                                                                                         }
 
                                                                                         var46 = 742338760 ^ var46;
-                                                                                        byte var26 = var25.contains(
+                                                                                        byte var26 = (byte)((var25.contains(
                                                                                             var41
-                                                                                        );
+                                                                                        )) ? 1 : 0);
+
+
                                                                                         if (var26
                                                                                             == (982748325 ^ var46)) {
                                                                                             if (xrwijzytesdfpioq.ziwgrbydnjojekxy(
@@ -2175,9 +2177,11 @@ public class AutoHypixel extends Module {
                                                                                             }
 
                                                                                             var46 ^= 857804228;
-                                                                                            byte var28 = var27.contains(
+                                                                                            byte var28 = (byte)((var27.contains(
                                                                                                 var42
-                                                                                            );
+                                                                                            )) ? 1 : 0);
+
+
                                                                                             if (var28
                                                                                                 == (550213528 ^ var46)) {
                                                                                                 if (xrwijzytesdfpioq.ziwgrbydnjojekxy(
@@ -2202,9 +2206,11 @@ public class AutoHypixel extends Module {
 
                                                                                                 var46 = 475220113
                                                                                                     ^ var46;
-                                                                                                byte var30 = var29.contains(
+                                                                                                byte var30 = (byte)((var29.contains(
                                                                                                     var43
-                                                                                                );
+                                                                                                )) ? 1 : 0);
+
+
                                                                                                 if (var30
                                                                                                     == (
                                                                                                         373136135
@@ -2221,7 +2227,7 @@ public class AutoHypixel extends Module {
                                                                                                         == -1762719488) {
                                                                                                         var46 = 2047087971
                                                                                                             ^ var46;
-                                                                                                        return (boolean)var32;
+                                                                                                        return (var32 != 0);
                                                                                                     }
                                                                                                     break label466;
                                                                                                 }
@@ -2353,7 +2359,7 @@ public class AutoHypixel extends Module {
 
                                                         if (xrwijzytesdfpioq.ziwgrbydnjojekxy(var46) == -95047669) {
                                                             var46 = 395526722 ^ var46;
-                                                            return (boolean)var92;
+                                                            return (var92 != 0);
                                                         }
                                                         break label466;
                                                     }
@@ -2563,7 +2569,7 @@ public class AutoHypixel extends Module {
                                                             var98 ^= 804989046;
                                                             String var13 = var3;
                                                             String var2 = kxzvjphbro(m1503(), var98);
-                                                            byte var14 = var13.equals(var2);
+                                                            byte var14 = (byte)((var13.equals(var2)) ? 1 : 0);
                                                             if (var14 != (1415114284 ^ var98)) {
                                                                 if (xrwijzytesdfpioq.ziwgrbydnjojekxy(var98)
                                                                     != -1563987614) {
@@ -2664,7 +2670,7 @@ public class AutoHypixel extends Module {
 
                                                             String var70 = var3;
                                                             String var84 = kxzvjphbro(m1504(), var98);
-                                                            byte var71 = var70.equals(var84);
+                                                            byte var71 = (byte)((var70.equals(var84)) ? 1 : 0);
                                                             if (var71 != (306586404 ^ var98)) {
                                                                 if (xrwijzytesdfpioq.ziwgrbydnjojekxy(var98)
                                                                     != -1842276064) {
@@ -2736,7 +2742,7 @@ public class AutoHypixel extends Module {
                                                         AutoHypixel var17 = this;
                                                         ModeSetting var18 = var17.f1667;
                                                         String var73 = kxzvjphbro(m1507(), var98);
-                                                        byte var19 = var18.is(var73);
+                                                        byte var19 = (byte)((var18.is(var73)) ? 1 : 0);
                                                         if (var19 != (114931230 ^ var98)) {
                                                             if (xrwijzytesdfpioq.ziwgrbydnjojekxy(var98) == 919449840) {
                                                                 var98 = 1834927364 ^ var98;
@@ -2784,7 +2790,7 @@ public class AutoHypixel extends Module {
                                                                 var98 = 1224730877 ^ var98;
                                                                 String var44 = var6;
                                                                 String var79 = kxzvjphbro(m1510(), var98);
-                                                                byte var45 = var44.equals(var79);
+                                                                byte var45 = (byte)((var44.equals(var79)) ? 1 : 0);
                                                                 if (var45 != (1942381573 ^ var98)) {
                                                                     if (xrwijzytesdfpioq.ziwgrbydnjojekxy(var98)
                                                                         != -1640816597) {
@@ -2869,7 +2875,7 @@ public class AutoHypixel extends Module {
                                                                 var98 ^= 1283483652;
                                                                 String var31 = var6;
                                                                 String var74 = kxzvjphbro(m1505(), var98);
-                                                                byte var32 = var31.equals(var74);
+                                                                byte var32 = (byte)((var31.equals(var74)) ? 1 : 0);
                                                                 if (var32 != (2008671484 ^ var98)) {
                                                                     if (xrwijzytesdfpioq.ziwgrbydnjojekxy(var98)
                                                                         != -1110497309) {
@@ -3025,7 +3031,7 @@ public class AutoHypixel extends Module {
                                                                 var98 = 2058574428 ^ var98;
                                                                 String var64 = var85;
                                                                 String var82 = kxzvjphbro(m1500(), var98);
-                                                                byte var65 = var64.equals(var82);
+                                                                byte var65 = (byte)((var64.equals(var82)) ? 1 : 0);
                                                                 if (var65 == (1660027412 ^ var98)) {
                                                                     var98 = m1527(var98, 722875780);
                                                                     break label805;
@@ -3106,7 +3112,7 @@ public class AutoHypixel extends Module {
                                                                 var98 = m1527(var98, 852369344);
                                                                 String var61 = var85;
                                                                 String var81 = kxzvjphbro(m1502(), var98);
-                                                                byte var62 = var61.equals(var81);
+                                                                byte var62 = (byte)((var61.equals(var81)) ? 1 : 0);
                                                                 if (var62 == (714033032 ^ var98)) {
                                                                     var98 = m1527(var98, 1667985432);
                                                                     break label805;
@@ -3187,7 +3193,7 @@ public class AutoHypixel extends Module {
 
                                                                 String var67 = var85;
                                                                 String var83 = kxzvjphbro(m1498(), var98);
-                                                                byte var68 = var67.equals(var83);
+                                                                byte var68 = (byte)((var67.equals(var83)) ? 1 : 0);
                                                                 if (var68 != (535009695 ^ var98)) {
                                                                     if (xrwijzytesdfpioq.ziwgrbydnjojekxy(var98)
                                                                         != -14889736) {
@@ -3235,7 +3241,7 @@ public class AutoHypixel extends Module {
                                                                 var98 = 1657435826 ^ var98;
                                                                 String var53 = var85;
                                                                 String var80 = kxzvjphbro(m1512(), var98);
-                                                                byte var54 = var53.equals(var80);
+                                                                byte var54 = (byte)((var53.equals(var80)) ? 1 : 0);
                                                                 if (var54 != (2055941882 ^ var98)) {
                                                                     if (xrwijzytesdfpioq.ziwgrbydnjojekxy(var98)
                                                                         != -732334125) {
@@ -3805,7 +3811,7 @@ public class AutoHypixel extends Module {
                         if (var10 == null) {
                             if (xrwijzytesdfpioq.ziwgrbydnjojekxy(var43) == -1843068807) {
                                 var43 = 911423532 ^ var43;
-                                return (boolean)((byte)(68655139 ^ var43));
+                                return (((byte)(68655139 ^ var43)) != 0);
                             }
                         } else {
                             label268: {
@@ -3820,7 +3826,7 @@ public class AutoHypixel extends Module {
                                     if (var13 == null) {
                                         if (xrwijzytesdfpioq.ziwgrbydnjojekxy(var43) == -643503024) {
                                             var43 = 116864631 ^ var43;
-                                            return (boolean)((byte)(499362813 ^ var43));
+                                            return (((byte)(499362813 ^ var43)) != 0);
                                         }
                                         break label270;
                                     }
@@ -3828,10 +3834,10 @@ public class AutoHypixel extends Module {
                                     var43 = m1527(var43, 1622332318);
                                     NBTTagCompound var14 = var6;
                                     String var32 = kxzvjphbro(m1518(), var43);
-                                    byte var15 = var14.hasKey(var32);
+                                    byte var15 = (byte)((var14.hasKey(var32)) ? 1 : 0);
                                     if (var15 == (2072399380 ^ var43)) {
                                         var43 = m1527(var43, 893566069);
-                                        return (boolean)((byte)(1321529953 ^ var43));
+                                        return (((byte)(1321529953 ^ var43)) != 0);
                                     }
 
                                     label209:
@@ -3839,7 +3845,7 @@ public class AutoHypixel extends Module {
                                         var43 ^= 825141103;
                                         NBTTagCompound var16 = var6;
                                         String var33 = kxzvjphbro(m1522(), var43);
-                                        byte var17 = var16.getBoolean(var33);
+                                        byte var17 = (byte)((var16.getBoolean(var33)) ? 1 : 0);
                                         if (var17 == (1252583803 ^ var43)) {
                                             if (xrwijzytesdfpioq.ziwgrbydnjojekxy(var43) != 1430735834) {
                                                 do {
@@ -3854,7 +3860,7 @@ public class AutoHypixel extends Module {
                                             }
 
                                             var43 = 74193690 ^ var43;
-                                            return (boolean)((byte)(1321529953 ^ var43));
+                                            return (((byte)(1321529953 ^ var43)) != 0);
                                         }
 
                                         label233:
@@ -3876,10 +3882,10 @@ public class AutoHypixel extends Module {
                                         NBTTagCompound var18 = var6;
                                         String var34 = kxzvjphbro(m1519(), var43);
                                         byte var4 = (byte)(1119709704 ^ var43);
-                                        byte var19 = var18.hasKey(var34, var4);
+                                        byte var19 = (byte)((var18.hasKey(var34, var4)) ? 1 : 0);
                                         if (var19 == (1119709697 ^ var43)) {
                                             var43 = 419057102 ^ var43;
-                                            return (boolean)((byte)(1514612687 ^ var43));
+                                            return (((byte)(1514612687 ^ var43)) != 0);
                                         }
 
                                         if (xrwijzytesdfpioq.ziwgrbydnjojekxy(var43) != 367742986) {
@@ -3924,7 +3930,7 @@ public class AutoHypixel extends Module {
                                             int var37 = var36.tagCount();
                                             if (var23 >= var37) {
                                                 var43 = 656994155 ^ var43;
-                                                return (boolean)((byte)(1514612687 ^ var43));
+                                                return (((byte)(1514612687 ^ var43)) != 0);
                                             }
 
                                             if (xrwijzytesdfpioq.ziwgrbydnjojekxy(var43) != -344046301) {
@@ -3936,11 +3942,11 @@ public class AutoHypixel extends Module {
                                             int var38 = var8;
                                             String var25 = var24.getStringTagAt(var38);
                                             String var39 = kxzvjphbro(m1520(), var43);
-                                            byte var26 = var25.contains(var39);
+                                            byte var26 = (byte)((var25.contains(var39)) ? 1 : 0);
                                             if (var26 != (2142672499 ^ var43)) {
                                                 if (xrwijzytesdfpioq.ziwgrbydnjojekxy(var43) == -38489189) {
                                                     var43 = 1844539228 ^ var43;
-                                                    return (boolean)((byte)(306706734 ^ var43));
+                                                    return (((byte)(306706734 ^ var43)) != 0);
                                                 }
                                                 break label270;
                                             }
@@ -4234,7 +4240,7 @@ public class AutoHypixel extends Module {
                         var20 ^= 774506273;
                         Field var6 = var4;
                         byte var14 = (byte)(1670528389 ^ var20);
-                        var6.setAccessible((boolean)var14);
+                        var6.setAccessible((var14 != 0));
                         if (xrwijzytesdfpioq.ziwgrbydnjojekxy(var20) != 479325219) {
                             break label97;
                         }

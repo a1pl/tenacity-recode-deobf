@@ -51,7 +51,7 @@ public class FlightA extends Detection {
                 label124: {
                     var15 = 1228543485 ^ var15;
                     EntityPlayer var2 = par0;
-                    byte var5 = var2.onGround;
+                    byte var5 = (byte)((var2.onGround) ? 1 : 0);
                     if (var5 == (204550021 ^ var15)) {
                         if (xrwijzytesdfpioq.ziwgrbydnjojekxy(var15) != 1636400168) {
                             break label125;
@@ -70,7 +70,7 @@ public class FlightA extends Detection {
 
                             var15 = 1814622958 ^ var15;
                             EntityPlayer var10 = par0;
-                            byte var11 = MovementUtils.isMoving(var10);
+                            byte var11 = (byte)((MovementUtils.isMoving(var10)) ? 1 : 0);
                             if (var11 != (2101551485 ^ var15)) {
                                 if (xrwijzytesdfpioq.ziwgrbydnjojekxy(var15) != -367457301) {
                                     break label124;
@@ -117,11 +117,11 @@ public class FlightA extends Detection {
                                     switch (xrwijzytesdfpioq.yepwdmrfzvverunt(var15)) {
                                         case 57069074:
                                             var15 = 215103648 ^ var15;
-                                            return (boolean)var12;
+                                            return (var12 != 0);
                                         case 1308152376:
                                             break;
                                         case 1421139143:
-                                            return (boolean)var12;
+                                            return (var12 != 0);
                                         case 1560268149:
                                         default:
                                             break label124;
@@ -140,7 +140,7 @@ public class FlightA extends Detection {
                     byte var32 = (byte)(1146936661 ^ var15);
                     if (xrwijzytesdfpioq.ziwgrbydnjojekxy(var15) == 585558698) {
                         var15 = 1376338546 ^ var15;
-                        return (boolean)var32;
+                        return (var32 != 0);
                     }
                 }
 

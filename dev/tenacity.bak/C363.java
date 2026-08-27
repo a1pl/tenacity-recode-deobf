@@ -19,7 +19,7 @@ import net.minecraft.util.EnumFacing;
 import thpirxhcgbnlbfjy.xrwijzytesdfpioq;
 
 public class C363 extends C73 {
-    private final C61 f2280;
+    private C61 f2280;
     private EnumFacing f2281;
     private BlockPos f2282;
     private boolean f2283;

@@ -181,7 +181,7 @@ public class ExtendedMessageFormat extends MessageFormat {
         final ArrayList<String> foundDescriptions = new ArrayList<>();
         final StringBuilder stripCustom = new StringBuilder(pattern.length());
 
-        final ParsePosition pos = new ParsePosition(0);
+        ParsePosition pos = new ParsePosition(0);
         final char[] c = pattern.toCharArray();
         int fmtCount = 0;
         while (pos.getIndex() < pattern.length()) {
@@ -444,7 +444,7 @@ public class ExtendedMessageFormat extends MessageFormat {
             return pattern;
         }
         final StringBuilder sb = new StringBuilder(pattern.length() * 2);
-        final ParsePosition pos = new ParsePosition(0);
+        ParsePosition pos = new ParsePosition(0);
         int fe = -1;
         int depth = 0;
         while (pos.getIndex() < pattern.length()) {

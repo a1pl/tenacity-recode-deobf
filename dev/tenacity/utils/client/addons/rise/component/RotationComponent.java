@@ -103,7 +103,7 @@ public final class RotationComponent implements Utils {
             /*
              * Calculating movement fix
              */
-            final float yaw = rotations.x;
+            float yaw = rotations.x;
             MoveUtil.fixMovement(event, yaw);
         }
     }
@@ -137,8 +137,8 @@ public final class RotationComponent implements Utils {
     public void onMotionEvent(MotionEvent event) {
         if (event.isPre()) {
             if (active && rotations != null) {
-                final float yaw = rotations.x;
-                final float pitch = rotations.y;
+                float yaw = rotations.x;
+                float pitch = rotations.y;
 
                 if (!Disabler.duplicateRotPlace.isEnabled()) {
                     event.setYaw(yaw);

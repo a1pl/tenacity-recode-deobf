@@ -74,7 +74,7 @@ public class PlayerStateManager {
                                 label328: {
                                     var54 = 1636587459 ^ var54;
                                     Packet var2 = par0;
-                                    byte var4 = var2 instanceof C02PacketUseEntity;
+                                    byte var4 = (byte)((var2 instanceof C02PacketUseEntity) ? 1 : 0);
                                     if (var4 != (2031789346 ^ var54)) {
                                         if (xrwijzytesdfpioq.ziwgrbydnjojekxy(var54) != -925554413) {
                                             break label318;
@@ -89,7 +89,7 @@ public class PlayerStateManager {
 
                                         var54 ^= 285566129;
                                         C02PacketUseEntity.Action var7 = var6.getAction();
-                                        byte var8 = isAttackAction(var7);
+                                        byte var8 = (byte)((isAttackAction(var7)) ? 1 : 0);
                                         if (var8 != (30590689 ^ var54)) {
                                             if (xrwijzytesdfpioq.ziwgrbydnjojekxy(var54) != 244725512) {
                                                 break label314;
@@ -98,7 +98,7 @@ public class PlayerStateManager {
                                             var54 ^= 264364436;
                                             PlayerStateManager var9 = this;
                                             byte var3 = (byte)(236136308 ^ var54);
-                                            var9.attacking = (boolean)var3;
+                                            var9.attacking = (var3 != 0);
                                             if (xrwijzytesdfpioq.ziwgrbydnjojekxy(var54) != 1889090472) {
                                                 break label328;
                                             }
@@ -112,7 +112,7 @@ public class PlayerStateManager {
                                     }
 
                                     Packet var10 = par0;
-                                    byte var11 = var10 instanceof C07PacketPlayerDigging;
+                                    byte var11 = (byte)((var10 instanceof C07PacketPlayerDigging) ? 1 : 0);
                                     if (var11 != (1570515350 ^ var54)) {
                                         if (xrwijzytesdfpioq.ziwgrbydnjojekxy(var54) != -320779086) {
                                             break label314;
@@ -121,7 +121,7 @@ public class PlayerStateManager {
                                         var54 = 1972721579 ^ var54;
                                         PlayerStateManager var12 = this;
                                         byte var40 = (byte)(671710780 ^ var54);
-                                        var12.digging = (boolean)var40;
+                                        var12.digging = (var40 != 0);
                                         if (xrwijzytesdfpioq.ziwgrbydnjojekxy(var54) != 1078718953) {
                                             break label318;
                                         }
@@ -133,7 +133,7 @@ public class PlayerStateManager {
 
                                     label332: {
                                         Packet var13 = par0;
-                                        byte var14 = var13 instanceof C08PacketPlayerBlockPlacement;
+                                        byte var14 = (byte)((var13 instanceof C08PacketPlayerBlockPlacement) ? 1 : 0);
                                         if (var14 != (1682605780 ^ var54)) {
                                             if (xrwijzytesdfpioq.ziwgrbydnjojekxy(var54) != 575944355) {
                                                 break label317;
@@ -142,7 +142,7 @@ public class PlayerStateManager {
                                             var54 ^= 1374801674;
                                             PlayerStateManager var15 = this;
                                             byte var41 = (byte)(901466591 ^ var54);
-                                            var15.placing = (boolean)var41;
+                                            var15.placing = (var41 != 0);
                                             if (xrwijzytesdfpioq.ziwgrbydnjojekxy(var54) != -1378201871) {
                                                 break label328;
                                             }
@@ -167,7 +167,7 @@ public class PlayerStateManager {
                                         }
 
                                         Packet var16 = par0;
-                                        byte var17 = var16 instanceof C09PacketHeldItemChange;
+                                        byte var17 = (byte)((var16 instanceof C09PacketHeldItemChange) ? 1 : 0);
                                         if (var17 != (1345691599 ^ var54)) {
                                             if (xrwijzytesdfpioq.ziwgrbydnjojekxy(var54) != -2119369094) {
                                                 break label314;
@@ -176,7 +176,7 @@ public class PlayerStateManager {
                                             var54 = 1524459697 ^ var54;
                                             PlayerStateManager var18 = this;
                                             byte var42 = (byte)(183039871 ^ var54);
-                                            var18.swapping = (boolean)var42;
+                                            var18.swapping = (var42 != 0);
                                             if (xrwijzytesdfpioq.ziwgrbydnjojekxy(var54) != 1464318960) {
                                                 do {
                                                     while (xrwijzytesdfpioq.ziwgrbydnjojekxy(var54) != 1464318960) {
@@ -195,7 +195,7 @@ public class PlayerStateManager {
                                         }
 
                                         Packet var19 = par0;
-                                        byte var20 = var19 instanceof C0APacketAnimation;
+                                        byte var20 = (byte)((var19 instanceof C0APacketAnimation) ? 1 : 0);
                                         if (var20 != (2066386636 ^ var54)) {
                                             if (xrwijzytesdfpioq.ziwgrbydnjojekxy(var54) != -648776093) {
                                                 break label332;
@@ -204,7 +204,7 @@ public class PlayerStateManager {
                                             var54 = 1995311107 ^ var54;
                                             PlayerStateManager var21 = this;
                                             byte var43 = (byte)(230983374 ^ var54);
-                                            var21.swinging = (boolean)var43;
+                                            var21.swinging = (var43 != 0);
                                             if (xrwijzytesdfpioq.ziwgrbydnjojekxy(var54) != 1847867000) {
                                                 do {
                                                     while (xrwijzytesdfpioq.ziwgrbydnjojekxy(var54) != 1847867000) {
@@ -224,7 +224,7 @@ public class PlayerStateManager {
 
                                         label336: {
                                             Packet var22 = par0;
-                                            byte var23 = var22 instanceof C0DPacketCloseWindow;
+                                            byte var23 = (byte)((var22 instanceof C0DPacketCloseWindow) ? 1 : 0);
                                             if (var23 == (1060184871 ^ var54)) {
                                                 if (xrwijzytesdfpioq.ziwgrbydnjojekxy(var54) != -108455623) {
                                                     break label316;
@@ -232,7 +232,7 @@ public class PlayerStateManager {
 
                                                 var54 ^= 2004433407;
                                                 Packet var24 = par0;
-                                                byte var25 = var24 instanceof C0EPacketClickWindow;
+                                                byte var25 = (byte)((var24 instanceof C0EPacketClickWindow) ? 1 : 0);
                                                 if (var25 == (1212685016 ^ var54)) {
                                                     if (xrwijzytesdfpioq.ziwgrbydnjojekxy(var54) != 1111545538) {
                                                         break label314;
@@ -240,7 +240,7 @@ public class PlayerStateManager {
 
                                                     var54 = 377887854 ^ var54;
                                                     Packet var26 = par0;
-                                                    byte var27 = var26 instanceof C16PacketClientStatus;
+                                                    byte var27 = (byte)((var26 instanceof C16PacketClientStatus) ? 1 : 0);
                                                     if (var27 == (1590560438 ^ var54)) {
                                                         var54 = m1439(var54, 1826971728);
                                                         break label336;
@@ -292,7 +292,7 @@ public class PlayerStateManager {
 
                                             PlayerStateManager var31 = this;
                                             byte var45 = (byte)(681837480 ^ var54);
-                                            var31.inventory = (boolean)var45;
+                                            var31.inventory = (var45 != 0);
                                             if (xrwijzytesdfpioq.ziwgrbydnjojekxy(var54) != 1159732553) {
                                                 break label328;
                                             }
@@ -301,7 +301,7 @@ public class PlayerStateManager {
                                         }
 
                                         Packet var32 = par0;
-                                        byte var33 = var32 instanceof C03PacketPlayer;
+                                        byte var33 = (byte)((var32 instanceof C03PacketPlayer) ? 1 : 0);
                                         if (var33 == (841705190 ^ var54)) {
                                             var54 = m1439(var54, 1915043755);
                                             return;
@@ -314,12 +314,12 @@ public class PlayerStateManager {
                                         var54 ^= 699623344;
                                         PlayerStateManager var34 = this;
                                         byte var46 = (byte)(462946646 ^ var54);
-                                        var34.attacking = (boolean)var46;
+                                        var34.attacking = (var46 != 0);
                                         if (xrwijzytesdfpioq.ziwgrbydnjojekxy(var54) == -591394128) {
                                             var54 ^= 1115167087;
                                             PlayerStateManager var35 = this;
                                             byte var47 = (byte)(1507858489 ^ var54);
-                                            var35.digging = (boolean)var47;
+                                            var35.digging = (var47 != 0);
                                             if (xrwijzytesdfpioq.ziwgrbydnjojekxy(var54) != -822033974) {
                                                 break label314;
                                             }
@@ -327,7 +327,7 @@ public class PlayerStateManager {
                                             var54 = 1434008645 ^ var54;
                                             PlayerStateManager var36 = this;
                                             byte var48 = (byte)(211362940 ^ var54);
-                                            var36.placing = (boolean)var48;
+                                            var36.placing = (var48 != 0);
                                             if (xrwijzytesdfpioq.ziwgrbydnjojekxy(var54) != 1690903520) {
                                                 do {
                                                     while (xrwijzytesdfpioq.ziwgrbydnjojekxy(var54) != 1690903520) {
@@ -343,12 +343,12 @@ public class PlayerStateManager {
                                             var54 = 2102737263 ^ var54;
                                             PlayerStateManager var37 = this;
                                             byte var49 = (byte)(1909202195 ^ var54);
-                                            var37.swapping = (boolean)var49;
+                                            var37.swapping = (var49 != 0);
                                             if (xrwijzytesdfpioq.ziwgrbydnjojekxy(var54) == -1906251621) {
                                                 var54 = 907043027 ^ var54;
                                                 PlayerStateManager var38 = this;
                                                 byte var50 = (byte)(1205632448 ^ var54);
-                                                var38.swinging = (boolean)var50;
+                                                var38.swinging = (var50 != 0);
                                                 if (xrwijzytesdfpioq.ziwgrbydnjojekxy(var54) != 1055124994) {
                                                     break label315;
                                                 }
@@ -356,7 +356,7 @@ public class PlayerStateManager {
                                                 var54 = 49085279 ^ var54;
                                                 PlayerStateManager var39 = this;
                                                 byte var51 = (byte)(1160808095 ^ var54);
-                                                var39.inventory = (boolean)var51;
+                                                var39.inventory = (var51 != 0);
                                                 if (xrwijzytesdfpioq.ziwgrbydnjojekxy(var54) == 696530170) {
                                                     var54 = 88006610 ^ var54;
                                                     return;
@@ -546,7 +546,7 @@ public class PlayerStateManager {
                                 }
 
                                 var6 = 2002426631 ^ var6;
-                                return (boolean)var18;
+                                return (var18 != 0);
                             case 1602279253:
                             default:
                                 while (true) {
@@ -603,14 +603,14 @@ public class PlayerStateManager {
                         switch (xrwijzytesdfpioq.yepwdmrfzvverunt(var6)) {
                             case 76584335:
                                 var6 = 507245741 ^ var6;
-                                return (boolean)var3;
+                                return (var3 != 0);
                             case 327501138:
                             default:
                                 break label116;
                             case 610528703:
                                 break;
                             case 985327630:
-                                return (boolean)var3;
+                                return (var3 != 0);
                         }
                     }
                 }

@@ -20,13 +20,13 @@ import net.minecraft.network.play.server.S08PacketPlayerPosLook;
 import thpirxhcgbnlbfjy.xrwijzytesdfpioq;
 
 public final class NoRotate extends Module {
-    private final ModeSetting f1949;
-    private final BooleanSetting f1950;
+    private ModeSetting f1949;
+    private BooleanSetting f1950;
     private static int f1951;
     private transient int f1952;
     private static String[] f1953 = new String[17];
 
-    @Override
+
     public void onPacketReceiveEvent(ReceivePacketEvent par0) {
         int var69;
         label347: {
@@ -57,7 +57,7 @@ public final class NoRotate extends Module {
                             var69 = m1914(var69, 1142630539);
                             ReceivePacketEvent var14 = par0;
                             Packet var15 = var14.getPacket();
-                            byte var16 = var15 instanceof S08PacketPlayerPosLook;
+                            byte var16 = (byte)((var15 instanceof S08PacketPlayerPosLook) ? 1 : 0);
                             if (var16 == (2011944091 ^ var69)) {
                                 var69 = m1914(var69, 1377715819);
                                 return;
@@ -91,7 +91,7 @@ public final class NoRotate extends Module {
                                     var69 = m1914(var69, 656131094);
                                     String var37 = var11;
                                     String var46 = mygcwvwzeq(m1912(), m1911(), var69);
-                                    byte var38 = var37.equals(var46);
+                                    byte var38 = (byte)((var37.equals(var46)) ? 1 : 0);
                                     if (var38 != (700605481 ^ var69)) {
                                         if (xrwijzytesdfpioq.ziwgrbydnjojekxy(var69) != 1309876553) {
                                             break label288;
@@ -151,7 +151,7 @@ public final class NoRotate extends Module {
                                     var69 = 1280796531 ^ var69;
                                     String var26 = var11;
                                     String var3 = mygcwvwzeq(m1913(), m1911(), var69);
-                                    byte var27 = var26.equals(var3);
+                                    byte var27 = (byte)((var26.equals(var3)) ? 1 : 0);
                                     if (var27 != (1116653388 ^ var69)) {
                                         if (xrwijzytesdfpioq.ziwgrbydnjojekxy(var69) != 343292514) {
                                             do {
@@ -293,7 +293,7 @@ public final class NoRotate extends Module {
 
                             NoRotate var32 = this;
                             BooleanSetting var33 = var32.f1950;
-                            byte var34 = var33.isEnabled();
+                            byte var34 = (byte)((var33.isEnabled()) ? 1 : 0);
                             if (var34 == (972738918 ^ var69)) {
                                 var69 = 470762390 ^ var69;
                                 return;

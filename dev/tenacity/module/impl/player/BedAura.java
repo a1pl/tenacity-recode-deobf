@@ -79,17 +79,17 @@ import org.lwjgl.opengl.GL11;
 import thpirxhcgbnlbfjy.xrwijzytesdfpioq;
 
 public class BedAura extends Module {
-    private final TimerUtil f2554;
-    public final NumberSetting range;
-    public final NumberSetting speed;
-    public final ModeSetting ignoreVelocity;
-    public final BooleanSetting throughWalls;
-    public final BooleanSetting toolCheck;
-    public final BooleanSetting whiteList;
-    public final BooleanSetting swing;
-    public final ModeSetting moveFix;
-    public final ModeSetting showTarget;
-    public final ModeSetting showProgress;
+    private TimerUtil f2554;
+    public NumberSetting range;
+    public NumberSetting speed;
+    public ModeSetting ignoreVelocity;
+    public BooleanSetting throughWalls;
+    public BooleanSetting toolCheck;
+    public BooleanSetting whiteList;
+    public BooleanSetting swing;
+    public ModeSetting moveFix;
+    public ModeSetting showTarget;
+    public ModeSetting showProgress;
     private BlockPos f2555;
     private int f2556;
     private float f2557;
@@ -328,7 +328,7 @@ public class BedAura extends Module {
 
                         var8 = 1408074389 ^ var8;
                         BedAura var3 = this;
-                        byte var4 = var3.f2560;
+                        byte var4 = (byte)((var3.f2560) ? 1 : 0);
                         if (var4 != (888683099 ^ var8)) {
                             if (xrwijzytesdfpioq.ziwgrbydnjojekxy(var8) != -1480469799) {
                                 while (true) {
@@ -388,7 +388,7 @@ public class BedAura extends Module {
 
                             if (xrwijzytesdfpioq.ziwgrbydnjojekxy(var8) == -1220194943) {
                                 var8 = 1179844239 ^ var8;
-                                return (boolean)var5;
+                                return (var5 != 0);
                             }
                             break label146;
                         }
@@ -410,7 +410,7 @@ public class BedAura extends Module {
                     }
 
                     var8 = 1980196397 ^ var8;
-                    return (boolean)var24;
+                    return (var24 != 0);
                 }
 
                 while (true) {
@@ -472,7 +472,7 @@ public class BedAura extends Module {
                 if (xrwijzytesdfpioq.ziwgrbydnjojekxy(var8) == 1716435691) {
                     var8 ^= 1834853499;
                     BedAura var3 = this;
-                    byte var4 = var3.f2561;
+                    byte var4 = (byte)((var3.f2561) ? 1 : 0);
                     if (var4 != (26506022 ^ var8)) {
                         if (xrwijzytesdfpioq.ziwgrbydnjojekxy(var8) == 212048176) {
                             var8 = 817940056 ^ var8;
@@ -523,7 +523,7 @@ public class BedAura extends Module {
                                     }
 
                                     var8 = 1826748603 ^ var8;
-                                    return (boolean)var5;
+                                    return (var5 != 0);
                                 }
                             }
 
@@ -589,7 +589,7 @@ public class BedAura extends Module {
             throw new IllegalAccessException("double");
         } else {
             var8 = 1186516234 ^ var8;
-            return (boolean)var20;
+            return (var20 != 0);
         }
     }
 
@@ -668,7 +668,7 @@ public class BedAura extends Module {
                         var29 = 877905105 ^ var29;
                         BedAura var11 = this;
                         byte var20 = (byte)(1308006633 ^ var29);
-                        var11.f2558 = (boolean)var20;
+                        var11.f2558 = (var20 != 0);
                         if (xrwijzytesdfpioq.ziwgrbydnjojekxy(var29) != 1874118474) {
                             break label127;
                         }
@@ -676,17 +676,17 @@ public class BedAura extends Module {
                         var29 = 1468110815 ^ var29;
                         BedAura var12 = this;
                         byte var21 = (byte)(444010294 ^ var29);
-                        var12.f2560 = (boolean)var21;
+                        var12.f2560 = (var21 != 0);
                         if (xrwijzytesdfpioq.ziwgrbydnjojekxy(var29) == -742884944) {
                             var29 = 265388569 ^ var29;
                             BedAura var13 = this;
                             byte var22 = (byte)(363236655 ^ var29);
-                            var13.f2561 = (boolean)var22;
+                            var13.f2561 = (var22 != 0);
                             if (xrwijzytesdfpioq.ziwgrbydnjojekxy(var29) == -1389074056) {
                                 var29 = 412308484 ^ var29;
                                 BedAura var14 = this;
                                 byte var23 = (byte)(221632811 ^ var29);
-                                var14.f2562 = (boolean)var23;
+                                var14.f2562 = (var23 != 0);
                                 if (xrwijzytesdfpioq.ziwgrbydnjojekxy(var29) == 1773062488) {
                                     var29 = 1982075828 ^ var29;
                                     return;
@@ -1085,7 +1085,7 @@ public class BedAura extends Module {
                                                 Minecraft var23 = mc;
                                                 EntityPlayerSP var24 = var23.thePlayer;
                                                 Potion var64 = Potion.digSpeed;
-                                                byte var25 = var24.isPotionActive(var64);
+                                                byte var25 = (byte)((var24.isPotionActive(var64)) ? 1 : 0);
                                                 if (var25 != (1149086443 ^ var99)) {
                                                     if (xrwijzytesdfpioq.ziwgrbydnjojekxy(var99) != 602756954) {
                                                         break label475;
@@ -1130,7 +1130,7 @@ public class BedAura extends Module {
                                                 Minecraft var28 = mc;
                                                 EntityPlayerSP var29 = var28.thePlayer;
                                                 Potion var67 = Potion.digSlowdown;
-                                                byte var30 = var29.isPotionActive(var67);
+                                                byte var30 = (byte)((var29.isPotionActive(var67)) ? 1 : 0);
                                                 if (var30 != (1508257549 ^ var99)) {
                                                     if (xrwijzytesdfpioq.ziwgrbydnjojekxy(var99) != -818841494) {
                                                         break label476;
@@ -1310,7 +1310,7 @@ public class BedAura extends Module {
                                                 Minecraft var37 = mc;
                                                 EntityPlayerSP var38 = var37.thePlayer;
                                                 Material var70 = Material.water;
-                                                byte var39 = var38.isInsideOfMaterial(var70);
+                                                byte var39 = (byte)((var38.isInsideOfMaterial(var70)) ? 1 : 0);
                                                 if (var39 != (1817860965 ^ var99)) {
                                                     if (xrwijzytesdfpioq.ziwgrbydnjojekxy(var99) != 1657985835) {
                                                         do {
@@ -1330,7 +1330,7 @@ public class BedAura extends Module {
                                                     var99 ^= 1633270681;
                                                     Minecraft var40 = mc;
                                                     EntityPlayerSP var41 = var40.thePlayer;
-                                                    byte var42 = EnchantmentHelper.getAquaAffinityModifier(var41);
+                                                    byte var42 = (byte)((EnchantmentHelper.getAquaAffinityModifier(var41)) ? 1 : 0);
                                                     if (var42 == (218358012 ^ var99)) {
                                                         if (xrwijzytesdfpioq.ziwgrbydnjojekxy(var99) != 1746864096) {
                                                             break label473;
@@ -1367,7 +1367,7 @@ public class BedAura extends Module {
                                                     }
                                                 }
 
-                                                byte var45 = par2;
+                                                byte var45 = (byte)((par2) ? 1 : 0);
                                                 if (var45 != (1351621463 ^ var99)) {
                                                     var99 = 523122266 ^ var99;
                                                     return var9;
@@ -1597,11 +1597,11 @@ public class BedAura extends Module {
             var20 = 1881137953 ^ var20;
             Block var3 = par0;
             Material var6 = var3.getMaterial();
-            byte var7 = var6.isToolNotRequired();
+            byte var7 = (byte)((var6.isToolNotRequired()) ? 1 : 0);
             if (var7 != (2047913952 ^ var20)) {
                 if (xrwijzytesdfpioq.ziwgrbydnjojekxy(var20) == -796557565) {
                     var20 = 379143061 ^ var20;
-                    return (boolean)((byte)(1820978292 ^ var20));
+                    return (((byte)(1820978292 ^ var20)) != 0);
                 }
             } else {
                 var20 ^= 566497274;
@@ -1624,7 +1624,7 @@ public class BedAura extends Module {
                                 var20 = 1756117107 ^ var20;
                                 ItemStack var13 = var5;
                                 Block var17 = par0;
-                                byte var14 = var13.canHarvestBlock(var17);
+                                byte var14 = (byte)((var13.canHarvestBlock(var17)) ? 1 : 0);
                                 if (var14 != (675381617 ^ var20)) {
                                     if (xrwijzytesdfpioq.ziwgrbydnjojekxy(var20) != 1108085641) {
                                         break label128;
@@ -1656,7 +1656,7 @@ public class BedAura extends Module {
 
                                         if (xrwijzytesdfpioq.ziwgrbydnjojekxy(var20) == 1133460864) {
                                             var20 = m2660(var20, 134899261);
-                                            return (boolean)var15;
+                                            return (var15 != 0);
                                         }
                                         break label128;
                                     }
@@ -1694,7 +1694,7 @@ public class BedAura extends Module {
                             }
 
                             var20 = 300009768 ^ var20;
-                            return (boolean)var38;
+                            return (var38 != 0);
                         }
 
                         while (true) {
@@ -1785,7 +1785,7 @@ public class BedAura extends Module {
                             BedAura var14 = this;
                             Block var5 = var8;
                             int var6 = par1;
-                            byte var15 = var14.m2636(var5, var6);
+                            byte var15 = (byte)((var14.m2636(var5, var6)) ? 1 : 0);
                             float var22;
                             if (var15 != (1305087313 ^ var33)) {
                                 if (xrwijzytesdfpioq.ziwgrbydnjojekxy(var33) != 1850763914) {
@@ -2336,7 +2336,7 @@ public class BedAura extends Module {
                             if (var10 != var25) {
                                 if (xrwijzytesdfpioq.ziwgrbydnjojekxy(var33) == -1020213310) {
                                     var33 = 1830992198 ^ var33;
-                                    return (boolean)((byte)(893690303 ^ var33));
+                                    return (((byte)(893690303 ^ var33)) != 0);
                                 }
                                 break label241;
                             }
@@ -2363,14 +2363,14 @@ public class BedAura extends Module {
                                     switch (xrwijzytesdfpioq.yepwdmrfzvverunt(var33)) {
                                         case 74026780:
                                             var33 ^= 282855078;
-                                            return (boolean)((byte)(1971581550 ^ var33));
+                                            return (((byte)(1971581550 ^ var33)) != 0);
                                         case 510965982:
                                         default:
                                             break label214;
                                         case 1213624849:
                                             break;
                                         case 2002461277:
-                                            return (boolean)((byte)(1971581550 ^ var33));
+                                            return (((byte)(1971581550 ^ var33)) != 0);
                                     }
                                 }
                             }
@@ -2413,11 +2413,11 @@ public class BedAura extends Module {
                                     var33 ^= 2121484931;
                                     ItemStack var20 = var6;
                                     Item var21 = var20.getItem();
-                                    byte var22 = var21 instanceof ItemPickaxe;
+                                    byte var22 = (byte)((var21 instanceof ItemPickaxe) ? 1 : 0);
                                     if (var22 != (1892831761 ^ var33)) {
                                         if (xrwijzytesdfpioq.ziwgrbydnjojekxy(var33) == -2037215093) {
                                             var33 = 327583729 ^ var33;
-                                            return (boolean)((byte)(1666504161 ^ var33));
+                                            return (((byte)(1666504161 ^ var33)) != 0);
                                         }
                                         break label266;
                                     }
@@ -3375,7 +3375,7 @@ public class BedAura extends Module {
                                                                     BlockPos var3 = par0;
                                                                     EnumFacing var155 = var165;
                                                                     BlockPos var128 = var3.offset(var155);
-                                                                    byte var100 = var99.isAirBlock(var128);
+                                                                    byte var100 = (byte)((var99.isAirBlock(var128)) ? 1 : 0);
                                                                     if (var100 != (1401246097 ^ var175)) {
                                                                         if (xrwijzytesdfpioq.ziwgrbydnjojekxy(var175)
                                                                             == -1674933110) {
@@ -3444,7 +3444,7 @@ public class BedAura extends Module {
                                                                         BlockPos var131 = par0;
                                                                         EnumFacing var156 = var32;
                                                                         BlockPos var132 = var131.offset(var156);
-                                                                        byte var111 = var110.isAirBlock(var132);
+                                                                        byte var111 = (byte)((var110.isAirBlock(var132)) ? 1 : 0);
                                                                         if (var111 != (1785679993 ^ var175)) {
                                                                             if (xrwijzytesdfpioq.ziwgrbydnjojekxy(
                                                                                     var175
@@ -4047,7 +4047,7 @@ public class BedAura extends Module {
                                             byte var9 = (byte)(582605829 ^ var97);
                                             byte var10 = (byte)(582605828 ^ var97);
                                             MovingObjectPosition var39 = var38.rayTraceBlocks(
-                                                var59, var70, (boolean)var8, (boolean)var9, (boolean)var10
+                                                var59, var70, (var8 != 0), (var9 != 0), (var10 != 0)
                                             );
                                             MovingObjectPosition var21 = var39;
                                             if (xrwijzytesdfpioq.ziwgrbydnjojekxy(var97) != 365879329) {
@@ -4168,7 +4168,7 @@ public class BedAura extends Module {
                                             var97 = 149859978 ^ var97;
                                             BlockPos var45 = var22;
                                             BlockPos var61 = par2;
-                                            byte var46 = var45.equals(var61);
+                                            byte var46 = (byte)((var45.equals(var61)) ? 1 : 0);
                                             if (var46 != (1224656016 ^ var97)) {
                                                 var97 = m2660(var97, 178665642);
                                                 return var13;
@@ -4189,7 +4189,7 @@ public class BedAura extends Module {
                                             var97 = 69845209 ^ var97;
                                             BlockPos var47 = var22;
                                             BlockPos var62 = par3;
-                                            byte var48 = var47.equals(var62);
+                                            byte var48 = (byte)((var47.equals(var62)) ? 1 : 0);
                                             if (var48 != (1289159753 ^ var97)) {
                                                 if (xrwijzytesdfpioq.ziwgrbydnjojekxy(var97) != 1723343434) {
                                                     do {
@@ -4260,7 +4260,7 @@ public class BedAura extends Module {
                                             var97 = m2660(var97, 1772840365);
                                             HashSet var49 = var14;
                                             BlockPos var63 = var22;
-                                            byte var50 = var49.add(var63);
+                                            byte var50 = (byte)((var49.add(var63)) ? 1 : 0);
                                             if (var50 == (628908516 ^ var97)) {
                                                 if (xrwijzytesdfpioq.ziwgrbydnjojekxy(var97) != 736300833) {
                                                     do {
@@ -4579,7 +4579,7 @@ public class BedAura extends Module {
                                                                                 var254 = 162691545 ^ var254;
                                                                                 IBlockState var35 = var12;
                                                                                 Block var36 = var35.getBlock();
-                                                                                byte var37 = var36 instanceof BlockBed;
+                                                                                byte var37 = (byte)((var36 instanceof BlockBed) ? 1 : 0);
                                                                                 if (var37 == (1353221236 ^ var254)) {
                                                                                     if (xrwijzytesdfpioq.ziwgrbydnjojekxy(
                                                                                             var254
@@ -5035,7 +5035,7 @@ public class BedAura extends Module {
 
                                                                                 while (true) {
                                                                                     Iterator var57 = var22;
-                                                                                    byte var58 = var57.hasNext();
+                                                                                    byte var58 = (byte)((var57.hasNext()) ? 1 : 0);
                                                                                     if (var58 == (704276272 ^ var254)) {
                                                                                         var254 = 667858746 ^ var254;
                                                                                         BlockPos var59 = var18;
@@ -5060,9 +5060,11 @@ public class BedAura extends Module {
 
                                                                                             BlockPos var61 = var18;
                                                                                             BlockPos var106 = par0;
-                                                                                            byte var62 = var61.equals(
+                                                                                            byte var62 = (byte)((var61.equals(
                                                                                                 var106
-                                                                                            );
+                                                                                            )) ? 1 : 0);
+
+
                                                                                             if (var62
                                                                                                 != (1228525791 ^ var254)
                                                                                                 )
@@ -5080,9 +5082,11 @@ public class BedAura extends Module {
                                                                                                     ^ var254;
                                                                                                 BlockPos var63 = var18;
                                                                                                 BlockPos var107 = var15;
-                                                                                                byte var64 = var63.equals(
+                                                                                                byte var64 = (byte)((var63.equals(
                                                                                                     var107
-                                                                                                );
+                                                                                                )) ? 1 : 0);
+
+
                                                                                                 if (var64
                                                                                                     == (
                                                                                                         1592167313
@@ -5345,7 +5349,7 @@ public class BedAura extends Module {
 
                                                                                         var254 = 1017296153 ^ var254;
                                                                                         List var80 = var29;
-                                                                                        byte var81 = var80.isEmpty();
+                                                                                        byte var81 = (byte)((var80.isEmpty()) ? 1 : 0);
                                                                                         BlockPos var101;
                                                                                         if (var81
                                                                                             != (1446908319 ^ var254)) {
@@ -5466,9 +5470,11 @@ public class BedAura extends Module {
                                                                                         NumberSetting var112 = var111.range;
                                                                                         Double var113 = var112.getValue();
                                                                                         double var114 = var113;
-                                                                                        byte var83 = PlayerUtils.canReach(
+                                                                                        byte var83 = (byte)((PlayerUtils.canReach(
                                                                                             var82, var114
-                                                                                        );
+                                                                                        )) ? 1 : 0);
+
+
                                                                                         if (var83
                                                                                             == (1581669609 ^ var254)) {
                                                                                             if (xrwijzytesdfpioq.ziwgrbydnjojekxy(
@@ -6310,11 +6316,11 @@ public class BedAura extends Module {
                 WorldClient var7 = var2.theWorld;
                 BlockPos var3 = par0;
                 BlockPos var22 = var3.up();
-                byte var8 = var7.isAirBlock(var22);
+                byte var8 = (byte)((var7.isAirBlock(var22)) ? 1 : 0);
                 if (var8 != (608154479 ^ var27)) {
                     if (xrwijzytesdfpioq.ziwgrbydnjojekxy(var27) == 570268537) {
                         var27 = 750132363 ^ var27;
-                        return (boolean)((byte)(143241188 ^ var27));
+                        return (((byte)(143241188 ^ var27)) != 0);
                     }
                 } else {
                     label155: {
@@ -6343,10 +6349,10 @@ public class BedAura extends Module {
 
                         while (true) {
                             Iterator var12 = var5;
-                            byte var13 = var12.hasNext();
+                            byte var13 = (byte)((var12.hasNext()) ? 1 : 0);
                             if (var13 == (612098533 ^ var27)) {
                                 var27 = 1958486593 ^ var27;
-                                return (boolean)((byte)(1355269029 ^ var27));
+                                return (((byte)(1355269029 ^ var27)) != 0);
                             }
 
                             if (xrwijzytesdfpioq.ziwgrbydnjojekxy(var27) != 601820969) {
@@ -6368,11 +6374,11 @@ public class BedAura extends Module {
                             BlockPos var23 = par0;
                             EnumFacing var4 = var6;
                             BlockPos var24 = var23.offset(var4);
-                            byte var19 = var18.isAirBlock(var24);
+                            byte var19 = (byte)((var18.isAirBlock(var24)) ? 1 : 0);
                             if (var19 != (1741993755 ^ var27)) {
                                 if (xrwijzytesdfpioq.ziwgrbydnjojekxy(var27) == 1051048155) {
                                     var27 = 1664930584 ^ var27;
-                                    return (boolean)((byte)(82338819 ^ var27));
+                                    return (((byte)(82338819 ^ var27)) != 0);
                                 }
                                 break;
                             }
@@ -6504,7 +6510,7 @@ public class BedAura extends Module {
                                                     var144 ^= 1544879312;
                                                     IBlockState var23 = var10;
                                                     Block var24 = var23.getBlock();
-                                                    byte var25 = var24 instanceof BlockBed;
+                                                    byte var25 = (byte)((var24 instanceof BlockBed) ? 1 : 0);
                                                     if (var25 == (1495345872 ^ var144)) {
                                                         if (xrwijzytesdfpioq.ziwgrbydnjojekxy(var144) == -922134910) {
                                                             var144 = 484165864 ^ var144;
@@ -6645,7 +6651,7 @@ public class BedAura extends Module {
                                                     var144 = 1187109253 ^ var144;
                                                     BedAura var34 = this;
                                                     BlockPos var97 = par0;
-                                                    byte var35 = var34.m2645(var97);
+                                                    byte var35 = (byte)((var34.m2645(var97)) ? 1 : 0);
                                                     if (var35 == (612573559 ^ var144)) {
                                                         var144 = 903723108 ^ var144;
                                                         return null;
@@ -6655,7 +6661,7 @@ public class BedAura extends Module {
                                                         var144 = 1129512786 ^ var144;
                                                         BedAura var36 = this;
                                                         BlockPos var98 = var13;
-                                                        byte var37 = var36.m2645(var98);
+                                                        byte var37 = (byte)((var36.m2645(var98)) ? 1 : 0);
                                                         if (var37 == (1741807141 ^ var144)) {
                                                             if (xrwijzytesdfpioq.ziwgrbydnjojekxy(var144) == 1049555243
                                                                 )
@@ -6730,11 +6736,11 @@ public class BedAura extends Module {
 
                                                         while (true) {
                                                             Iterator var43 = var15;
-                                                            byte var44 = var43.hasNext();
+                                                            byte var44 = (byte)((var43.hasNext()) ? 1 : 0);
                                                             if (var44 == (1038370207 ^ var144)) {
                                                                 var144 = 1112969394 ^ var144;
                                                                 ArrayList var69 = var14;
-                                                                byte var70 = var69.isEmpty();
+                                                                byte var70 = (byte)((var69.isEmpty()) ? 1 : 0);
                                                                 if (var70 != (2142426413 ^ var144)) {
                                                                     if (xrwijzytesdfpioq.ziwgrbydnjojekxy(var144)
                                                                         == -40457877) {
@@ -7203,7 +7209,7 @@ public class BedAura extends Module {
 
                                                             while (true) {
                                                                 Iterator var52 = var17;
-                                                                byte var53 = var52.hasNext();
+                                                                byte var53 = (byte)((var52.hasNext()) ? 1 : 0);
                                                                 if (var53 == (1209414151 ^ var144)) {
                                                                     label512:
                                                                     while (true) {
@@ -7348,7 +7354,7 @@ public class BedAura extends Module {
                                                                 var144 = 156409450 ^ var144;
                                                                 BedAura var63 = this;
                                                                 Block var101 = var20;
-                                                                byte var64 = var63.m2642(var101);
+                                                                byte var64 = (byte)((var63.m2642(var101)) ? 1 : 0);
                                                                 if (var64 != (1568612988 ^ var144)) {
                                                                     if (xrwijzytesdfpioq.ziwgrbydnjojekxy(var144)
                                                                         != -335997982) {
@@ -7410,7 +7416,7 @@ public class BedAura extends Module {
                                                                 } else {
                                                                     var144 = m2660(var144, 776290095);
                                                                     Block var65 = var20;
-                                                                    byte var66 = var65 instanceof BlockBed;
+                                                                    byte var66 = (byte)((var65 instanceof BlockBed) ? 1 : 0);
                                                                     if (var66 != (1933188435 ^ var144)) {
                                                                         if (xrwijzytesdfpioq.ziwgrbydnjojekxy(var144)
                                                                             != -1714361701) {
@@ -7913,7 +7919,7 @@ public class BedAura extends Module {
                                                                                             var155, 1551607991
                                                                                         );
                                                                                         ArrayList var69 = var14;
-                                                                                        byte var70 = var69.isEmpty();
+                                                                                        byte var70 = (byte)((var69.isEmpty()) ? 1 : 0);
                                                                                         if (var70
                                                                                             != (495540210 ^ var155)) {
                                                                                             if (xrwijzytesdfpioq.ziwgrbydnjojekxy(
@@ -8016,7 +8022,7 @@ public class BedAura extends Module {
                                                                                         label926:
                                                                                         while (true) {
                                                                                             Iterator var75 = var149;
-                                                                                            byte var76 = var75.hasNext();
+                                                                                            byte var76 = (byte)((var75.hasNext()) ? 1 : 0);
                                                                                             if (var76
                                                                                                 == (1474431238 ^ var155)
                                                                                                 )
@@ -8072,7 +8078,7 @@ public class BedAura extends Module {
                                                                                                 ^ var155;
                                                                                             BedAura var81 = this;
                                                                                             BooleanSetting var82 = var81.throughWalls;
-                                                                                            byte var83 = var82.isEnabled();
+                                                                                            byte var83 = (byte)((var82.isEnabled()) ? 1 : 0);
                                                                                             BlockPos var109;
                                                                                             if (var83
                                                                                                 == (618835942 ^ var155)
@@ -8285,7 +8291,7 @@ public class BedAura extends Module {
                                                                                             var155 ^= 572610263;
                                                                                             BedAura var85 = this;
                                                                                             BooleanSetting var86 = var85.throughWalls;
-                                                                                            byte var87 = var86.isEnabled();
+                                                                                            byte var87 = (byte)((var86.isEnabled()) ? 1 : 0);
                                                                                             if (var87
                                                                                                 != (1721597405 ^ var155)
                                                                                                 )
@@ -8478,7 +8484,7 @@ public class BedAura extends Module {
                                                                                                 );
                                                                                                 BedAura var91 = this;
                                                                                                 BooleanSetting var92 = var91.whiteList;
-                                                                                                byte var93 = var92.isEnabled();
+                                                                                                byte var93 = (byte)((var92.isEnabled()) ? 1 : 0);
                                                                                                 if (var93
                                                                                                     != (
                                                                                                         1521887977
@@ -8494,9 +8500,11 @@ public class BedAura extends Module {
                                                                                                     var155 = 2104278081
                                                                                                         ^ var155;
                                                                                                     BlockPos var94 = var151;
-                                                                                                    byte var95 = BedManager.isWhitelisted(
+                                                                                                    byte var95 = (byte)((BedManager.isWhitelisted(
                                                                                                         var94
-                                                                                                    );
+                                                                                                    )) ? 1 : 0);
+
+
                                                                                                     if (var95
                                                                                                         != (
                                                                                                             668636840
@@ -8623,7 +8631,7 @@ public class BedAura extends Module {
                                                                                                 var155 = 371632596
                                                                                                     ^ var155;
                                                                                                 Block var100 = var152;
-                                                                                                byte var101 = var100 instanceof BlockBed;
+                                                                                                byte var101 = (byte)((var100 instanceof BlockBed) ? 1 : 0);
                                                                                                 if (var101
                                                                                                     != (
                                                                                                         953939797
@@ -8659,7 +8667,7 @@ public class BedAura extends Module {
                                                                                                     ^ var155;
                                                                                                 BedAura var102 = this;
                                                                                                 BooleanSetting var103 = var102.toolCheck;
-                                                                                                byte var104 = var103.isEnabled();
+                                                                                                byte var104 = (byte)((var103.isEnabled()) ? 1 : 0);
                                                                                                 if (var104
                                                                                                     == (
                                                                                                         75430637
@@ -8683,9 +8691,11 @@ public class BedAura extends Module {
                                                                                                     ^ var155;
                                                                                                 BedAura var105 = this;
                                                                                                 Block var129 = var152;
-                                                                                                byte var106 = var105.m2640(
+                                                                                                byte var106 = (byte)((var105.m2640(
                                                                                                     var129
-                                                                                                );
+                                                                                                )) ? 1 : 0);
+
+
                                                                                                 if (var106
                                                                                                     != (
                                                                                                         1328491972
@@ -9071,7 +9081,7 @@ public class BedAura extends Module {
                                                                                                     ^ var155;
                                                                                                 BedAura var55 = this;
                                                                                                 BooleanSetting var56 = var55.whiteList;
-                                                                                                byte var57 = var56.isEnabled();
+                                                                                                byte var57 = (byte)((var56.isEnabled()) ? 1 : 0);
                                                                                                 if (var57
                                                                                                     != (
                                                                                                         1959307158
@@ -9086,9 +9096,11 @@ public class BedAura extends Module {
 
                                                                                                     var155 ^= 529398029;
                                                                                                     BlockPos var58 = var21;
-                                                                                                    byte var59 = BedManager.isWhitelisted(
+                                                                                                    byte var59 = (byte)((BedManager.isWhitelisted(
                                                                                                         var58
-                                                                                                    );
+                                                                                                    )) ? 1 : 0);
+
+
                                                                                                     if (var59
                                                                                                         != (
                                                                                                             1799708315
@@ -9194,7 +9206,7 @@ public class BedAura extends Module {
                                                                                                     var119
                                                                                                 );
                                                                                                 Block var63 = var62.getBlock();
-                                                                                                byte var64 = var63 instanceof BlockBed;
+                                                                                                byte var64 = (byte)((var63 instanceof BlockBed) ? 1 : 0);
                                                                                                 if (var64
                                                                                                     != (
                                                                                                         1471659974
@@ -9248,13 +9260,19 @@ public class BedAura extends Module {
                                                                                                         ^ var155;
                                                                                                     Double var146 = var145.getValue();
                                                                                                     double var147 = var146;
-                                                                                                    byte var66 = PlayerUtils.isBlockWithinReach(
+                                                                                                    byte var66 = (byte)((PlayerUtils.isBlockWithinReach(
                                                                                                         var65,
                                                                                                         var120,
                                                                                                         var139,
                                                                                                         var5,
                                                                                                         var147
-                                                                                                    );
+                                                                                                    )) ? 1 : 0);
+
+
+
+
+
+
                                                                                                     if (var66
                                                                                                         != (
                                                                                                             581738454
@@ -9911,7 +9929,7 @@ public class BedAura extends Module {
                 var9 ^= 1087773960;
                 BedAura var1 = this;
                 BooleanSetting var2 = var1.swing;
-                byte var3 = var2.isEnabled();
+                byte var3 = (byte)((var2.isEnabled()) ? 1 : 0);
                 if (var3 == (1613600089 ^ var9)) {
                     label106:
                     while (true) {
@@ -10082,7 +10100,7 @@ public class BedAura extends Module {
                                                                                                                                                 var305 = 668285351
                                                                                                                                                     ^ var305;
                                                                                                                                                 BedAura var2 = this;
-                                                                                                                                                byte var17 = var2.isEnabled();
+                                                                                                                                                byte var17 = (byte)((var2.isEnabled()) ? 1 : 0);
                                                                                                                                                 if (var17
                                                                                                                                                     == (
                                                                                                                                                         868812670
@@ -10120,7 +10138,7 @@ public class BedAura extends Module {
                                                                                                                                                 var305 = 772172372
                                                                                                                                                     ^ var305;
                                                                                                                                                 TickEvent var18 = par0;
-                                                                                                                                                byte var19 = var18.isPre();
+                                                                                                                                                byte var19 = (byte)((var18.isPre()) ? 1 : 0);
                                                                                                                                                 if (var19
                                                                                                                                                     == (
                                                                                                                                                         500133162
@@ -10217,7 +10235,7 @@ public class BedAura extends Module {
                                                                                                                                                     var305 = 412133742
                                                                                                                                                         ^ var305;
                                                                                                                                                     BlockIn var25 = var11;
-                                                                                                                                                    byte var26 = var25.isEnabled();
+                                                                                                                                                    byte var26 = (byte)((var25.isEnabled()) ? 1 : 0);
                                                                                                                                                     if (var26
                                                                                                                                                         != (
                                                                                                                                                             759788026
@@ -10442,7 +10460,7 @@ public class BedAura extends Module {
                                                                                                                                                     var305 = 802325319
                                                                                                                                                         ^ var305;
                                                                                                                                                     KillAura var36 = var12;
-                                                                                                                                                    byte var37 = var36.isEnabled();
+                                                                                                                                                    byte var37 = (byte)((var36.isEnabled()) ? 1 : 0);
                                                                                                                                                     if (var37
                                                                                                                                                         != (
                                                                                                                                                             82512097
@@ -10631,7 +10649,7 @@ public class BedAura extends Module {
                                                                                                                                                 }
 
                                                                                                                                                 BedAura var44 = this;
-                                                                                                                                                byte var45 = var44.f2564;
+                                                                                                                                                byte var45 = (byte)((var44.f2564) ? 1 : 0);
                                                                                                                                                 if (var45
                                                                                                                                                     != (
                                                                                                                                                         1912656557
@@ -10914,7 +10932,7 @@ public class BedAura extends Module {
                                                                                                                                                                 926834903
                                                                                                                                                                     ^ var305
                                                                                                                                                             );
-                                                                                                                                                            var53.f2564 = (boolean)var166;
+                                                                                                                                                            var53.f2564 = (var166 != 0);
                                                                                                                                                             if (xrwijzytesdfpioq.ziwgrbydnjojekxy(
                                                                                                                                                                     var305
                                                                                                                                                                 )
@@ -10976,9 +10994,11 @@ public class BedAura extends Module {
                                                                                                                                                     WorldClient var57 = var56.theWorld;
                                                                                                                                                     BedAura var167 = this;
                                                                                                                                                     BlockPos var168 = var167.f2555;
-                                                                                                                                                    byte var58 = var57.isAirBlock(
+                                                                                                                                                    byte var58 = (byte)((var57.isAirBlock(
                                                                                                                                                         var168
-                                                                                                                                                    );
+                                                                                                                                                    )) ? 1 : 0);
+
+
                                                                                                                                                     if (var58
                                                                                                                                                         == (
                                                                                                                                                             1868627240
@@ -11003,10 +11023,13 @@ public class BedAura extends Module {
                                                                                                                                                         NumberSetting var170 = var169.range;
                                                                                                                                                         Double var171 = var170.getValue();
                                                                                                                                                         double var172 = var171;
-                                                                                                                                                        byte var61 = PlayerUtils.canReach(
+                                                                                                                                                        byte var61 = (byte)((PlayerUtils.canReach(
                                                                                                                                                             var60,
                                                                                                                                                             var172
-                                                                                                                                                        );
+                                                                                                                                                        )) ? 1 : 0);
+
+
+
                                                                                                                                                         if (var61
                                                                                                                                                             != (
                                                                                                                                                                 1046772649
@@ -11033,7 +11056,7 @@ public class BedAura extends Module {
                                                                                                                                                             }
 
                                                                                                                                                             BedAura var62 = this;
-                                                                                                                                                            byte var63 = var62.f2558;
+                                                                                                                                                            byte var63 = (byte)((var62.f2558) ? 1 : 0);
                                                                                                                                                             if (var63
                                                                                                                                                                 == (
                                                                                                                                                                     2009708239
@@ -11111,7 +11134,7 @@ public class BedAura extends Module {
                                                                                                                                                                         var174
                                                                                                                                                                     );
                                                                                                                                                                     Block var70 = var69.getBlock();
-                                                                                                                                                                    byte var71 = var70 instanceof BlockBed;
+                                                                                                                                                                    byte var71 = (byte)((var70 instanceof BlockBed) ? 1 : 0);
                                                                                                                                                                     if (var71
                                                                                                                                                                         != (
                                                                                                                                                                             689025787
@@ -11297,7 +11320,7 @@ public class BedAura extends Module {
                                                                                                                                                     var305 ^= 1138411210;
                                                                                                                                                     Minecraft var75 = mc;
                                                                                                                                                     PlayerControllerMP var76 = var75.playerController;
-                                                                                                                                                    byte var77 = var76.getIsHittingBlock();
+                                                                                                                                                    byte var77 = (byte)((var76.getIsHittingBlock()) ? 1 : 0);
                                                                                                                                                     if (var77
                                                                                                                                                         != (
                                                                                                                                                             860010951
@@ -11604,7 +11627,7 @@ public class BedAura extends Module {
                                                                                                                                                                 1122558625
                                                                                                                                                                     ^ var305
                                                                                                                                                             );
-                                                                                                                                                            var94.f2562 = (boolean)var188;
+                                                                                                                                                            var94.f2562 = (var188 != 0);
                                                                                                                                                             if (xrwijzytesdfpioq.ziwgrbydnjojekxy(
                                                                                                                                                                     var305
                                                                                                                                                                 )
@@ -11714,7 +11737,7 @@ public class BedAura extends Module {
                                                                                                                                                                 1979604972
                                                                                                                                                                     ^ var305
                                                                                                                                                             );
-                                                                                                                                                            var97.f2561 = (boolean)var189;
+                                                                                                                                                            var97.f2561 = (var189 != 0);
                                                                                                                                                             if (xrwijzytesdfpioq.ziwgrbydnjojekxy(
                                                                                                                                                                     var305
                                                                                                                                                                 )
@@ -11869,7 +11892,7 @@ public class BedAura extends Module {
                                                                                                                                                                     715894100
                                                                                                                                                                         ^ var305
                                                                                                                                                                 );
-                                                                                                                                                                var106.f2561 = (boolean)var197;
+                                                                                                                                                                var106.f2561 = (var197 != 0);
                                                                                                                                                                 if (xrwijzytesdfpioq.ziwgrbydnjojekxy(
                                                                                                                                                                         var305
                                                                                                                                                                     )
@@ -12025,7 +12048,7 @@ public class BedAura extends Module {
                                                                                                                                                                 }
 
                                                                                                                                                                 Block var121 = var16;
-                                                                                                                                                                byte var122 = var121 instanceof BlockBed;
+                                                                                                                                                                byte var122 = (byte)((var121 instanceof BlockBed) ? 1 : 0);
                                                                                                                                                                 if (var122
                                                                                                                                                                     != (
                                                                                                                                                                         939538807
@@ -12170,7 +12193,7 @@ public class BedAura extends Module {
                                                                                                                                                             }
 
                                                                                                                                                             BedAura var140 = this;
-                                                                                                                                                            byte var141 = var140.f2562;
+                                                                                                                                                            byte var141 = (byte)((var140.f2562) ? 1 : 0);
                                                                                                                                                             if (var141
                                                                                                                                                                 != (
                                                                                                                                                                     70121465
@@ -12194,7 +12217,7 @@ public class BedAura extends Module {
                                                                                                                                                                     1961318376
                                                                                                                                                                         ^ var305
                                                                                                                                                                 );
-                                                                                                                                                                var152.f2562 = (boolean)var222;
+                                                                                                                                                                var152.f2562 = (var222 != 0);
                                                                                                                                                                 if (xrwijzytesdfpioq.ziwgrbydnjojekxy(
                                                                                                                                                                         var305
                                                                                                                                                                     )
@@ -12325,7 +12348,7 @@ public class BedAura extends Module {
 
                                                                                                                                                                 Minecraft var142 = mc;
                                                                                                                                                                 EntityPlayerSP var143 = var142.thePlayer;
-                                                                                                                                                                byte var144 = var143.isUsingItem();
+                                                                                                                                                                byte var144 = (byte)((var143.isUsingItem()) ? 1 : 0);
                                                                                                                                                                 if (var144
                                                                                                                                                                     == (
                                                                                                                                                                         1782172433
@@ -12388,7 +12411,7 @@ public class BedAura extends Module {
                                                                                                                                                                         184987000
                                                                                                                                                                             ^ var305
                                                                                                                                                                     );
-                                                                                                                                                                    var145.f2560 = (boolean)var218;
+                                                                                                                                                                    var145.f2560 = (var218 != 0);
                                                                                                                                                                     if (xrwijzytesdfpioq.ziwgrbydnjojekxy(
                                                                                                                                                                             var305
                                                                                                                                                                         )
@@ -12623,7 +12646,7 @@ public class BedAura extends Module {
                                                                                                                                                 Minecraft var128 = mc;
                                                                                                                                                 EntityPlayerSP var129 = var128.thePlayer;
                                                                                                                                                 PlayerCapabilities var130 = var129.capabilities;
-                                                                                                                                                byte var131 = var130.allowEdit;
+                                                                                                                                                byte var131 = (byte)((var130.allowEdit) ? 1 : 0);
                                                                                                                                                 if (var131
                                                                                                                                                     == (
                                                                                                                                                         1670886903
@@ -12672,9 +12695,11 @@ public class BedAura extends Module {
                                                                                                                                                 BedAura var132 = this;
                                                                                                                                                 TimerUtil var133 = var132.f2554;
                                                                                                                                                 long var205 = 500L;
-                                                                                                                                                byte var134 = var133.hasTimeElapsed(
+                                                                                                                                                byte var134 = (byte)((var133.hasTimeElapsed(
                                                                                                                                                     var205
-                                                                                                                                                );
+                                                                                                                                                )) ? 1 : 0);
+
+
                                                                                                                                                 if (var134
                                                                                                                                                     == (
                                                                                                                                                         915635677
@@ -12772,7 +12797,7 @@ public class BedAura extends Module {
                                                                                                                                                             var240
                                                                                                                                                         );
                                                                                                                                                         Block var216 = var215.getBlock();
-                                                                                                                                                        byte var217 = var216 instanceof BlockBed;
+                                                                                                                                                        byte var217 = (byte)((var216 instanceof BlockBed) ? 1 : 0);
                                                                                                                                                         if (var217
                                                                                                                                                             != (
                                                                                                                                                                 599494832
@@ -12892,7 +12917,7 @@ public class BedAura extends Module {
                                                                                                                                                         ^ var305;
                                                                                                                                                 }
 
-                                                                                                                                                var138.f2558 = (boolean)var223;
+                                                                                                                                                var138.f2558 = (var223 != 0);
                                                                                                                                                 if (xrwijzytesdfpioq.ziwgrbydnjojekxy(
                                                                                                                                                         var305
                                                                                                                                                     )
@@ -14043,7 +14068,7 @@ public class BedAura extends Module {
         }
     }
 
-    @Override
+
     public void onClickEvent(ClickEvent par0) {
         int var17;
         label141: {
@@ -14054,7 +14079,7 @@ public class BedAura extends Module {
                     if (xrwijzytesdfpioq.ziwgrbydnjojekxy(var17) == -2113319382) {
                         var17 ^= 1173322367;
                         BedAura var2 = this;
-                        byte var4 = var2.isEnabled();
+                        byte var4 = (byte)((var2.isEnabled()) ? 1 : 0);
                         if (var4 != (363746234 ^ var17)) {
                             if (xrwijzytesdfpioq.ziwgrbydnjojekxy(var17) != -1384997424) {
                                 break label160;
@@ -14062,7 +14087,7 @@ public class BedAura extends Module {
 
                             var17 ^= 1494571715;
                             BedAura var5 = this;
-                            byte var6 = var5.isReady();
+                            byte var6 = (byte)((var5.isReady()) ? 1 : 0);
                             if (var6 == (1287326073 ^ var17)) {
                                 if (xrwijzytesdfpioq.ziwgrbydnjojekxy(var17) != 1708673994) {
                                     break label160;
@@ -14227,7 +14252,7 @@ public class BedAura extends Module {
         throw new RuntimeException("double");
     }
 
-    @Override
+
     public void onClickEventRight(ClickEventRight par0) {
         int var9;
         label63: {
@@ -14235,7 +14260,7 @@ public class BedAura extends Module {
             if (xrwijzytesdfpioq.ziwgrbydnjojekxy(var9) == 1352004752) {
                 var9 ^= 407877234;
                 BedAura var2 = this;
-                byte var3 = var2.isEnabled();
+                byte var3 = (byte)((var2.isEnabled()) ? 1 : 0);
                 if (var3 == (308087008 ^ var9)) {
                     var9 = 336527883 ^ var9;
                     return;
@@ -14247,7 +14272,7 @@ public class BedAura extends Module {
 
                 var9 ^= 1128839696;
                 BedAura var4 = this;
-                byte var5 = var4.isReady();
+                byte var5 = (byte)((var4.isReady()) ? 1 : 0);
                 if (var5 == (1360376560 ^ var9)) {
                     while (true) {
                         switch (xrwijzytesdfpioq.yepwdmrfzvverunt(var9)) {
@@ -14308,7 +14333,7 @@ public class BedAura extends Module {
         throw new IllegalAccessException("double");
     }
 
-    @Override
+
     public void onBlockEvent(BlockEvent par0) {
         int var17;
         label125: {
@@ -14316,13 +14341,13 @@ public class BedAura extends Module {
             if (xrwijzytesdfpioq.ziwgrbydnjojekxy(var17) == -94425432) {
                 var17 ^= 108839115;
                 BedAura var2 = this;
-                byte var4 = var2.isEnabled();
+                byte var4 = (byte)((var2.isEnabled()) ? 1 : 0);
                 if (var4 != (423044382 ^ var17)) {
                     label102:
                     if (xrwijzytesdfpioq.ziwgrbydnjojekxy(var17) == -910612240) {
                         var17 ^= 862594850;
                         BedAura var5 = this;
-                        byte var6 = var5.isReady();
+                        byte var6 = (byte)((var5.isReady()) ? 1 : 0);
                         if (var6 == (710738492 ^ var17)) {
                             if (xrwijzytesdfpioq.ziwgrbydnjojekxy(var17) != 1390940641) {
                                 break label125;
@@ -14454,14 +14479,14 @@ public class BedAura extends Module {
         throw new RuntimeException("double");
     }
 
-    @Override
+
     public void onMotionEvent(Location par0) {
         int var100 = 381243789 ^ 996491082 ^ 637880496;
         if (xrwijzytesdfpioq.ziwgrbydnjojekxy(var100) == 1590244280) {
             label332: {
                 var100 = 749300554 ^ var100;
                 BedAura var2 = this;
-                byte var17 = var2.isEnabled();
+                byte var17 = (byte)((var2.isEnabled()) ? 1 : 0);
                 if (var17 != (661671229 ^ var100)) {
                     if (xrwijzytesdfpioq.ziwgrbydnjojekxy(var100) != 998402537) {
                         do {
@@ -14486,7 +14511,7 @@ public class BedAura extends Module {
 
                     var100 = m2660(var100, 698315751);
                     BedAura var20 = this;
-                    byte var21 = var20.isReady();
+                    byte var21 = (byte)((var20.isReady()) ? 1 : 0);
                     if (var21 != (900619043 ^ var100)) {
                         var100 = 725424640 ^ var100;
                         BedAura var22 = this;
@@ -14618,7 +14643,7 @@ public class BedAura extends Module {
                                             }
 
                                             var100 = 1007492995 ^ var100;
-                                            byte var69 = var68.is(var95);
+                                            byte var69 = (byte)((var68.is(var95)) ? 1 : 0);
                                             dev.tenacity.utils.client.addons.rise.RotationUtils.MovementMode var70;
                                             if (var69 != (1896867497 ^ var100)) {
                                                 if (xrwijzytesdfpioq.ziwgrbydnjojekxy(var100) != -2004929205) {
@@ -14842,7 +14867,7 @@ public class BedAura extends Module {
         }
     }
 
-    @Override
+
     public void onMoveInputEvent(MoveInputEvent par0) {
         int var16;
         label129: {
@@ -14850,7 +14875,7 @@ public class BedAura extends Module {
             if (xrwijzytesdfpioq.ziwgrbydnjojekxy(var16) == 193251466) {
                 var16 ^= 970729738;
                 BedAura var2 = this;
-                byte var4 = var2.isEnabled();
+                byte var4 = (byte)((var2.isEnabled()) ? 1 : 0);
                 if (var4 == (2024583195 ^ var16)) {
                     if (xrwijzytesdfpioq.ziwgrbydnjojekxy(var16) == -983203621) {
                         var16 = 1090300037 ^ var16;
@@ -14866,7 +14891,7 @@ public class BedAura extends Module {
                                 BedAura var5 = this;
                                 ModeSetting var6 = var5.moveFix;
                                 String var3 = nmndsplvym(m2653(), var16);
-                                byte var7 = var6.is(var3);
+                                byte var7 = (byte)((var6.is(var3)) ? 1 : 0);
                                 if (var7 == (433124349 ^ var16)) {
                                     var16 = m2660(var16, 932317093);
                                     return;
@@ -14877,7 +14902,7 @@ public class BedAura extends Module {
                                 }
 
                                 var16 ^= 1796165963;
-                                byte var8 = FakeRotationUtil.isActived();
+                                byte var8 = (byte)((FakeRotationUtil.isActived()) ? 1 : 0);
                                 if (var8 == (1927258806 ^ var16)) {
                                     var16 = m2660(var16, 1553815278);
                                     return;
@@ -14999,14 +15024,14 @@ public class BedAura extends Module {
         }
     }
 
-    @Override
+
     public void onPacketReceiveEvent(ReceivePacketEvent par0) {
         int var62 = 676690127 ^ 610120243 ^ 637880496;
         if (xrwijzytesdfpioq.ziwgrbydnjojekxy(var62) == 1349259873) {
             label375: {
                 var62 = 676903632 ^ var62;
                 BedAura var2 = this;
-                byte var5 = var2.isEnabled();
+                byte var5 = (byte)((var2.isEnabled()) ? 1 : 0);
                 if (var5 == (39139484 ^ var62)) {
                     if (xrwijzytesdfpioq.ziwgrbydnjojekxy(var62) == 313115872) {
                         var62 = 195742394 ^ var62;
@@ -15031,7 +15056,7 @@ public class BedAura extends Module {
                                         BedAura var8 = this;
                                         ModeSetting var9 = var8.ignoreVelocity;
                                         String var3 = nmndsplvym(m2654(), var62);
-                                        byte var10 = var9.is(var3);
+                                        byte var10 = (byte)((var9.is(var3)) ? 1 : 0);
                                         if (var10 != (1751963145 ^ var62)) {
                                             if (xrwijzytesdfpioq.ziwgrbydnjojekxy(var62) != 1130803275) {
                                                 break label400;
@@ -15040,7 +15065,7 @@ public class BedAura extends Module {
                                             var62 = 1947178966 ^ var62;
                                             ReceivePacketEvent var35 = par0;
                                             Packet var36 = var35.getPacket();
-                                            byte var37 = var36 instanceof S12PacketEntityVelocity;
+                                            byte var37 = (byte)((var36 instanceof S12PacketEntityVelocity) ? 1 : 0);
                                             if (var37 != (476266975 ^ var62)) {
                                                 if (xrwijzytesdfpioq.ziwgrbydnjojekxy(var62) != -484831496) {
                                                     do {
@@ -15122,7 +15147,7 @@ public class BedAura extends Module {
 
                                             ReceivePacketEvent var46 = par0;
                                             Packet var47 = var46.getPacket();
-                                            byte var48 = var47 instanceof S27PacketExplosion;
+                                            byte var48 = (byte)((var47 instanceof S27PacketExplosion) ? 1 : 0);
                                             if (var48 == (2108505413 ^ var62)) {
                                                 var62 = m2660(var62, 979142059);
                                                 return;
@@ -15171,7 +15196,7 @@ public class BedAura extends Module {
                                         BedAura var11 = this;
                                         ModeSetting var12 = var11.ignoreVelocity;
                                         String var50 = nmndsplvym(m2655(), var62);
-                                        byte var13 = var12.is(var50);
+                                        byte var13 = (byte)((var12.is(var50)) ? 1 : 0);
                                         if (var13 != (282257972 ^ var62)) {
                                             if (xrwijzytesdfpioq.ziwgrbydnjojekxy(var62) != -2036903520) {
                                                 break label376;
@@ -15179,7 +15204,7 @@ public class BedAura extends Module {
 
                                             var62 = 102840684 ^ var62;
                                             BedAura var14 = this;
-                                            byte var15 = var14.f2564;
+                                            byte var15 = (byte)((var14.f2564) ? 1 : 0);
                                             if (var15 == (385078104 ^ var62)) {
                                                 if (xrwijzytesdfpioq.ziwgrbydnjojekxy(var62) != -1214342464) {
                                                     break label348;
@@ -15188,7 +15213,7 @@ public class BedAura extends Module {
                                                 var62 ^= 1125899828;
                                                 ReceivePacketEvent var16 = par0;
                                                 Packet var17 = var16.getPacket();
-                                                byte var18 = var17 instanceof S12PacketEntityVelocity;
+                                                byte var18 = (byte)((var17 instanceof S12PacketEntityVelocity) ? 1 : 0);
                                                 if (var18 != (1441271148 ^ var62)) {
                                                     if (xrwijzytesdfpioq.ziwgrbydnjojekxy(var62) != -1354732702) {
                                                         break label348;
@@ -15246,7 +15271,7 @@ public class BedAura extends Module {
                                                             var62 = 1317379472 ^ var62;
                                                             BedAura var27 = this;
                                                             byte var55 = (byte)(2015118939 ^ var62);
-                                                            var27.f2564 = (boolean)var55;
+                                                            var27.f2564 = (var55 != 0);
                                                             if (xrwijzytesdfpioq.ziwgrbydnjojekxy(var62) != -1058917677
                                                                 )
                                                              {
@@ -15289,7 +15314,7 @@ public class BedAura extends Module {
                                             }
 
                                             BedAura var29 = this;
-                                            byte var30 = var29.f2564;
+                                            byte var30 = (byte)((var29.f2564) ? 1 : 0);
                                             if (var30 != (1245657410 ^ var62)) {
                                                 var62 = 231637420 ^ var62;
                                                 return;
@@ -15317,7 +15342,7 @@ public class BedAura extends Module {
                                             var62 = 548166484 ^ var62;
                                             ReceivePacketEvent var31 = par0;
                                             Packet var32 = var31.getPacket();
-                                            byte var33 = var32 instanceof S27PacketExplosion;
+                                            byte var33 = (byte)((var32 instanceof S27PacketExplosion) ? 1 : 0);
                                             if (var33 == (1788043798 ^ var62)) {
                                                 var62 = m2660(var62, 761453304);
                                                 return;
@@ -15491,7 +15516,7 @@ public class BedAura extends Module {
         }
     }
 
-    @Override
+
     public void onRender2DEvent(LockedResolution par0) {
         int var65;
         label231: {
@@ -15503,7 +15528,7 @@ public class BedAura extends Module {
                             if (xrwijzytesdfpioq.ziwgrbydnjojekxy(var65) == 1734669153) {
                                 var65 = 1333703329 ^ var65;
                                 BedAura var2 = this;
-                                byte var10 = var2.isEnabled();
+                                byte var10 = (byte)((var2.isEnabled()) ? 1 : 0);
                                 if (var10 == (1670524109 ^ var65)) {
                                     var65 = 1248192482 ^ var65;
                                     return;
@@ -15538,7 +15563,7 @@ public class BedAura extends Module {
                                     BedAura var13 = this;
                                     ModeSetting var14 = var13.showProgress;
                                     String var3 = nmndsplvym(m2656(), var65);
-                                    byte var15 = var14.is(var3);
+                                    byte var15 = (byte)((var14.is(var3)) ? 1 : 0);
                                     if (var15 != (148952270 ^ var65)) {
                                         if (xrwijzytesdfpioq.ziwgrbydnjojekxy(var65) == 1191618160) {
                                             var65 = 555163617 ^ var65;
@@ -15549,7 +15574,7 @@ public class BedAura extends Module {
 
                                     var65 = 1238889788 ^ var65;
                                     BedAura var16 = this;
-                                    byte var17 = var16.f2558;
+                                    byte var17 = (byte)((var16.f2558) ? 1 : 0);
                                     if (var17 != (1094132210 ^ var65)) {
                                         if (xrwijzytesdfpioq.ziwgrbydnjojekxy(var65) == 163123090) {
                                             var65 = 1614124998 ^ var65;
@@ -15674,7 +15699,7 @@ public class BedAura extends Module {
 
                                                     var65 = 1725679210 ^ var65;
                                                     int var28 = var27.drawString(
-                                                        var33, var39, var48, var56, (boolean)var57
+                                                        var33, var39, var48, var56, (var57 != 0)
                                                     );
                                                     if (xrwijzytesdfpioq.ziwgrbydnjojekxy(var65) == 1675022467) {
                                                         var65 = 252344443 ^ var65;
@@ -15832,13 +15857,13 @@ public class BedAura extends Module {
         }
     }
 
-    @Override
+
     public void onRender3DEvent(Render3DEvent par0) {
         int var177 = 1020815437 ^ 1859453171 ^ 637880496;
         if (xrwijzytesdfpioq.ziwgrbydnjojekxy(var177) == -1606352781) {
             var177 = 1979669479 ^ var177;
             BedAura var2 = this;
-            byte var17 = var2.isEnabled();
+            byte var17 = (byte)((var2.isEnabled()) ? 1 : 0);
             if (var17 == (32996329 ^ var177)) {
                 var177 = m2660(var177, 690088715);
             } else {
@@ -15867,7 +15892,7 @@ public class BedAura extends Module {
                                             WorldClient var21 = var20.theWorld;
                                             BedAura var3 = this;
                                             BlockPos var80 = var3.f2555;
-                                            byte var22 = var21.isAirBlock(var80);
+                                            byte var22 = (byte)((var21.isAirBlock(var80)) ? 1 : 0);
                                             if (var22 != (1942628426 ^ var177)) {
                                                 if (xrwijzytesdfpioq.ziwgrbydnjojekxy(var177) == -1638841773) {
                                                     var177 = 1528608936 ^ var177;
@@ -15908,7 +15933,7 @@ public class BedAura extends Module {
                                             BedAura var25 = this;
                                             ModeSetting var26 = var25.showTarget;
                                             String var84 = nmndsplvym(m2658(), var177);
-                                            byte var27 = var26.is(var84);
+                                            byte var27 = (byte)((var26.is(var84)) ? 1 : 0);
                                             if (var27 != (625202490 ^ var177)) {
                                                 var177 = m2660(var177, 948417879);
                                                 return;
@@ -15970,7 +15995,7 @@ public class BedAura extends Module {
 
                                             var177 = 1058498528 ^ var177;
                                             BedAura var49 = this;
-                                            byte var50 = var49.f2558;
+                                            byte var50 = (byte)((var49.f2558) ? 1 : 0);
                                             double var78;
                                             if (var50 != (1613945975 ^ var177)) {
                                                 if (xrwijzytesdfpioq.ziwgrbydnjojekxy(var177) != 26665915) {
@@ -16390,7 +16415,7 @@ public class BedAura extends Module {
                 var10 = 1589933704 ^ var10;
                 BedAura var5 = this;
                 byte var3 = (byte)(1093612079 ^ var10);
-                var5.f2564 = (boolean)var3;
+                var5.f2564 = (var3 != 0);
                 if (xrwijzytesdfpioq.ziwgrbydnjojekxy(var10) != 158962042) {
                     do {
                         while (xrwijzytesdfpioq.ziwgrbydnjojekxy(var10) != 158962042) {
@@ -16506,7 +16531,7 @@ public class BedAura extends Module {
                     var12 ^= 1767575390;
                     BedAura var5 = this;
                     byte var8 = (byte)(1716355096 ^ var12);
-                    var5.f2564 = (boolean)var8;
+                    var5.f2564 = (var8 != 0);
                     if (xrwijzytesdfpioq.ziwgrbydnjojekxy(var12) == 845938883) {
                         var12 = 905871187 ^ var12;
                         BedAura var6 = this;
@@ -16578,7 +16603,7 @@ public class BedAura extends Module {
                 var9 = 152693341 ^ var9;
                 BedAura var1 = this;
                 BooleanSetting var2 = var1.throughWalls;
-                byte var3 = var2.isEnabled();
+                byte var3 = (byte)((var2.isEnabled()) ? 1 : 0);
                 if (var3 != (1610246131 ^ var9)) {
                     if (xrwijzytesdfpioq.ziwgrbydnjojekxy(var9) != -2932838) {
                         break label89;

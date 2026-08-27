@@ -50,17 +50,17 @@ import org.lwjgl.opengl.GL11;
 import thpirxhcgbnlbfjy.xrwijzytesdfpioq;
 
 public class C405 extends C73 {
-    private final C313 f2554;
-    public final C61 range;
-    public final C61 speed;
-    public final C53 ignoreVelocity;
-    public final C297 throughWalls;
-    public final C297 toolCheck;
-    public final C297 whiteList;
-    public final C297 swing;
-    public final C53 moveFix;
-    public final C53 showTarget;
-    public final C53 showProgress;
+    private C313 f2554;
+    public C61 range;
+    public C61 speed;
+    public C53 ignoreVelocity;
+    public C297 throughWalls;
+    public C297 toolCheck;
+    public C297 whiteList;
+    public C297 swing;
+    public C53 moveFix;
+    public C53 showTarget;
+    public C53 showProgress;
     private BlockPos f2555;
     private int f2556;
     private float f2557;

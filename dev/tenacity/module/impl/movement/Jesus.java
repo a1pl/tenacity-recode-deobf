@@ -32,7 +32,7 @@ import net.minecraft.util.MathHelper;
 import thpirxhcgbnlbfjy.xrwijzytesdfpioq;
 
 public final class Jesus extends Module {
-    private final ModeSetting f2193;
+    private ModeSetting f2193;
     private boolean f2194;
     private boolean f2195;
     private static int f2196;
@@ -109,7 +109,7 @@ public final class Jesus extends Module {
         var25 = 1757337150 ^ var25;
     }
 
-    @Override
+
     public void onBoundingBoxEvent(BoundingBoxEvent par0) {
         int var104;
         label309: {
@@ -126,7 +126,7 @@ public final class Jesus extends Module {
                                         BoundingBoxEvent var2 = par0;
                                         Block var21 = var2.getBlock();
                                         Material var22 = var21.getMaterial();
-                                        byte var23 = var22.isLiquid();
+                                        byte var23 = (byte)((var22.isLiquid()) ? 1 : 0);
                                         if (var23 != (511280371 ^ var104)) {
                                             if (xrwijzytesdfpioq.ziwgrbydnjojekxy(var104) != -204724328) {
                                                 do {
@@ -144,7 +144,7 @@ public final class Jesus extends Module {
                                             Jesus var24 = this;
                                             ModeSetting var25 = var24.f2193;
                                             String var3 = rdtgiunyvz(m2217(), var104);
-                                            byte var26 = var25.is(var3);
+                                            byte var26 = (byte)((var25.is(var3)) ? 1 : 0);
                                             if (var26 != (1879751795 ^ var104)) {
                                                 if (xrwijzytesdfpioq.ziwgrbydnjojekxy(var104) != -2141854821) {
                                                     break label304;
@@ -181,7 +181,7 @@ public final class Jesus extends Module {
                                                 var104 = 275240975 ^ var104;
                                                 Jesus var31 = this;
                                                 byte var60 = (byte)(856456438 ^ var104);
-                                                var31.f2194 = (boolean)var60;
+                                                var31.f2194 = (var60 != 0);
                                                 if (xrwijzytesdfpioq.ziwgrbydnjojekxy(var104) != -1738283079) {
                                                     break label336;
                                                 }
@@ -219,7 +219,7 @@ public final class Jesus extends Module {
                                         Jesus var33 = this;
                                         ModeSetting var34 = var33.f2193;
                                         String var62 = rdtgiunyvz(m2218(), var104);
-                                        byte var35 = var34.is(var62);
+                                        byte var35 = (byte)((var34.is(var62)) ? 1 : 0);
                                         if (var35 != (1530277557 ^ var104)) {
                                             if (xrwijzytesdfpioq.ziwgrbydnjojekxy(var104) != -642681430) {
                                                 break label307;
@@ -227,7 +227,7 @@ public final class Jesus extends Module {
 
                                             var104 ^= 1970570688;
                                             Jesus var36 = this;
-                                            byte var37 = var36.isEnabled();
+                                            byte var37 = (byte)((var36.isEnabled()) ? 1 : 0);
                                             if (var37 != (776121205 ^ var104)) {
                                                 if (xrwijzytesdfpioq.ziwgrbydnjojekxy(var104) != 1914002345) {
                                                     break label308;
@@ -236,7 +236,7 @@ public final class Jesus extends Module {
                                                 var104 ^= 638190557;
                                                 Minecraft var38 = mc;
                                                 EntityPlayerSP var39 = var38.thePlayer;
-                                                byte var40 = var39.isSneaking();
+                                                byte var40 = (byte)((var39.isSneaking()) ? 1 : 0);
                                                 if (var40 != (138979496 ^ var104)) {
                                                     while (true) {
                                                         switch (xrwijzytesdfpioq.yepwdmrfzvverunt(var104)) {
@@ -284,7 +284,7 @@ public final class Jesus extends Module {
                                                 }
 
                                                 var104 = 2061537670 ^ var104;
-                                                byte var47 = var46.isBurning();
+                                                byte var47 = (byte)((var46.isBurning()) ? 1 : 0);
                                                 if (var47 != (568925821 ^ var104)) {
                                                     if (xrwijzytesdfpioq.ziwgrbydnjojekxy(var104) == 256439273) {
                                                         var104 = 816205268 ^ var104;
@@ -316,7 +316,7 @@ public final class Jesus extends Module {
 
                                         BoundingBoxEvent var48 = par0;
                                         Block var49 = var48.getBlock();
-                                        byte var50 = var49 instanceof BlockLiquid;
+                                        byte var50 = (byte)((var49 instanceof BlockLiquid) ? 1 : 0);
                                         if (var50 == (662299898 ^ var104)) {
                                             var104 = m2221(var104, 2022534900);
                                             return;
@@ -327,7 +327,7 @@ public final class Jesus extends Module {
                                         }
 
                                         var104 ^= 571295882;
-                                        byte var51 = PlayerUtils.isOnLiquid();
+                                        byte var51 = (byte)((PlayerUtils.isOnLiquid()) ? 1 : 0);
                                         if (var51 != (91532400 ^ var104)) {
                                             var104 = 1518347902 ^ var104;
                                             return;
@@ -588,7 +588,7 @@ public final class Jesus extends Module {
             var19 = 2062469268 ^ 1842113701 ^ 1093505077;
             if (xrwijzytesdfpioq.ziwgrbydnjojekxy(var19) == -1334206430) {
                 var19 = 2081876840 ^ var19;
-                byte var2 = PlayerUtils.isOnLiquid();
+                byte var2 = (byte)((PlayerUtils.isOnLiquid()) ? 1 : 0);
                 if (var2 == (706338668 ^ var19)) {
                     var19 = m2221(var19, 2147100176);
                     return;
@@ -600,7 +600,7 @@ public final class Jesus extends Module {
 
                 var19 ^= 847747322;
                 Jesus var4 = this;
-                byte var5 = var4.isEnabled();
+                byte var5 = (byte)((var4.isEnabled()) ? 1 : 0);
                 if (var5 == (413026198 ^ var19)) {
                     var19 = m2221(var19, 1300086506);
                     return;
@@ -614,7 +614,7 @@ public final class Jesus extends Module {
                 Jesus var6 = this;
                 ModeSetting var7 = var6.f2193;
                 String var3 = rdtgiunyvz(m2219(), var19);
-                byte var8 = var7.is(var3);
+                byte var8 = (byte)((var7.is(var3)) ? 1 : 0);
                 if (var8 != (1816270831 ^ var19)) {
                     if (xrwijzytesdfpioq.ziwgrbydnjojekxy(var19) == 1645264763) {
                         var19 ^= 538485784;
@@ -623,7 +623,7 @@ public final class Jesus extends Module {
                         KeyBinding var11 = var10.keyBindSneak;
                         if (xrwijzytesdfpioq.ziwgrbydnjojekxy(var19) == 1658167226) {
                             var19 ^= 1776951744;
-                            byte var12 = var11.isKeyDown();
+                            byte var12 = (byte)((var11.isKeyDown()) ? 1 : 0);
                             if (var12 != (632328759 ^ var19)) {
                                 var19 = m2221(var19, 1884515147);
                                 return;
@@ -713,7 +713,7 @@ public final class Jesus extends Module {
         }
     }
 
-    @Override
+
     public void onPacketSendEvent(SendPacketEvent par0) {
         int var33;
         label299: {
@@ -724,7 +724,7 @@ public final class Jesus extends Module {
                         var33 ^= 583800871;
                         SendPacketEvent var2 = par0;
                         Packet var5 = var2.getPacket();
-                        byte var6 = var5 instanceof C03PacketPlayer;
+                        byte var6 = (byte)((var5 instanceof C03PacketPlayer) ? 1 : 0);
                         if (var6 == (374491126 ^ var33)) {
                             var33 = 506868727 ^ var33;
                             return;
@@ -744,7 +744,7 @@ public final class Jesus extends Module {
                             Minecraft var10 = mc;
                             GameSettings var11 = var10.gameSettings;
                             KeyBinding var12 = var11.keyBindSneak;
-                            byte var13 = var12.isKeyDown();
+                            byte var13 = (byte)((var12.isKeyDown()) ? 1 : 0);
                             if (var13 != (459654673 ^ var33)) {
                                 var33 = 318878224 ^ var33;
                                 return;
@@ -756,7 +756,7 @@ public final class Jesus extends Module {
                                 EntityPlayerSP var15 = var14.thePlayer;
                                 if (xrwijzytesdfpioq.ziwgrbydnjojekxy(var33) == -700524557) {
                                     var33 = 1942226691 ^ var33;
-                                    byte var16 = var15.isInWater();
+                                    byte var16 = (byte)((var15.isInWater()) ? 1 : 0);
                                     if (var16 != (151248381 ^ var33)) {
                                         var33 = m2221(var33, 23570940);
                                         return;
@@ -767,7 +767,7 @@ public final class Jesus extends Module {
                                     }
 
                                     var33 = 538509752 ^ var33;
-                                    byte var17 = PlayerUtils.isOnLiquid();
+                                    byte var17 = (byte)((PlayerUtils.isOnLiquid()) ? 1 : 0);
                                     if (var17 == (689626181 ^ var33)) {
                                         var33 = m2221(var33, 561948740);
                                         return;
@@ -782,7 +782,7 @@ public final class Jesus extends Module {
                                         }
 
                                         var33 = 1153833245 ^ var33;
-                                        byte var19 = var18.m2215();
+                                        byte var19 = (byte)((var18.m2215()) ? 1 : 0);
                                         if (var19 != (35025081 ^ var33)) {
                                             while (true) {
                                                 switch (xrwijzytesdfpioq.yepwdmrfzvverunt(var33)) {
@@ -808,7 +808,7 @@ public final class Jesus extends Module {
                                         C03PacketPlayer var20 = var4;
                                         double var22 = var20.y;
                                         Jesus var3 = this;
-                                        byte var29 = var3.f2195;
+                                        byte var29 = (byte)((var3.f2195) ? 1 : 0);
                                         double var30;
                                         if (var29 != (996392425 ^ var33)) {
                                             if (xrwijzytesdfpioq.ziwgrbydnjojekxy(var33) != -618795191) {
@@ -915,7 +915,7 @@ public final class Jesus extends Module {
                                         var33 = 1324570167 ^ var33;
                                         Jesus var21 = this;
                                         Jesus var26 = this;
-                                        byte var27 = var26.f2195;
+                                        byte var27 = (byte)((var26.f2195) ? 1 : 0);
                                         byte var28;
                                         if (var27 == (1966018341 ^ var33)) {
                                             if (xrwijzytesdfpioq.ziwgrbydnjojekxy(var33) != -1451722453) {
@@ -987,7 +987,7 @@ public final class Jesus extends Module {
                                             var33 = 346187175 ^ var33;
                                         }
 
-                                        var21.f2195 = (boolean)var28;
+                                        var21.f2195 = (var28 != 0);
                                         if (xrwijzytesdfpioq.ziwgrbydnjojekxy(var33) == -1066205327) {
                                             var33 = 812264431 ^ var33;
                                             return;
@@ -1098,7 +1098,7 @@ public final class Jesus extends Module {
         }
     }
 
-    @Override
+
     public void onMotionEvent(Location par0) {
         int var49;
         label157: {
@@ -1130,7 +1130,7 @@ public final class Jesus extends Module {
 
                     var49 ^= 268733914;
                     Jesus var11 = this;
-                    byte var12 = var11.f2194;
+                    byte var12 = (byte)((var11.f2194) ? 1 : 0);
                     if (var12 != (379077855 ^ var49)) {
                         if (xrwijzytesdfpioq.ziwgrbydnjojekxy(var49) != -1262344456) {
                             break label157;
@@ -1153,7 +1153,7 @@ public final class Jesus extends Module {
                                 var49 = 1583989689 ^ var49;
                                 String var19 = var7;
                                 String var32 = rdtgiunyvz(m2220(), var49);
-                                byte var20 = var19.equals(var32);
+                                byte var20 = (byte)((var19.equals(var32)) ? 1 : 0);
                                 if (var20 != (162601144 ^ var49)) {
                                     if (xrwijzytesdfpioq.ziwgrbydnjojekxy(var49) != 1300809152) {
                                         break label157;
@@ -1254,7 +1254,7 @@ public final class Jesus extends Module {
 
                     Jesus var29 = this;
                     byte var38 = (byte)(933662365 ^ var49);
-                    var29.f2194 = (boolean)var38;
+                    var29.f2194 = (var38 != 0);
                     if (xrwijzytesdfpioq.ziwgrbydnjojekxy(var49) != -1120635671) {
                         do {
                             while (xrwijzytesdfpioq.ziwgrbydnjojekxy(var49) != -1120635671) {
@@ -1374,7 +1374,7 @@ public final class Jesus extends Module {
                                 int var41 = var40 + var4;
                                 if (var21 >= var41) {
                                     var58 = m2221(var58, 1931161521);
-                                    return (boolean)((byte)(999256304 ^ var58));
+                                    return (((byte)(999256304 ^ var58)) != 0);
                                 }
 
                                 if (xrwijzytesdfpioq.ziwgrbydnjojekxy(var58) != 1151531530) {
@@ -1489,7 +1489,7 @@ public final class Jesus extends Module {
 
                                     var58 ^= 149034774;
                                     Block var32 = var13;
-                                    byte var33 = var32 instanceof BlockLiquid;
+                                    byte var33 = (byte)((var32 instanceof BlockLiquid) ? 1 : 0);
                                     if (var33 == (657863948 ^ var58)) {
                                         if (xrwijzytesdfpioq.ziwgrbydnjojekxy(var58) != 967944289) {
                                             break label251;
@@ -1497,11 +1497,11 @@ public final class Jesus extends Module {
 
                                         var58 ^= 819531080;
                                         Block var34 = var13;
-                                        byte var35 = var34 instanceof BlockAir;
+                                        byte var35 = (byte)((var34 instanceof BlockAir) ? 1 : 0);
                                         if (var35 == (401553476 ^ var58)) {
                                             if (xrwijzytesdfpioq.ziwgrbydnjojekxy(var58) == -1082539488) {
                                                 var58 = 821569321 ^ var58;
-                                                return (boolean)((byte)(655826796 ^ var58));
+                                                return (((byte)(655826796 ^ var58)) != 0);
                                             }
                                             break label251;
                                         }

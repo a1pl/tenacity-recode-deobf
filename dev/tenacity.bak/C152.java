@@ -23,7 +23,7 @@ import thpirxhcgbnlbfjy.xrwijzytesdfpioq;
 
 @Sharable
 public class C152 extends MessageToMessageDecoder<ByteBuf> {
-    private final UserConnection f892;
+    private UserConnection f892;
     private boolean f893;
     private boolean f894;
     private static int f895;

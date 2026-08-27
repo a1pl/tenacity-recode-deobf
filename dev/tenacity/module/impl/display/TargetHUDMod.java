@@ -67,7 +67,7 @@ public class TargetHUDMod extends Module {
         TargetHUD.init();
     }
 
-    @Override
+
     public void onRender3DEvent(Render3DEvent par0) {
         if (this.f1.isEnabled() && this.f4 != null) {
             for (Entity var3 : mc.theWorld.loadedEntityList) {
@@ -81,7 +81,7 @@ public class TargetHUDMod extends Module {
         }
     }
 
-    @Override
+
     public void onPreRenderEvent(PreRenderEvent par0) {
         TargetHUD var2 = TargetHUD.get(this.f0.getMode());
         this.f5.setWidth(var2.getWidth());
@@ -128,7 +128,7 @@ public class TargetHUDMod extends Module {
         }
     }
 
-    @Override
+
     public void onRender2DEvent(LockedResolution par0) {
         this.setSuffix(this.f0.getMode());
         boolean var2 = this.f1.isEnabled() && this.f8 != null && this.f4 != mc.thePlayer;

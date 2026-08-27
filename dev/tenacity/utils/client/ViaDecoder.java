@@ -24,7 +24,7 @@ import thpirxhcgbnlbfjy.xrwijzytesdfpioq;
 
 @Sharable
 public class ViaDecoder extends MessageToMessageDecoder<ByteBuf> {
-    private final UserConnection f892;
+    private UserConnection f892;
     private boolean f893;
     private boolean f894;
     private static int f895;
@@ -115,12 +115,12 @@ public class ViaDecoder extends MessageToMessageDecoder<ByteBuf> {
                                     if (xrwijzytesdfpioq.ziwgrbydnjojekxy(var64) == -1624200335) {
                                         var64 ^= 1193832501;
                                         ViaDecoder var4 = this;
-                                        byte var10 = var4.f894;
+                                        byte var10 = (byte)((var4.f894) ? 1 : 0);
                                         if (var10 == (1959683419 ^ var64)) {
                                             var64 = m745(var64, 1718743638);
                                             ViaDecoder var11 = this;
                                             UserConnection var12 = var11.f892;
-                                            byte var13 = var12.checkIncomingPacket();
+                                            byte var13 = (byte)((var12.checkIncomingPacket()) ? 1 : 0);
                                             if (var13 == (314545933 ^ var64)) {
                                                 if (xrwijzytesdfpioq.ziwgrbydnjojekxy(var64) == -1778599832) {
                                                     var64 = 216142222 ^ var64;
@@ -145,7 +145,7 @@ public class ViaDecoder extends MessageToMessageDecoder<ByteBuf> {
                                             var64 = m745(var64, 632703535);
                                             ViaDecoder var16 = this;
                                             UserConnection var17 = var16.f892;
-                                            byte var18 = var17.shouldTransformPacket();
+                                            byte var18 = (byte)((var17.shouldTransformPacket()) ? 1 : 0);
                                             if (var18 == (923393314 ^ var64)) {
                                                 if (xrwijzytesdfpioq.ziwgrbydnjojekxy(var64) == -1202788079) {
                                                     var64 = 1767222453 ^ var64;
@@ -217,9 +217,11 @@ public class ViaDecoder extends MessageToMessageDecoder<ByteBuf> {
                                                                                         ViaDecoder var23 = this;
                                                                                         ChannelHandlerContext var43 = par0;
                                                                                         ByteBuf var6 = var7;
-                                                                                        byte var24 = var23.m735(
+                                                                                        byte var24 = (byte)((var23.m735(
                                                                                             var43, var6
-                                                                                        );
+                                                                                        )) ? 1 : 0);
+
+
                                                                                         byte var8 = var24;
                                                                                         if (xrwijzytesdfpioq.ziwgrbydnjojekxy(
                                                                                                 var64
@@ -270,7 +272,7 @@ public class ViaDecoder extends MessageToMessageDecoder<ByteBuf> {
                                                                                             byte var46 = (byte)(
                                                                                                 1521898017 ^ var64
                                                                                             );
-                                                                                            var29.f894 = (boolean)var46;
+                                                                                            var29.f894 = (var46 != 0);
                                                                                             if (xrwijzytesdfpioq.ziwgrbydnjojekxy(
                                                                                                     var64
                                                                                                 )
@@ -511,7 +513,7 @@ public class ViaDecoder extends MessageToMessageDecoder<ByteBuf> {
                                             var64 = 668992091 ^ var64;
                                             ViaDecoder var40 = this;
                                             byte var51 = (byte)(1395549952 ^ var64);
-                                            var40.f894 = (boolean)var51;
+                                            var40.f894 = (var51 != 0);
                                             if (xrwijzytesdfpioq.ziwgrbydnjojekxy(var64) != -1720502270) {
                                                 while (true) {
                                                     while (xrwijzytesdfpioq.ziwgrbydnjojekxy(var64) != 1461277880) {
@@ -654,11 +656,11 @@ public class ViaDecoder extends MessageToMessageDecoder<ByteBuf> {
                 if (xrwijzytesdfpioq.ziwgrbydnjojekxy(var61) == -859512301) {
                     var61 ^= 1217589336;
                     ViaDecoder var3 = this;
-                    byte var10 = var3.f893;
+                    byte var10 = (byte)((var3.f893) ? 1 : 0);
                     if (var10 != (822766618 ^ var61)) {
                         if (xrwijzytesdfpioq.ziwgrbydnjojekxy(var61) == -2007801647) {
                             var61 = 343286109 ^ var61;
-                            return (boolean)((byte)(628903239 ^ var61));
+                            return (((byte)(628903239 ^ var61)) != 0);
                         }
                         break label167;
                     }
@@ -692,7 +694,7 @@ public class ViaDecoder extends MessageToMessageDecoder<ByteBuf> {
                         if (var16 == var41) {
                             if (xrwijzytesdfpioq.ziwgrbydnjojekxy(var61) == -1182979528) {
                                 var61 = 321821031 ^ var61;
-                                return (boolean)((byte)(67189792 ^ var61));
+                                return (((byte)(67189792 ^ var61)) != 0);
                             }
                             break label167;
                         }
@@ -700,7 +702,7 @@ public class ViaDecoder extends MessageToMessageDecoder<ByteBuf> {
                         var61 ^= 1759861169;
                         ViaDecoder var17 = this;
                         byte var42 = (byte)(2144009463 ^ var61);
-                        var17.f893 = (boolean)var42;
+                        var17.f893 = (var42 != 0);
                         if (xrwijzytesdfpioq.ziwgrbydnjojekxy(var61) == -27793485) {
                             var61 ^= 112107722;
                             int var18 = var7;
@@ -711,7 +713,7 @@ public class ViaDecoder extends MessageToMessageDecoder<ByteBuf> {
                             int var46 = var45.indexOf(var5);
                             if (var18 <= var46) {
                                 var61 = m745(var61, 434155447);
-                                return (boolean)((byte)(1619325835 ^ var61));
+                                return (((byte)(1619325835 ^ var61)) != 0);
                             }
 
                             if (xrwijzytesdfpioq.ziwgrbydnjojekxy(var61) != -886906397) {
@@ -790,7 +792,7 @@ public class ViaDecoder extends MessageToMessageDecoder<ByteBuf> {
                             ChannelPipeline var37 = var36.addAfter(var53, var55, var56);
                             if (xrwijzytesdfpioq.ziwgrbydnjojekxy(var61) == 1304512738) {
                                 var61 = 1600791167 ^ var61;
-                                return (boolean)((byte)(382864226 ^ var61));
+                                return (((byte)(382864226 ^ var61)) != 0);
                             }
                         }
                     }
@@ -893,7 +895,7 @@ public class ViaDecoder extends MessageToMessageDecoder<ByteBuf> {
             var11 ^= 1901257459;
             Throwable var3 = par1;
             Class<CancelCodecException> var4 = CancelCodecException.class;
-            byte var6 = PipelineUtil.containsCause(var3, var4);
+            byte var6 = (byte)((PipelineUtil.containsCause(var3, var4)) ? 1 : 0);
             if (var6 == (884523974 ^ var11)) {
                 var11 = m745(var11, 484208697);
                 ViaDecoder var7 = this;

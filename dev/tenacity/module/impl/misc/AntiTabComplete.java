@@ -33,14 +33,14 @@ public final class AntiTabComplete extends Module {
         var7 = 286382242 ^ var7;
     }
 
-    @Override
+
     public void onPacketSendEvent(SendPacketEvent par0) {
         int var8 = 724660437 ^ 249190710 ^ 566070741;
         if (xrwijzytesdfpioq.ziwgrbydnjojekxy(var8) == 582295984) {
             var8 ^= 280115822;
             SendPacketEvent var2 = par0;
             Packet var3 = var2.getPacket();
-            byte var4 = var3 instanceof C14PacketTabComplete;
+            byte var4 = (byte)((var3 instanceof C14PacketTabComplete) ? 1 : 0);
             if (var4 != (350527064 ^ var8)) {
                 if (xrwijzytesdfpioq.ziwgrbydnjojekxy(var8) == -1490750784) {
                     var8 ^= 1471548651;
@@ -88,14 +88,14 @@ public final class AntiTabComplete extends Module {
         }
     }
 
-    @Override
+
     public void onPacketReceiveEvent(ReceivePacketEvent par0) {
         int var8 = 507386730 ^ 602240854 ^ 566070741;
         if (xrwijzytesdfpioq.ziwgrbydnjojekxy(var8) == -482930872) {
             var8 ^= 555505017;
             ReceivePacketEvent var2 = par0;
             Packet var3 = var2.getPacket();
-            byte var4 = var3 instanceof S3APacketTabComplete;
+            byte var4 = (byte)((var3 instanceof S3APacketTabComplete) ? 1 : 0);
             if (var4 == (1031451792 ^ var8)) {
                 var8 = m373(var8, 1841185552);
                 return;

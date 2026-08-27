@@ -59,13 +59,13 @@ public class Clutch extends Module {
     private static final double f2081 = 0.3;
     private static final double[][] f2082;
     private static final int f2083 = 4;
-    private final NumberSetting f2084;
-    private final NumberSetting f2085;
-    private final NumberSetting f2086;
-    private final NumberSetting f2087;
-    private final NumberSetting f2088;
-    private final BooleanSetting f2089;
-    private final NumberSetting f2090;
+    private NumberSetting f2084;
+    private NumberSetting f2085;
+    private NumberSetting f2086;
+    private NumberSetting f2087;
+    private NumberSetting f2088;
+    private BooleanSetting f2089;
+    private NumberSetting f2090;
     private BlockPos f2091;
     private EnumFacing f2092;
     private Vec3 f2093;
@@ -203,12 +203,12 @@ public class Clutch extends Module {
                     var20 = 281973304 ^ var20;
                     Clutch var3 = this;
                     byte var2 = (byte)(1529672100 ^ var20);
-                    var3.f2103 = (boolean)var2;
+                    var3.f2103 = (var2 != 0);
                     if (xrwijzytesdfpioq.ziwgrbydnjojekxy(var20) == -647525086) {
                         var20 = 1664968997 ^ var20;
                         Clutch var4 = this;
                         byte var10 = (byte)(940677249 ^ var20);
-                        var4.f2104 = (boolean)var10;
+                        var4.f2104 = (var10 != 0);
                         if (xrwijzytesdfpioq.ziwgrbydnjojekxy(var20) != -1064516599) {
                             break label92;
                         }
@@ -221,7 +221,7 @@ public class Clutch extends Module {
                             var20 = 2114791711 ^ var20;
                             Clutch var6 = this;
                             byte var12 = (byte)(1674452172 ^ var20);
-                            var6.f2107 = (boolean)var12;
+                            var6.f2107 = (var12 != 0);
                             if (xrwijzytesdfpioq.ziwgrbydnjojekxy(var20) != 510715491) {
                                 break label92;
                             }
@@ -237,7 +237,7 @@ public class Clutch extends Module {
                             var20 = 544931732 ^ var20;
                             Clutch var8 = this;
                             byte var14 = (byte)(1616273043 ^ var20);
-                            var8.f2109 = (boolean)var14;
+                            var8.f2109 = (var14 != 0);
                             if (xrwijzytesdfpioq.ziwgrbydnjojekxy(var20) != 45282459) {
                                 do {
                                     while (xrwijzytesdfpioq.ziwgrbydnjojekxy(var20) != 45282459) {
@@ -328,12 +328,12 @@ public class Clutch extends Module {
                 var14 ^= 1455529115;
                 Clutch var3 = this;
                 byte var2 = (byte)(1066403920 ^ var14);
-                var3.m2114((boolean)var2);
+                var3.m2114((var2 != 0));
                 if (xrwijzytesdfpioq.ziwgrbydnjojekxy(var14) == -58703231) {
                     var14 = 397726828 ^ var14;
                     Clutch var4 = this;
                     byte var8 = (byte)(673504317 ^ var14);
-                    var4.m2113((boolean)var8);
+                    var4.m2113((var8 != 0));
                     if (xrwijzytesdfpioq.ziwgrbydnjojekxy(var14) != 1093067233) {
                         do {
                             while (xrwijzytesdfpioq.ziwgrbydnjojekxy(var14) != 1093067233) {
@@ -347,12 +347,12 @@ public class Clutch extends Module {
                     var14 = 1733864098 ^ var14;
                     Clutch var5 = this;
                     byte var9 = (byte)(1333556894 ^ var14);
-                    var5.f2094 = (boolean)var9;
+                    var5.f2094 = (var9 != 0);
                     if (xrwijzytesdfpioq.ziwgrbydnjojekxy(var14) == 2078520562) {
                         var14 = 54039215 ^ var14;
                         Clutch var6 = this;
                         byte var10 = (byte)(1279583281 ^ var14);
-                        var6.f2107 = (boolean)var10;
+                        var6.f2107 = (var10 != 0);
                         if (xrwijzytesdfpioq.ziwgrbydnjojekxy(var14) != 1646731658) {
                             do {
                                 while (xrwijzytesdfpioq.ziwgrbydnjojekxy(var14) != 1646731658) {
@@ -366,7 +366,7 @@ public class Clutch extends Module {
                         var14 = 1362464697 ^ var14;
                         Clutch var7 = this;
                         byte var11 = (byte)(493972360 ^ var14);
-                        var7.f2109 = (boolean)var11;
+                        var7.f2109 = (var11 != 0);
                         if (xrwijzytesdfpioq.ziwgrbydnjojekxy(var14) == -343188416) {
                             var14 = 1136857885 ^ var14;
                             return;
@@ -407,7 +407,7 @@ public class Clutch extends Module {
         }
     }
 
-    @Override
+
     public void onMotionEvent(Location par0) {
         int var194;
         label897: {
@@ -438,7 +438,7 @@ public class Clutch extends Module {
                                                                                         == -1545491070) {
                                                                                         var194 ^= 981616298;
                                                                                         Clutch var2 = this;
-                                                                                        byte var17 = var2.isInGame();
+                                                                                        byte var17 = (byte)((var2.isInGame()) ? 1 : 0);
                                                                                         if (var17
                                                                                             == (1862169370 ^ var194)) {
                                                                                             var194 = 505377895 ^ var194;
@@ -496,7 +496,7 @@ public class Clutch extends Module {
                                                                                             byte var3 = (byte)(
                                                                                                 200470904 ^ var194
                                                                                             );
-                                                                                            var23.m2113((boolean)var3);
+                                                                                            var23.m2113((var3 != 0));
                                                                                             if (xrwijzytesdfpioq.ziwgrbydnjojekxy(
                                                                                                     var194
                                                                                                 )
@@ -511,7 +511,7 @@ public class Clutch extends Module {
                                                                                             );
                                                                                         }
 
-                                                                                        byte var24 = FakeRotationUtil.isActived();
+                                                                                        byte var24 = (byte)((FakeRotationUtil.isActived()) ? 1 : 0);
                                                                                         float var121;
                                                                                         if (var24
                                                                                             != (966659996 ^ var194)) {
@@ -646,7 +646,7 @@ public class Clutch extends Module {
                                                                                             )
                                                                                             == 218139547) {
                                                                                             var194 ^= 137086737;
-                                                                                            byte var25 = FakeRotationUtil.isActived();
+                                                                                            byte var25 = (byte)((FakeRotationUtil.isActived()) ? 1 : 0);
                                                                                             float var122;
                                                                                             if (var25
                                                                                                 != (1770772066 ^ var194)
@@ -756,7 +756,7 @@ public class Clutch extends Module {
                                                                                             var194 = 1245374398
                                                                                                 ^ var194;
                                                                                             Clutch var26 = this;
-                                                                                            byte var27 = var26.f2104;
+                                                                                            byte var27 = (byte)((var26.f2104) ? 1 : 0);
                                                                                             label787:
                                                                                             if (var27
                                                                                                 != (1685178156 ^ var194)
@@ -835,7 +835,7 @@ public class Clutch extends Module {
                                                                                                     var182,
                                                                                                     var186,
                                                                                                     var189,
-                                                                                                    (boolean)var190
+                                                                                                    (var190 != 0)
                                                                                                 );
                                                                                                 float[] var191 = var96;
                                                                                                 if (xrwijzytesdfpioq.ziwgrbydnjojekxy(
@@ -1028,7 +1028,7 @@ public class Clutch extends Module {
                                                                                                             718580687
                                                                                                                 ^ var194
                                                                                                         );
-                                                                                                        var108.f2104 = (boolean)var164;
+                                                                                                        var108.f2104 = (var164 != 0);
                                                                                                         if (xrwijzytesdfpioq.ziwgrbydnjojekxy(
                                                                                                                 var194
                                                                                                             )
@@ -1167,7 +1167,7 @@ public class Clutch extends Module {
                                                                                                         861859355
                                                                                                     );
                                                                                                     Clutch var28 = this;
-                                                                                                    byte var29 = var28.f2103;
+                                                                                                    byte var29 = (byte)((var28.f2103) ? 1 : 0);
                                                                                                     if (var29
                                                                                                         == (
                                                                                                             1462708535
@@ -1219,7 +1219,7 @@ public class Clutch extends Module {
                                                                                                         var4,
                                                                                                         var184,
                                                                                                         var187,
-                                                                                                        (boolean)var7
+                                                                                                        (var7 != 0)
                                                                                                     );
                                                                                                     float[] var10 = var31;
                                                                                                     if (xrwijzytesdfpioq.ziwgrbydnjojekxy(
@@ -1231,7 +1231,7 @@ public class Clutch extends Module {
 
                                                                                                     var194 ^= 294438585;
                                                                                                     Clutch var32 = this;
-                                                                                                    byte var33 = var32.f2095;
+                                                                                                    byte var33 = (byte)((var32.f2095) ? 1 : 0);
                                                                                                     if (var33
                                                                                                         != (
                                                                                                             199793186
@@ -1316,9 +1316,11 @@ public class Clutch extends Module {
                                                                                                                 BlockPos var41 = var40.f2101;
                                                                                                                 MovingObjectPosition var127 = var11;
                                                                                                                 BlockPos var128 = var127.getBlockPos();
-                                                                                                                byte var42 = var41.equals(
+                                                                                                                byte var42 = (byte)((var41.equals(
                                                                                                                     var128
-                                                                                                                );
+                                                                                                                )) ? 1 : 0);
+
+
                                                                                                                 if (var42
                                                                                                                     != (
                                                                                                                         140427083
@@ -1448,7 +1450,7 @@ public class Clutch extends Module {
 
                                                                                                                         var194 = 913599751
                                                                                                                             ^ var194;
-                                                                                                                        byte var59 = FakeRotationUtil.isActived();
+                                                                                                                        byte var59 = (byte)((FakeRotationUtil.isActived()) ? 1 : 0);
                                                                                                                         float var60;
                                                                                                                         if (var59
                                                                                                                             != (
@@ -1569,7 +1571,7 @@ public class Clutch extends Module {
                                                                                                                         }
 
                                                                                                                         var194 ^= 1570684172;
-                                                                                                                        byte var61 = FakeRotationUtil.isActived();
+                                                                                                                        byte var61 = (byte)((FakeRotationUtil.isActived()) ? 1 : 0);
                                                                                                                         float var64;
                                                                                                                         if (var61
                                                                                                                             != (
@@ -1849,7 +1851,7 @@ public class Clutch extends Module {
                                                                                                                                     1975762060
                                                                                                                                         ^ var194
                                                                                                                                 );
-                                                                                                                                var83.f2094 = (boolean)var142;
+                                                                                                                                var83.f2094 = (var142 != 0);
                                                                                                                                 if (xrwijzytesdfpioq.ziwgrbydnjojekxy(
                                                                                                                                         var194
                                                                                                                                     )
@@ -2577,7 +2579,7 @@ public class Clutch extends Module {
         }
     }
 
-    @Override
+
     public void onMoveEvent(SmoothVector3f par0) {
         int var12;
         label99: {
@@ -2586,7 +2588,7 @@ public class Clutch extends Module {
             if (xrwijzytesdfpioq.ziwgrbydnjojekxy(var12) == 883919779) {
                 var12 ^= 670569122;
                 Clutch var2 = this;
-                byte var3 = var2.f2095;
+                byte var3 = (byte)((var2.f2095) ? 1 : 0);
                 if (var3 == (1097720790 ^ var12)) {
                     if (xrwijzytesdfpioq.ziwgrbydnjojekxy(var12) != 191831730) {
                         break label79;
@@ -2594,7 +2596,7 @@ public class Clutch extends Module {
 
                     var12 ^= 640601388;
                     Clutch var4 = this;
-                    byte var5 = var4.f2104;
+                    byte var5 = (byte)((var4.f2104) ? 1 : 0);
                     if (var5 == (1732456186 ^ var12)) {
                         if (xrwijzytesdfpioq.ziwgrbydnjojekxy(var12) != 974747603) {
                             break label79;
@@ -2602,7 +2604,7 @@ public class Clutch extends Module {
 
                         var12 ^= 1146947225;
                         Clutch var6 = this;
-                        byte var7 = var6.f2103;
+                        byte var7 = (byte)((var6.f2103) ? 1 : 0);
                         if (var7 == (589178979 ^ var12)) {
                             if (xrwijzytesdfpioq.ziwgrbydnjojekxy(var12) == 418464537) {
                                 var12 = 838011150 ^ var12;
@@ -2633,7 +2635,7 @@ public class Clutch extends Module {
                     var12 = m2147(var12, 1342921106);
                 }
 
-                byte var8 = FakeRotationUtil.isActived();
+                byte var8 = (byte)((FakeRotationUtil.isActived()) ? 1 : 0);
                 if (var8 == (291945028 ^ var12)) {
                     var12 = 1122110122 ^ var12;
                     return;
@@ -2709,7 +2711,7 @@ public class Clutch extends Module {
                         if (xrwijzytesdfpioq.ziwgrbydnjojekxy(var44) == 1226477024) {
                             var44 ^= 1188590016;
                             Clutch var2 = this;
-                            byte var9 = var2.isInGame();
+                            byte var9 = (byte)((var2.isInGame()) ? 1 : 0);
                             if (var9 != (1341857916 ^ var44)) {
                                 if (xrwijzytesdfpioq.ziwgrbydnjojekxy(var44) != 2144928738) {
                                     break label233;
@@ -2717,7 +2719,7 @@ public class Clutch extends Module {
 
                                 var44 = 1698712533 ^ var44;
                                 Clutch var10 = this;
-                                byte var11 = var10.f2094;
+                                byte var11 = (byte)((var10.f2094) ? 1 : 0);
                                 if (var11 == (716925865 ^ var44)) {
                                     if (xrwijzytesdfpioq.ziwgrbydnjojekxy(var44) != 1440439625) {
                                         do {
@@ -2736,7 +2738,7 @@ public class Clutch extends Module {
                                 var44 = 1633842818 ^ var44;
                                 Clutch var12 = this;
                                 byte var3 = (byte)(1272519979 ^ var44);
-                                var12.f2094 = (boolean)var3;
+                                var12.f2094 = (var3 != 0);
                                 if (xrwijzytesdfpioq.ziwgrbydnjojekxy(var44) != 1590225242) {
                                     do {
                                         while (xrwijzytesdfpioq.ziwgrbydnjojekxy(var44) != 1590225242) {
@@ -2845,9 +2847,11 @@ public class Clutch extends Module {
                                             }
 
                                             var44 = 686384994 ^ var44;
-                                            byte var21 = var20.onPlayerRightClick(
+                                            byte var21 = (byte)((var20.onPlayerRightClick(
                                                 var29, var35, var38, var39, var40, var41
-                                            );
+                                            )) ? 1 : 0);
+
+
                                             if (var21 == (1922848049 ^ var44)) {
                                                 var44 = 2119046462 ^ var44;
                                                 return;
@@ -3020,7 +3024,7 @@ public class Clutch extends Module {
         throw new RuntimeException("double");
     }
 
-    @Override
+
     public void onClickEvent(ClickEvent par0) {
         int var11;
         label110: {
@@ -3030,7 +3034,7 @@ public class Clutch extends Module {
                 if (xrwijzytesdfpioq.ziwgrbydnjojekxy(var11) == 2065138315) {
                     var11 ^= 1826927427;
                     Clutch var2 = this;
-                    byte var3 = var2.f2095;
+                    byte var3 = (byte)((var2.f2095) ? 1 : 0);
                     if (var3 == (59130642 ^ var11)) {
                         if (xrwijzytesdfpioq.ziwgrbydnjojekxy(var11) != 473045136) {
                             break label110;
@@ -3038,7 +3042,7 @@ public class Clutch extends Module {
 
                         var11 ^= 1116053203;
                         Clutch var4 = this;
-                        byte var5 = var4.f2104;
+                        byte var5 = (byte)((var4.f2104) ? 1 : 0);
                         if (var5 == (1090772417 ^ var11)) {
                             if (xrwijzytesdfpioq.ziwgrbydnjojekxy(var11) != 136244746) {
                                 break label110;
@@ -3046,7 +3050,7 @@ public class Clutch extends Module {
 
                             var11 ^= 877808548;
                             Clutch var6 = this;
-                            byte var7 = var6.f2103;
+                            byte var7 = (byte)((var6.f2103) ? 1 : 0);
                             if (var7 == (1968281189 ^ var11)) {
                                 while (true) {
                                     switch (xrwijzytesdfpioq.yepwdmrfzvverunt(var11)) {
@@ -3142,7 +3146,7 @@ public class Clutch extends Module {
         }
     }
 
-    @Override
+
     public void onClickEventRight(ClickEventRight par0) {
         int var11;
         var11 = 1891790304 ^ 1865570919 ^ 768484327;
@@ -3150,7 +3154,7 @@ public class Clutch extends Module {
         if (xrwijzytesdfpioq.ziwgrbydnjojekxy(var11) == -1846500607) {
             var11 ^= 1871239149;
             Clutch var2 = this;
-            byte var3 = var2.f2095;
+            byte var3 = (byte)((var2.f2095) ? 1 : 0);
             if (var3 == (1572258701 ^ var11)) {
                 if (xrwijzytesdfpioq.ziwgrbydnjojekxy(var11) != -306832278) {
                     break label66;
@@ -3158,7 +3162,7 @@ public class Clutch extends Module {
 
                 var11 = 30605956 ^ var11;
                 Clutch var4 = this;
-                byte var5 = var4.f2104;
+                byte var5 = (byte)((var4.f2104) ? 1 : 0);
                 if (var5 == (1550172425 ^ var11)) {
                     if (xrwijzytesdfpioq.ziwgrbydnjojekxy(var11) != -483522486) {
                         do {
@@ -3172,7 +3176,7 @@ public class Clutch extends Module {
 
                     var11 = 1663367242 ^ var11;
                     Clutch var6 = this;
-                    byte var7 = var6.f2103;
+                    byte var7 = (byte)((var6.f2103) ? 1 : 0);
                     if (var7 == (1061239107 ^ var11)) {
                         var11 = 2030136610 ^ var11;
                         return;
@@ -3260,7 +3264,7 @@ public class Clutch extends Module {
                                                                 var100 = 422213991 ^ var100;
                                                                 Minecraft var1 = mc;
                                                                 EntityPlayerSP var10 = var1.thePlayer;
-                                                                byte var11 = var10.onGround;
+                                                                byte var11 = (byte)((var10.onGround) ? 1 : 0);
                                                                 if (var11 != (1251676918 ^ var100)) {
                                                                     if (xrwijzytesdfpioq.ziwgrbydnjojekxy(var100)
                                                                         != 1423480754) {
@@ -3310,7 +3314,7 @@ public class Clutch extends Module {
 
                                                                     var100 = 1736306398 ^ var100;
                                                                     Clutch var19 = this;
-                                                                    byte var20 = var19.f2107;
+                                                                    byte var20 = (byte)((var19.f2107) ? 1 : 0);
                                                                     if (var20 != (1352513610 ^ var100)) {
                                                                         var100 = m2147(var100, 1683332307);
                                                                         BlockPos var23 = new BlockPos(
@@ -3374,7 +3378,7 @@ public class Clutch extends Module {
                                                                         var100 = 381590927 ^ var100;
                                                                         Clutch var24 = this;
                                                                         BlockPos var64 = var7;
-                                                                        byte var25 = var24.m2125(var64);
+                                                                        byte var25 = (byte)((var24.m2125(var64)) ? 1 : 0);
                                                                         if (var25 != (572370764 ^ var100)) {
                                                                             var100 = 673755911 ^ var100;
                                                                             Clutch var27 = this;
@@ -3400,7 +3404,7 @@ public class Clutch extends Module {
                                                                                     byte var67 = (byte)(
                                                                                         632295584 ^ var100
                                                                                     );
-                                                                                    var30.m2113((boolean)var67);
+                                                                                    var30.m2113((var67 != 0));
                                                                                     if (xrwijzytesdfpioq.ziwgrbydnjojekxy(
                                                                                             var100
                                                                                         )
@@ -3524,7 +3528,7 @@ public class Clutch extends Module {
                                                                                             byte var79 = (byte)(
                                                                                                 550776259 ^ var100
                                                                                             );
-                                                                                            var39.f2103 = (boolean)var79;
+                                                                                            var39.f2103 = (var79 != 0);
                                                                                             if (xrwijzytesdfpioq.ziwgrbydnjojekxy(
                                                                                                     var100
                                                                                                 )
@@ -3538,7 +3542,7 @@ public class Clutch extends Module {
                                                                                             byte var80 = (byte)(
                                                                                                 476726700 ^ var100
                                                                                             );
-                                                                                            var40.f2104 = (boolean)var80;
+                                                                                            var40.f2104 = (var80 != 0);
                                                                                             if (xrwijzytesdfpioq.ziwgrbydnjojekxy(
                                                                                                     var100
                                                                                                 )
@@ -3568,7 +3572,7 @@ public class Clutch extends Module {
                                                                                         }
 
                                                                                         Clutch var41 = this;
-                                                                                        byte var42 = var41.f2103;
+                                                                                        byte var42 = (byte)((var41.f2103) ? 1 : 0);
                                                                                         if (var42
                                                                                             != (569994980 ^ var100)) {
                                                                                             if (xrwijzytesdfpioq.ziwgrbydnjojekxy(
@@ -3580,7 +3584,7 @@ public class Clutch extends Module {
 
                                                                                             var100 ^= 905092398;
                                                                                             Clutch var43 = this;
-                                                                                            byte var44 = var43.f2095;
+                                                                                            byte var44 = (byte)((var43.f2095) ? 1 : 0);
                                                                                             if (var44
                                                                                                 == (336327626 ^ var100)
                                                                                                 )
@@ -3643,7 +3647,7 @@ public class Clutch extends Module {
                                                                                         }
 
                                                                                         Clutch var46 = this;
-                                                                                        byte var47 = var46.f2095;
+                                                                                        byte var47 = (byte)((var46.f2095) ? 1 : 0);
                                                                                         if (var47
                                                                                             == (1239558555 ^ var100)) {
                                                                                             if (xrwijzytesdfpioq.ziwgrbydnjojekxy(
@@ -3655,7 +3659,7 @@ public class Clutch extends Module {
 
                                                                                             var100 ^= 1522417856;
                                                                                             Clutch var48 = this;
-                                                                                            byte var49 = var48.f2104;
+                                                                                            byte var49 = (byte)((var48.f2104) ? 1 : 0);
                                                                                             if (var49
                                                                                                 == (324823387 ^ var100)
                                                                                                 )
@@ -3670,7 +3674,7 @@ public class Clutch extends Module {
                                                                                                 var100 = 1645096839
                                                                                                     ^ var100;
                                                                                                 Clutch var50 = this;
-                                                                                                byte var51 = var50.f2103;
+                                                                                                byte var51 = (byte)((var50.f2103) ? 1 : 0);
                                                                                                 if (var51
                                                                                                     == (
                                                                                                         1901217500
@@ -3737,7 +3741,7 @@ public class Clutch extends Module {
                                                                                             783890142 ^ var100
                                                                                         );
                                                                                         KeyBinding.setKeyBindState(
-                                                                                            var55, (boolean)var81
+                                                                                            var55, (var81 != 0)
                                                                                         );
                                                                                         if (xrwijzytesdfpioq.ziwgrbydnjojekxy(
                                                                                                 var100
@@ -3755,7 +3759,7 @@ public class Clutch extends Module {
                                                                                             1865850813 ^ var100
                                                                                         );
                                                                                         KeyBinding.setKeyBindState(
-                                                                                            var59, (boolean)var82
+                                                                                            var59, (var82 != 0)
                                                                                         );
                                                                                         if (xrwijzytesdfpioq.ziwgrbydnjojekxy(
                                                                                                 var100
@@ -3789,7 +3793,7 @@ public class Clutch extends Module {
                                                                             var100 = 329509443 ^ var100;
                                                                             Clutch var26 = this;
                                                                             byte var65 = (byte)(834553103 ^ var100);
-                                                                            var26.m2113((boolean)var65);
+                                                                            var26.m2113((var65 != 0));
                                                                             if (xrwijzytesdfpioq.ziwgrbydnjojekxy(
                                                                                     var100
                                                                                 )
@@ -3844,13 +3848,13 @@ public class Clutch extends Module {
 
                                                                 Clutch var21 = this;
                                                                 byte var62 = (byte)(1493504772 ^ var100);
-                                                                var21.m2114((boolean)var62);
+                                                                var21.m2114((var62 != 0));
                                                                 if (xrwijzytesdfpioq.ziwgrbydnjojekxy(var100)
                                                                     == -936863702) {
                                                                     var100 = 1088599752 ^ var100;
                                                                     Clutch var22 = this;
                                                                     byte var63 = (byte)(434611661 ^ var100);
-                                                                    var22.m2113((boolean)var63);
+                                                                    var22.m2113((var63 != 0));
                                                                     if (xrwijzytesdfpioq.ziwgrbydnjojekxy(var100)
                                                                         == -818074008) {
                                                                         var100 = 647926932 ^ var100;
@@ -4154,9 +4158,11 @@ public class Clutch extends Module {
                                                                                 boolean var65 = var3.f2109;
                                                                                 Clutch var4 = this;
                                                                                 int var88 = var4.f2108;
-                                                                                byte var9 = shouldRunFallPrediction(
+                                                                                byte var9 = (byte)((shouldRunFallPrediction(
                                                                                     var8, var65, var88
-                                                                                );
+                                                                                )) ? 1 : 0);
+
+
                                                                                 if (var9 != (1689275361 ^ var95)) {
                                                                                     if (xrwijzytesdfpioq.ziwgrbydnjojekxy(
                                                                                             var95
@@ -4179,7 +4185,7 @@ public class Clutch extends Module {
                                                                                     var95 ^= 1006442332;
                                                                                     Double var68 = var67.getValue();
                                                                                     double var69 = var68;
-                                                                                    byte var11 = var10.m2116(var69);
+                                                                                    byte var11 = (byte)((var10.m2116(var69)) ? 1 : 0);
                                                                                     if (var11 != (2094868543 ^ var95)) {
                                                                                         if (xrwijzytesdfpioq.ziwgrbydnjojekxy(
                                                                                                 var95
@@ -4193,7 +4199,7 @@ public class Clutch extends Module {
                                                                                         byte var71 = (byte)(
                                                                                             63014907 ^ var95
                                                                                         );
-                                                                                        var12.f2107 = (boolean)var71;
+                                                                                        var12.f2107 = (var71 != 0);
                                                                                         if (xrwijzytesdfpioq.ziwgrbydnjojekxy(
                                                                                                 var95
                                                                                             )
@@ -4241,7 +4247,7 @@ public class Clutch extends Module {
                                                                                 }
 
                                                                                 Clutch var13 = this;
-                                                                                byte var14 = var13.f2107;
+                                                                                byte var14 = (byte)((var13.f2107) ? 1 : 0);
                                                                                 if (var14 == (570175187 ^ var95)) {
                                                                                     if (xrwijzytesdfpioq.ziwgrbydnjojekxy(
                                                                                             var95
@@ -4252,7 +4258,7 @@ public class Clutch extends Module {
 
                                                                                     var95 ^= 1564820857;
                                                                                     Clutch var15 = this;
-                                                                                    byte var16 = var15.f2109;
+                                                                                    byte var16 = (byte)((var15.f2109) ? 1 : 0);
                                                                                     if (var16 == (2092526506 ^ var95)) {
                                                                                         if (xrwijzytesdfpioq.ziwgrbydnjojekxy(
                                                                                                 var95
@@ -4316,7 +4322,7 @@ public class Clutch extends Module {
                                                                                 }
 
                                                                                 Clutch var18 = this;
-                                                                                byte var19 = var18.f2109;
+                                                                                byte var19 = (byte)((var18.f2109) ? 1 : 0);
                                                                                 label571:
                                                                                 if (var19 != (835379559 ^ var95)) {
                                                                                     if (xrwijzytesdfpioq.ziwgrbydnjojekxy(
@@ -4438,7 +4444,7 @@ public class Clutch extends Module {
                                                                                     Minecraft var22 = mc;
                                                                                     GameSettings var23 = var22.gameSettings;
                                                                                     KeyBinding var24 = var23.keyBindJump;
-                                                                                    byte var25 = var24.isKeyDown();
+                                                                                    byte var25 = (byte)((var24.isKeyDown()) ? 1 : 0);
                                                                                     byte var6 = var25;
                                                                                     if (xrwijzytesdfpioq.ziwgrbydnjojekxy(
                                                                                             var95
@@ -4452,7 +4458,7 @@ public class Clutch extends Module {
                                                                                         var95 = 292210542 ^ var95;
                                                                                         Minecraft var26 = mc;
                                                                                         EntityPlayerSP var27 = var26.thePlayer;
-                                                                                        byte var28 = var27.onGround;
+                                                                                        byte var28 = (byte)((var27.onGround) ? 1 : 0);
                                                                                         if (var28 == (48654755 ^ var95)
                                                                                             )
                                                                                          {
@@ -4661,7 +4667,7 @@ public class Clutch extends Module {
                                                                                     byte var77 = (byte)(
                                                                                         1191051625 ^ var95
                                                                                     );
-                                                                                    var37.f2107 = (boolean)var77;
+                                                                                    var37.f2107 = (var77 != 0);
                                                                                     if (xrwijzytesdfpioq.ziwgrbydnjojekxy(
                                                                                             var95
                                                                                         )
@@ -4674,7 +4680,7 @@ public class Clutch extends Module {
                                                                                     byte var78 = (byte)(
                                                                                         1513351153 ^ var95
                                                                                     );
-                                                                                    var38.f2109 = (boolean)var78;
+                                                                                    var38.f2109 = (var78 != 0);
                                                                                     if (xrwijzytesdfpioq.ziwgrbydnjojekxy(
                                                                                             var95
                                                                                         )
@@ -4688,7 +4694,7 @@ public class Clutch extends Module {
                                                                                 }
 
                                                                                 Clutch var39 = this;
-                                                                                byte var40 = var39.f2107;
+                                                                                byte var40 = (byte)((var39.f2107) ? 1 : 0);
                                                                                 if (var40 != (1381466109 ^ var95)) {
                                                                                     if (xrwijzytesdfpioq.ziwgrbydnjojekxy(
                                                                                             var95
@@ -4700,7 +4706,7 @@ public class Clutch extends Module {
                                                                                     var95 ^= 1931996323;
                                                                                     Minecraft var41 = mc;
                                                                                     EntityPlayerSP var42 = var41.thePlayer;
-                                                                                    byte var43 = var42.onGround;
+                                                                                    byte var43 = (byte)((var42.onGround) ? 1 : 0);
                                                                                     if (var43 != (561025886 ^ var95)) {
                                                                                         if (xrwijzytesdfpioq.ziwgrbydnjojekxy(
                                                                                                 var95
@@ -4730,7 +4736,7 @@ public class Clutch extends Module {
 
                                                                                             var95 = 452077105 ^ var95;
                                                                                             Clutch var47 = this;
-                                                                                            byte var48 = var47.f2109;
+                                                                                            byte var48 = (byte)((var47.f2109) ? 1 : 0);
                                                                                             if (var48
                                                                                                 == (830455293 ^ var95)) {
                                                                                                 if (xrwijzytesdfpioq.ziwgrbydnjojekxy(
@@ -4746,7 +4752,7 @@ public class Clutch extends Module {
                                                                                                 byte var83 = (byte)(
                                                                                                     802033510 ^ var95
                                                                                                 );
-                                                                                                var49.f2109 = (boolean)var83;
+                                                                                                var49.f2109 = (var83 != 0);
                                                                                                 if (xrwijzytesdfpioq.ziwgrbydnjojekxy(
                                                                                                         var95
                                                                                                     )
@@ -4768,7 +4774,7 @@ public class Clutch extends Module {
 
                                                                                                 var95 ^= 961092945;
                                                                                                 Clutch var51 = this;
-                                                                                                byte var52 = var51.m2117();
+                                                                                                byte var52 = (byte)((var51.m2117()) ? 1 : 0);
                                                                                                 if (var52
                                                                                                     == (
                                                                                                         531111788
@@ -4788,7 +4794,7 @@ public class Clutch extends Module {
                                                                                                         1340926439
                                                                                                             ^ var95
                                                                                                     );
-                                                                                                    var53.f2107 = (boolean)var85;
+                                                                                                    var53.f2107 = (var85 != 0);
                                                                                                     if (xrwijzytesdfpioq.ziwgrbydnjojekxy(
                                                                                                             var95
                                                                                                         )
@@ -4841,7 +4847,7 @@ public class Clutch extends Module {
                                                                                                         984232644
                                                                                                             ^ var95
                                                                                                     );
-                                                                                                    var54.f2109 = (boolean)var86;
+                                                                                                    var54.f2109 = (var86 != 0);
                                                                                                     if (xrwijzytesdfpioq.ziwgrbydnjojekxy(
                                                                                                             var95
                                                                                                         )
@@ -4884,7 +4890,7 @@ public class Clutch extends Module {
                                                                                 }
 
                                                                                 Clutch var55 = this;
-                                                                                byte var56 = var55.f2107;
+                                                                                byte var56 = (byte)((var55.f2107) ? 1 : 0);
                                                                                 if (var56 != (2129290105 ^ var95)) {
                                                                                     var95 = 1657515223 ^ var95;
                                                                                     return;
@@ -4896,7 +4902,7 @@ public class Clutch extends Module {
                                                                                     == -145548341) {
                                                                                     var95 = 573783967 ^ var95;
                                                                                     Clutch var57 = this;
-                                                                                    byte var58 = var57.f2109;
+                                                                                    byte var58 = (byte)((var57.f2109) ? 1 : 0);
                                                                                     if (var58 != (1557748966 ^ var95)) {
                                                                                         var95 = 1090032456 ^ var95;
                                                                                         return;
@@ -4909,7 +4915,7 @@ public class Clutch extends Module {
                                                                                         var95 = 961176259 ^ var95;
                                                                                         Minecraft var59 = mc;
                                                                                         EntityPlayerSP var60 = var59.thePlayer;
-                                                                                        byte var61 = var60.onGround;
+                                                                                        byte var61 = (byte)((var60.onGround) ? 1 : 0);
                                                                                         if (var61
                                                                                             == (1704148517 ^ var95)) {
                                                                                             var95 = m2147(
@@ -5322,14 +5328,14 @@ public class Clutch extends Module {
             label121:
             if (xrwijzytesdfpioq.ziwgrbydnjojekxy(var11) == 2142107770) {
                 var11 ^= 1819536833;
-                byte var3 = par0;
+                byte var3 = (byte)((par0) ? 1 : 0);
                 if (var3 == (596005582 ^ var11)) {
                     if (xrwijzytesdfpioq.ziwgrbydnjojekxy(var11) != 473077361) {
                         break label121;
                     }
 
                     var11 ^= 1466351850;
-                    byte var5 = par1;
+                    byte var5 = (byte)((par1) ? 1 : 0);
                     if (var5 == (1960874532 ^ var11)) {
                         if (xrwijzytesdfpioq.ziwgrbydnjojekxy(var11) != -1492872925) {
                             break label150;
@@ -5376,7 +5382,7 @@ public class Clutch extends Module {
 
                                         if (xrwijzytesdfpioq.ziwgrbydnjojekxy(var11) == -1568299134) {
                                             var11 = m2147(var11, 914105081);
-                                            return (boolean)var8;
+                                            return (var8 != 0);
                                         }
                                         break label121;
                                     case 671957267:
@@ -5437,7 +5443,7 @@ public class Clutch extends Module {
                 byte var24 = (byte)(2057939932 ^ var11);
                 if (xrwijzytesdfpioq.ziwgrbydnjojekxy(var11) == -716349725) {
                     var11 = 411385301 ^ var11;
-                    return (boolean)var24;
+                    return (var24 != 0);
                 }
             }
 
@@ -5494,7 +5500,7 @@ public class Clutch extends Module {
             if (xrwijzytesdfpioq.ziwgrbydnjojekxy(var14) == 2887363) {
                 var14 ^= 976086099;
                 Clutch var1 = this;
-                byte var3 = var1.f2095;
+                byte var3 = (byte)((var1.f2095) ? 1 : 0);
                 if (var3 != (1512596875 ^ var14)) {
                     if (xrwijzytesdfpioq.ziwgrbydnjojekxy(var14) == -784126886) {
                         var14 = 1969017909 ^ var14;
@@ -5511,11 +5517,11 @@ public class Clutch extends Module {
                         case 681208604:
                             Clutch var4 = this;
                             byte var2 = (byte)(367713209 ^ var14);
-                            var4.f2095 = (boolean)var2;
+                            var4.f2095 = (var2 != 0);
                             if (xrwijzytesdfpioq.ziwgrbydnjojekxy(var14) == -1353261632) {
                                 var14 ^= 504042716;
                                 Clutch var5 = this;
-                                byte var6 = var5.f2096;
+                                byte var6 = (byte)((var5.f2096) ? 1 : 0);
                                 if (var6 != (199348068 ^ var14)) {
                                     var14 = m2147(var14, 802603724);
                                     return;
@@ -5597,14 +5603,14 @@ public class Clutch extends Module {
                         if (xrwijzytesdfpioq.ziwgrbydnjojekxy(var23) == -119985839) {
                             var23 ^= 1526215215;
                             Clutch var2 = this;
-                            byte var4 = var2.f2095;
+                            byte var4 = (byte)((var2.f2095) ? 1 : 0);
                             if (var4 == (1709381381 ^ var23)) {
                                 if (xrwijzytesdfpioq.ziwgrbydnjojekxy(var23) != 790149163) {
                                     break label148;
                                 }
 
                                 var23 ^= 90137383;
-                                byte var5 = par0;
+                                byte var5 = (byte)((par0) ? 1 : 0);
                                 if (var5 == (1622963234 ^ var23)) {
                                     if (xrwijzytesdfpioq.ziwgrbydnjojekxy(var23) == 98803987) {
                                         var23 = 230352439 ^ var23;
@@ -5647,7 +5653,7 @@ public class Clutch extends Module {
 
                             Clutch var6 = this;
                             byte var3 = (byte)(1559733205 ^ var23);
-                            var6.f2095 = (boolean)var3;
+                            var6.f2095 = (var3 != 0);
                             if (xrwijzytesdfpioq.ziwgrbydnjojekxy(var23) != -407036246) {
                                 break label207;
                             }
@@ -5662,7 +5668,7 @@ public class Clutch extends Module {
 
                             label168: {
                                 var23 ^= 728087658;
-                                byte var8 = par0;
+                                byte var8 = (byte)((par0) ? 1 : 0);
                                 if (var8 == (1888623835 ^ var23)) {
                                     if (xrwijzytesdfpioq.ziwgrbydnjojekxy(var23) != -2070878501) {
                                         break label190;
@@ -5670,7 +5676,7 @@ public class Clutch extends Module {
 
                                     var23 ^= 923718644;
                                     Clutch var9 = this;
-                                    byte var10 = var9.f2103;
+                                    byte var10 = (byte)((var9.f2103) ? 1 : 0);
                                     if (var10 != (1201458991 ^ var23)) {
                                         while (true) {
                                             switch (xrwijzytesdfpioq.yepwdmrfzvverunt(var23)) {
@@ -5698,7 +5704,7 @@ public class Clutch extends Module {
                                 }
 
                                 Clutch var11 = this;
-                                byte var12 = var11.f2096;
+                                byte var12 = (byte)((var11.f2096) ? 1 : 0);
                                 if (var12 != (1848281694 ^ var23)) {
                                     if (xrwijzytesdfpioq.ziwgrbydnjojekxy(var23) != 1901351667) {
                                         break label207;
@@ -5714,7 +5720,7 @@ public class Clutch extends Module {
                                     var23 ^= 9005557;
                                     Clutch var14 = this;
                                     byte var19 = (byte)(1702435393 ^ var23);
-                                    var14.f2096 = (boolean)var19;
+                                    var14.f2096 = (var19 != 0);
                                     if (xrwijzytesdfpioq.ziwgrbydnjojekxy(var23) != 734581259) {
                                         break label148;
                                     }
@@ -5739,7 +5745,7 @@ public class Clutch extends Module {
                                 }
                             }
 
-                            byte var15 = par0;
+                            byte var15 = (byte)((par0) ? 1 : 0);
                             if (var15 == (1230401302 ^ var23)) {
                                 var23 = 1117083201 ^ var23;
                                 return;
@@ -5861,7 +5867,7 @@ public class Clutch extends Module {
                 if (xrwijzytesdfpioq.ziwgrbydnjojekxy(var27) == 2104804619) {
                     var27 ^= 1104946943;
                     Clutch var2 = this;
-                    byte var4 = var2.f2096;
+                    byte var4 = (byte)((var2.f2096) ? 1 : 0);
                     if (var4 != (779271774 ^ var27)) {
                         if (xrwijzytesdfpioq.ziwgrbydnjojekxy(var27) != 1939206897) {
                             do {
@@ -5883,7 +5889,7 @@ public class Clutch extends Module {
                         var27 = 782687211 ^ var27;
                         Clutch var6 = this;
                         byte var3 = (byte)(1835874625 ^ var27);
-                        var6.f2096 = (boolean)var3;
+                        var6.f2096 = (var3 != 0);
                         if (xrwijzytesdfpioq.ziwgrbydnjojekxy(var27) != 1802095115) {
                             break label203;
                         }
@@ -5938,7 +5944,7 @@ public class Clutch extends Module {
                                 }
 
                                 var27 = 1303286654 ^ var27;
-                                byte var11 = par0;
+                                byte var11 = (byte)((par0) ? 1 : 0);
                                 if (var11 != (1556908600 ^ var27)) {
                                     if (xrwijzytesdfpioq.ziwgrbydnjojekxy(var27) != -429633086) {
                                         do {
@@ -5952,7 +5958,7 @@ public class Clutch extends Module {
 
                                     var27 = 557540929 ^ var27;
                                     Clutch var12 = this;
-                                    byte var13 = var12.f2103;
+                                    byte var13 = (byte)((var12.f2103) ? 1 : 0);
                                     if (var13 != (2113399929 ^ var27)) {
                                         if (xrwijzytesdfpioq.ziwgrbydnjojekxy(var27) != -272669749) {
                                             break label181;
@@ -5961,7 +5967,7 @@ public class Clutch extends Module {
                                         var27 = 1561928122 ^ var27;
                                         Clutch var14 = this;
                                         byte var21 = (byte)(552521154 ^ var27);
-                                        var14.f2104 = (boolean)var21;
+                                        var14.f2104 = (var21 != 0);
                                         if (xrwijzytesdfpioq.ziwgrbydnjojekxy(var27) != 125201945) {
                                             do {
                                                 while (xrwijzytesdfpioq.ziwgrbydnjojekxy(var27) != 125201945) {
@@ -5996,7 +6002,7 @@ public class Clutch extends Module {
 
                                 Clutch var15 = this;
                                 byte var22 = (byte)(2133665412 ^ var27);
-                                var15.f2103 = (boolean)var22;
+                                var15.f2103 = (var22 != 0);
                                 if (xrwijzytesdfpioq.ziwgrbydnjojekxy(var27) != -110545885) {
                                     break label166;
                                 }
@@ -6217,12 +6223,12 @@ public class Clutch extends Module {
                                     switch (xrwijzytesdfpioq.yepwdmrfzvverunt(var33)) {
                                         case 238718452:
                                             var33 ^= 1427981344;
-                                            return (boolean)((byte)(803758214 ^ var33));
+                                            return (((byte)(803758214 ^ var33)) != 0);
                                         case 278404076:
                                         default:
                                             break label174;
                                         case 581280587:
-                                            return (boolean)((byte)(803758214 ^ var33));
+                                            return (((byte)(803758214 ^ var33)) != 0);
                                         case 1132228927:
                                     }
                                 }
@@ -6235,7 +6241,7 @@ public class Clutch extends Module {
                             var33 = 1420167970 ^ var33;
                             Clutch.PredictionState var16 = var8;
                             byte var27 = (byte)(777203588 ^ var33);
-                            var16.tick((boolean)var27);
+                            var16.tick((var27 != 0));
                             if (xrwijzytesdfpioq.ziwgrbydnjojekxy(var33) != 1922661409) {
                                 break label192;
                             }
@@ -6246,7 +6252,7 @@ public class Clutch extends Module {
                             if (var18 != (700406314 ^ var33)) {
                                 if (xrwijzytesdfpioq.ziwgrbydnjojekxy(var33) == 1308283217) {
                                     var33 = 1444272272 ^ var33;
-                                    return (boolean)((byte)(2141881018 ^ var33));
+                                    return (((byte)(2141881018 ^ var33)) != 0);
                                 }
                                 break;
                             }
@@ -6262,7 +6268,7 @@ public class Clutch extends Module {
                             if (var23 > (684241767 ^ var33)) {
                                 if (xrwijzytesdfpioq.ziwgrbydnjojekxy(var33) == 1178966841) {
                                     var33 = 1803093204 ^ var33;
-                                    return (boolean)((byte)(1135720370 ^ var33));
+                                    return (((byte)(1135720370 ^ var33)) != 0);
                                 }
                                 break label178;
                             }
@@ -6425,7 +6431,7 @@ public class Clutch extends Module {
                         byte var2 = (byte)(1532774923 ^ var23);
                         if (var8 >= var2) {
                             var23 = m2147(var23, 517467369);
-                            return (boolean)((byte)(1166780136 ^ var23));
+                            return (((byte)(1166780136 ^ var23)) != 0);
                         }
 
                         if (xrwijzytesdfpioq.ziwgrbydnjojekxy(var23) != -622702582) {
@@ -6435,7 +6441,7 @@ public class Clutch extends Module {
                         var23 ^= 12553877;
                         Clutch.PredictionState var10 = var5;
                         byte var18 = (byte)(1541653653 ^ var23);
-                        var10.tick((boolean)var18);
+                        var10.tick((var18 != 0));
                         if (xrwijzytesdfpioq.ziwgrbydnjojekxy(var23) != -551672670) {
                             break label173;
                         }
@@ -6473,7 +6479,7 @@ public class Clutch extends Module {
                             if (var16 < (1136483947 ^ var23)) {
                                 if (xrwijzytesdfpioq.ziwgrbydnjojekxy(var23) == 501936986) {
                                     var23 = 1992370008 ^ var23;
-                                    return (boolean)((byte)(897349938 ^ var23));
+                                    return (((byte)(897349938 ^ var23)) != 0);
                                 }
                                 break;
                             }
@@ -6688,7 +6694,7 @@ public class Clutch extends Module {
                                                                                                     var204 ^= 658074866;
                                                                                                     Clutch var34 = this;
                                                                                                     BooleanSetting var35 = var34.f2089;
-                                                                                                    byte var36 = var35.isEnabled();
+                                                                                                    byte var36 = (byte)((var35.isEnabled()) ? 1 : 0);
                                                                                                     if (var36
                                                                                                         == (
                                                                                                             2082335630
@@ -6799,7 +6805,7 @@ public class Clutch extends Module {
                                                                                                                         ^ var204
                                                                                                                 );
                                                                                                                 var40.tick(
-                                                                                                                    (boolean)var132
+                                                                                                                    (var132 != 0)
                                                                                                                 );
                                                                                                                 if (xrwijzytesdfpioq.ziwgrbydnjojekxy(
                                                                                                                         var204
@@ -7708,7 +7714,7 @@ public class Clutch extends Module {
                                                                                                                         label967:
                                                                                                                         while (true) {
                                                                                                                             Iterator var117 = var198;
-                                                                                                                            byte var118 = var117.hasNext();
+                                                                                                                            byte var118 = (byte)((var117.hasNext()) ? 1 : 0);
                                                                                                                             if (var118
                                                                                                                                 == (
                                                                                                                                     1989361554
@@ -8433,9 +8439,11 @@ public class Clutch extends Module {
                                                                                                                             ^ var204;
                                                                                                                         Clutch var81 = this;
                                                                                                                         BlockPos var142 = var23;
-                                                                                                                        byte var82 = var81.m2125(
+                                                                                                                        byte var82 = (byte)((var81.m2125(
                                                                                                                             var142
-                                                                                                                        );
+                                                                                                                        )) ? 1 : 0);
+
+
                                                                                                                         if (var82
                                                                                                                             != (
                                                                                                                                 1408101595
@@ -8650,7 +8658,7 @@ public class Clutch extends Module {
                                                                                                                                 ^ var204;
                                                                                                                             Clutch var89 = this;
                                                                                                                             BooleanSetting var90 = var89.f2089;
-                                                                                                                            byte var91 = var90.isEnabled();
+                                                                                                                            byte var91 = (byte)((var90.isEnabled()) ? 1 : 0);
                                                                                                                             double var92;
                                                                                                                             if (var91
                                                                                                                                 == (
@@ -8807,9 +8815,11 @@ public class Clutch extends Module {
                                                                                                                             BlockPos var94 = var23;
                                                                                                                             Clutch var145 = this;
                                                                                                                             BlockPos var146 = var145.f2105;
-                                                                                                                            byte var95 = var94.equals(
+                                                                                                                            byte var95 = (byte)((var94.equals(
                                                                                                                                 var146
-                                                                                                                            );
+                                                                                                                            )) ? 1 : 0);
+
+
                                                                                                                             if (var95
                                                                                                                                 != (
                                                                                                                                     724288377
@@ -9641,7 +9651,7 @@ public class Clutch extends Module {
             if (var13 >= var42) {
                 if (xrwijzytesdfpioq.ziwgrbydnjojekxy(var55) == 1822595313) {
                     var55 = 1314928054 ^ var55;
-                    return (boolean)((byte)(1676961448 ^ var55));
+                    return (((byte)(1676961448 ^ var55)) != 0);
                 }
             } else {
                 label226: {
@@ -9674,9 +9684,9 @@ public class Clutch extends Module {
                                                     switch (xrwijzytesdfpioq.yepwdmrfzvverunt(var55)) {
                                                         case 138888184:
                                                             var55 ^= 245645190;
-                                                            return (boolean)((byte)(1484677883 ^ var55));
+                                                            return (((byte)(1484677883 ^ var55)) != 0);
                                                         case 527854501:
-                                                            return (boolean)((byte)(1484677883 ^ var55));
+                                                            return (((byte)(1484677883 ^ var55)) != 0);
                                                         case 1414895370:
                                                         default:
                                                             break label190;
@@ -9754,7 +9764,7 @@ public class Clutch extends Module {
                                                 if (var36 == var46) {
                                                     if (xrwijzytesdfpioq.ziwgrbydnjojekxy(var55) == 1891377018) {
                                                         var55 = 1475932389 ^ var55;
-                                                        return (boolean)((byte)(435122955 ^ var55));
+                                                        return (((byte)(435122955 ^ var55)) != 0);
                                                     }
                                                     break label221;
                                                 }
@@ -10362,7 +10372,7 @@ public class Clutch extends Module {
 
                                                                                                                                             var395 = 1406015497
                                                                                                                                                 ^ var395;
-                                                                                                                                            byte var64 = FakeRotationUtil.isActived();
+                                                                                                                                            byte var64 = (byte)((FakeRotationUtil.isActived()) ? 1 : 0);
                                                                                                                                             float var67;
                                                                                                                                             if (var64
                                                                                                                                                 != (
@@ -10505,7 +10515,7 @@ public class Clutch extends Module {
                                                                                                                                             }
 
                                                                                                                                             var395 ^= 1488916166;
-                                                                                                                                            byte var68 = FakeRotationUtil.isActived();
+                                                                                                                                            byte var68 = (byte)((FakeRotationUtil.isActived()) ? 1 : 0);
                                                                                                                                             float var162;
                                                                                                                                             if (var68
                                                                                                                                                 != (
@@ -10948,7 +10958,7 @@ public class Clutch extends Module {
                                                                                                                                                             label1388:
                                                                                                                                                             while (true) {
                                                                                                                                                                 Iterator var87 = var385;
-                                                                                                                                                                byte var88 = var87.hasNext();
+                                                                                                                                                                byte var88 = (byte)((var87.hasNext()) ? 1 : 0);
                                                                                                                                                                 if (var88
                                                                                                                                                                     == (
                                                                                                                                                                         2028153974
@@ -11299,7 +11309,7 @@ public class Clutch extends Module {
 
                                                                                                                                                                                     var395 = 317123924
                                                                                                                                                                                         ^ var395;
-                                                                                                                                                                                    byte var103 = par4;
+                                                                                                                                                                                    byte var103 = (byte)((par4) ? 1 : 0);
                                                                                                                                                                                     if (var103
                                                                                                                                                                                         == (
                                                                                                                                                                                             680541780
@@ -11405,9 +11415,11 @@ public class Clutch extends Module {
                                                                                                                                                                                 BlockPos var104 = par1;
                                                                                                                                                                                 MovingObjectPosition var173 = var34;
                                                                                                                                                                                 BlockPos var174 = var173.getBlockPos();
-                                                                                                                                                                                byte var105 = var104.equals(
+                                                                                                                                                                                byte var105 = (byte)((var104.equals(
                                                                                                                                                                                     var174
-                                                                                                                                                                                );
+                                                                                                                                                                                )) ? 1 : 0);
+
+
                                                                                                                                                                                 if (var105
                                                                                                                                                                                     == (
                                                                                                                                                                                         1509741871
@@ -11958,7 +11970,7 @@ public class Clutch extends Module {
 
                                                                                                                                                     var395 = 1616271123
                                                                                                                                                         ^ var395;
-                                                                                                                                                    byte var129 = par4;
+                                                                                                                                                    byte var129 = (byte)((par4) ? 1 : 0);
                                                                                                                                                     if (var129
                                                                                                                                                         != (
                                                                                                                                                             1761897723
@@ -14058,7 +14070,7 @@ public class Clutch extends Module {
                                                                     var77 = 1007775833 ^ var77;
                                                                     Clutch var14 = this;
                                                                     int var2 = var3;
-                                                                    byte var15 = var14.m2122(var2);
+                                                                    byte var15 = (byte)((var14.m2122(var2)) ? 1 : 0);
                                                                     if (var15 != (1692100950 ^ var77)) {
                                                                         if (xrwijzytesdfpioq.ziwgrbydnjojekxy(var77)
                                                                             == 651905715) {
@@ -14104,7 +14116,7 @@ public class Clutch extends Module {
                                                                             var77 = 991662316 ^ var77;
                                                                             Clutch var20 = this;
                                                                             int var56 = var4;
-                                                                            byte var21 = var20.m2122(var56);
+                                                                            byte var21 = (byte)((var20.m2122(var56)) ? 1 : 0);
                                                                             if (var21 != (1749937352 ^ var77)) {
                                                                                 if (xrwijzytesdfpioq.ziwgrbydnjojekxy(
                                                                                         var77
@@ -14325,7 +14337,7 @@ public class Clutch extends Module {
                                                                             var77 = 1514619667 ^ var77;
                                                                             ItemStack var36 = var6;
                                                                             Item var37 = var36.getItem();
-                                                                            byte var38 = var37 instanceof ItemBlock;
+                                                                            byte var38 = (byte)((var37 instanceof ItemBlock) ? 1 : 0);
                                                                             if (var38 == (1701291251 ^ var77)) {
                                                                                 if (xrwijzytesdfpioq.ziwgrbydnjojekxy(
                                                                                         var77
@@ -15146,7 +15158,7 @@ public class Clutch extends Module {
                     if (var5 > var3) {
                         if (xrwijzytesdfpioq.ziwgrbydnjojekxy(var22) == 410031890) {
                             var22 ^= 752878956;
-                            return (boolean)((byte)(1877874574 ^ var22));
+                            return (((byte)(1877874574 ^ var22)) != 0);
                         }
                         break label198;
                     }
@@ -15193,7 +15205,7 @@ public class Clutch extends Module {
                             var22 ^= 1940164765;
                             ItemStack var15 = var4;
                             Item var16 = var15.getItem();
-                            byte var17 = var16 instanceof ItemBlock;
+                            byte var17 = (byte)((var16 instanceof ItemBlock) ? 1 : 0);
                             if (var17 != (247776394 ^ var22)) {
                                 if (xrwijzytesdfpioq.ziwgrbydnjojekxy(var22) == 1982211152) {
                                     var22 ^= 519207846;
@@ -15230,7 +15242,7 @@ public class Clutch extends Module {
                                             }
 
                                             var22 = m2147(var22, 1949773900);
-                                            return (boolean)var18;
+                                            return (var18 != 0);
                                         }
                                     }
                                 }
@@ -15271,21 +15283,21 @@ public class Clutch extends Module {
                     }
 
                     var22 = 1418131199 ^ var22;
-                    return (boolean)var41;
+                    return (var41 != 0);
                 } else {
                     label185:
                     while (true) {
                         switch (xrwijzytesdfpioq.yepwdmrfzvverunt(var22)) {
                             case 218635401:
                                 var22 ^= 364445000;
-                                return (boolean)((byte)(1877874574 ^ var22));
+                                return (((byte)(1877874574 ^ var22)) != 0);
                             case 1201479271:
                                 break;
                             case 1620340936:
                             default:
                                 break label185;
                             case 1838998344:
-                                return (boolean)((byte)(1877874574 ^ var22));
+                                return (((byte)(1877874574 ^ var22)) != 0);
                         }
                     }
                 }
@@ -15374,7 +15386,7 @@ public class Clutch extends Module {
                             var22 ^= 188225106;
                             Clutch var14 = this;
                             byte var18 = (byte)(2129332300 ^ var22);
-                            var14.f2096 = (boolean)var18;
+                            var14.f2096 = (var18 != 0);
                             if (xrwijzytesdfpioq.ziwgrbydnjojekxy(var22) == -145210773) {
                                 var22 = 1886141734 ^ var22;
                                 return;
@@ -15601,7 +15613,7 @@ public class Clutch extends Module {
                                                 }
                                             }
 
-                                            byte var38 = par4;
+                                            byte var38 = (byte)((par4) ? 1 : 0);
                                             float var66;
                                             if (var38 != (2096015167 ^ var102)) {
                                                 if (xrwijzytesdfpioq.ziwgrbydnjojekxy(var102) != -411747845) {
@@ -16112,7 +16124,7 @@ public class Clutch extends Module {
                                             byte var13 = (byte)(1110639721 ^ var19);
                                             if (xrwijzytesdfpioq.ziwgrbydnjojekxy(var19) == 295183178) {
                                                 var19 = 2040530858 ^ var19;
-                                                return (boolean)var13;
+                                                return (var13 != 0);
                                             }
                                             break label191;
                                         }
@@ -16204,7 +16216,7 @@ public class Clutch extends Module {
                                     }
 
                                     var19 = 474357873 ^ var19;
-                                    return (boolean)var38;
+                                    return (var38 != 0);
                                 }
                             }
                             break label191;
@@ -17394,9 +17406,9 @@ public class Clutch extends Module {
     }
 
     private static class AimResult {
-        final MovingObjectPosition ray;
-        final float yaw;
-        final float pitch;
+        MovingObjectPosition ray;
+        float yaw;
+        float pitch;
         private static int f1092;
         private transient int f1093;
         private static String[] f1094 = new String[15];
@@ -17445,8 +17457,8 @@ public class Clutch extends Module {
     }
 
     private static class BlockCandidate {
-        final double score;
-        final BlockPos pos;
+        double score;
+        BlockPos pos;
         private static int f1164;
         private transient int f1165;
         private static String[] f1166 = new String[13];
@@ -17687,7 +17699,7 @@ public class Clutch extends Module {
                     label130: {
                         label118: {
                             var48 = 1090338896 ^ var48;
-                            byte var2 = par0;
+                            byte var2 = (byte)((par0) ? 1 : 0);
                             if (var2 != (1431029406 ^ var48)) {
                                 if (xrwijzytesdfpioq.ziwgrbydnjojekxy(var48) != -1436666638) {
                                     do {
@@ -17921,7 +17933,7 @@ public class Clutch extends Module {
                                                         label620:
                                                         while (true) {
                                                             Iterator var39 = var28;
-                                                            byte var40 = var39.hasNext();
+                                                            byte var40 = (byte)((var39.hasNext()) ? 1 : 0);
                                                             if (var40 == (47454121 ^ var163)) {
                                                                 label600:
                                                                 while (true) {
@@ -17964,7 +17976,7 @@ public class Clutch extends Module {
 
                                                                 while (true) {
                                                                     Iterator var44 = var149;
-                                                                    byte var45 = var44.hasNext();
+                                                                    byte var45 = (byte)((var44.hasNext()) ? 1 : 0);
                                                                     if (var45 == (360212689 ^ var163)) {
                                                                         var163 ^= 846328233;
                                                                         Clutch.PredictionState var52 = this;
@@ -17995,7 +18007,7 @@ public class Clutch extends Module {
 
                                                                         while (true) {
                                                                             Iterator var55 = var150;
-                                                                            byte var56 = var55.hasNext();
+                                                                            byte var56 = (byte)((var55.hasNext()) ? 1 : 0);
                                                                             if (var56 == (742241030 ^ var163)) {
                                                                                 while (true) {
                                                                                     switch (xrwijzytesdfpioq.yepwdmrfzvverunt(
@@ -18288,7 +18300,7 @@ public class Clutch extends Module {
                                                                                                 var163 ^= 1815698363;
                                                                                             }
 
-                                                                                            var58.f1763 = (boolean)var102;
+                                                                                            var58.f1763 = (var102 != 0);
                                                                                             if (xrwijzytesdfpioq.ziwgrbydnjojekxy(
                                                                                                     var163
                                                                                                 )
@@ -19167,9 +19179,9 @@ public class Clutch extends Module {
     }
 
     private static class RotationCandidate {
-        final double cost;
-        final float yaw;
-        final float pitch;
+        double cost;
+        float yaw;
+        float pitch;
         private static int f1631;
         private transient int f1632;
         private static String[] f1633 = new String[19];

@@ -7,7 +7,7 @@ import java.util.Map;
 import java.util.UUID;
 
 public class Session {
-    private final String username;
+    private String username;
     private final String playerID;
     private final String token;
     private final Session.Type sessionType;

@@ -256,7 +256,7 @@ public class MicrosoftLogin {
                     StringBuilder var21 = var20.append(var29);
                     String var22 = var21.toString();
                     byte var30 = (byte)(1566456345 ^ var34);
-                    String var5 = C304.postExternal(var1, var22, (boolean)var30);
+                    String var5 = C304.postExternal(var1, var22, (var30 != 0));
                     String var3 = var5;
                     if (xrwijzytesdfpioq.ziwgrbydnjojekxy(var34) != -353251126) {
                         break label90;
@@ -1375,7 +1375,7 @@ public class MicrosoftLogin {
                                                                                                                                                     String var150 = C304.postExternal(
                                                                                                                                                         var149,
                                                                                                                                                         var228,
-                                                                                                                                                        (boolean)var270
+                                                                                                                                                        (var270 != 0)
                                                                                                                                                     );
                                                                                                                                                     Class<MicrosoftLogin.XblXstsResponse> var229 = MicrosoftLogin.XblXstsResponse.class;
                                                                                                                                                     if (xrwijzytesdfpioq.ziwgrbydnjojekxy(
@@ -1784,7 +1784,7 @@ public class MicrosoftLogin {
                                                                                                                                                     String var161 = C304.postExternal(
                                                                                                                                                         var160,
                                                                                                                                                         var234,
-                                                                                                                                                        (boolean)var275
+                                                                                                                                                        (var275 != 0)
                                                                                                                                                     );
                                                                                                                                                     Class<MicrosoftLogin.XblXstsResponse> var235 = MicrosoftLogin.XblXstsResponse.class;
                                                                                                                                                     if (xrwijzytesdfpioq.ziwgrbydnjojekxy(
@@ -2354,7 +2354,7 @@ public class MicrosoftLogin {
                                                                                                                                                         String var172 = C304.postExternal(
                                                                                                                                                             var171,
                                                                                                                                                             var242,
-                                                                                                                                                            (boolean)var286
+                                                                                                                                                            (var286 != 0)
                                                                                                                                                         );
                                                                                                                                                         Class<MicrosoftLogin.McResponse> var243 = MicrosoftLogin.McResponse.class;
                                                                                                                                                         if (xrwijzytesdfpioq.ziwgrbydnjojekxy(
@@ -5415,7 +5415,7 @@ public class MicrosoftLogin {
                                         var55 = 549742423 ^ var55;
                                         String var42 = m1916(var3, var4);
                                         byte var45 = (byte)(581516882 ^ var55);
-                                        String var33 = C304.postExternal(var32, var42, (boolean)var45);
+                                        String var33 = C304.postExternal(var32, var42, (var45 != 0));
                                         Class<MicrosoftLogin.AuthTokenResponse> var43 = MicrosoftLogin.AuthTokenResponse.class;
                                         if (xrwijzytesdfpioq.ziwgrbydnjojekxy(var55) != 357167761) {
                                             break label345;
@@ -6026,7 +6026,7 @@ public class MicrosoftLogin {
 
                 var45 = 690454274 ^ var45;
                 String var10 = par0;
-                byte var11 = var10.isEmpty();
+                byte var11 = (byte)((var10.isEmpty()) ? 1 : 0);
                 if (var11 == (1222865099 ^ var45)) {
                     var45 = 252572276 ^ var45;
 
@@ -6102,7 +6102,7 @@ public class MicrosoftLogin {
                                                                     var45 ^= 382014877;
                                                                     JsonObject var25 = var9;
                                                                     String var35 = zvdiwbkmft(m2006(), var45);
-                                                                    byte var26 = var25.has(var35);
+                                                                    byte var26 = (byte)((var25.has(var35)) ? 1 : 0);
                                                                     if (var26 != (457248177 ^ var45)) {
                                                                         if (xrwijzytesdfpioq.ziwgrbydnjojekxy(var45)
                                                                             != -636981880) {
@@ -6112,7 +6112,7 @@ public class MicrosoftLogin {
                                                                         var45 ^= 1492690782;
                                                                         JsonObject var27 = var9;
                                                                         String var36 = zvdiwbkmft(m2011(), var45);
-                                                                        byte var28 = var27.has(var36);
+                                                                        byte var28 = (byte)((var27.has(var36)) ? 1 : 0);
                                                                         if (var28 != (1136241391 ^ var45)) {
                                                                             break label236;
                                                                         }
@@ -6775,7 +6775,7 @@ public class MicrosoftLogin {
                 byte var8 = (byte)(1839674002 ^ var27);
                 Object var9 = null;
                 MicrosoftLogin.RefreshClient var2 = new MicrosoftLogin.RefreshClient(
-                    var3, var4, var5, var6, (String)var7, (boolean)var8, var9
+                    var3, var4, var5, var6, (String)var7, (var8 != 0), var9
                 );
                 var11[var1] = var2;
                 byte var13 = (byte)(1839674002 ^ var27);
@@ -6787,7 +6787,7 @@ public class MicrosoftLogin {
                 byte var20 = (byte)(1839674003 ^ var27);
                 Object var21 = null;
                 MicrosoftLogin.RefreshClient var14 = new MicrosoftLogin.RefreshClient(
-                    var15, var16, (String)var17, var18, var19, (boolean)var20, var21
+                    var15, var16, (String)var17, var18, var19, (var20 != 0), var21
                 );
                 var11[var13] = var14;
                 f1959 = var11;
@@ -12880,7 +12880,7 @@ public class MicrosoftLogin {
                     if (var9 == null) {
                         if (xrwijzytesdfpioq.ziwgrbydnjojekxy(var37) == 147758257) {
                             var37 = 1881693340 ^ var37;
-                            return (boolean)((byte)(1362202378 ^ var37));
+                            return (((byte)(1362202378 ^ var37)) != 0);
                         }
 
                         while (true) {
@@ -13029,7 +13029,7 @@ public class MicrosoftLogin {
                                                                         }
 
                                                                         var37 = m1636(var37, 587876023);
-                                                                        return (boolean)var21;
+                                                                        return (var21 != 0);
                                                                     }
                                                                 }
                                                                 break label337;
@@ -13045,7 +13045,7 @@ public class MicrosoftLogin {
                                                     byte var75 = (byte)(1270549437 ^ var37);
                                                     if (xrwijzytesdfpioq.ziwgrbydnjojekxy(var37) == 1574460906) {
                                                         var37 = 1722120124 ^ var37;
-                                                        return (boolean)var75;
+                                                        return (var75 != 0);
                                                     }
                                                     break label371;
                                                 case 498878593:
@@ -13081,7 +13081,7 @@ public class MicrosoftLogin {
                                     MicrosoftLogin$GameOwnershipResponse$Item var24 = var8;
                                     String var25 = MicrosoftLogin$GameOwnershipResponse$Item.access$1600(var24);
                                     String var33 = gfywfwhsnt(m1634(), m1633(), var37);
-                                    byte var26 = var25.equals(var33);
+                                    byte var26 = (byte)((var25.equals(var33)) ? 1 : 0);
                                     if (var26 != (621966894 ^ var37)) {
                                         if (xrwijzytesdfpioq.ziwgrbydnjojekxy(var37) != 680767857) {
                                             break label335;
@@ -13130,7 +13130,7 @@ public class MicrosoftLogin {
                                                     MicrosoftLogin$GameOwnershipResponse$Item var27 = var8;
                                                     String var28 = MicrosoftLogin$GameOwnershipResponse$Item.access$1600(var27);
                                                     String var34 = gfywfwhsnt(m1635(), m1633(), var37);
-                                                    byte var29 = var28.equals(var34);
+                                                    byte var29 = (byte)((var28.equals(var34)) ? 1 : 0);
                                                     if (var29 != (1617729141 ^ var37)) {
                                                         if (xrwijzytesdfpioq.ziwgrbydnjojekxy(var37) != 56931243) {
                                                             while (true) {
@@ -13616,7 +13616,7 @@ public class MicrosoftLogin {
                                         HttpExchange var2 = par0;
                                         String var9 = var2.getRequestMethod();
                                         String var3 = gcohprlrvi(m1822(), var39);
-                                        byte var10 = var9.equals(var3);
+                                        byte var10 = (byte)((var9.equals(var3)) ? 1 : 0);
                                         if (var10 == (1583626883 ^ var39)) {
                                             label315:
                                             while (true) {
@@ -13667,7 +13667,7 @@ public class MicrosoftLogin {
                                             label331:
                                             while (true) {
                                                 Iterator var17 = var7;
-                                                byte var18 = var17.hasNext();
+                                                byte var18 = (byte)((var17.hasNext()) ? 1 : 0);
                                                 if (var18 != (890481877 ^ var39)) {
                                                     if (xrwijzytesdfpioq.ziwgrbydnjojekxy(var39) != -1466079575) {
                                                         break label337;
@@ -13686,7 +13686,7 @@ public class MicrosoftLogin {
                                                     NameValuePair var22 = var8;
                                                     String var23 = var22.getName();
                                                     String var31 = gcohprlrvi(m1823(), var39);
-                                                    byte var24 = var23.equals(var31);
+                                                    byte var24 = (byte)((var23.equals(var31)) ? 1 : 0);
                                                     if (var24 == (802746926 ^ var39)) {
                                                         label293:
                                                         while (true) {
@@ -14060,7 +14060,7 @@ public class MicrosoftLogin {
                     StringBuilder var18 = var17.append(var29);
                     String var19 = var18.toString();
                     byte var30 = (byte)(1748041900 ^ var36);
-                    String var6 = C304.postExternal(var2, var19, (boolean)var30);
+                    String var6 = C304.postExternal(var2, var19, (var30 != 0));
                     String var4 = var6;
                     if (xrwijzytesdfpioq.ziwgrbydnjojekxy(var36) != 1099433315) {
                         break label145;
@@ -15291,7 +15291,7 @@ public class MicrosoftLogin {
                                     byte var18 = (byte)(1224184058 ^ var8);
                                     if (xrwijzytesdfpioq.ziwgrbydnjojekxy(var8) == 1203537874) {
                                         var8 = 1837872175 ^ var8;
-                                        return (boolean)var18;
+                                        return (var18 != 0);
                                     }
                                 case 887691738:
                                 default:
@@ -15363,9 +15363,9 @@ public class MicrosoftLogin {
                             switch (xrwijzytesdfpioq.yepwdmrfzvverunt(var8)) {
                                 case 54149578:
                                     var8 = 2046636980 ^ var8;
-                                    return (boolean)var3;
+                                    return (var3 != 0);
                                 case 961232908:
-                                    return (boolean)var3;
+                                    return (var3 != 0);
                                 case 1111602880:
                                     break;
                                 case 2081530560:
@@ -15714,12 +15714,12 @@ public class MicrosoftLogin {
     }
 
     private static class RefreshClient {
-        private final String f2043;
-        private final String f2044;
-        private final String f2045;
-        private final String f2046;
-        private final String f2047;
-        private final boolean f2048;
+        private String f2043;
+        private String f2044;
+        private String f2045;
+        private String f2046;
+        private String f2047;
+        private boolean f2048;
         private static int f2049;
         private transient int f2050;
         private static String[] f2051 = new String[15];
@@ -15890,8 +15890,8 @@ public class MicrosoftLogin {
     }
 
     private static class RefreshResult {
-        private final MicrosoftLogin.RefreshClient f815;
-        private final MicrosoftLogin.AuthTokenResponse f816;
+        private MicrosoftLogin.RefreshClient f815;
+        private MicrosoftLogin.AuthTokenResponse f816;
         private static int f817;
         private transient int f818;
         private static byte[] f819 = m610();

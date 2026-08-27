@@ -29,12 +29,12 @@ import net.minecraft.util.AxisAlignedBB;
 import thpirxhcgbnlbfjy.xrwijzytesdfpioq;
 
 public class AntiVoid extends Module {
-    private final ModeSetting f128;
-    private final NumberSetting f129;
-    private final TimerUtil f130;
+    private ModeSetting f128;
+    private NumberSetting f129;
+    private TimerUtil f130;
     private boolean f131;
     private double f132;
-    private final List<Packet> f133;
+    private List<Packet> f133;
     private static int f134;
     private transient int f135;
     private static String[] f136 = new String[13];
@@ -95,7 +95,7 @@ public class AntiVoid extends Module {
         var38 = 406012305 ^ var38;
     }
 
-    @Override
+
     public void onPacketSendEvent(SendPacketEvent par0) {
         int var79;
         label466: {
@@ -112,7 +112,7 @@ public class AntiVoid extends Module {
                                             AntiVoid var2 = this;
                                             ModeSetting var8 = var2.f128;
                                             String var3 = htlosjtqyq(m130(), m129(), var79);
-                                            byte var9 = var8.is(var3);
+                                            byte var9 = (byte)((var8.is(var3)) ? 1 : 0);
                                             if (var9 == (1571610814 ^ var79)) {
                                                 while (true) {
                                                     switch (xrwijzytesdfpioq.yepwdmrfzvverunt(var79)) {
@@ -152,7 +152,7 @@ public class AntiVoid extends Module {
                                             Class<Speed> var55 = Speed.class;
                                             Module var12 = var11.getModule(var55);
                                             Speed var13 = (Speed)var12;
-                                            byte var14 = var13.isEnabled();
+                                            byte var14 = (byte)((var13.isEnabled()) ? 1 : 0);
                                             if (var14 != (1486296318 ^ var79)) {
                                                 var79 = m131(var79, 2095046385);
                                                 return;
@@ -165,7 +165,7 @@ public class AntiVoid extends Module {
                                             var79 = 1622368211 ^ var79;
                                             SendPacketEvent var15 = par0;
                                             Packet var16 = var15.getPacket();
-                                            byte var17 = var16 instanceof C03PacketPlayer;
+                                            byte var17 = (byte)((var16 instanceof C03PacketPlayer) ? 1 : 0);
                                             if (var17 == (941902637 ^ var79)) {
                                                 var79 = 476872994 ^ var79;
                                                 return;
@@ -185,7 +185,7 @@ public class AntiVoid extends Module {
 
                                             var79 = 644200171 ^ var79;
                                             AntiVoid var18 = this;
-                                            byte var19 = var18.m128();
+                                            byte var19 = (byte)((var18.m128()) ? 1 : 0);
                                             if (var19 == (507641286 ^ var79)) {
                                                 if (xrwijzytesdfpioq.ziwgrbydnjojekxy(var79) != -233837008) {
                                                     do {
@@ -300,7 +300,7 @@ public class AntiVoid extends Module {
                                                 var79 = m131(var79, 158445478);
                                                 AntiVoid var38 = this;
                                                 List var39 = var38.f133;
-                                                byte var40 = var39.isEmpty();
+                                                byte var40 = (byte)((var39.isEmpty()) ? 1 : 0);
                                                 if (var40 != (862143643 ^ var79)) {
                                                     var79 = m131(var79, 388730516);
                                                     return;
@@ -323,7 +323,7 @@ public class AntiVoid extends Module {
 
                                                 while (true) {
                                                     Iterator var44 = var5;
-                                                    byte var45 = var44.hasNext();
+                                                    byte var45 = (byte)((var44.hasNext()) ? 1 : 0);
                                                     if (var45 == (791399211 ^ var79)) {
                                                         var79 = 67230992 ^ var79;
                                                         AntiVoid var53 = this;
@@ -497,7 +497,7 @@ public class AntiVoid extends Module {
                                             var79 ^= 177190512;
                                             AntiVoid var21 = this;
                                             List var22 = var21.f133;
-                                            byte var23 = var22.isEmpty();
+                                            byte var23 = (byte)((var22.isEmpty()) ? 1 : 0);
                                             if (var23 != (1117296604 ^ var79)) {
                                                 while (true) {
                                                     switch (xrwijzytesdfpioq.yepwdmrfzvverunt(var79)) {
@@ -691,7 +691,7 @@ public class AntiVoid extends Module {
             if (var13 < (594427346 ^ var42)) {
                 if (xrwijzytesdfpioq.ziwgrbydnjojekxy(var42) == 460451473) {
                     var42 = 42203931 ^ var42;
-                    return (boolean)((byte)(569231049 ^ var42));
+                    return (((byte)(569231049 ^ var42)) != 0);
                 }
             } else {
                 label180: {
@@ -712,7 +712,7 @@ public class AntiVoid extends Module {
                             int var31 = var30 + var36;
                             if (var15 >= var31) {
                                 var42 = m131(var42, 383551765);
-                                return (boolean)((byte)(959213270 ^ var42));
+                                return (((byte)(959213270 ^ var42)) != 0);
                             }
 
                             if (xrwijzytesdfpioq.ziwgrbydnjojekxy(var42) != 2139569689) {
@@ -757,11 +757,11 @@ public class AntiVoid extends Module {
                             EntityPlayerSP var35 = var34.thePlayer;
                             AxisAlignedBB var37 = var9;
                             List var23 = var22.getCollidingBoundingBoxes(var35, var37);
-                            byte var24 = var23.isEmpty();
+                            byte var24 = (byte)((var23.isEmpty()) ? 1 : 0);
                             if (var24 == (74563056 ^ var42)) {
                                 if (xrwijzytesdfpioq.ziwgrbydnjojekxy(var42) == 596504448) {
                                     var42 = 925431694 ^ var42;
-                                    return (boolean)((byte)(861489791 ^ var42));
+                                    return (((byte)(861489791 ^ var42)) != 0);
                                 }
                                 break label180;
                             }

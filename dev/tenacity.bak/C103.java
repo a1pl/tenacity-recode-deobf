@@ -7,7 +7,7 @@ import java.util.Random;
 import thpirxhcgbnlbfjy.xrwijzytesdfpioq;
 
 public final class C103 extends C73 {
-    private final C61 f616;
+    private C61 f616;
     private static int f617;
     private transient int f618;
     private static byte[] f619 = m435();

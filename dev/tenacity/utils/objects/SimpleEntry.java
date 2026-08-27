@@ -8,7 +8,7 @@ import java.util.Map.Entry;
 import thpirxhcgbnlbfjy.xrwijzytesdfpioq;
 
 public class SimpleEntry<K, V> implements Entry<K, V> {
-    private final K f1078;
+    private K f1078;
     private V f1079;
     private static int f1080;
     private transient int f1081;

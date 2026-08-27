@@ -23,12 +23,12 @@ import thpirxhcgbnlbfjy.xrwijzytesdfpioq;
 
 public final class C107 extends C73 {
     private EntityLivingBase f641;
-    private final List<EntityLivingBase> f642;
-    private final C216 f643;
-    private final C61 f644;
-    private final C61 f645;
-    private final C61 f646;
-    private final C313 f647;
+    private List<EntityLivingBase> f642;
+    private C216 f643;
+    private C61 f644;
+    private C61 f645;
+    private C61 f646;
+    private C313 f647;
     private static int f648;
     private transient int f649;
     private static String[] f650 = new String[17];

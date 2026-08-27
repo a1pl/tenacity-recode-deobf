@@ -15,7 +15,7 @@ import net.minecraft.client.gui.ScaledResolution;
 
 public class NotificationsMod extends Module {
     private final NumberSetting f2401 = new NumberSetting("Time on Screen", 2.0, 10.0, 1.0, 0.5);
-    public static final ModeSetting mode = new ModeSetting("Mode", "Default", "Default", "SuicideX", "Exhibition");
+    public static ModeSetting mode = new ModeSetting("Mode", "Default", "Default", "SuicideX", "Exhibition");
     public static final BooleanSetting onlyTitle = new BooleanSetting("Only Title", false);
     public static final BooleanSetting toggleNotifications = new BooleanSetting("Show Toggle", true);
 

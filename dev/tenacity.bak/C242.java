@@ -33,16 +33,16 @@ import thpirxhcgbnlbfjy.xrwijzytesdfpioq;
 
 public final class C242 extends C73 {
     private static final int f1438 = 4;
-    private final C53 f1439;
-    private final C53 f1440;
-    private final C297 f1441;
+    private C53 f1439;
+    private C53 f1440;
+    private C297 f1441;
     private int f1442;
     private double f1443;
     private float f1444;
     private int f1445;
     private int f1446;
     private boolean f1447;
-    private final C313 f1448;
+    private C313 f1448;
     private boolean f1449;
     private boolean f1450;
     private boolean f1451;

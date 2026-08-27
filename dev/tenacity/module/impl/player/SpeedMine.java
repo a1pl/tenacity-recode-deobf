@@ -27,7 +27,7 @@ import net.minecraft.util.EnumFacing;
 import thpirxhcgbnlbfjy.xrwijzytesdfpioq;
 
 public class SpeedMine extends Module {
-    private final NumberSetting f2280;
+    private NumberSetting f2280;
     private EnumFacing f2281;
     private BlockPos f2282;
     private boolean f2283;
@@ -98,7 +98,7 @@ public class SpeedMine extends Module {
         }
     }
 
-    @Override
+
     public void onMotionEvent(Location par0) {
         int var74;
         label355: {
@@ -144,7 +144,7 @@ public class SpeedMine extends Module {
 
                                     var74 ^= 11281312;
                                     SpeedMine var15 = this;
-                                    byte var16 = var15.f2283;
+                                    byte var16 = (byte)((var15.f2283) ? 1 : 0);
                                     if (var16 == (1993448292 ^ var74)) {
                                         while (true) {
                                             switch (xrwijzytesdfpioq.yepwdmrfzvverunt(var74)) {
@@ -412,7 +412,7 @@ public class SpeedMine extends Module {
                                             var74 ^= 1388460975;
                                             SpeedMine var30 = this;
                                             byte var47 = (byte)(183905822 ^ var74);
-                                            var30.f2283 = (boolean)var47;
+                                            var30.f2283 = (var47 != 0);
                                             if (xrwijzytesdfpioq.ziwgrbydnjojekxy(var74) == 1471246576) {
                                                 var74 = 108932424 ^ var74;
                                                 return;
@@ -571,14 +571,14 @@ public class SpeedMine extends Module {
         throw new IllegalAccessException("double");
     }
 
-    @Override
+
     public void onPacketSendEvent(SendPacketEvent par0) {
         int var39 = 1649714573 ^ 745937836 ^ 51498831;
         if (xrwijzytesdfpioq.ziwgrbydnjojekxy(var39) == 1771801458) {
             var39 = 1179747293 ^ var39;
             SendPacketEvent var2 = par0;
             Packet var6 = var2.getPacket();
-            byte var7 = var6 instanceof C07PacketPlayerDigging;
+            byte var7 = (byte)((var6 instanceof C07PacketPlayerDigging) ? 1 : 0);
             if (var7 == (191034035 ^ var39)) {
                 var39 = m2282(var39, 1496601904);
             } else {
@@ -609,7 +609,7 @@ public class SpeedMine extends Module {
                                             var39 = 967835628 ^ var39;
                                             SpeedMine var13 = this;
                                             byte var24 = (byte)(1028657529 ^ var39);
-                                            var13.f2283 = (boolean)var24;
+                                            var13.f2283 = (var24 != 0);
                                             if (xrwijzytesdfpioq.ziwgrbydnjojekxy(var39) == -360674367) {
                                                 var39 = 1113062458 ^ var39;
                                                 SpeedMine var14 = this;
@@ -813,7 +813,7 @@ public class SpeedMine extends Module {
                                                 var39 = 2019299610 ^ var39;
                                                 SpeedMine var20 = this;
                                                 byte var33 = (byte)(1714034452 ^ var39);
-                                                var20.f2283 = (boolean)var33;
+                                                var20.f2283 = (var33 != 0);
                                                 if (xrwijzytesdfpioq.ziwgrbydnjojekxy(var39) != 827373731) {
                                                     do {
                                                         while (xrwijzytesdfpioq.ziwgrbydnjojekxy(var39) != 827373731) {

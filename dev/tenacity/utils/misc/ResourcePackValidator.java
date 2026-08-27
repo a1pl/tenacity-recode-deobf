@@ -49,7 +49,7 @@ public class ResourcePackValidator {
         int var62 = 540858167 ^ 1532826291 ^ 1341083603;
         if (xrwijzytesdfpioq.ziwgrbydnjojekxy(var62) == -1535880519) {
             var62 ^= 1062315450;
-            byte var2 = Fixes.resourceExploitFix;
+            byte var2 = (byte)((Fixes.resourceExploitFix) ? 1 : 0);
             if (var2 != (199176173 ^ var62)) {
                 var62 = 1264686673 ^ var62;
 
@@ -146,9 +146,11 @@ public class ResourcePackValidator {
                                                                                                                                                                                                 m459(),
                                                                                                                                                                                                 var62
                                                                                                                                                                                             );
-                                                                                                                                                                                            byte var17 = var16.equals(
+                                                                                                                                                                                            byte var17 = (byte)((var16.equals(
                                                                                                                                                                                                 var42
-                                                                                                                                                                                            );
+                                                                                                                                                                                            )) ? 1 : 0);
+
+
                                                                                                                                                                                             var9 = var17;
                                                                                                                                                                                             if (xrwijzytesdfpioq.ziwgrbydnjojekxy(
                                                                                                                                                                                                     var62
@@ -166,9 +168,11 @@ public class ResourcePackValidator {
                                                                                                                                                                                                 m459(),
                                                                                                                                                                                                 var62
                                                                                                                                                                                             );
-                                                                                                                                                                                            byte var19 = var18.equals(
+                                                                                                                                                                                            byte var19 = (byte)((var18.equals(
                                                                                                                                                                                                 var43
-                                                                                                                                                                                            );
+                                                                                                                                                                                            )) ? 1 : 0);
+
+
                                                                                                                                                                                             if (var19
                                                                                                                                                                                                 == (
                                                                                                                                                                                                     177949019
@@ -192,9 +196,11 @@ public class ResourcePackValidator {
                                                                                                                                                                                                     m459(),
                                                                                                                                                                                                     var62
                                                                                                                                                                                                 );
-                                                                                                                                                                                                byte var21 = var20.equals(
+                                                                                                                                                                                                byte var21 = (byte)((var20.equals(
                                                                                                                                                                                                     var44
-                                                                                                                                                                                                );
+                                                                                                                                                                                                )) ? 1 : 0);
+
+
                                                                                                                                                                                                 if (var21
                                                                                                                                                                                                     != (
                                                                                                                                                                                                         239980345
@@ -463,9 +469,11 @@ public class ResourcePackValidator {
                                                                                                                                                                                                     m459(),
                                                                                                                                                                                                     var62
                                                                                                                                                                                                 );
-                                                                                                                                                                                                byte var28 = var27.contains(
+                                                                                                                                                                                                byte var28 = (byte)((var27.contains(
                                                                                                                                                                                                     var49
-                                                                                                                                                                                                );
+                                                                                                                                                                                                )) ? 1 : 0);
+
+
                                                                                                                                                                                                 if (var28
                                                                                                                                                                                                     != (
                                                                                                                                                                                                         952944087
@@ -492,9 +500,11 @@ public class ResourcePackValidator {
                                                                                                                                                                                                     m459(),
                                                                                                                                                                                                     var62
                                                                                                                                                                                                 );
-                                                                                                                                                                                                byte var30 = var29.endsWith(
+                                                                                                                                                                                                byte var30 = (byte)((var29.endsWith(
                                                                                                                                                                                                     var50
-                                                                                                                                                                                                );
+                                                                                                                                                                                                )) ? 1 : 0);
+
+
                                                                                                                                                                                                 if (var30
                                                                                                                                                                                                     == (
                                                                                                                                                                                                         1310051097
@@ -619,7 +629,7 @@ public class ResourcePackValidator {
                                                                                                                                                                                         )
                                                                                                                                                                                      {
                                                                                                                                                                                         var62 ^= 555968771;
-                                                                                                                                                                                        return (boolean)var31;
+                                                                                                                                                                                        return (var31 != 0);
                                                                                                                                                                                     }
                                                                                                                                                                                     break label524;
                                                                                                                                                                                 } catch (URISyntaxException var65) {
@@ -894,10 +904,13 @@ public class ResourcePackValidator {
                                                                                                                  {
                                                                                                                     var62 = 1610404586
                                                                                                                         ^ var62;
-                                                                                                                    return (boolean)((byte)(
+                                                                                                                    return (((byte)(
                                                                                                                         2012865932
                                                                                                                             ^ var62
-                                                                                                                    ));
+                                                                                                                    )) != 0);
+
+
+
                                                                                                                 }
 
                                                                                                                 while (true) {
@@ -1306,7 +1319,7 @@ public class ResourcePackValidator {
                     var36.printStackTrace();
                     if (xrwijzytesdfpioq.ziwgrbydnjojekxy(var62) == 1126558209) {
                         var62 = 1081896036 ^ var62;
-                        return (boolean)((byte)(1746456868 ^ var62));
+                        return (((byte)(1746456868 ^ var62)) != 0);
                     }
 
                     do {
@@ -1329,7 +1342,7 @@ public class ResourcePackValidator {
 
             if (xrwijzytesdfpioq.ziwgrbydnjojekxy(var62) == 1593409384) {
                 var62 = 261294515 ^ var62;
-                return (boolean)((byte)(72099423 ^ var62));
+                return (((byte)(72099423 ^ var62)) != 0);
             }
         }
 

@@ -26,10 +26,10 @@ import net.minecraft.util.BlockPos;
 import thpirxhcgbnlbfjy.xrwijzytesdfpioq;
 
 public class AutoHeadHitter extends Module {
-    private final BooleanSetting f1880;
-    private final BooleanSetting f1881;
-    private final NumberSetting f1882;
-    private final TimerUtil f1883;
+    private BooleanSetting f1880;
+    private BooleanSetting f1881;
+    private NumberSetting f1882;
+    private TimerUtil f1883;
     private static int f1884;
     private transient int f1885;
     private static String[] f1886 = new String[15];
@@ -103,7 +103,7 @@ public class AutoHeadHitter extends Module {
         }
     }
 
-    @Override
+
     public void onMotionEvent(Location par0) {
         int var43;
         label283: {
@@ -123,7 +123,7 @@ public class AutoHeadHitter extends Module {
                                 var43 = 1359177208 ^ var43;
                                 AutoHeadHitter var7 = this;
                                 BooleanSetting var8 = var7.f1880;
-                                byte var9 = var8.isEnabled();
+                                byte var9 = (byte)((var8.isEnabled()) ? 1 : 0);
                                 if (var9 != (1161154452 ^ var43)) {
                                     if (xrwijzytesdfpioq.ziwgrbydnjojekxy(var43) != 699301026) {
                                         break label252;
@@ -133,7 +133,7 @@ public class AutoHeadHitter extends Module {
                                     Minecraft var10 = mc;
                                     GameSettings var11 = var10.gameSettings;
                                     KeyBinding var12 = var11.keyBindJump;
-                                    byte var13 = var12.isKeyDown();
+                                    byte var13 = (byte)((var12.isKeyDown()) ? 1 : 0);
                                     if (var13 == (954386325 ^ var43)) {
                                         while (true) {
                                             switch (xrwijzytesdfpioq.yepwdmrfzvverunt(var43)) {
@@ -172,7 +172,7 @@ public class AutoHeadHitter extends Module {
                                 }
 
                                 var43 ^= 32220928;
-                                byte var16 = var15.isEnabled();
+                                byte var16 = (byte)((var15.isEnabled()) ? 1 : 0);
                                 if (var16 != (968373061 ^ var43)) {
                                     if (xrwijzytesdfpioq.ziwgrbydnjojekxy(var43) != -842950103) {
                                         break label252;
@@ -181,7 +181,7 @@ public class AutoHeadHitter extends Module {
                                     var43 ^= 1626213965;
                                     Minecraft var17 = mc;
                                     EntityPlayerSP var18 = var17.thePlayer;
-                                    byte var19 = var18.isSneaking();
+                                    byte var19 = (byte)((var18.isSneaking()) ? 1 : 0);
                                     if (var19 != (1498823944 ^ var43)) {
                                         while (true) {
                                             switch (xrwijzytesdfpioq.yepwdmrfzvverunt(var43)) {
@@ -222,7 +222,7 @@ public class AutoHeadHitter extends Module {
                                 var43 = 1612400519 ^ var43;
                                 Minecraft var22 = mc;
                                 EntityPlayerSP var23 = var22.thePlayer;
-                                byte var24 = var23.onGround;
+                                byte var24 = (byte)((var23.onGround) ? 1 : 0);
                                 if (var24 == (943746674 ^ var43)) {
                                     var43 = 2073301835 ^ var43;
                                     return;
@@ -239,7 +239,7 @@ public class AutoHeadHitter extends Module {
                                 }
 
                                 var43 = 1683364218 ^ var43;
-                                byte var25 = MovementUtils.isMoving();
+                                byte var25 = (byte)((MovementUtils.isMoving()) ? 1 : 0);
                                 if (var25 == (1544976136 ^ var43)) {
                                     var43 = 532810289 ^ var43;
                                     return;
@@ -253,7 +253,7 @@ public class AutoHeadHitter extends Module {
                                     }
 
                                     var43 = 1509116280 ^ var43;
-                                    byte var27 = var26.m1785();
+                                    byte var27 = (byte)((var26.m1785()) ? 1 : 0);
                                     if (var27 == (1464791468 ^ var43)) {
                                         if (xrwijzytesdfpioq.ziwgrbydnjojekxy(var43) != -1166570142) {
                                             do {
@@ -278,7 +278,7 @@ public class AutoHeadHitter extends Module {
                                     Double var38 = var37.getValue();
                                     double var39 = var38;
                                     double var35 = var3 / var39;
-                                    byte var30 = var29.hasTimeElapsed(var35);
+                                    byte var30 = (byte)((var29.hasTimeElapsed(var35)) ? 1 : 0);
                                     if (var30 == (450537378 ^ var43)) {
                                         while (true) {
                                             switch (xrwijzytesdfpioq.yepwdmrfzvverunt(var43)) {
@@ -457,7 +457,7 @@ public class AutoHeadHitter extends Module {
                         Minecraft var7 = mc;
                         WorldClient var8 = var7.theWorld;
                         BlockPos var18 = var6;
-                        byte var9 = var8.isBlockFullCube(var18);
+                        byte var9 = (byte)((var8.isBlockFullCube(var18)) ? 1 : 0);
                         if (var9 == (945890118 ^ var41)) {
                             if (xrwijzytesdfpioq.ziwgrbydnjojekxy(var41) != -1022813647) {
                                 while (true) {
@@ -480,7 +480,7 @@ public class AutoHeadHitter extends Module {
                             WorldClient var11 = var10.theWorld;
                             BlockPos var19 = var6;
                             byte var27 = (byte)(661551640 ^ var41);
-                            byte var12 = var11.isBlockNormalCube(var19, (boolean)var27);
+                            byte var12 = (byte)((var11.isBlockNormalCube(var19, (var27 != 0))) ? 1 : 0);
                             if (var12 == (661551640 ^ var41)) {
                                 var41 = 1791928939 ^ var41;
                                 break label179;
@@ -567,14 +567,14 @@ public class AutoHeadHitter extends Module {
                                         switch (xrwijzytesdfpioq.yepwdmrfzvverunt(var41)) {
                                             case 51515555:
                                                 var41 = 242199816 ^ var41;
-                                                return (boolean)var58;
+                                                return (var58 != 0);
                                             case 1309900085:
                                             default:
                                                 break label184;
                                             case 1462786625:
                                                 break;
                                             case 2057853795:
-                                                return (boolean)var58;
+                                                return (var58 != 0);
                                         }
                                     }
                                 }
@@ -608,7 +608,7 @@ public class AutoHeadHitter extends Module {
                     byte var17 = (byte)(1302384755 ^ var41);
                     if (xrwijzytesdfpioq.ziwgrbydnjojekxy(var41) == 1829143450) {
                         var41 = 6889757 ^ var41;
-                        return (boolean)var17;
+                        return (var17 != 0);
                     }
                     break label184;
                 }

@@ -8,7 +8,7 @@ import net.minecraft.util.BlockPos;
 
 public class BoundingBoxEvent extends CancellableEvent {
     private final Block block;
-    private final BlockPos blockPos;
+    private BlockPos blockPos;
     private AxisAlignedBB boundingBox;
 
     public BoundingBoxEvent(Block block, BlockPos pos, AxisAlignedBB boundingBox) {

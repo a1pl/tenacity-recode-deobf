@@ -64,11 +64,11 @@ public final class TargetStrafe extends Module {
     private static final NumberSetting f1483;
     public static final BooleanSetting space;
     public static final BooleanSetting auto3rdPerson;
-    private final BooleanSetting f1484;
-    private final ColorSetting f1485;
+    private BooleanSetting f1484;
+    private ColorSetting f1485;
     private static int f1486;
     private static int f1487;
-    private final EaseOutExpo f1488;
+    private EaseOutExpo f1488;
     private boolean f1489;
     private static int f1490;
     private transient int f1491;
@@ -147,7 +147,7 @@ public final class TargetStrafe extends Module {
         var48 = 1325129939 ^ var48;
     }
 
-    @Override
+
     public void onMotionEvent(Location par0) {
         int var99;
         label735: {
@@ -169,7 +169,7 @@ public final class TargetStrafe extends Module {
                                                                     if (xrwijzytesdfpioq.ziwgrbydnjojekxy(var99)
                                                                         == -1953636381) {
                                                                         var99 = 1548515706 ^ var99;
-                                                                        byte var2 = canStrafe();
+                                                                        byte var2 = (byte)((canStrafe()) ? 1 : 0);
                                                                         label710:
                                                                         if (var2 != (759022214 ^ var99)) {
                                                                             if (xrwijzytesdfpioq.ziwgrbydnjojekxy(var99)
@@ -197,7 +197,7 @@ public final class TargetStrafe extends Module {
 
                                                                             var99 ^= 487344365;
                                                                             BooleanSetting var16 = auto3rdPerson;
-                                                                            byte var17 = var16.isEnabled();
+                                                                            byte var17 = (byte)((var16.isEnabled()) ? 1 : 0);
                                                                             if (var17 != (808553067 ^ var99)) {
                                                                                 if (xrwijzytesdfpioq.ziwgrbydnjojekxy(
                                                                                         var99
@@ -237,7 +237,7 @@ public final class TargetStrafe extends Module {
                                                                                     byte var74 = (byte)(
                                                                                         734980669 ^ var99
                                                                                     );
-                                                                                    var23.f1489 = (boolean)var74;
+                                                                                    var23.f1489 = (var74 != 0);
                                                                                     if (xrwijzytesdfpioq.ziwgrbydnjojekxy(
                                                                                             var99
                                                                                         )
@@ -271,7 +271,7 @@ public final class TargetStrafe extends Module {
                                                                             var99 = 1552537744 ^ var99;
                                                                             Minecraft var26 = mc;
                                                                             EntityPlayerSP var27 = var26.thePlayer;
-                                                                            byte var28 = var27.isCollidedHorizontally;
+                                                                            byte var28 = (byte)((var27.isCollidedHorizontally) ? 1 : 0);
                                                                             if (var28 != (2063175587 ^ var99)) {
                                                                                 if (xrwijzytesdfpioq.ziwgrbydnjojekxy(
                                                                                         var99
@@ -449,7 +449,7 @@ public final class TargetStrafe extends Module {
                                                                                     m1273(), var99
                                                                                 );
                                                                                 BooleanSetting var30 = var29.getSetting(var75);
-                                                                                byte var31 = var30.isEnabled();
+                                                                                byte var31 = (byte)((var30.isEnabled()) ? 1 : 0);
                                                                                 if (var31 != (539027604 ^ var99)) {
                                                                                     if (xrwijzytesdfpioq.ziwgrbydnjojekxy(
                                                                                             var99
@@ -462,7 +462,7 @@ public final class TargetStrafe extends Module {
                                                                                     Minecraft var32 = mc;
                                                                                     GameSettings var33 = var32.gameSettings;
                                                                                     KeyBinding var34 = var33.keyBindLeft;
-                                                                                    byte var35 = var34.isPressed();
+                                                                                    byte var35 = (byte)((var34.isPressed()) ? 1 : 0);
                                                                                     if (var35 != (288260931 ^ var99)) {
                                                                                         if (xrwijzytesdfpioq.ziwgrbydnjojekxy(
                                                                                                 var99
@@ -525,7 +525,7 @@ public final class TargetStrafe extends Module {
                                                                                     Minecraft var38 = mc;
                                                                                     GameSettings var39 = var38.gameSettings;
                                                                                     KeyBinding var40 = var39.keyBindRight;
-                                                                                    byte var41 = var40.isPressed();
+                                                                                    byte var41 = (byte)((var40.isPressed()) ? 1 : 0);
                                                                                     if (var41 != (261868296 ^ var99)) {
                                                                                         if (xrwijzytesdfpioq.ziwgrbydnjojekxy(
                                                                                                 var99
@@ -583,7 +583,7 @@ public final class TargetStrafe extends Module {
                                                                                     m1274(), var99
                                                                                 );
                                                                                 BooleanSetting var46 = var45.getSetting(var76);
-                                                                                byte var47 = var46.isEnabled();
+                                                                                byte var47 = (byte)((var46.isEnabled()) ? 1 : 0);
                                                                                 if (var47 == (863066350 ^ var99)) {
                                                                                     var99 = 2092816875 ^ var99;
                                                                                 } else {
@@ -596,7 +596,7 @@ public final class TargetStrafe extends Module {
 
                                                                                     var99 = 1711531650 ^ var99;
                                                                                     TargetStrafe var48 = this;
-                                                                                    byte var49 = var48.m1256();
+                                                                                    byte var49 = (byte)((var48.m1256()) ? 1 : 0);
                                                                                     if (var49 != (1433583212 ^ var99)) {
                                                                                         if (xrwijzytesdfpioq.ziwgrbydnjojekxy(
                                                                                                 var99
@@ -687,7 +687,7 @@ public final class TargetStrafe extends Module {
                                                                                     m1275(), var99
                                                                                 );
                                                                                 BooleanSetting var55 = var54.getSetting(var77);
-                                                                                byte var56 = var55.isEnabled();
+                                                                                byte var56 = (byte)((var55.isEnabled()) ? 1 : 0);
                                                                                 if (var56 != (1338802437 ^ var99)) {
                                                                                     if (xrwijzytesdfpioq.ziwgrbydnjojekxy(
                                                                                             var99
@@ -698,7 +698,7 @@ public final class TargetStrafe extends Module {
 
                                                                                     var99 = 1814394143 ^ var99;
                                                                                     TargetStrafe var57 = this;
-                                                                                    byte var58 = var57.m1257();
+                                                                                    byte var58 = (byte)((var57.m1257()) ? 1 : 0);
                                                                                     if (var58 != (602534938 ^ var99)) {
                                                                                         if (xrwijzytesdfpioq.ziwgrbydnjojekxy(
                                                                                                 var99
@@ -967,7 +967,7 @@ public final class TargetStrafe extends Module {
                                                                                         var99 ^= 1653090053;
                                                                                     case 1128112357:
                                                                                         BooleanSetting var6 = auto3rdPerson;
-                                                                                        byte var7 = var6.isEnabled();
+                                                                                        byte var7 = (byte)((var6.isEnabled()) ? 1 : 0);
                                                                                         if (var7
                                                                                             == (1337320835 ^ var99)) {
                                                                                             while (true) {
@@ -1039,7 +1039,7 @@ public final class TargetStrafe extends Module {
 
                                                                                         var99 = 252055437 ^ var99;
                                                                                         TargetStrafe var11 = this;
-                                                                                        byte var12 = var11.f1489;
+                                                                                        byte var12 = (byte)((var11.f1489) ? 1 : 0);
                                                                                         if (var12
                                                                                             == (562516840 ^ var99)) {
                                                                                             var99 = 804968891 ^ var99;
@@ -1067,7 +1067,7 @@ public final class TargetStrafe extends Module {
                                                                                                 byte var72 = (byte)(
                                                                                                     1249858761 ^ var99
                                                                                                 );
-                                                                                                var15.f1489 = (boolean)var72;
+                                                                                                var15.f1489 = (var72 != 0);
                                                                                                 if (xrwijzytesdfpioq.ziwgrbydnjojekxy(
                                                                                                         var99
                                                                                                     )
@@ -1543,14 +1543,14 @@ public final class TargetStrafe extends Module {
         }
     }
 
-    @Override
+
     public void onRender3DEvent(Render3DEvent par0) {
         int var42 = 1253397373 ^ 1423976432 ^ 472936371;
         if (xrwijzytesdfpioq.ziwgrbydnjojekxy(var42) == 321444336) {
             var42 = 655192514 ^ var42;
             TargetStrafe var2 = this;
             BooleanSetting var6 = var2.f1484;
-            byte var7 = var6.isEnabled();
+            byte var7 = (byte)((var6.isEnabled()) ? 1 : 0);
             if (var7 != (627600124 ^ var42)) {
                 if (xrwijzytesdfpioq.ziwgrbydnjojekxy(var42) != 725833697) {
                     do {
@@ -1600,7 +1600,7 @@ public final class TargetStrafe extends Module {
 
                         label209: {
                             label246: {
-                                byte var15 = canStrafe();
+                                byte var15 = (byte)((canStrafe()) ? 1 : 0);
                                 byte var5 = var15;
                                 label196:
                                 if (xrwijzytesdfpioq.ziwgrbydnjojekxy(var42) == 1514405586) {
@@ -1685,7 +1685,7 @@ public final class TargetStrafe extends Module {
                                         var42 ^= 1277559241;
                                         TargetStrafe var20 = this;
                                         EaseOutExpo var21 = var20.f1488;
-                                        byte var22 = var21.isDone();
+                                        byte var22 = (byte)((var21.isDone()) ? 1 : 0);
                                         if (var22 != (667792556 ^ var42)) {
                                             var42 = m1276(var42, 1019258597);
                                             return;
@@ -1857,10 +1857,10 @@ public final class TargetStrafe extends Module {
         int var29 = 844939051 ^ 514092769 ^ 1580148245;
         if (xrwijzytesdfpioq.ziwgrbydnjojekxy(var29) == -1765818629) {
             var29 = 1541470801 ^ var29;
-            byte var3 = canStrafe();
+            byte var3 = (byte)((canStrafe()) ? 1 : 0);
             if (var3 == (691473806 ^ var29)) {
                 var29 = m1276(var29, 1786009618);
-                return (boolean)((byte)(1128486300 ^ var29));
+                return (((byte)(1128486300 ^ var29)) != 0);
             }
 
             if (xrwijzytesdfpioq.ziwgrbydnjojekxy(var29) == 1236823153) {
@@ -1943,7 +1943,7 @@ public final class TargetStrafe extends Module {
                         setSpeed(var11, var4, var15, var16, var23);
                         if (xrwijzytesdfpioq.ziwgrbydnjojekxy(var29) == -186015405) {
                             var29 = 1976655368 ^ var29;
-                            return (boolean)((byte)(189557283 ^ var29));
+                            return (((byte)(189557283 ^ var29)) != 0);
                         }
                     }
 
@@ -2035,10 +2035,10 @@ public final class TargetStrafe extends Module {
                                 var33 ^= 199558600;
                                 Client var6 = Client.INSTANCE;
                                 Class<TargetStrafe> var25 = TargetStrafe.class;
-                                byte var7 = var6.isEnabled(var25);
+                                byte var7 = (byte)((var6.isEnabled(var25)) ? 1 : 0);
                                 if (var7 == (1624294009 ^ var33)) {
                                     var33 = 1930606986 ^ var33;
-                                    return (boolean)((byte)(331512819 ^ var33));
+                                    return (((byte)(331512819 ^ var33)) != 0);
                                 }
 
                                 if (xrwijzytesdfpioq.ziwgrbydnjojekxy(var33) != 109450187) {
@@ -2047,10 +2047,10 @@ public final class TargetStrafe extends Module {
 
                                 var33 ^= 1365816052;
                                 KillAura var8 = var2;
-                                byte var9 = var8.isEnabled();
+                                byte var9 = (byte)((var8.isEnabled()) ? 1 : 0);
                                 if (var9 == (834171021 ^ var33)) {
                                     var33 = 578423678 ^ var33;
-                                    return (boolean)((byte)(331512819 ^ var33));
+                                    return (((byte)(331512819 ^ var33)) != 0);
                                 }
 
                                 if (xrwijzytesdfpioq.ziwgrbydnjojekxy(var33) != -1916566423) {
@@ -2058,10 +2058,10 @@ public final class TargetStrafe extends Module {
                                 }
 
                                 var33 ^= 454697910;
-                                byte var10 = MovementUtils.isMoving();
+                                byte var10 = (byte)((MovementUtils.isMoving()) ? 1 : 0);
                                 if (var10 == (715281211 ^ var33)) {
                                     var33 = 962603208 ^ var33;
-                                    return (boolean)((byte)(331512819 ^ var33));
+                                    return (((byte)(331512819 ^ var33)) != 0);
                                 }
 
                                 if (xrwijzytesdfpioq.ziwgrbydnjojekxy(var33) != 1427282393) {
@@ -2070,7 +2070,7 @@ public final class TargetStrafe extends Module {
 
                                 var33 ^= 46680893;
                                 BooleanSetting var11 = space;
-                                byte var12 = var11.isEnabled();
+                                byte var12 = (byte)((var11.isEnabled()) ? 1 : 0);
                                 if (var12 != (678041606 ^ var33)) {
                                     if (xrwijzytesdfpioq.ziwgrbydnjojekxy(var33) != 1129365553) {
                                         break label278;
@@ -2078,11 +2078,11 @@ public final class TargetStrafe extends Module {
 
                                     var33 ^= 674737568;
                                     byte var13 = (byte)(6141343 ^ var33);
-                                    byte var14 = Keyboard.isKeyDown(var13);
+                                    byte var14 = (byte)((Keyboard.isKeyDown(var13)) ? 1 : 0);
                                     if (var14 == (6141350 ^ var33)) {
                                         if (xrwijzytesdfpioq.ziwgrbydnjojekxy(var33) == 49130800) {
                                             var33 = 329240149 ^ var33;
-                                            return (boolean)((byte)(331512819 ^ var33));
+                                            return (((byte)(331512819 ^ var33)) != 0);
                                         }
                                         break label256;
                                     }
@@ -2122,7 +2122,7 @@ public final class TargetStrafe extends Module {
 
                                 Client var15 = Client.INSTANCE;
                                 Class<Speed> var26 = Speed.class;
-                                byte var16 = var15.isEnabled(var26);
+                                byte var16 = (byte)((var15.isEnabled(var26)) ? 1 : 0);
                                 if (var16 == (14742885 ^ var33)) {
                                     if (xrwijzytesdfpioq.ziwgrbydnjojekxy(var33) != 117943080) {
                                         do {
@@ -2137,11 +2137,11 @@ public final class TargetStrafe extends Module {
                                     var33 = 1121704004 ^ var33;
                                     Client var17 = Client.INSTANCE;
                                     Class<Flight> var27 = Flight.class;
-                                    byte var18 = var17.isEnabled(var27);
+                                    byte var18 = (byte)((var17.isEnabled(var27)) ? 1 : 0);
                                     if (var18 == (1111174433 ^ var33)) {
                                         if (xrwijzytesdfpioq.ziwgrbydnjojekxy(var33) == 299460874) {
                                             var33 = 1414733302 ^ var33;
-                                            return (boolean)((byte)(375926999 ^ var33));
+                                            return (((byte)(375926999 ^ var33)) != 0);
                                         }
 
                                         while (true) {
@@ -2185,7 +2185,7 @@ public final class TargetStrafe extends Module {
                                     var33 ^= 758744224;
                                     KillAura var21 = var2;
                                     EntityLivingBase var28 = KillAura.target;
-                                    byte var22 = var21.isValid(var28);
+                                    byte var22 = (byte)((var21.isValid(var28)) ? 1 : 0);
                                     if (var22 != (1667125509 ^ var33)) {
                                         if (xrwijzytesdfpioq.ziwgrbydnjojekxy(var33) == 452102187) {
                                             var33 ^= 1402425314;
@@ -2214,7 +2214,7 @@ public final class TargetStrafe extends Module {
 
                                                 if (xrwijzytesdfpioq.ziwgrbydnjojekxy(var33) == 1054523858) {
                                                     var33 = m1276(var33, 961394813);
-                                                    return (boolean)var23;
+                                                    return (var23 != 0);
                                                 }
                                             }
                                             break label255;
@@ -2243,7 +2243,7 @@ public final class TargetStrafe extends Module {
                                 byte var56 = (byte)(1386276818 ^ var33);
                                 if (xrwijzytesdfpioq.ziwgrbydnjojekxy(var33) == -1794687342) {
                                     var33 = 741738389 ^ var33;
-                                    return (boolean)var56;
+                                    return (var56 != 0);
                                 }
                                 break label256;
                             }
@@ -2582,7 +2582,7 @@ public final class TargetStrafe extends Module {
                                                                                     var392 = 546238995 ^ var392;
                                                                                 }
 
-                                                                                byte var117 = ServerUtils.isGeniuneHypixel();
+                                                                                byte var117 = (byte)((ServerUtils.isGeniuneHypixel()) ? 1 : 0);
                                                                                 if (var117 != (398605750 ^ var392)) {
                                                                                     if (xrwijzytesdfpioq.ziwgrbydnjojekxy(
                                                                                             var392
@@ -2640,7 +2640,7 @@ public final class TargetStrafe extends Module {
                                                                                     m1271(), var392
                                                                                 );
                                                                                 BooleanSetting var124 = var123.getSetting(var178);
-                                                                                byte var125 = var124.isEnabled();
+                                                                                byte var125 = (byte)((var124.isEnabled()) ? 1 : 0);
                                                                                 if (var125 != (326272231 ^ var392)) {
                                                                                     if (xrwijzytesdfpioq.ziwgrbydnjojekxy(
                                                                                             var392
@@ -2721,9 +2721,9 @@ public final class TargetStrafe extends Module {
                                                                                     MovingObjectPosition var131 = var130.rayTraceBlocks(
                                                                                         var180,
                                                                                         var243,
-                                                                                        (boolean)var290,
-                                                                                        (boolean)var307,
-                                                                                        (boolean)var340
+                                                                                        (var290 != 0),
+                                                                                        (var307 != 0),
+                                                                                        (var340 != 0)
                                                                                     );
                                                                                     if (var131 == null) {
                                                                                         if (xrwijzytesdfpioq.ziwgrbydnjojekxy(
@@ -2792,7 +2792,7 @@ public final class TargetStrafe extends Module {
                                                                                     BooleanSetting var137 = var136.getSetting(
                                                                                         var185
                                                                                     );
-                                                                                    byte var138 = var137.isEnabled();
+                                                                                    byte var138 = (byte)((var137.isEnabled()) ? 1 : 0);
                                                                                     double var387;
                                                                                     if (var138 != (203311125 ^ var392)) {
                                                                                         if (xrwijzytesdfpioq.ziwgrbydnjojekxy(
@@ -3834,7 +3834,7 @@ public final class TargetStrafe extends Module {
 
                                                     var283 = 1262979653 ^ var283;
                                                     byte var46 = (byte)(906112851 ^ var283);
-                                                    GL11.glDepthMask((boolean)var46);
+                                                    GL11.glDepthMask((var46 != 0));
                                                     if (xrwijzytesdfpioq.ziwgrbydnjojekxy(var283) == -1341031783) {
                                                         var283 = 1362264300 ^ var283;
                                                         float var47 = par0;
@@ -4182,7 +4182,7 @@ public final class TargetStrafe extends Module {
 
                                                                             var283 = 1112737879 ^ var283;
                                                                             byte var122 = (byte)(277242564 ^ var283);
-                                                                            GL11.glDepthMask((boolean)var122);
+                                                                            GL11.glDepthMask((var122 != 0));
                                                                             if (xrwijzytesdfpioq.ziwgrbydnjojekxy(
                                                                                     var283
                                                                                 )
@@ -4705,7 +4705,7 @@ public final class TargetStrafe extends Module {
                                                     var111 ^= 181379715;
                                                     Minecraft var40 = mc;
                                                     EntityPlayerSP var41 = var40.thePlayer;
-                                                    byte var42 = var41.isCollidedVertically;
+                                                    byte var42 = (byte)((var41.isCollidedVertically) ? 1 : 0);
                                                     if (var42 == (966789903 ^ var111)) {
                                                         if (xrwijzytesdfpioq.ziwgrbydnjojekxy(var111) != -855615367) {
                                                             break label408;
@@ -4714,7 +4714,7 @@ public final class TargetStrafe extends Module {
                                                         var111 ^= 1062539674;
                                                         Minecraft var43 = mc;
                                                         EntityPlayerSP var44 = var43.thePlayer;
-                                                        byte var45 = var44.onGround;
+                                                        byte var45 = (byte)((var44.onGround) ? 1 : 0);
                                                         if (var45 == (116726421 ^ var111)) {
                                                             if (xrwijzytesdfpioq.ziwgrbydnjojekxy(var111) != 933811368) {
                                                                 break label406;
@@ -4753,7 +4753,7 @@ public final class TargetStrafe extends Module {
                                                                     var111 ^= 2031170741;
                                                                     Minecraft var55 = mc;
                                                                     EntityPlayerSP var56 = var55.thePlayer;
-                                                                    byte var57 = var56.isAirBorne;
+                                                                    byte var57 = (byte)((var56.isAirBorne) ? 1 : 0);
                                                                     if (var57 != (773874288 ^ var111)) {
                                                                         if (xrwijzytesdfpioq.ziwgrbydnjojekxy(var111)
                                                                             != 1896027009) {
@@ -4764,7 +4764,7 @@ public final class TargetStrafe extends Module {
                                                                         Minecraft var58 = mc;
                                                                         EntityPlayerSP var59 = var58.thePlayer;
                                                                         PlayerCapabilities var60 = var59.capabilities;
-                                                                        byte var61 = var60.isFlying;
+                                                                        byte var61 = (byte)((var60.isFlying) ? 1 : 0);
                                                                         if (var61 == (2049588488 ^ var111)) {
                                                                             if (xrwijzytesdfpioq.ziwgrbydnjojekxy(
                                                                                     var111
@@ -4776,7 +4776,7 @@ public final class TargetStrafe extends Module {
                                                                             var111 ^= 1868376489;
                                                                             Minecraft var62 = mc;
                                                                             EntityPlayerSP var63 = var62.thePlayer;
-                                                                            byte var64 = var63.isInWater();
+                                                                            byte var64 = (byte)((var63.isInWater()) ? 1 : 0);
                                                                             if (var64 == (360125601 ^ var111)) {
                                                                                 if (xrwijzytesdfpioq.ziwgrbydnjojekxy(
                                                                                         var111
@@ -4788,7 +4788,7 @@ public final class TargetStrafe extends Module {
                                                                                 var111 = 1885090339 ^ var111;
                                                                                 Minecraft var65 = mc;
                                                                                 EntityPlayerSP var66 = var65.thePlayer;
-                                                                                byte var67 = var66.isOnLadder();
+                                                                                byte var67 = (byte)((var66.isOnLadder()) ? 1 : 0);
                                                                                 if (var67 == (1697326722 ^ var111)) {
                                                                                     if (xrwijzytesdfpioq.ziwgrbydnjojekxy(
                                                                                             var111
@@ -4821,9 +4821,11 @@ public final class TargetStrafe extends Module {
                                                                                     EntityPlayerSP var69 = var68.thePlayer;
                                                                                     Potion var83 = Potion.invisibility;
                                                                                     int var84 = var83.id;
-                                                                                    byte var70 = var69.isPotionActive(
+                                                                                    byte var70 = (byte)((var69.isPotionActive(
                                                                                         var84
-                                                                                    );
+                                                                                    )) ? 1 : 0);
+
+
                                                                                     if (var70 == (625141387 ^ var111)) {
                                                                                         if (xrwijzytesdfpioq.ziwgrbydnjojekxy(
                                                                                                 var111
@@ -4937,12 +4939,12 @@ public final class TargetStrafe extends Module {
                                                                                                 case 262692170:
                                                                                                     var111 = 122729614
                                                                                                         ^ var111;
-                                                                                                    return (boolean)var81;
+                                                                                                    return (var81 != 0);
                                                                                                 case 1623323573:
                                                                                                 default:
                                                                                                     break label405;
                                                                                                 case 1956540378:
-                                                                                                    return (boolean)var81;
+                                                                                                    return (var81 != 0);
                                                                                             }
                                                                                         }
                                                                                     }
@@ -5034,7 +5036,7 @@ public final class TargetStrafe extends Module {
                                                     byte var154 = (byte)(598109922 ^ var111);
                                                     if (xrwijzytesdfpioq.ziwgrbydnjojekxy(var111) == 489912081) {
                                                         var111 = 2120193033 ^ var111;
-                                                        return (boolean)var154;
+                                                        return (var154 != 0);
                                                     }
                                                     break label407;
                                                 }
@@ -5072,10 +5074,10 @@ public final class TargetStrafe extends Module {
                                                 BlockPos var85 = var17;
                                                 IBlockState var74 = var73.getBlockState(var85);
                                                 Block var75 = var74.getBlock();
-                                                byte var76 = var75 instanceof BlockAir;
+                                                byte var76 = (byte)((var75 instanceof BlockAir) ? 1 : 0);
                                                 if (var76 == (301800034 ^ var111)) {
                                                     var111 = 1415154181 ^ var111;
-                                                    return (boolean)((byte)(1168412775 ^ var111));
+                                                    return (((byte)(1168412775 ^ var111)) != 0);
                                                 }
 
                                                 if (xrwijzytesdfpioq.ziwgrbydnjojekxy(var111) != -1880567024) {
@@ -5088,7 +5090,7 @@ public final class TargetStrafe extends Module {
                                                 if (var79 == (103775352 ^ var111)) {
                                                     if (xrwijzytesdfpioq.ziwgrbydnjojekxy(var111) == 830202816) {
                                                         var111 = 164021289 ^ var111;
-                                                        return (boolean)((byte)(266975312 ^ var111));
+                                                        return (((byte)(266975312 ^ var111)) != 0);
                                                     }
                                                     break label408;
                                                 }
@@ -5799,22 +5801,22 @@ public final class TargetStrafe extends Module {
                 byte var3 = (byte)(581247443 ^ var52);
                 String var5 = nwwqvkubaw(m1263(), var52);
                 byte var6 = (byte)(581247443 ^ var52);
-                BooleanSetting var4 = new BooleanSetting(var5, (boolean)var6);
+                BooleanSetting var4 = new BooleanSetting(var5, (var6 != 0));
                 var16[var3] = var4;
                 byte var23 = (byte)(581247442 ^ var52);
                 String var37 = nwwqvkubaw(m1264(), var52);
                 byte var40 = (byte)(581247443 ^ var52);
-                BooleanSetting var30 = new BooleanSetting(var37, (boolean)var40);
+                BooleanSetting var30 = new BooleanSetting(var37, (var40 != 0));
                 var16[var23] = var30;
                 byte var24 = (byte)(581247441 ^ var52);
                 String var38 = nwwqvkubaw(m1265(), var52);
                 byte var41 = (byte)(581247443 ^ var52);
-                BooleanSetting var31 = new BooleanSetting(var38, (boolean)var41);
+                BooleanSetting var31 = new BooleanSetting(var38, (var41 != 0));
                 var16[var24] = var31;
                 byte var25 = (byte)(581247440 ^ var52);
                 String var39 = nwwqvkubaw(m1266(), var52);
                 byte var42 = (byte)(581247442 ^ var52);
-                BooleanSetting var32 = new BooleanSetting(var39, (boolean)var42);
+                BooleanSetting var32 = new BooleanSetting(var39, (var42 != 0));
                 var16[var25] = var32;
                 MultipleBoolSetting var0 = new MultipleBoolSetting(var1, var16);
                 f1482 = var0;
@@ -5846,13 +5848,13 @@ public final class TargetStrafe extends Module {
                     var52 ^= 2081592411;
                     String var14 = nwwqvkubaw(m1267(), var52);
                     byte var21 = (byte)(1738242299 ^ var52);
-                    BooleanSetting var9 = new BooleanSetting(var14, (boolean)var21);
+                    BooleanSetting var9 = new BooleanSetting(var14, (var21 != 0));
                     space = var9;
                     if (xrwijzytesdfpioq.ziwgrbydnjojekxy(var52) == 1021036499) {
                         var52 = 1541150103 ^ var52;
                         String var15 = nwwqvkubaw(m1268(), var52);
                         byte var22 = (byte)(1011314029 ^ var52);
-                        BooleanSetting var10 = new BooleanSetting(var15, (boolean)var22);
+                        BooleanSetting var10 = new BooleanSetting(var15, (var22 != 0));
                         auto3rdPerson = var10;
                         if (xrwijzytesdfpioq.ziwgrbydnjojekxy(var52) == -499422359) {
                             var52 = 583605985 ^ var52;
@@ -6267,9 +6269,9 @@ public final class TargetStrafe extends Module {
     }
 
     private static class Point {
-        private final double f2413;
-        private final double f2414;
-        private final int f2415;
+        private double f2413;
+        private double f2414;
+        private int f2415;
         private static int f2416;
         private transient int f2417;
         private static String f2418 = ByteBuffer.wrap(m2438()).asCharBuffer().toString();

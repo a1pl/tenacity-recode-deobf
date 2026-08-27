@@ -20,16 +20,16 @@ import net.minecraft.util.BlockPos;
 import thpirxhcgbnlbfjy.xrwijzytesdfpioq;
 
 public final class C198 extends C73 {
-    private final C53 f1142;
-    private final C53 f1143;
-    private final C53 f1144;
-    private final C53 f1145;
-    private final C297 f1146;
-    private final C61 f1147;
-    private final C61 f1148;
-    private final C61 f1149;
-    private final C313 f1150;
-    private final float f1151;
+    private C53 f1142;
+    private C53 f1143;
+    private C53 f1144;
+    private C53 f1145;
+    private C297 f1146;
+    private C61 f1147;
+    private C61 f1148;
+    private C61 f1149;
+    private C313 f1150;
+    private float f1151;
     private double f1152;
     private double f1153;
     private float f1154;

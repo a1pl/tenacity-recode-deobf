@@ -15,7 +15,7 @@ public class ItemTransformVec3f {
     public static final ItemTransformVec3f DEFAULT = new ItemTransformVec3f(
         new Vector3f(), new Vector3f(), new Vector3f(1.0F, 1.0F, 1.0F)
     );
-    public final Vector3f rotation;
+    public Vector3f rotation;
     public final Vector3f translation;
     public final Vector3f scale;
 

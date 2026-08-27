@@ -78,7 +78,7 @@ public class ScaffoldUtils implements Utils {
                                         BlockPos var55 = var6;
                                         IBlockState var19 = var18.getBlockState(var55);
                                         Block var20 = var19.getBlock();
-                                        byte var21 = var20 instanceof BlockAir;
+                                        byte var21 = (byte)((var20 instanceof BlockAir) ? 1 : 0);
                                         if (var21 == (773699265 ^ var85)) {
                                             var85 = m502(var85, 45990159);
                                             return null;
@@ -312,7 +312,7 @@ public class ScaffoldUtils implements Utils {
                                                     BlockPos var61 = var10;
                                                     IBlockState var33 = var32.getBlockState(var61);
                                                     Block var34 = var33.getBlock();
-                                                    byte var35 = var34 instanceof BlockAir;
+                                                    byte var35 = (byte)((var34 instanceof BlockAir) ? 1 : 0);
                                                     if (var35 == (368821698 ^ var85)) {
                                                         label465:
                                                         while (true) {
@@ -417,7 +417,7 @@ public class ScaffoldUtils implements Utils {
 
                                                             var85 = 1619841132 ^ var85;
                                                             Material var50 = var16;
-                                                            byte var51 = var50.isSolid();
+                                                            byte var51 = (byte)((var50.isSolid()) ? 1 : 0);
                                                             if (var51 != (279124794 ^ var85)) {
                                                                 if (xrwijzytesdfpioq.ziwgrbydnjojekxy(var85)
                                                                     != -2061968944) {
@@ -426,7 +426,7 @@ public class ScaffoldUtils implements Utils {
 
                                                                 var85 = 1692404813 ^ var85;
                                                                 Material var52 = var16;
-                                                                byte var53 = var52.isLiquid();
+                                                                byte var53 = (byte)((var52.isLiquid()) ? 1 : 0);
                                                                 if (var53 == (1950553975 ^ var85)) {
                                                                     if (xrwijzytesdfpioq.ziwgrbydnjojekxy(var85)
                                                                         == -1575437381) {
@@ -742,7 +742,7 @@ public class ScaffoldUtils implements Utils {
 
                     var20 = 496445102 ^ var20;
                     ItemStack var10 = var3;
-                    byte var11 = isValidItemStack(var10);
+                    byte var11 = (byte)((isValidItemStack(var10)) ? 1 : 0);
                     if (var11 != (1423155836 ^ var20)) {
                         if (xrwijzytesdfpioq.ziwgrbydnjojekxy(var20) == -1499655198) {
                             var20 = 1394273949 ^ var20;
@@ -885,7 +885,7 @@ public class ScaffoldUtils implements Utils {
 
                         var24 ^= 1101015225;
                         ItemStack var12 = var4;
-                        byte var13 = isValidItemStack(var12);
+                        byte var13 = (byte)((isValidItemStack(var12)) ? 1 : 0);
                         if (var13 != (1204370277 ^ var24)) {
                             if (xrwijzytesdfpioq.ziwgrbydnjojekxy(var24) != 1045027626) {
                                 break label167;
@@ -1028,7 +1028,7 @@ public class ScaffoldUtils implements Utils {
                 ItemStack var1 = par0;
                 if (var1 == null) {
                     var16 = m502(var16, 744692334);
-                    return (boolean)((byte)(1313492244 ^ var16));
+                    return (((byte)(1313492244 ^ var16)) != 0);
                 }
 
                 if (xrwijzytesdfpioq.ziwgrbydnjojekxy(var16) != 290110419) {
@@ -1038,13 +1038,13 @@ public class ScaffoldUtils implements Utils {
                 var16 = 2089486137 ^ var16;
                 ItemStack var2 = par0;
                 Item var3 = var2.getItem();
-                byte var4 = var3 instanceof ItemBlock;
+                byte var4 = (byte)((var3 instanceof ItemBlock) ? 1 : 0);
                 if (var4 == (513953859 ^ var16)) {
                     while (true) {
                         switch (xrwijzytesdfpioq.yepwdmrfzvverunt(var16)) {
                             case 190473507:
                                 var16 ^= 1357389143;
-                                return (boolean)((byte)(1313492244 ^ var16));
+                                return (((byte)(1313492244 ^ var16)) != 0);
                             case 631138972:
                             default:
                                 do {
@@ -1055,7 +1055,7 @@ public class ScaffoldUtils implements Utils {
                                 int var19 = 1210077447 ^ var16;
                                 throw new IOException("double");
                             case 1128264367:
-                                return (boolean)((byte)(1313492244 ^ var16));
+                                return (((byte)(1313492244 ^ var16)) != 0);
                             case 1294516677:
                         }
                     }
@@ -1076,7 +1076,7 @@ public class ScaffoldUtils implements Utils {
 
                     if (xrwijzytesdfpioq.ziwgrbydnjojekxy(var16) == 156128697) {
                         var16 = 1868793763 ^ var16;
-                        return (boolean)((byte)(1313492244 ^ var16));
+                        return (((byte)(1313492244 ^ var16)) != 0);
                     }
                     break label75;
                 }
@@ -1125,7 +1125,7 @@ public class ScaffoldUtils implements Utils {
                                         label353: {
                                             var40 = 807803491 ^ var40;
                                             Block var1 = par0;
-                                            byte var3 = var1.isFullBlock();
+                                            byte var3 = (byte)((var1.isFullBlock()) ? 1 : 0);
                                             if (var3 == (656944350 ^ var40)) {
                                                 if (xrwijzytesdfpioq.ziwgrbydnjojekxy(var40) != 960587505) {
                                                     break label357;
@@ -1463,9 +1463,9 @@ public class ScaffoldUtils implements Utils {
                                                                                                                         case 168629799:
                                                                                                                             var40 = 153777674
                                                                                                                                 ^ var40;
-                                                                                                                            return (boolean)var21;
+                                                                                                                            return (var21 != 0);
                                                                                                                         case 341013378:
-                                                                                                                            return (boolean)var21;
+                                                                                                                            return (var21 != 0);
                                                                                                                         case 365143588:
                                                                                                                             break;
                                                                                                                         case 1503175650:
@@ -1605,7 +1605,7 @@ public class ScaffoldUtils implements Utils {
                                         byte var75 = (byte)(1084536187 ^ var40);
                                         if (xrwijzytesdfpioq.ziwgrbydnjojekxy(var40) == 86354906) {
                                             var40 = 566739970 ^ var40;
-                                            return (boolean)var75;
+                                            return (var75 != 0);
                                         }
                                     }
 
@@ -2207,8 +2207,8 @@ public class ScaffoldUtils implements Utils {
     }
 
     public static class BlockCache {
-        private final BlockPos f1785;
-        private final EnumFacing f1786;
+        private BlockPos f1785;
+        private EnumFacing f1786;
         private static int f1787;
         private transient int f1788;
         private static byte[] f1789 = m1576();

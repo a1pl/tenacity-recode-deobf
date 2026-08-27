@@ -13,11 +13,11 @@ import net.minecraft.util.AxisAlignedBB;
 import thpirxhcgbnlbfjy.xrwijzytesdfpioq;
 
 public final class C199 extends C73 {
-    private final C53 f1167;
-    private final C61 f1168;
-    private final C61 f1169;
+    private C53 f1167;
+    private C61 f1168;
+    private C61 f1169;
     private boolean f1170;
-    private final C313 f1171;
+    private C313 f1171;
     public static boolean isStepping;
     private static int f1172;
     private transient int f1173;

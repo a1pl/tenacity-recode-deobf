@@ -33,10 +33,10 @@ import thpirxhcgbnlbfjy.xrwijzytesdfpioq;
 
 public final class DelayRemover extends Module {
     private static Field f3000;
-    private final MultipleBoolSetting f3001;
-    private final BooleanSetting f3002;
-    private final DelayRemover.RawMouseHelper f3003;
-    private final RawMouseUtil f3004;
+    private MultipleBoolSetting f3001;
+    private BooleanSetting f3002;
+    private DelayRemover.RawMouseHelper f3003;
+    private RawMouseUtil f3004;
     private MouseHelper f3005;
     private boolean f3006;
     private static int f3007;
@@ -174,7 +174,7 @@ public final class DelayRemover extends Module {
                 DelayRemover var3 = this;
                 MultipleBoolSetting var4 = var3.f3001;
                 String var2 = ipoihaveij(m3143(), m3139(), var9);
-                byte var5 = var4.isEnabled(var2);
+                byte var5 = (byte)((var4.isEnabled(var2)) ? 1 : 0);
                 if (var5 == (651029005 ^ var9)) {
                     var9 = 163569481 ^ var9;
                     return;
@@ -298,7 +298,7 @@ public final class DelayRemover extends Module {
                                 DelayRemover var6 = this;
                                 MultipleBoolSetting var7 = var6.f3001;
                                 String var3 = ipoihaveij(m3144(), m3139(), var47);
-                                byte var8 = var7.isEnabled(var3);
+                                byte var8 = (byte)((var7.isEnabled(var3)) ? 1 : 0);
                                 if (var8 != (2051899801 ^ var47)) {
                                     if (xrwijzytesdfpioq.ziwgrbydnjojekxy(var47) != -764670773) {
                                         break label229;
@@ -319,7 +319,7 @@ public final class DelayRemover extends Module {
                                 DelayRemover var10 = this;
                                 MultipleBoolSetting var11 = var10.f3001;
                                 String var36 = ipoihaveij(m3146(), m3139(), var47);
-                                byte var12 = var11.isEnabled(var36);
+                                byte var12 = (byte)((var11.isEnabled(var36)) ? 1 : 0);
                                 if (var12 != (1561802627 ^ var47)) {
                                     if (xrwijzytesdfpioq.ziwgrbydnjojekxy(var47) != -390480870) {
                                         break label228;
@@ -353,7 +353,7 @@ public final class DelayRemover extends Module {
                                 DelayRemover var14 = this;
                                 MultipleBoolSetting var15 = var14.f3001;
                                 String var38 = ipoihaveij(m3147(), m3139(), var47);
-                                byte var16 = var15.isEnabled(var38);
+                                byte var16 = (byte)((var15.isEnabled(var38)) ? 1 : 0);
                                 if (var16 != (338311870 ^ var47)) {
                                     if (xrwijzytesdfpioq.ziwgrbydnjojekxy(var47) != -1588472336) {
                                         break label229;
@@ -392,7 +392,7 @@ public final class DelayRemover extends Module {
                                 DelayRemover var20 = this;
                                 MultipleBoolSetting var21 = var20.f3001;
                                 String var40 = ipoihaveij(m3148(), m3139(), var47);
-                                byte var22 = var21.isEnabled(var40);
+                                byte var22 = (byte)((var21.isEnabled(var40)) ? 1 : 0);
                                 if (var22 != (990327651 ^ var47)) {
                                     if (xrwijzytesdfpioq.ziwgrbydnjojekxy(var47) != -667313383) {
                                         do {
@@ -421,7 +421,7 @@ public final class DelayRemover extends Module {
                                 DelayRemover var25 = this;
                                 MultipleBoolSetting var26 = var25.f3001;
                                 String var42 = ipoihaveij(m3145(), m3139(), var47);
-                                byte var27 = var26.isEnabled(var42);
+                                byte var27 = (byte)((var26.isEnabled(var42)) ? 1 : 0);
                                 if (var27 == (1133660279 ^ var47)) {
                                     var47 = m3153(var47, 871518735);
                                     return;
@@ -588,7 +588,7 @@ public final class DelayRemover extends Module {
 
                             var23 ^= 1799207743;
                             DelayRemover var8 = var3;
-                            byte var9 = var8.isEnabled();
+                            byte var9 = (byte)((var8.isEnabled()) ? 1 : 0);
                             if (var9 != (886229871 ^ var23)) {
                                 if (xrwijzytesdfpioq.ziwgrbydnjojekxy(var23) != -1500095623) {
                                     break label145;
@@ -613,7 +613,7 @@ public final class DelayRemover extends Module {
                                     }
 
                                     var23 ^= 230723648;
-                                    byte var15 = var14.isEnabled(var18);
+                                    byte var15 = (byte)((var14.isEnabled(var18)) ? 1 : 0);
                                     if (var15 != (339225573 ^ var23)) {
                                         if (xrwijzytesdfpioq.ziwgrbydnjojekxy(var23) != -1581162712) {
                                             break label150;
@@ -645,7 +645,7 @@ public final class DelayRemover extends Module {
 
                                             if (xrwijzytesdfpioq.ziwgrbydnjojekxy(var23) == 1864085306) {
                                                 var23 = m3153(var23, 88015460);
-                                                return (boolean)var16;
+                                                return (var16 != 0);
                                             }
                                             break label150;
                                         }
@@ -680,7 +680,7 @@ public final class DelayRemover extends Module {
                         byte var39 = (byte)(1185986685 ^ var23);
                         if (xrwijzytesdfpioq.ziwgrbydnjojekxy(var23) == 897958890) {
                             var23 = 242012158 ^ var23;
-                            return (boolean)var39;
+                            return (var39 != 0);
                         }
                         break label158;
                     }
@@ -796,7 +796,7 @@ public final class DelayRemover extends Module {
                                                         var16 ^= 837967545;
                                                         Field var7 = f3000;
                                                         byte var10 = (byte)(432870492 ^ var16);
-                                                        var7.setAccessible((boolean)var10);
+                                                        var7.setAccessible((var10 != 0));
                                                         if (xrwijzytesdfpioq.ziwgrbydnjojekxy(var16) != -832003352) {
                                                             break label183;
                                                         }
@@ -1094,7 +1094,7 @@ public final class DelayRemover extends Module {
                         DelayRemover var1 = this;
                         MultipleBoolSetting var3 = var1.f3001;
                         String var2 = ipoihaveij(m3150(), m3139(), var20);
-                        byte var4 = var3.isEnabled(var2);
+                        byte var4 = (byte)((var3.isEnabled(var2)) ? 1 : 0);
                         if (var4 == (1139515880 ^ var20)) {
                             while (true) {
                                 switch (xrwijzytesdfpioq.yepwdmrfzvverunt(var20)) {
@@ -1102,7 +1102,7 @@ public final class DelayRemover extends Module {
                                         var20 ^= 1300114429;
                                     case 32624460:
                                         DelayRemover var10 = this;
-                                        byte var11 = var10.f3006;
+                                        byte var11 = (byte)((var10.f3006) ? 1 : 0);
                                         if (var11 == (244681237 ^ var20)) {
                                             var20 = 2139455204 ^ var20;
                                             return;
@@ -1141,7 +1141,7 @@ public final class DelayRemover extends Module {
 
                         var20 = 693016337 ^ var20;
                         DelayRemover var5 = this;
-                        byte var6 = var5.f3006;
+                        byte var6 = (byte)((var5.f3006) ? 1 : 0);
                         if (var6 != (1789212409 ^ var20)) {
                             if (xrwijzytesdfpioq.ziwgrbydnjojekxy(var20) != 1428797387) {
                                 while (true) {
@@ -1356,13 +1356,13 @@ public final class DelayRemover extends Module {
                     var24 = 1653883406 ^ var24;
                     DelayRemover var8 = this;
                     byte var17 = (byte)(1351601490 ^ var24);
-                    var8.f3006 = (boolean)var17;
+                    var8.f3006 = (var17 != 0);
                     if (xrwijzytesdfpioq.ziwgrbydnjojekxy(var24) == -2072089958) {
                         var24 = 1454510238 ^ var24;
                         DelayRemover var9 = this;
                         RawMouseUtil var10 = var9.f3004;
                         byte var18 = (byte)(104717772 ^ var24);
-                        var10.setActive((boolean)var18);
+                        var10.setActive((var18 != 0));
                         if (xrwijzytesdfpioq.ziwgrbydnjojekxy(var24) != 837742184) {
                             break label86;
                         }
@@ -1442,7 +1442,7 @@ public final class DelayRemover extends Module {
             DelayRemover var1 = this;
             RawMouseUtil var3 = var1.f3004;
             byte var2 = (byte)(986235598 ^ var21);
-            var3.setActive((boolean)var2);
+            var3.setActive((var2 != 0));
             if (xrwijzytesdfpioq.ziwgrbydnjojekxy(var21) == -700049807) {
                 label171: {
                     var21 = 711915777 ^ var21;
@@ -1558,7 +1558,7 @@ public final class DelayRemover extends Module {
                     var21 = 1695373295 ^ var21;
                     DelayRemover var8 = this;
                     byte var16 = (byte)(868518277 ^ var21);
-                    var8.f3006 = (boolean)var16;
+                    var8.f3006 = (var16 != 0);
                     if (xrwijzytesdfpioq.ziwgrbydnjojekxy(var21) != -1641788375) {
                         while (true) {
                             while (xrwijzytesdfpioq.ziwgrbydnjojekxy(var21) != -1641788375) {
@@ -1636,7 +1636,7 @@ public final class DelayRemover extends Module {
             var11 ^= 708087659;
             DelayRemover var2 = this;
             BooleanSetting var4 = var2.f3002;
-            byte var5 = var4.isEnabled();
+            byte var5 = (byte)((var4.isEnabled()) ? 1 : 0);
             if (var5 != (460132955 ^ var11)) {
                 var11 = 432570674 ^ var11;
                 Minecraft var6 = mc;
@@ -2096,7 +2096,7 @@ public final class DelayRemover extends Module {
     }
 
     private static final class RawMouseHelper extends MouseHelper {
-        private final DelayRemover f802;
+        private DelayRemover f802;
         private static int f803;
         private transient int f804;
         private static String[] f805 = new String[13];
@@ -2125,7 +2125,7 @@ public final class DelayRemover extends Module {
                 DelayRemover.RawMouseHelper var1 = this;
                 DelayRemover var6 = var1.f802;
                 RawMouseUtil var7 = DelayRemover.access$100(var6);
-                byte var8 = var7.isReady();
+                byte var8 = (byte)((var7.isReady()) ? 1 : 0);
                 if (var8 == (1861694376 ^ var26)) {
                     if (xrwijzytesdfpioq.ziwgrbydnjojekxy(var26) != 2008653123) {
                         do {

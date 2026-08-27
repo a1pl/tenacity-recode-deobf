@@ -4786,10 +4786,10 @@ public final class C120 {
     }
 
     public static final class AimResult {
-        public final BlockPos blockPos;
-        public final EnumFacing face;
-        public final float yaw;
-        public final float pitch;
+        public BlockPos blockPos;
+        public EnumFacing face;
+        public float yaw;
+        public float pitch;
         private static int f1969;
         private transient int f1970;
         private static String[] f1971 = new String[13];
@@ -4846,9 +4846,9 @@ public final class C120 {
     }
 
     private static final class Candidate {
-        final double cost;
-        final float yaw;
-        final float pitch;
+        double cost;
+        float yaw;
+        float pitch;
         private static int f2528;
         private transient int f2529;
         private static String[] f2530 = new String[17];

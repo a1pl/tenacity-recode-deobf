@@ -10,7 +10,7 @@ import java.util.concurrent.Future;
 import thpirxhcgbnlbfjy.xrwijzytesdfpioq;
 
 public class C167 implements PlatformTask<Future<?>> {
-    private final Future<?> f989;
+    private Future<?> f989;
     private static int f990;
     private transient int f991;
     private static String f992 = ByteBuffer.wrap(m897()).asCharBuffer().toString();

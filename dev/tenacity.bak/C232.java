@@ -24,9 +24,9 @@ import thpirxhcgbnlbfjy.xrwijzytesdfpioq;
 
 public final class C232 extends C73 {
     private static final List<KeyBinding> f1366;
-    private final C53 f1367;
-    private final C297 f1368;
-    private final Queue<C0EPacketClickWindow> f1369;
+    private C53 f1367;
+    private C297 f1368;
+    private Queue<C0EPacketClickWindow> f1369;
     private C16PacketClientStatus f1370;
     private boolean f1371;
     private int f1372;

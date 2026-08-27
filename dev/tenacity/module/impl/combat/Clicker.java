@@ -41,21 +41,21 @@ import org.lwjglx.input.Mouse;
 import thpirxhcgbnlbfjy.xrwijzytesdfpioq;
 
 public final class Clicker extends Module {
-    private final BooleanSetting f737;
-    private final BooleanSetting f738;
-    private final MultipleBoolSetting f739;
-    private final ModeSetting f740;
-    private final NumberSetting f741;
-    private final NumberSetting f742;
-    private final BooleanSetting f743;
-    private final BooleanSetting f744;
-    private final BooleanSetting f745;
-    private final BooleanSetting f746;
-    private final BooleanSetting f747;
-    private final BooleanSetting f748;
-    private final BooleanSetting f749;
-    private final Clicker.ClickPatternScheduler f750;
-    private final Clicker.ClickPatternScheduler f751;
+    private BooleanSetting f737;
+    private BooleanSetting f738;
+    private MultipleBoolSetting f739;
+    private ModeSetting f740;
+    private NumberSetting f741;
+    private NumberSetting f742;
+    private BooleanSetting f743;
+    private BooleanSetting f744;
+    private BooleanSetting f745;
+    private BooleanSetting f746;
+    private BooleanSetting f747;
+    private BooleanSetting f748;
+    private BooleanSetting f749;
+    private Clicker.ClickPatternScheduler f750;
+    private Clicker.ClickPatternScheduler f751;
     private static int f752;
     private transient int f753;
     private static String[] f754 = new String[15];
@@ -534,7 +534,7 @@ public final class Clicker extends Module {
                     if (xrwijzytesdfpioq.ziwgrbydnjojekxy(var31) == -439409813) {
                         var31 = 315440233 ^ var31;
                         Clicker var4 = this;
-                        byte var5 = var4.isInGame();
+                        byte var5 = (byte)((var4.isInGame()) ? 1 : 0);
                         if (var5 != (1853151236 ^ var31)) {
                             if (xrwijzytesdfpioq.ziwgrbydnjojekxy(var31) != 1940308003) {
                                 do {
@@ -548,7 +548,7 @@ public final class Clicker extends Module {
 
                             var31 = 441834504 ^ var31;
                             Clicker var6 = this;
-                            byte var7 = var6.m522();
+                            byte var7 = (byte)((var6.m522()) ? 1 : 0);
                             if (var7 == (1948320780 ^ var31)) {
                                 while (true) {
                                     switch (xrwijzytesdfpioq.yepwdmrfzvverunt(var31)) {
@@ -557,7 +557,7 @@ public final class Clicker extends Module {
                                         case 741054157:
                                             Minecraft var8 = mc;
                                             GuiScreen var9 = var8.currentScreen;
-                                            byte var10 = var9 instanceof GuiContainer;
+                                            byte var10 = (byte)((var9 instanceof GuiContainer) ? 1 : 0);
                                             if (var10 != (1810472223 ^ var31)) {
                                                 if (xrwijzytesdfpioq.ziwgrbydnjojekxy(var31) != 1598875899) {
                                                     do {
@@ -575,7 +575,7 @@ public final class Clicker extends Module {
                                                 var31 = 2038409646 ^ var31;
                                                 Clicker var11 = this;
                                                 BooleanSetting var12 = var11.f748;
-                                                byte var13 = var12.isEnabled();
+                                                byte var13 = (byte)((var12.isEnabled()) ? 1 : 0);
                                                 if (var13 != (311833777 ^ var31)) {
                                                     var31 = 1633229155 ^ var31;
                                                     Clicker var14 = this;
@@ -623,7 +623,7 @@ public final class Clicker extends Module {
                                             if (xrwijzytesdfpioq.ziwgrbydnjojekxy(var31) == -1633122462) {
                                                 var31 = 112122776 ^ var31;
                                                 Minecraft var18 = mc;
-                                                byte var19 = var18.inGameHasFocus;
+                                                byte var19 = (byte)((var18.inGameHasFocus) ? 1 : 0);
                                                 if (var19 != (1434176372 ^ var31)) {
                                                     var31 = 1635290663 ^ var31;
                                                     Clicker var20 = this;
@@ -802,7 +802,7 @@ public final class Clicker extends Module {
                                 Clicker var1 = this;
                                 MultipleBoolSetting var5 = var1.f739;
                                 String var2 = etsirgwsng(m538(), m532(), var45);
-                                byte var6 = var5.isEnabled(var2);
+                                byte var6 = (byte)((var5.isEnabled(var2)) ? 1 : 0);
                                 if (var6 != (795503657 ^ var45)) {
                                     if (xrwijzytesdfpioq.ziwgrbydnjojekxy(var45) != 2069061961) {
                                         while (true) {
@@ -828,7 +828,7 @@ public final class Clicker extends Module {
                                     var45 = 64986005 ^ var45;
                                     Clicker var7 = this;
                                     byte var33 = (byte)(750122940 ^ var45);
-                                    byte var8 = var7.m521(var33);
+                                    byte var8 = (byte)((var7.m521(var33)) ? 1 : 0);
                                     label285:
                                     if (var8 != (750122940 ^ var45)) {
                                         if (xrwijzytesdfpioq.ziwgrbydnjojekxy(var45) != 1706016225) {
@@ -843,7 +843,7 @@ public final class Clicker extends Module {
                                         }
 
                                         var45 = 1667278915 ^ var45;
-                                        byte var11 = var10.isEnabled();
+                                        byte var11 = (byte)((var10.isEnabled()) ? 1 : 0);
                                         if (var11 == (155423025 ^ var45)) {
                                             if (xrwijzytesdfpioq.ziwgrbydnjojekxy(var45) != 1243384200) {
                                                 break label296;
@@ -852,7 +852,7 @@ public final class Clicker extends Module {
                                             var45 ^= 1694304777;
                                             Minecraft var12 = mc;
                                             EntityPlayerSP var13 = var12.thePlayer;
-                                            byte var14 = var13.isUsingItem();
+                                            byte var14 = (byte)((var13.isUsingItem()) ? 1 : 0);
                                             if (var14 != (1841208120 ^ var45)) {
                                                 var45 = 1160640880 ^ var45;
                                                 break label285;
@@ -887,7 +887,7 @@ public final class Clicker extends Module {
                                         }
 
                                         var45 ^= 1594526109;
-                                        byte var17 = var16.isEnabled();
+                                        byte var17 = (byte)((var16.isEnabled()) ? 1 : 0);
                                         if (var17 != (441877994 ^ var45)) {
                                             if (xrwijzytesdfpioq.ziwgrbydnjojekxy(var45) != -759943344) {
                                                 break label294;
@@ -895,7 +895,7 @@ public final class Clicker extends Module {
 
                                             var45 = 409160713 ^ var45;
                                             Clicker var18 = this;
-                                            byte var19 = var18.m523();
+                                            byte var19 = (byte)((var18.m523()) ? 1 : 0);
                                             if (var19 == (37079523 ^ var45)) {
                                                 var45 = m542(var45, 715565995);
                                                 break label285;
@@ -917,7 +917,7 @@ public final class Clicker extends Module {
                                         }
 
                                         var45 = 342213773 ^ var45;
-                                        byte var22 = var21.isEnabled();
+                                        byte var22 = (byte)((var21.isEnabled()) ? 1 : 0);
                                         if (var22 != (1779931905 ^ var45)) {
                                             if (xrwijzytesdfpioq.ziwgrbydnjojekxy(var45) != 1354553355) {
                                                 break label293;
@@ -925,7 +925,7 @@ public final class Clicker extends Module {
 
                                             var45 = 1197930787 ^ var45;
                                             Clicker var23 = this;
-                                            byte var24 = var23.m525();
+                                            byte var24 = (byte)((var23.m525()) ? 1 : 0);
                                             if (var24 != (762405410 ^ var45)) {
                                                 if (xrwijzytesdfpioq.ziwgrbydnjojekxy(var45) != 1804275985) {
                                                     break label295;
@@ -1181,7 +1181,7 @@ public final class Clicker extends Module {
                             Clicker var1 = this;
                             MultipleBoolSetting var5 = var1.f739;
                             String var2 = etsirgwsng(m539(), m532(), var35);
-                            byte var6 = var5.isEnabled(var2);
+                            byte var6 = (byte)((var5.isEnabled(var2)) ? 1 : 0);
                             if (var6 != (1882323649 ^ var35)) {
                                 if (xrwijzytesdfpioq.ziwgrbydnjojekxy(var35) != -2121279989) {
                                     break label261;
@@ -1190,7 +1190,7 @@ public final class Clicker extends Module {
                                 var35 ^= 2012639562;
                                 Clicker var7 = this;
                                 byte var28 = (byte)(130517898 ^ var35);
-                                byte var8 = var7.m521(var28);
+                                byte var8 = (byte)((var7.m521(var28)) ? 1 : 0);
                                 label237:
                                 if (var8 != (130517899 ^ var35)) {
                                     if (xrwijzytesdfpioq.ziwgrbydnjojekxy(var35) != 1044143192) {
@@ -1205,7 +1205,7 @@ public final class Clicker extends Module {
                                     }
 
                                     var35 ^= 87435221;
-                                    byte var11 = var10.isEnabled();
+                                    byte var11 = (byte)((var10.isEnabled()) ? 1 : 0);
                                     if (var11 == (597275551 ^ var35)) {
                                         if (xrwijzytesdfpioq.ziwgrbydnjojekxy(var35) != 483237113) {
                                             break label243;
@@ -1214,7 +1214,7 @@ public final class Clicker extends Module {
                                         var35 = 1731556690 ^ var35;
                                         Minecraft var12 = mc;
                                         EntityPlayerSP var13 = var12.thePlayer;
-                                        byte var14 = var13.isUsingItem();
+                                        byte var14 = (byte)((var13.isUsingItem()) ? 1 : 0);
                                         if (var14 != (1152173773 ^ var35)) {
                                             var35 = m542(var35, 755377174);
                                             break label237;
@@ -1236,7 +1236,7 @@ public final class Clicker extends Module {
                                     }
 
                                     var35 = 1157551290 ^ var35;
-                                    byte var17 = var16.isEnabled();
+                                    byte var17 = (byte)((var16.isEnabled()) ? 1 : 0);
                                     if (var17 != (877084974 ^ var35)) {
                                         if (xrwijzytesdfpioq.ziwgrbydnjojekxy(var35) != -1573254799) {
                                             do {
@@ -1250,7 +1250,7 @@ public final class Clicker extends Module {
 
                                         var35 = 1367922722 ^ var35;
                                         Clicker var18 = this;
-                                        byte var19 = var18.m524();
+                                        byte var19 = (byte)((var18.m524()) ? 1 : 0);
                                         if (var19 == (1708103948 ^ var35)) {
                                             if (xrwijzytesdfpioq.ziwgrbydnjojekxy(var35) != 779929699) {
                                                 break label261;
@@ -1566,7 +1566,7 @@ public final class Clicker extends Module {
                                     Clicker var6 = this;
                                     MultipleBoolSetting var15 = var6.f739;
                                     String var7 = par1;
-                                    byte var16 = var15.isEnabled(var7);
+                                    byte var16 = (byte)((var15.isEnabled(var7)) ? 1 : 0);
                                     if (var16 != (288545070 ^ var42)) {
                                         if (xrwijzytesdfpioq.ziwgrbydnjojekxy(var42) != -1986606736) {
                                             break label329;
@@ -1575,7 +1575,7 @@ public final class Clicker extends Module {
                                         var42 ^= 1983226110;
                                         Clicker var17 = this;
                                         int var32 = par2;
-                                        byte var18 = var17.m521(var32);
+                                        byte var18 = (byte)((var17.m521(var32)) ? 1 : 0);
                                         if (var18 != (1728543184 ^ var42)) {
                                             label320:
                                             while (true) {
@@ -1635,7 +1635,7 @@ public final class Clicker extends Module {
                                             }
 
                                             var42 = m542(var42, 851822158);
-                                            byte var25 = GuiScreen.isShiftKeyDown();
+                                            byte var25 = (byte)((GuiScreen.isShiftKeyDown()) ? 1 : 0);
                                             byte var31;
                                             if (var25 != (1416096894 ^ var42)) {
                                                 if (xrwijzytesdfpioq.ziwgrbydnjojekxy(var42) != -1556126734) {
@@ -2072,7 +2072,7 @@ public final class Clicker extends Module {
                     var10 ^= 744428216;
                     Clicker var2 = this;
                     BooleanSetting var3 = var2.f745;
-                    byte var4 = var3.isEnabled();
+                    byte var4 = (byte)((var3.isEnabled()) ? 1 : 0);
                     if (var4 != (18635795 ^ var10)) {
                         if (xrwijzytesdfpioq.ziwgrbydnjojekxy(var10) != 149086360) {
                             break label134;
@@ -2080,13 +2080,13 @@ public final class Clicker extends Module {
 
                         var10 ^= 4952034;
                         int var5 = par0;
-                        byte var6 = Mouse.isButtonDown(var5);
+                        byte var6 = (byte)((Mouse.isButtonDown(var5)) ? 1 : 0);
                         if (var6 == (22533105 ^ var10)) {
                             var10 = m542(var10, 2044302269);
                             byte var7 = (byte)(2022588492 ^ var10);
                             if (xrwijzytesdfpioq.ziwgrbydnjojekxy(var10) == -999161245) {
                                 var10 = 912554248 ^ var10;
-                                return (boolean)var7;
+                                return (var7 != 0);
                             }
                             break label149;
                         }
@@ -2146,9 +2146,9 @@ public final class Clicker extends Module {
                                             switch (xrwijzytesdfpioq.yepwdmrfzvverunt(var10)) {
                                                 case 116787566:
                                                     var10 = 1233576698 ^ var10;
-                                                    return (boolean)var22;
+                                                    return (var22 != 0);
                                                 case 798894357:
-                                                    return (boolean)var22;
+                                                    return (var22 != 0);
                                                 case 1383924810:
                                                     break;
                                                 case 1658547263:
@@ -2234,7 +2234,7 @@ public final class Clicker extends Module {
                     var11 = 1759909524 ^ var11;
                     Clicker var1 = this;
                     BooleanSetting var3 = var1.f749;
-                    byte var4 = var3.isEnabled();
+                    byte var4 = (byte)((var3.isEnabled()) ? 1 : 0);
                     if (var4 != (502565868 ^ var11)) {
                         if (xrwijzytesdfpioq.ziwgrbydnjojekxy(var11) != -274440352) {
                             break label132;
@@ -2254,7 +2254,7 @@ public final class Clicker extends Module {
                         }
 
                         var11 = 1863466909 ^ var11;
-                        byte var6 = var5.isEnabled(var2);
+                        byte var6 = (byte)((var5.isEnabled(var2)) ? 1 : 0);
                         if (var6 != (1462203558 ^ var11)) {
                             if (xrwijzytesdfpioq.ziwgrbydnjojekxy(var11) != -1187273422) {
                                 do {
@@ -2306,7 +2306,7 @@ public final class Clicker extends Module {
                                             }
 
                                             var11 = 1278428568 ^ var11;
-                                            return (boolean)var8;
+                                            return (var8 != 0);
                                         }
                                     }
                                     break label132;
@@ -2325,7 +2325,7 @@ public final class Clicker extends Module {
                     byte var30 = (byte)(279941490 ^ var11);
                     if (xrwijzytesdfpioq.ziwgrbydnjojekxy(var11) == -2055435376) {
                         var11 = 1999304296 ^ var11;
-                        return (boolean)var30;
+                        return (var30 != 0);
                     }
                 }
 
@@ -2398,7 +2398,7 @@ public final class Clicker extends Module {
                                 var12 ^= 1284348908;
                                 ItemStack var6 = var2;
                                 Item var7 = var6.getItem();
-                                byte var8 = var7 instanceof ItemSword;
+                                byte var8 = (byte)((var7 instanceof ItemSword) ? 1 : 0);
                                 if (var8 != (608778380 ^ var12)) {
                                     if (xrwijzytesdfpioq.ziwgrbydnjojekxy(var12) != 575259745) {
                                         break label127;
@@ -2447,7 +2447,7 @@ public final class Clicker extends Module {
 
                                     if (xrwijzytesdfpioq.ziwgrbydnjojekxy(var12) == -3976888) {
                                         var12 = 2062985352 ^ var12;
-                                        return (boolean)var9;
+                                        return (var9 != 0);
                                     }
                                     break label125;
                                 }
@@ -2474,7 +2474,7 @@ public final class Clicker extends Module {
                             byte var26 = (byte)(1833412167 ^ var12);
                             if (xrwijzytesdfpioq.ziwgrbydnjojekxy(var12) == 1782395451) {
                                 var12 = 139027686 ^ var12;
-                                return (boolean)var26;
+                                return (var26 != 0);
                             }
                         }
 
@@ -2579,7 +2579,7 @@ public final class Clicker extends Module {
                     var15 = 908049402 ^ var15;
                     ItemStack var6 = var2;
                     Item var7 = var6.getItem();
-                    byte var8 = var7 instanceof ItemBlock;
+                    byte var8 = (byte)((var7 instanceof ItemBlock) ? 1 : 0);
                     if (var8 != (950932898 ^ var15)) {
                         if (xrwijzytesdfpioq.ziwgrbydnjojekxy(var15) != -982471407) {
                             do {
@@ -2638,12 +2638,12 @@ public final class Clicker extends Module {
                             switch (xrwijzytesdfpioq.yepwdmrfzvverunt(var15)) {
                                 case 89166350:
                                     var15 = 205221614 ^ var15;
-                                    return (boolean)var9;
+                                    return (var9 != 0);
                                 case 607661760:
                                 default:
                                     break label137;
                                 case 622630218:
-                                    return (boolean)var9;
+                                    return (var9 != 0);
                                 case 1991747107:
                             }
                         }
@@ -2657,7 +2657,7 @@ public final class Clicker extends Module {
                 byte var30 = (byte)(2025502242 ^ var15);
                 if (xrwijzytesdfpioq.ziwgrbydnjojekxy(var15) == -975851245) {
                     var15 = 446206082 ^ var15;
-                    return (boolean)var30;
+                    return (var30 != 0);
                 }
             }
 
@@ -2707,7 +2707,7 @@ public final class Clicker extends Module {
                         MovingObjectPosition var4 = var1.objectMouseOver;
                         if (var4 == null) {
                             var23 = m542(var23, 192583252);
-                            return (boolean)((byte)(1301265271 ^ var23));
+                            return (((byte)(1301265271 ^ var23)) != 0);
                         }
 
                         if (xrwijzytesdfpioq.ziwgrbydnjojekxy(var23) == 933849370) {
@@ -2728,7 +2728,7 @@ public final class Clicker extends Module {
                                 }
 
                                 var23 = 1912606776 ^ var23;
-                                return (boolean)((byte)(1301265271 ^ var23));
+                                return (((byte)(1301265271 ^ var23)) != 0);
                             }
 
                             var23 = 53352203 ^ var23;
@@ -2826,7 +2826,7 @@ public final class Clicker extends Module {
 
                                     if (xrwijzytesdfpioq.ziwgrbydnjojekxy(var23) == -438522606) {
                                         var23 = 782023896 ^ var23;
-                                        return (boolean)var17;
+                                        return (var17 != 0);
                                     }
                                     break label203;
                                 }
@@ -2895,7 +2895,7 @@ public final class Clicker extends Module {
             }
 
             var23 = 474336956 ^ var23;
-            return (boolean)var43;
+            return (var43 != 0);
         }
 
         while (true) {
@@ -3150,7 +3150,7 @@ public final class Clicker extends Module {
         private static final double f216 = 0.2;
         private static final long f217 = 18000L;
         private static final int f218 = 9;
-        private final Random f219;
+        private Random f219;
         private String f220;
         private long f221;
         private double f222;
@@ -3265,7 +3265,7 @@ public final class Clicker extends Module {
                                     String var25 = var20;
                                     Clicker.ClickPatternScheduler var9 = this;
                                     String var50 = var9.f220;
-                                    byte var26 = var25.equals(var50);
+                                    byte var26 = (byte)((var25.equals(var50)) ? 1 : 0);
                                     if (var26 == (285841807 ^ var100)) {
                                         if (xrwijzytesdfpioq.ziwgrbydnjojekxy(var100) != -2008232840) {
                                             do {
@@ -3816,7 +3816,7 @@ public final class Clicker extends Module {
                                                 var54 = 1905425803 ^ var54;
                                                 Clicker.ClickPatternScheduler var14 = this;
                                                 byte var42 = (byte)(1930073916 ^ var54);
-                                                var14.f232 = (boolean)var42;
+                                                var14.f232 = (var42 != 0);
                                                 if (xrwijzytesdfpioq.ziwgrbydnjojekxy(var54) != -1739277853) {
                                                     do {
                                                         while (xrwijzytesdfpioq.ziwgrbydnjojekxy(var54) != -1739277853) {
@@ -4150,7 +4150,7 @@ public final class Clicker extends Module {
 
                                                             String var35 = var14;
                                                             String var50 = ywhytjpylx(m182(), var55);
-                                                            byte var36 = var35.equals(var50);
+                                                            byte var36 = (byte)((var35.equals(var50)) ? 1 : 0);
                                                             if (var36 != (895067330 ^ var55)) {
                                                                 if (xrwijzytesdfpioq.ziwgrbydnjojekxy(var55)
                                                                     != -1429395951) {
@@ -4276,7 +4276,7 @@ public final class Clicker extends Module {
                                                             var55 ^= 845718173;
                                                             String var41 = var14;
                                                             String var52 = ywhytjpylx(m183(), var55);
-                                                            byte var42 = var41.equals(var52);
+                                                            byte var42 = (byte)((var41.equals(var52)) ? 1 : 0);
                                                             if (var42 != (1393072132 ^ var55)) {
                                                                 if (xrwijzytesdfpioq.ziwgrbydnjojekxy(var55)
                                                                     != -1740324830) {
@@ -4368,7 +4368,7 @@ public final class Clicker extends Module {
                                                             var55 ^= 1119934037;
                                                             String var38 = var14;
                                                             String var51 = ywhytjpylx(m180(), var55);
-                                                            byte var39 = var38.equals(var51);
+                                                            byte var39 = (byte)((var38.equals(var51)) ? 1 : 0);
                                                             if (var39 != (597748940 ^ var55)) {
                                                                 if (xrwijzytesdfpioq.ziwgrbydnjojekxy(var55)
                                                                     != 487024225) {
@@ -4474,7 +4474,7 @@ public final class Clicker extends Module {
 
                                                             String var19 = var14;
                                                             String var9 = ywhytjpylx(m181(), var55);
-                                                            byte var20 = var19.equals(var9);
+                                                            byte var20 = (byte)((var19.equals(var9)) ? 1 : 0);
                                                             if (var20 != (22550483 ^ var55)) {
                                                                 if (xrwijzytesdfpioq.ziwgrbydnjojekxy(var55)
                                                                     != 180403864) {
@@ -4718,7 +4718,7 @@ public final class Clicker extends Module {
                                 var166 = 258894891 ^ var166;
                                 Clicker.ClickPatternScheduler var33 = this;
                                 double var34 = var33.f222;
-                                byte var36 = Double.isNaN(var34);
+                                byte var36 = (byte)((Double.isNaN(var34)) ? 1 : 0);
                                 if (var36 != (1331158150 ^ var166)) {
                                     if (xrwijzytesdfpioq.ziwgrbydnjojekxy(var166) != 2059330610) {
                                         do {
@@ -5151,7 +5151,7 @@ public final class Clicker extends Module {
 
                                                                 var138 ^= 1664336124;
                                                                 Clicker.ClickPatternScheduler var28 = this;
-                                                                byte var29 = var28.f232;
+                                                                byte var29 = (byte)((var28.f232) ? 1 : 0);
                                                                 if (var29 != (1488215501 ^ var138)) {
                                                                     if (xrwijzytesdfpioq.ziwgrbydnjojekxy(var138)
                                                                         != -979177878) {
@@ -5401,7 +5401,7 @@ public final class Clicker extends Module {
 
                                                         var138 ^= 145359228;
                                                         Clicker.ClickPatternScheduler var49 = this;
-                                                        byte var50 = var49.f232;
+                                                        byte var50 = (byte)((var49.f232) ? 1 : 0);
                                                         double var52;
                                                         if (var50 != (758387143 ^ var138)) {
                                                             if (xrwijzytesdfpioq.ziwgrbydnjojekxy(var138) != 1772129849
@@ -5536,7 +5536,7 @@ public final class Clicker extends Module {
 
                                                         var138 = 723634658 ^ var138;
                                                         Clicker.ClickPatternScheduler var54 = this;
-                                                        byte var55 = var54.f232;
+                                                        byte var55 = (byte)((var54.f232) ? 1 : 0);
                                                         double var56;
                                                         if (var55 != (1414001959 ^ var138)) {
                                                             if (xrwijzytesdfpioq.ziwgrbydnjojekxy(var138)
@@ -5894,7 +5894,7 @@ public final class Clicker extends Module {
                         var39 = 1923348506 ^ var39;
                         Clicker.ClickPatternScheduler var16 = this;
                         byte var22 = (byte)(1544511243 ^ var39);
-                        var16.f232 = (boolean)var22;
+                        var16.f232 = (var22 != 0);
                         if (xrwijzytesdfpioq.ziwgrbydnjojekxy(var39) == -528811942) {
                             var39 = 211948638 ^ var39;
                             Clicker.ClickPatternScheduler var17 = this;
@@ -5996,7 +5996,7 @@ public final class Clicker extends Module {
                         var37 = 1713443359 ^ var37;
                         Clicker.ClickPatternScheduler var14 = this;
                         byte var20 = (byte)(1977019238 ^ var37);
-                        var14.f232 = (boolean)var20;
+                        var14.f232 = (var20 != 0);
                         if (xrwijzytesdfpioq.ziwgrbydnjojekxy(var37) == -1363715269) {
                             var37 ^= 508897239;
                             Clicker.ClickPatternScheduler var15 = this;
@@ -6332,7 +6332,7 @@ public final class Clicker extends Module {
                             var157 ^= 966101264;
                             Clicker.ClickPatternScheduler var3 = this;
                             double var16 = var3.f225;
-                            byte var18 = Double.isNaN(var16);
+                            byte var18 = (byte)((Double.isNaN(var16)) ? 1 : 0);
                             if (var18 != (221589360 ^ var157)) {
                                 if (xrwijzytesdfpioq.ziwgrbydnjojekxy(var157) != 1772714880) {
                                     break label162;

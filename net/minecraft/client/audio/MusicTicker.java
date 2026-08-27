@@ -63,8 +63,8 @@ public class MusicTicker implements ITickable {
         END(new ResourceLocation("minecraft:music.game.end"), 6000, 24000);
 
         private final ResourceLocation musicLocation;
-        private final int minDelay;
-        private final int maxDelay;
+        private int minDelay;
+        private int maxDelay;
 
         MusicType(ResourceLocation par2, int par3, int par4) {
             this.musicLocation = par2;

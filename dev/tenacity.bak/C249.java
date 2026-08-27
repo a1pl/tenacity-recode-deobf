@@ -21,10 +21,10 @@ public final class C249 extends C73 {
     private boolean f1494;
     private double f1495;
     private int f1496;
-    private final C53 f1497;
-    private final C53 f1498;
-    private final C61 f1499;
-    private final C313 f1500;
+    private C53 f1497;
+    private C53 f1498;
+    private C61 f1499;
+    private C313 f1500;
     private static int f1501;
     private transient int f1502;
     private static String[] f1503 = new String[18];

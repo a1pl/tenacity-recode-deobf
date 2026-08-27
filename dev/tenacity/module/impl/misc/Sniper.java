@@ -33,13 +33,13 @@ import net.minecraft.client.network.NetworkPlayerInfo;
 import thpirxhcgbnlbfjy.xrwijzytesdfpioq;
 
 public class Sniper extends Module {
-    public final StringSetting username;
-    private final ModeSetting f1617;
-    private final ModeSetting f1618;
-    private final ModeSetting f1619;
-    private final ModeSetting f1620;
-    private final NumberSetting f1621;
-    private final TimerUtil f1622;
+    public StringSetting username;
+    private ModeSetting f1617;
+    private ModeSetting f1618;
+    private ModeSetting f1619;
+    private ModeSetting f1620;
+    private NumberSetting f1621;
+    private TimerUtil f1622;
     boolean reset;
     private static int f1623;
     private transient int f1624;
@@ -277,7 +277,7 @@ public class Sniper extends Module {
         }
     }
 
-    @Override
+
     public void onMotionEvent(Location par0) {
         int var54 = 1183418694 ^ 1853635502 ^ 1931234388;
         if (xrwijzytesdfpioq.ziwgrbydnjojekxy(var54) == -548407838) {
@@ -302,7 +302,7 @@ public class Sniper extends Module {
                                     }
 
                                     var54 = 355690560 ^ var54;
-                                    byte var10 = ServerUtils.isGeniuneHypixel();
+                                    byte var10 = (byte)((ServerUtils.isGeniuneHypixel()) ? 1 : 0);
                                     if (var10 != (502289819 ^ var54)) {
                                         if (xrwijzytesdfpioq.ziwgrbydnjojekxy(var54) != -276648744) {
                                             do {
@@ -316,7 +316,7 @@ public class Sniper extends Module {
 
                                         var54 = 657890939 ^ var54;
                                         Minecraft var11 = mc;
-                                        byte var12 = var11.isSingleplayer();
+                                        byte var12 = (byte)((var11.isSingleplayer()) ? 1 : 0);
                                         if (var12 == (986106848 ^ var54)) {
                                             label334:
                                             while (true) {
@@ -366,11 +366,11 @@ public class Sniper extends Module {
 
                                             while (true) {
                                                 Iterator var18 = var6;
-                                                byte var19 = var18.hasNext();
+                                                byte var19 = (byte)((var18.hasNext()) ? 1 : 0);
                                                 if (var19 == (2114454066 ^ var54)) {
                                                     var54 = m1436(var54, 1668400111);
                                                     Sniper var33 = this;
-                                                    byte var34 = var33.reset;
+                                                    byte var34 = (byte)((var33.reset) ? 1 : 0);
                                                     if (var34 == (494518749 ^ var54)) {
                                                         var54 = 1280887988 ^ var54;
                                                         return;
@@ -421,7 +421,7 @@ public class Sniper extends Module {
                                                         var54 = 449325204 ^ var54;
                                                         Sniper var38 = this;
                                                         byte var49 = (byte)(1400405339 ^ var54);
-                                                        var38.reset = (boolean)var49;
+                                                        var38.reset = (var49 != 0);
                                                         if (xrwijzytesdfpioq.ziwgrbydnjojekxy(var54) == -1681659174) {
                                                             var54 = 39415858 ^ var54;
                                                             return;
@@ -533,7 +533,7 @@ public class Sniper extends Module {
                                                     Sniper var3 = this;
                                                     StringSetting var41 = var3.username;
                                                     String var42 = var41.getString();
-                                                    byte var30 = var29.equalsIgnoreCase(var42);
+                                                    byte var30 = (byte)((var29.equalsIgnoreCase(var42)) ? 1 : 0);
                                                     if (var30 != (1864695251 ^ var54)) {
                                                         if (xrwijzytesdfpioq.ziwgrbydnjojekxy(var54) != 2032660123) {
                                                             break label356;
@@ -774,7 +774,7 @@ public class Sniper extends Module {
         if (xrwijzytesdfpioq.ziwgrbydnjojekxy(var8) == 361630193) {
             var8 ^= 401262987;
             WorldEvent var2 = par0;
-            byte var4 = var2 instanceof WorldEvent.Load;
+            byte var4 = (byte)((var2 instanceof WorldEvent.Load) ? 1 : 0);
             if (var4 == (895158453 ^ var8)) {
                 var8 = m1436(var8, 1662628595);
                 return;
@@ -784,7 +784,7 @@ public class Sniper extends Module {
                 var8 ^= 1852024831;
                 Sniper var5 = this;
                 byte var3 = (byte)(1530441547 ^ var8);
-                var5.reset = (boolean)var3;
+                var5.reset = (var3 != 0);
                 if (xrwijzytesdfpioq.ziwgrbydnjojekxy(var8) == -641369518) {
                     var8 = 226104588 ^ var8;
                     return;
@@ -880,7 +880,7 @@ public class Sniper extends Module {
 
                                                                     String var65 = var3;
                                                                     String var85 = cjknehuxbr(m1423(), var100);
-                                                                    byte var66 = var65.equals(var85);
+                                                                    byte var66 = (byte)((var65.equals(var85)) ? 1 : 0);
                                                                     if (var66 != (1596302100 ^ var100)) {
                                                                         if (xrwijzytesdfpioq.ziwgrbydnjojekxy(var100)
                                                                             != -114485086) {
@@ -950,7 +950,7 @@ public class Sniper extends Module {
                                                                     var100 = m1436(var100, 1760459205);
                                                                     String var12 = var3;
                                                                     String var2 = cjknehuxbr(m1429(), var100);
-                                                                    byte var13 = var12.equals(var2);
+                                                                    byte var13 = (byte)((var12.equals(var2)) ? 1 : 0);
                                                                     if (var13 != (1551665711 ^ var100)) {
                                                                         if (xrwijzytesdfpioq.ziwgrbydnjojekxy(var100)
                                                                             != -471576198) {
@@ -1074,7 +1074,7 @@ public class Sniper extends Module {
 
                                                                             String var56 = var86;
                                                                             String var82 = cjknehuxbr(m1424(), var100);
-                                                                            byte var57 = var56.equals(var82);
+                                                                            byte var57 = (byte)((var56.equals(var82)) ? 1 : 0);
                                                                             if (var57 != (1154791474 ^ var100)) {
                                                                                 if (xrwijzytesdfpioq.ziwgrbydnjojekxy(
                                                                                         var100
@@ -1264,7 +1264,7 @@ public class Sniper extends Module {
                                                                             var100 = m1436(var100, 551624956);
                                                                             String var62 = var86;
                                                                             String var84 = cjknehuxbr(m1420(), var100);
-                                                                            byte var63 = var62.equals(var84);
+                                                                            byte var63 = (byte)((var62.equals(var84)) ? 1 : 0);
                                                                             if (var63 != (944583500 ^ var100)) {
                                                                                 if (xrwijzytesdfpioq.ziwgrbydnjojekxy(
                                                                                         var100
@@ -1292,7 +1292,7 @@ public class Sniper extends Module {
                                                                             var100 = m1436(var100, 507299144);
                                                                             String var59 = var86;
                                                                             String var83 = cjknehuxbr(m1427(), var100);
-                                                                            byte var60 = var59.equals(var83);
+                                                                            byte var60 = (byte)((var59.equals(var83)) ? 1 : 0);
                                                                             if (var60 != (110155512 ^ var100)) {
                                                                                 if (xrwijzytesdfpioq.ziwgrbydnjojekxy(
                                                                                         var100
@@ -1406,7 +1406,7 @@ public class Sniper extends Module {
                                                                             var100 = m1436(var100, 587058805);
                                                                             String var48 = var86;
                                                                             String var81 = cjknehuxbr(m1422(), var100);
-                                                                            byte var49 = var48.equals(var81);
+                                                                            byte var49 = (byte)((var48.equals(var81)) ? 1 : 0);
                                                                             if (var49 != (978443717 ^ var100)) {
                                                                                 if (xrwijzytesdfpioq.ziwgrbydnjojekxy(
                                                                                         var100
@@ -1608,7 +1608,7 @@ public class Sniper extends Module {
                                                                             var100 = m1436(var100, 1128698596);
                                                                             String var22 = var5;
                                                                             String var68 = cjknehuxbr(m1431(), var100);
-                                                                            byte var23 = var22.equals(var68);
+                                                                            byte var23 = (byte)((var22.equals(var68)) ? 1 : 0);
                                                                             if (var23 != (548296640 ^ var100)) {
                                                                                 if (xrwijzytesdfpioq.ziwgrbydnjojekxy(
                                                                                         var100
@@ -1672,7 +1672,7 @@ public class Sniper extends Module {
                                                                             var100 = m1436(var100, 1155092725);
                                                                             String var39 = var5;
                                                                             String var80 = cjknehuxbr(m1430(), var100);
-                                                                            byte var40 = var39.equals(var80);
+                                                                            byte var40 = (byte)((var39.equals(var80)) ? 1 : 0);
                                                                             if (var40 != (657561041 ^ var100)) {
                                                                                 if (xrwijzytesdfpioq.ziwgrbydnjojekxy(
                                                                                         var100
@@ -1748,7 +1748,7 @@ public class Sniper extends Module {
 
                                                                             String var36 = var5;
                                                                             String var79 = cjknehuxbr(m1425(), var100);
-                                                                            byte var37 = var36.equals(var79);
+                                                                            byte var37 = (byte)((var36.equals(var79)) ? 1 : 0);
                                                                             if (var37 != (1277926088 ^ var100)) {
                                                                                 if (xrwijzytesdfpioq.ziwgrbydnjojekxy(
                                                                                         var100

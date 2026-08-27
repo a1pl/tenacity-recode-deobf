@@ -88,7 +88,7 @@ public class Radar extends Module {
         }
     }
 
-    @Override
+
     public void onRender2DEvent(LockedResolution par0) {
         this.getEntities();
         float var2 = this.drag.getX();

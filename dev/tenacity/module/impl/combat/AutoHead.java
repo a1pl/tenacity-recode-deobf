@@ -28,9 +28,9 @@ import net.minecraft.potion.Potion;
 import thpirxhcgbnlbfjy.xrwijzytesdfpioq;
 
 public class AutoHead extends Module {
-    private final NumberSetting f10;
-    private final NumberSetting f11;
-    private final TimerUtil f12;
+    private NumberSetting f10;
+    private NumberSetting f11;
+    private TimerUtil f12;
     private static int f13;
     private transient int f14;
     private static String[] f15 = new String[18];
@@ -85,7 +85,7 @@ public class AutoHead extends Module {
         var39 = 1662415022 ^ var39;
     }
 
-    @Override
+
     public void onMotionEvent(Location par0) {
         int var88 = 1331259214 ^ 828311147 ^ 742355345;
         if (xrwijzytesdfpioq.ziwgrbydnjojekxy(var88) == -1849129566) {
@@ -162,7 +162,7 @@ public class AutoHead extends Module {
                                                         }
 
                                                         var88 ^= 707827467;
-                                                        byte var16 = var15.isPotionActive(var3);
+                                                        byte var16 = (byte)((var15.isPotionActive(var3)) ? 1 : 0);
                                                         if (var16 != (1337989603 ^ var88)) {
                                                             if (xrwijzytesdfpioq.ziwgrbydnjojekxy(var88) != 2113982234) {
                                                                 break label455;
@@ -172,7 +172,7 @@ public class AutoHead extends Module {
                                                             Minecraft var17 = mc;
                                                             EntityPlayerSP var18 = var17.thePlayer;
                                                             Potion var61 = Potion.regeneration;
-                                                            byte var19 = var18.isPotionActive(var61);
+                                                            byte var19 = (byte)((var18.isPotionActive(var61)) ? 1 : 0);
                                                             if (var19 != (370457112 ^ var88)) {
                                                                 var88 = m3(var88, 1232139514);
                                                                 return;
@@ -242,7 +242,7 @@ public class AutoHead extends Module {
                                                             var88 = 1436264592 ^ var88;
                                                             Double var68 = var67.getValue();
                                                             long var69 = var68.longValue();
-                                                            byte var30 = var29.hasTimeElapsed(var69);
+                                                            byte var30 = (byte)((var29.hasTimeElapsed(var69)) ? 1 : 0);
                                                             if (var30 == (398578578 ^ var88)) {
                                                                 while (true) {
                                                                     switch (xrwijzytesdfpioq.yepwdmrfzvverunt(var88)) {
@@ -340,7 +340,7 @@ public class AutoHead extends Module {
                                                                         var88 = 2096751870 ^ var88;
                                                                         ItemStack var39 = var7;
                                                                         Item var40 = var39.getItem();
-                                                                        byte var41 = var40 instanceof ItemSkull;
+                                                                        byte var41 = (byte)((var40 instanceof ItemSkull) ? 1 : 0);
                                                                         if (var41 != (869240913 ^ var88)) {
                                                                             if (xrwijzytesdfpioq.ziwgrbydnjojekxy(var88)
                                                                                 != -1636007287) {
@@ -369,7 +369,7 @@ public class AutoHead extends Module {
                                                                             ItemStack var42 = var7;
                                                                             String var43 = var42.getDisplayName();
                                                                             String var73 = xmjjbrhhdy(m2(), m1(), var88);
-                                                                            byte var44 = var43.contains(var73);
+                                                                            byte var44 = (byte)((var43.contains(var73)) ? 1 : 0);
                                                                             if (var44 != (361393812 ^ var88)) {
                                                                                 if (xrwijzytesdfpioq.ziwgrbydnjojekxy(
                                                                                         var88

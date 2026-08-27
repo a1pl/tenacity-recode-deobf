@@ -20,7 +20,7 @@ import java.util.Random;
 @Setter
 public class Particle {
     static int seed = 0;
-    private final float initialX, initialY, speed, rotation;
+    private float initialX, initialY, speed, rotation;
     private final ParticleImage particleImage;
     private Animation fadeInAnimation;
     private Animation rotateAnimation = new DecelerateAnimation(10000, 1);

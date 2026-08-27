@@ -24,13 +24,13 @@ import thpirxhcgbnlbfjy.xrwijzytesdfpioq;
 public final class AntiBot extends Module {
     private static final Minecraft f2152;
     private static final String f2153 = "^[a-zA-Z0-9_]{1,16}$";
-    private final BooleanSetting f2154;
-    private final BooleanSetting f2155;
-    private final BooleanSetting f2156;
-    private final BooleanSetting f2157;
-    private final BooleanSetting f2158;
-    private final BooleanSetting f2159;
-    private final BooleanSetting f2160;
+    private BooleanSetting f2154;
+    private BooleanSetting f2155;
+    private BooleanSetting f2156;
+    private BooleanSetting f2157;
+    private BooleanSetting f2158;
+    private BooleanSetting f2159;
+    private BooleanSetting f2160;
     private static int f2161;
     private transient int f2162;
     private static String[] f2163 = new String[19];
@@ -150,9 +150,11 @@ public final class AntiBot extends Module {
                                                                             EntityPlayer var1 = par0;
                                                                             if (var1 == null) {
                                                                                 var130 = m2188(var130, 1594863882);
-                                                                                return (boolean)((byte)(
+                                                                                return (((byte)(
                                                                                     633721513 ^ var130
-                                                                                ));
+                                                                                )) != 0);
+
+
                                                                             }
 
                                                                             if (xrwijzytesdfpioq.ziwgrbydnjojekxy(
@@ -167,9 +169,11 @@ public final class AntiBot extends Module {
                                                                             EntityPlayerSP var8 = var7.thePlayer;
                                                                             if (var8 == null) {
                                                                                 var130 = 823663206 ^ var130;
-                                                                                return (boolean)((byte)(
+                                                                                return (((byte)(
                                                                                     633721513 ^ var130
-                                                                                ));
+                                                                                )) != 0);
+
+
                                                                             }
 
                                                                             if (xrwijzytesdfpioq.ziwgrbydnjojekxy(
@@ -188,9 +192,11 @@ public final class AntiBot extends Module {
                                                                                     )
                                                                                     == 1414561009) {
                                                                                     var130 = 256892215 ^ var130;
-                                                                                    return (boolean)((byte)(
+                                                                                    return (((byte)(
                                                                                         633721513 ^ var130
-                                                                                    ));
+                                                                                    )) != 0);
+
+
                                                                                 }
                                                                             } else {
                                                                                 label845:
@@ -220,9 +226,11 @@ public final class AntiBot extends Module {
                                                                                         )
                                                                                         == -409317680) {
                                                                                         var130 = 1040094736 ^ var130;
-                                                                                        return (boolean)((byte)(
+                                                                                        return (((byte)(
                                                                                             554557386 ^ var130
-                                                                                        ));
+                                                                                        )) != 0);
+
+
                                                                                     }
                                                                                     break label960;
                                                                                 }
@@ -254,16 +262,18 @@ public final class AntiBot extends Module {
 
                                                                                     var130 ^= 1808470532;
                                                                                     AntiBot var17 = var4;
-                                                                                    byte var18 = var17.isEnabled();
+                                                                                    byte var18 = (byte)((var17.isEnabled()) ? 1 : 0);
                                                                                     if (var18 == (1847853344 ^ var130)) {
                                                                                         if (xrwijzytesdfpioq.ziwgrbydnjojekxy(
                                                                                                 var130
                                                                                             )
                                                                                             == 1897924867) {
                                                                                             var130 ^= 1677066909;
-                                                                                            return (boolean)((byte)(
+                                                                                            return (((byte)(
                                                                                                 231867325 ^ var130
-                                                                                            ));
+                                                                                            )) != 0);
+
+
                                                                                         }
                                                                                         break label947;
                                                                                     }
@@ -433,7 +443,7 @@ public final class AntiBot extends Module {
                                                                                     var130 ^= 248697154;
                                                                                     AntiBot var21 = var4;
                                                                                     BooleanSetting var22 = var21.f2154;
-                                                                                    byte var23 = var22.isEnabled();
+                                                                                    byte var23 = (byte)((var22.isEnabled()) ? 1 : 0);
                                                                                     if (var23 != (2125020864 ^ var130)) {
                                                                                         if (xrwijzytesdfpioq.ziwgrbydnjojekxy(
                                                                                                 var130
@@ -473,9 +483,11 @@ public final class AntiBot extends Module {
                                                                                                 == 694245505) {
                                                                                                 var130 = 136218775
                                                                                                     ^ var130;
-                                                                                                return (boolean)((byte)(
+                                                                                                return (((byte)(
                                                                                                     758293382 ^ var130
-                                                                                                ));
+                                                                                                )) != 0);
+
+
                                                                                             }
 
                                                                                             do {
@@ -540,7 +552,7 @@ public final class AntiBot extends Module {
 
                                                                                     AntiBot var25 = var4;
                                                                                     BooleanSetting var26 = var25.f2155;
-                                                                                    byte var27 = var26.isEnabled();
+                                                                                    byte var27 = (byte)((var26.isEnabled()) ? 1 : 0);
                                                                                     if (var27 != (417638304 ^ var130)) {
                                                                                         if (xrwijzytesdfpioq.ziwgrbydnjojekxy(
                                                                                                 var130
@@ -608,10 +620,13 @@ public final class AntiBot extends Module {
                                                                                                     == 609513562) {
                                                                                                     var130 = 1805885356
                                                                                                         ^ var130;
-                                                                                                    return (boolean)((byte)(
+                                                                                                    return (((byte)(
                                                                                                         791220646
                                                                                                             ^ var130
-                                                                                                    ));
+                                                                                                    )) != 0);
+
+
+
                                                                                                 }
                                                                                                 break label838;
                                                                                             }
@@ -659,7 +674,7 @@ public final class AntiBot extends Module {
 
                                                                                     AntiBot var32 = var4;
                                                                                     BooleanSetting var33 = var32.f2156;
-                                                                                    byte var34 = var33.isEnabled();
+                                                                                    byte var34 = (byte)((var33.isEnabled()) ? 1 : 0);
                                                                                     if (var34 != (270758012 ^ var130)) {
                                                                                         if (xrwijzytesdfpioq.ziwgrbydnjojekxy(
                                                                                                 var130
@@ -685,9 +700,11 @@ public final class AntiBot extends Module {
                                                                                             var130 = m2188(
                                                                                                 var130, 1052003869
                                                                                             );
-                                                                                            return (boolean)((byte)(
+                                                                                            return (((byte)(
                                                                                                 2020552059 ^ var130
-                                                                                            ));
+                                                                                            )) != 0);
+
+
                                                                                         }
 
                                                                                         if (xrwijzytesdfpioq.ziwgrbydnjojekxy(
@@ -732,17 +749,21 @@ public final class AntiBot extends Module {
                                                                                         }
 
                                                                                         var130 = 1309506020 ^ var130;
-                                                                                        byte var39 = var38.contains(
+                                                                                        byte var39 = (byte)((var38.contains(
                                                                                             var106
-                                                                                        );
+                                                                                        )) ? 1 : 0);
+
+
                                                                                         if (var39
                                                                                             != (1769514852 ^ var130)) {
                                                                                             var130 = m2188(
                                                                                                 var130, 286755358
                                                                                             );
-                                                                                            return (boolean)((byte)(
+                                                                                            return (((byte)(
                                                                                                 2020552059 ^ var130
-                                                                                            ));
+                                                                                            )) != 0);
+
+
                                                                                         }
 
                                                                                         if (xrwijzytesdfpioq.ziwgrbydnjojekxy(
@@ -787,15 +808,19 @@ public final class AntiBot extends Module {
                                                                                         }
 
                                                                                         var130 = 1911115504 ^ var130;
-                                                                                        byte var41 = var40.contains(
+                                                                                        byte var41 = (byte)((var40.contains(
                                                                                             var107
-                                                                                        );
+                                                                                        )) ? 1 : 0);
+
+
                                                                                         if (var41
                                                                                             != (1831725509 ^ var130)) {
                                                                                             var130 ^= 356697279;
-                                                                                            return (boolean)((byte)(
+                                                                                            return (((byte)(
                                                                                                 2020552059 ^ var130
-                                                                                            ));
+                                                                                            )) != 0);
+
+
                                                                                         }
 
                                                                                         if (xrwijzytesdfpioq.ziwgrbydnjojekxy(
@@ -818,9 +843,11 @@ public final class AntiBot extends Module {
                                                                                         }
 
                                                                                         var130 ^= 1618403571;
-                                                                                        byte var43 = var42.startsWith(
+                                                                                        byte var43 = (byte)((var42.startsWith(
                                                                                             var108
-                                                                                        );
+                                                                                        )) ? 1 : 0);
+
+
                                                                                         if (var43
                                                                                             != (382715721 ^ var130)) {
                                                                                             while (true) {
@@ -829,15 +856,21 @@ public final class AntiBot extends Module {
                                                                                                 )) {
                                                                                                     case 204637394:
                                                                                                         var130 ^= 1856039475;
-                                                                                                        return (boolean)((byte)(
+                                                                                                        return (((byte)(
                                                                                                             2020552059
                                                                                                                 ^ var130
-                                                                                                        ));
+                                                                                                        )) != 0);
+
+
+
                                                                                                     case 311705443:
-                                                                                                        return (boolean)((byte)(
+                                                                                                        return (((byte)(
                                                                                                             2020552059
                                                                                                                 ^ var130
-                                                                                                        ));
+                                                                                                        )) != 0);
+
+
+
                                                                                                     case 1331413902:
                                                                                                     default:
                                                                                                         break label858;
@@ -866,9 +899,11 @@ public final class AntiBot extends Module {
                                                                                         }
 
                                                                                         var130 = 1022624672 ^ var130;
-                                                                                        byte var45 = var44.matches(
+                                                                                        byte var45 = (byte)((var44.matches(
                                                                                             var109
-                                                                                        );
+                                                                                        )) ? 1 : 0);
+
+
                                                                                         if (var45
                                                                                             == (1491739519 ^ var130)) {
                                                                                             if (xrwijzytesdfpioq.ziwgrbydnjojekxy(
@@ -901,9 +936,11 @@ public final class AntiBot extends Module {
                                                                                             }
 
                                                                                             var130 = 545590789 ^ var130;
-                                                                                            return (boolean)((byte)(
+                                                                                            return (((byte)(
                                                                                                 2020552059 ^ var130
-                                                                                            ));
+                                                                                            )) != 0);
+
+
                                                                                         }
 
                                                                                         var130 = m2188(
@@ -915,7 +952,7 @@ public final class AntiBot extends Module {
 
                                                                                     AntiBot var46 = var4;
                                                                                     BooleanSetting var47 = var46.f2157;
-                                                                                    byte var48 = var47.isEnabled();
+                                                                                    byte var48 = (byte)((var47.isEnabled()) ? 1 : 0);
                                                                                     if (var48 != (1048215704 ^ var130)) {
                                                                                         if (xrwijzytesdfpioq.ziwgrbydnjojekxy(
                                                                                                 var130
@@ -996,9 +1033,11 @@ public final class AntiBot extends Module {
                                                                                                         m2181(),
                                                                                                         var130
                                                                                                     );
-                                                                                                    byte var57 = var56.startsWith(
+                                                                                                    byte var57 = (byte)((var56.startsWith(
                                                                                                         var110
-                                                                                                    );
+                                                                                                    )) ? 1 : 0);
+
+
                                                                                                     if (var57
                                                                                                         != (
                                                                                                             730546739
@@ -1012,10 +1051,13 @@ public final class AntiBot extends Module {
                                                                                                          {
                                                                                                             var130 = 1373184877
                                                                                                                 ^ var130;
-                                                                                                            return (boolean)((byte)(
+                                                                                                            return (((byte)(
                                                                                                                 2052219231
                                                                                                                     ^ var130
-                                                                                                            ));
+                                                                                                            )) != 0);
+
+
+
                                                                                                         }
                                                                                                         break label851;
                                                                                                     }
@@ -1043,7 +1085,7 @@ public final class AntiBot extends Module {
 
                                                                                     AntiBot var59 = var4;
                                                                                     BooleanSetting var60 = var59.f2158;
-                                                                                    byte var61 = var60.isEnabled();
+                                                                                    byte var61 = (byte)((var60.isEnabled()) ? 1 : 0);
                                                                                     if (var61 == (285904248 ^ var130)) {
                                                                                         var130 = 1761313972 ^ var130;
                                                                                     } else {
@@ -1195,10 +1237,13 @@ public final class AntiBot extends Module {
                                                                                                         == -1007420976) {
                                                                                                         var130 = 104592381
                                                                                                             ^ var130;
-                                                                                                        return (boolean)((byte)(
+                                                                                                        return (((byte)(
                                                                                                             507874502
                                                                                                                 ^ var130
-                                                                                                        ));
+                                                                                                        )) != 0);
+
+
+
                                                                                                     }
                                                                                                     break label850;
                                                                                                 }
@@ -1225,7 +1270,7 @@ public final class AntiBot extends Module {
 
                                                                                     AntiBot var75 = var4;
                                                                                     BooleanSetting var76 = var75.f2159;
-                                                                                    byte var77 = var76.isEnabled();
+                                                                                    byte var77 = (byte)((var76.isEnabled()) ? 1 : 0);
                                                                                     if (var77 != (2045839820 ^ var130)) {
                                                                                         if (xrwijzytesdfpioq.ziwgrbydnjojekxy(
                                                                                                 var130
@@ -1247,9 +1292,11 @@ public final class AntiBot extends Module {
                                                                                                 == -2053066888) {
                                                                                                 var130 = 1967381874
                                                                                                     ^ var130;
-                                                                                                return (boolean)((byte)(
+                                                                                                return (((byte)(
                                                                                                     1710737564 ^ var130
-                                                                                                ));
+                                                                                                )) != 0);
+
+
                                                                                             }
                                                                                             break label945;
                                                                                         }
@@ -1277,7 +1324,7 @@ public final class AntiBot extends Module {
 
                                                                                     AntiBot var81 = var4;
                                                                                     BooleanSetting var82 = var81.f2160;
-                                                                                    byte var83 = var82.isEnabled();
+                                                                                    byte var83 = (byte)((var82.isEnabled()) ? 1 : 0);
                                                                                     if (var83 == (1677018501 ^ var130)) {
                                                                                         while (true) {
                                                                                             switch (xrwijzytesdfpioq.yepwdmrfzvverunt(
@@ -1285,17 +1332,23 @@ public final class AntiBot extends Module {
                                                                                             )) {
                                                                                                 case 28005700:
                                                                                                     var130 ^= 152079285;
-                                                                                                    return (boolean)((byte)(
+                                                                                                    return (((byte)(
                                                                                                         1793445424
                                                                                                             ^ var130
-                                                                                                    ));
+                                                                                                    )) != 0);
+
+
+
                                                                                                 case 303077935:
                                                                                                     break;
                                                                                                 case 947851293:
-                                                                                                    return (boolean)((byte)(
+                                                                                                    return (((byte)(
                                                                                                         1793445424
                                                                                                             ^ var130
-                                                                                                    ));
+                                                                                                    )) != 0);
+
+
+
                                                                                                 case 1308424258:
                                                                                                 default:
                                                                                                     break label946;
@@ -1313,9 +1366,11 @@ public final class AntiBot extends Module {
                                                                                             var130 = m2188(
                                                                                                 var130, 522478371
                                                                                             );
-                                                                                            return (boolean)((byte)(
+                                                                                            return (((byte)(
                                                                                                 1793445424 ^ var130
-                                                                                            ));
+                                                                                            )) != 0);
+
+
                                                                                         }
 
                                                                                         if (xrwijzytesdfpioq.ziwgrbydnjojekxy(
@@ -1367,20 +1422,26 @@ public final class AntiBot extends Module {
                                                                                                 )) {
                                                                                                     case 253452470:
                                                                                                         var130 ^= 91213;
-                                                                                                        return (boolean)((byte)(
+                                                                                                        return (((byte)(
                                                                                                             1793445424
                                                                                                                 ^ var130
-                                                                                                        ));
+                                                                                                        )) != 0);
+
+
+
                                                                                                     case 590819368:
                                                                                                     default:
                                                                                                         break label948;
                                                                                                     case 907182138:
                                                                                                         break;
                                                                                                     case 1475697011:
-                                                                                                        return (boolean)((byte)(
+                                                                                                        return (((byte)(
                                                                                                             1793445424
                                                                                                                 ^ var130
-                                                                                                        ));
+                                                                                                        )) != 0);
+
+
+
                                                                                                 }
                                                                                             }
                                                                                         }
@@ -1403,7 +1464,7 @@ public final class AntiBot extends Module {
 
                                                                                         var130 ^= 1216706550;
                                                                                         String var89 = var88.getTeamName();
-                                                                                        byte var90 = var89.isEmpty();
+                                                                                        byte var90 = (byte)((var89.isEmpty()) ? 1 : 0);
                                                                                         if (var90
                                                                                             == (1297508467 ^ var130)) {
                                                                                             while (true) {
@@ -1412,15 +1473,21 @@ public final class AntiBot extends Module {
                                                                                                 )) {
                                                                                                     case 97986312:
                                                                                                         var130 ^= 666084931;
-                                                                                                        return (boolean)((byte)(
+                                                                                                        return (((byte)(
                                                                                                             1793445424
                                                                                                                 ^ var130
-                                                                                                        ));
+                                                                                                        )) != 0);
+
+
+
                                                                                                     case 1089463255:
-                                                                                                        return (boolean)((byte)(
+                                                                                                        return (((byte)(
                                                                                                             1793445424
                                                                                                                 ^ var130
-                                                                                                        ));
+                                                                                                        )) != 0);
+
+
+
                                                                                                     case 1457749772:
                                                                                                         break;
                                                                                                     case 2123511515:
@@ -1451,15 +1518,19 @@ public final class AntiBot extends Module {
                                                                                         String var112 = swuncndvzm(
                                                                                             m2185(), m2181(), var130
                                                                                         );
-                                                                                        byte var93 = var92.equals(
+                                                                                        byte var93 = (byte)((var92.equals(
                                                                                             var112
-                                                                                        );
+                                                                                        )) ? 1 : 0);
+
+
                                                                                         if (var93
                                                                                             == (1422148004 ^ var130)) {
                                                                                             var130 ^= 1042386836;
-                                                                                            return (boolean)((byte)(
+                                                                                            return (((byte)(
                                                                                                 1793445424 ^ var130
-                                                                                            ));
+                                                                                            )) != 0);
+
+
                                                                                         }
 
                                                                                         if (xrwijzytesdfpioq.ziwgrbydnjojekxy(
@@ -1468,9 +1539,11 @@ public final class AntiBot extends Module {
                                                                                             == -1507717854) {
                                                                                             var130 = 1939010603
                                                                                                 ^ var130;
-                                                                                            return (boolean)((byte)(
+                                                                                            return (((byte)(
                                                                                                 659993998 ^ var130
-                                                                                            ));
+                                                                                            )) != 0);
+
+
                                                                                         }
                                                                                         break label850;
                                                                                     }
@@ -1482,13 +1555,17 @@ public final class AntiBot extends Module {
                                                                                         )) {
                                                                                             case 93332510:
                                                                                                 var130 ^= 138219673;
-                                                                                                return (boolean)((byte)(
+                                                                                                return (((byte)(
                                                                                                     231867325 ^ var130
-                                                                                                ));
+                                                                                                )) != 0);
+
+
                                                                                             case 644742601:
-                                                                                                return (boolean)((byte)(
+                                                                                                return (((byte)(
                                                                                                     231867325 ^ var130
-                                                                                                ));
+                                                                                                )) != 0);
+
+
                                                                                             case 821601944:
                                                                                                 break;
                                                                                             case 1726534971:

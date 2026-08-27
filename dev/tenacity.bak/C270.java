@@ -4,8 +4,8 @@ import java.util.Random;
 import thpirxhcgbnlbfjy.xrwijzytesdfpioq;
 
 public class C270 {
-    public final int DOWN;
-    public final int UP;
+    public int DOWN;
+    public int UP;
     public final int NORTH;
     public final int SOUTH;
     public final int WEST;

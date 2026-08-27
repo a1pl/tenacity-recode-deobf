@@ -35,14 +35,14 @@ public final class LightningTracker extends Module {
         var7 = 1410266945 ^ var7;
     }
 
-    @Override
+
     public void onPacketReceiveEvent(ReceivePacketEvent par0) {
         int var37 = 1327015046 ^ 1802617970 ^ 1764310769;
         if (xrwijzytesdfpioq.ziwgrbydnjojekxy(var37) == 1778577450) {
             var37 ^= 169092979;
             ReceivePacketEvent var2 = par0;
             Packet var7 = var2.getPacket();
-            byte var8 = var7 instanceof S29PacketSoundEffect;
+            byte var8 = (byte)((var7 instanceof S29PacketSoundEffect) ? 1 : 0);
             if (var8 != (1196718454 ^ var37)) {
                 if (xrwijzytesdfpioq.ziwgrbydnjojekxy(var37) == 983813042) {
                     var37 ^= 727429741;
@@ -55,7 +55,7 @@ public final class LightningTracker extends Module {
                         S29PacketSoundEffect var12 = var6;
                         String var13 = var12.getSoundName();
                         String var3 = gaztyhykti(m251(), var37);
-                        byte var14 = var13.equals(var3);
+                        byte var14 = (byte)((var13.equals(var3)) ? 1 : 0);
                         if (var14 != (1653600102 ^ var37)) {
                             if (xrwijzytesdfpioq.ziwgrbydnjojekxy(var37) != 343898931) {
                                 do {

@@ -10,7 +10,7 @@ import java.util.logging.Logger;
 import thpirxhcgbnlbfjy.xrwijzytesdfpioq;
 
 public class C430 implements ViaBackwardsPlatform {
-    private final File f2665;
+    private File f2665;
     private static int f2666;
     private transient int f2667;
     private static byte[] f2668 = m2736();

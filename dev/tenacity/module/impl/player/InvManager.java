@@ -69,9 +69,9 @@ import net.minecraft.potion.PotionEffect;
 import thpirxhcgbnlbfjy.xrwijzytesdfpioq;
 
 public class InvManager extends Module {
-    private final NumberSetting f1986;
-    private final NumberSetting f1987;
-    private final NumberSetting f1988;
+    private NumberSetting f1986;
+    private NumberSetting f1987;
+    private NumberSetting f1988;
     private BooleanSetting f1989;
     private BooleanSetting f1990;
     private BooleanSetting f1991;
@@ -80,9 +80,9 @@ public class InvManager extends Module {
     private BooleanSetting f1994;
     private BooleanSetting f1995;
     private BooleanSetting f1996;
-    private final MultipleBoolSetting f1997;
-    private final BooleanSetting f1998;
-    private final BooleanSetting f1999;
+    private MultipleBoolSetting f1997;
+    private BooleanSetting f1998;
+    private BooleanSetting f1999;
     private static final NumberSetting f2000;
     private static final NumberSetting f2001;
     private static final NumberSetting f2002;
@@ -90,11 +90,11 @@ public class InvManager extends Module {
     private static final NumberSetting f2004;
     private static final NumberSetting f2005;
     private static final NumberSetting f2006;
-    private final NumberSetting f2007;
-    private final String[] f2008;
-    private final String[] f2009;
-    private final List<Integer> f2010;
-    private final TimerUtil f2011;
+    private NumberSetting f2007;
+    private String[] f2008;
+    private String[] f2009;
+    private List<Integer> f2010;
+    private TimerUtil f2011;
     private boolean f2012;
     private boolean f2013;
     private static int f2014;
@@ -534,7 +534,7 @@ public class InvManager extends Module {
         var313 = 903621766 ^ var313;
     }
 
-    @Override
+
     public void onMotionEvent(Location par0) {
         int var122 = 1154470357 ^ 833933303 ^ 752138253;
         if (xrwijzytesdfpioq.ziwgrbydnjojekxy(var122) == -847433350) {
@@ -563,7 +563,7 @@ public class InvManager extends Module {
                                                                             == -1385865136) {
                                                                             var122 = 671458503 ^ var122;
                                                                             InvManager var11 = this;
-                                                                            byte var12 = var11.m2055();
+                                                                            byte var12 = (byte)((var11.m2055()) ? 1 : 0);
                                                                             if (var12 != (1034488013 ^ var122)) {
                                                                                 if (xrwijzytesdfpioq.ziwgrbydnjojekxy(
                                                                                         var122
@@ -595,7 +595,7 @@ public class InvManager extends Module {
                                                                             var122 = 1972434685 ^ var122;
                                                                             Minecraft var13 = mc;
                                                                             EntityPlayerSP var14 = var13.thePlayer;
-                                                                            byte var15 = var14.isUsingItem();
+                                                                            byte var15 = (byte)((var14.isUsingItem()) ? 1 : 0);
                                                                             if (var15 != (1211760176 ^ var122)) {
                                                                                 if (xrwijzytesdfpioq.ziwgrbydnjojekxy(
                                                                                         var122
@@ -654,7 +654,7 @@ public class InvManager extends Module {
                                                                                 var122 = 862208617 ^ var122;
                                                                                 Minecraft var18 = mc;
                                                                                 GuiScreen var19 = var18.currentScreen;
-                                                                                byte var20 = var19 instanceof GuiChat;
+                                                                                byte var20 = (byte)((var19 instanceof GuiChat) ? 1 : 0);
                                                                                 if (var20 == (1993428760 ^ var122)) {
                                                                                     if (xrwijzytesdfpioq.ziwgrbydnjojekxy(
                                                                                             var122
@@ -666,7 +666,7 @@ public class InvManager extends Module {
                                                                                     var122 ^= 1935965103;
                                                                                     Minecraft var21 = mc;
                                                                                     GuiScreen var22 = var21.currentScreen;
-                                                                                    byte var23 = var22 instanceof GuiInventory;
+                                                                                    byte var23 = (byte)((var22 instanceof GuiInventory) ? 1 : 0);
                                                                                     if (var23 == (95761591 ^ var122)) {
                                                                                         if (xrwijzytesdfpioq.ziwgrbydnjojekxy(
                                                                                                 var122
@@ -678,7 +678,7 @@ public class InvManager extends Module {
                                                                                         var122 ^= 1305157502;
                                                                                         Minecraft var24 = mc;
                                                                                         GuiScreen var25 = var24.currentScreen;
-                                                                                        byte var26 = var25 instanceof GuiIngameMenu;
+                                                                                        byte var26 = (byte)((var25 instanceof GuiIngameMenu) ? 1 : 0);
                                                                                         if (var26
                                                                                             == (1216228297 ^ var122)) {
                                                                                             if (xrwijzytesdfpioq.ziwgrbydnjojekxy(
@@ -776,7 +776,7 @@ public class InvManager extends Module {
                                                                             long var119;
                                                                             label747: {
                                                                                 InvManager var27 = this;
-                                                                                byte var28 = var27.f2013;
+                                                                                byte var28 = (byte)((var27.f2013) ? 1 : 0);
                                                                                 if (var28 != (954737218 ^ var122)) {
                                                                                     if (xrwijzytesdfpioq.ziwgrbydnjojekxy(
                                                                                             var122
@@ -807,7 +807,7 @@ public class InvManager extends Module {
                                                                                     var122 = 746289968 ^ var122;
                                                                                     InvManager var29 = this;
                                                                                     BooleanSetting var30 = var29.f1991;
-                                                                                    byte var31 = var30.isEnabled();
+                                                                                    byte var31 = (byte)((var30.isEnabled()) ? 1 : 0);
                                                                                     if (var31 != (345201010 ^ var122)) {
                                                                                         if (xrwijzytesdfpioq.ziwgrbydnjojekxy(
                                                                                                 var122
@@ -817,7 +817,7 @@ public class InvManager extends Module {
                                                                                         }
 
                                                                                         var122 = 1092855463 ^ var122;
-                                                                                        byte var32 = Disabler.isHypixelInvMoveActive();
+                                                                                        byte var32 = (byte)((Disabler.isHypixelInvMoveActive()) ? 1 : 0);
                                                                                         if (var32
                                                                                             == (1437663189 ^ var122)) {
                                                                                             if (xrwijzytesdfpioq.ziwgrbydnjojekxy(
@@ -1060,7 +1060,7 @@ public class InvManager extends Module {
                                                                             InvManager var55 = this;
                                                                             TimerUtil var56 = var55.f2011;
                                                                             long var101 = var119;
-                                                                            byte var57 = var56.hasTimeElapsed(var101);
+                                                                            byte var57 = (byte)((var56.hasTimeElapsed(var101)) ? 1 : 0);
                                                                             if (var57 == (633938272 ^ var122)) {
                                                                                 if (xrwijzytesdfpioq.ziwgrbydnjojekxy(
                                                                                         var122
@@ -1076,7 +1076,7 @@ public class InvManager extends Module {
                                                                             InvManager var58 = this;
                                                                             Minecraft var103 = mc;
                                                                             GuiScreen var104 = var103.currentScreen;
-                                                                            byte var105 = var104 instanceof GuiInventory;
+                                                                            byte var105 = (byte)((var104 instanceof GuiInventory) ? 1 : 0);
                                                                             byte var109;
                                                                             if (var105 == (1334055544 ^ var122)) {
                                                                                 if (xrwijzytesdfpioq.ziwgrbydnjojekxy(
@@ -1210,7 +1210,7 @@ public class InvManager extends Module {
                                                                                 var122 = 1071411280 ^ var122;
                                                                             }
 
-                                                                            var58.f2013 = (boolean)var109;
+                                                                            var58.f2013 = (var109 != 0);
                                                                             if (xrwijzytesdfpioq.ziwgrbydnjojekxy(
                                                                                     var122
                                                                                 )
@@ -1221,7 +1221,7 @@ public class InvManager extends Module {
                                                                             var122 ^= 88290695;
                                                                             InvManager var59 = this;
                                                                             BooleanSetting var60 = var59.f1998;
-                                                                            byte var61 = var60.isEnabled();
+                                                                            byte var61 = (byte)((var60.isEnabled()) ? 1 : 0);
                                                                             if (var61 != (1593640886 ^ var122)) {
                                                                                 if (xrwijzytesdfpioq.ziwgrbydnjojekxy(
                                                                                         var122
@@ -1232,7 +1232,7 @@ public class InvManager extends Module {
 
                                                                                 var122 = 1900168042 ^ var122;
                                                                                 InvManager var62 = this;
-                                                                                byte var63 = var62.m2029();
+                                                                                byte var63 = (byte)((var62.m2029()) ? 1 : 0);
                                                                                 if (var63 != (801064156 ^ var122)) {
                                                                                     if (xrwijzytesdfpioq.ziwgrbydnjojekxy(
                                                                                             var122
@@ -1250,7 +1250,7 @@ public class InvManager extends Module {
                                                                             }
 
                                                                             InvManager var64 = this;
-                                                                            byte var65 = var64.m2031();
+                                                                            byte var65 = (byte)((var64.m2031()) ? 1 : 0);
                                                                             if (var65 != (777305179 ^ var122)) {
                                                                                 if (xrwijzytesdfpioq.ziwgrbydnjojekxy(
                                                                                         var122
@@ -1266,7 +1266,7 @@ public class InvManager extends Module {
                                                                             InvManager var66 = this;
                                                                             Class<ItemPickaxe> var106 = ItemPickaxe.class;
                                                                             NumberSetting var112 = f2001;
-                                                                            byte var67 = var66.m2032(var106, var112);
+                                                                            byte var67 = (byte)((var66.m2032(var106, var112)) ? 1 : 0);
                                                                             if (var67 != (807591386 ^ var122)) {
                                                                                 if (xrwijzytesdfpioq.ziwgrbydnjojekxy(
                                                                                         var122
@@ -1299,7 +1299,7 @@ public class InvManager extends Module {
                                                                             InvManager var68 = this;
                                                                             Class<ItemAxe> var107 = ItemAxe.class;
                                                                             NumberSetting var113 = f2002;
-                                                                            byte var69 = var68.m2032(var107, var113);
+                                                                            byte var69 = (byte)((var68.m2032(var107, var113)) ? 1 : 0);
                                                                             if (var69 != (1032547502 ^ var122)) {
                                                                                 if (xrwijzytesdfpioq.ziwgrbydnjojekxy(
                                                                                         var122
@@ -1315,7 +1315,7 @@ public class InvManager extends Module {
                                                                             InvManager var70 = this;
                                                                             Class<ItemSpade> var108 = ItemSpade.class;
                                                                             NumberSetting var114 = f2003;
-                                                                            byte var71 = var70.m2032(var108, var114);
+                                                                            byte var71 = (byte)((var70.m2032(var108, var114)) ? 1 : 0);
                                                                             if (var71 != (1306690294 ^ var122)) {
                                                                                 if (xrwijzytesdfpioq.ziwgrbydnjojekxy(
                                                                                         var122
@@ -1346,7 +1346,7 @@ public class InvManager extends Module {
 
                                                                             var122 = m2074(var122, 1884842404);
                                                                             InvManager var72 = this;
-                                                                            byte var73 = var72.m2033();
+                                                                            byte var73 = (byte)((var72.m2033()) ? 1 : 0);
                                                                             if (var73 != (1035660114 ^ var122)) {
                                                                                 if (xrwijzytesdfpioq.ziwgrbydnjojekxy(
                                                                                         var122
@@ -1361,7 +1361,7 @@ public class InvManager extends Module {
                                                                             var122 = 810237433 ^ var122;
                                                                             InvManager var74 = this;
                                                                             BooleanSetting var75 = var74.f1992;
-                                                                            byte var76 = var75.isEnabled();
+                                                                            byte var76 = (byte)((var75.isEnabled()) ? 1 : 0);
                                                                             if (var76 != (233952939 ^ var122)) {
                                                                                 if (xrwijzytesdfpioq.ziwgrbydnjojekxy(
                                                                                         var122
@@ -1372,7 +1372,7 @@ public class InvManager extends Module {
 
                                                                                 var122 ^= 881527219;
                                                                                 InvManager var77 = this;
-                                                                                byte var78 = var77.m2034();
+                                                                                byte var78 = (byte)((var77.m2034()) ? 1 : 0);
                                                                                 if (var78 != (964353816 ^ var122)) {
                                                                                     if (xrwijzytesdfpioq.ziwgrbydnjojekxy(
                                                                                             var122
@@ -1429,7 +1429,7 @@ public class InvManager extends Module {
 
                                                                             InvManager var79 = this;
                                                                             BooleanSetting var80 = var79.f1995;
-                                                                            byte var81 = var80.isEnabled();
+                                                                            byte var81 = (byte)((var80.isEnabled()) ? 1 : 0);
                                                                             if (var81 == (361030963 ^ var122)) {
                                                                                 if (xrwijzytesdfpioq.ziwgrbydnjojekxy(
                                                                                         var122
@@ -1440,7 +1440,7 @@ public class InvManager extends Module {
 
                                                                                 var122 = 981466649 ^ var122;
                                                                                 InvManager var82 = this;
-                                                                                byte var83 = var82.m2035();
+                                                                                byte var83 = (byte)((var82.m2035()) ? 1 : 0);
                                                                                 if (var83 != (804985642 ^ var122)) {
                                                                                     if (xrwijzytesdfpioq.ziwgrbydnjojekxy(
                                                                                             var122
@@ -1459,7 +1459,7 @@ public class InvManager extends Module {
 
                                                                             InvManager var84 = this;
                                                                             BooleanSetting var85 = var84.f1993;
-                                                                            byte var86 = var85.isEnabled();
+                                                                            byte var86 = (byte)((var85.isEnabled()) ? 1 : 0);
                                                                             if (var86 != (1173029022 ^ var122)) {
                                                                                 var122 = 2132438721 ^ var122;
                                                                                 break label716;
@@ -1475,7 +1475,7 @@ public class InvManager extends Module {
                                                                             var122 = 157026212 ^ var122;
                                                                             InvManager var87 = this;
                                                                             BooleanSetting var88 = var87.f1994;
-                                                                            byte var89 = var88.isEnabled();
+                                                                            byte var89 = (byte)((var88.isEnabled()) ? 1 : 0);
                                                                             if (var89 == (1287063354 ^ var122)) {
                                                                                 var122 = m2074(var122, 1984325989);
                                                                                 break label716;
@@ -1487,7 +1487,7 @@ public class InvManager extends Module {
                                                                                 == 1706572242) {
                                                                                 var122 = 821352755 ^ var122;
                                                                                 InvManager var90 = this;
-                                                                                byte var91 = var90.m2036();
+                                                                                byte var91 = (byte)((var90.m2036()) ? 1 : 0);
                                                                                 if (var91 != (2084822537 ^ var122)) {
                                                                                     if (xrwijzytesdfpioq.ziwgrbydnjojekxy(
                                                                                             var122
@@ -1911,7 +1911,7 @@ public class InvManager extends Module {
                                                                                                 Minecraft var1 = mc;
                                                                                                 EntityPlayerSP var11 = var1.thePlayer;
                                                                                                 Container var12 = var11.openContainer;
-                                                                                                byte var13 = var12 instanceof ContainerChest;
+                                                                                                byte var13 = (byte)((var12 instanceof ContainerChest) ? 1 : 0);
                                                                                                 if (var13
                                                                                                     != (
                                                                                                         1789267094
@@ -1972,10 +1972,13 @@ public class InvManager extends Module {
                                                                                                         == -2119565663) {
                                                                                                         var115 = 432573919
                                                                                                             ^ var115;
-                                                                                                        return (boolean)((byte)(
+                                                                                                        return (((byte)(
                                                                                                             704492043
                                                                                                                 ^ var115
-                                                                                                        ));
+                                                                                                        )) != 0);
+
+
+
                                                                                                     }
                                                                                                     break label1130;
                                                                                                 }
@@ -2023,10 +2026,13 @@ public class InvManager extends Module {
                                                                                                             var115,
                                                                                                             1037928239
                                                                                                         );
-                                                                                                        return (boolean)((byte)(
+                                                                                                        return (((byte)(
                                                                                                             615677150
                                                                                                                 ^ var115
-                                                                                                        ));
+                                                                                                        )) != 0);
+
+
+
                                                                                                     }
 
                                                                                                     if (xrwijzytesdfpioq.ziwgrbydnjojekxy(
@@ -2091,7 +2097,7 @@ public class InvManager extends Module {
                                                                                                         var115 ^= 433183461;
                                                                                                         ItemStack var27 = var7;
                                                                                                         Item var28 = var27.getItem();
-                                                                                                        byte var29 = var28 instanceof ItemArmor;
+                                                                                                        byte var29 = (byte)((var28 instanceof ItemArmor) ? 1 : 0);
                                                                                                         if (var29
                                                                                                             != (
                                                                                                                 770681741
@@ -2408,7 +2414,7 @@ public class InvManager extends Module {
                                                                                                                         InventoryUtils.click(
                                                                                                                             var77,
                                                                                                                             var95,
-                                                                                                                            (boolean)var101
+                                                                                                                            (var101 != 0)
                                                                                                                         );
                                                                                                                         if (xrwijzytesdfpioq.ziwgrbydnjojekxy(
                                                                                                                                 var115
@@ -2445,10 +2451,13 @@ public class InvManager extends Module {
                                                                                                                      {
                                                                                                                         var115 = 189797716
                                                                                                                             ^ var115;
-                                                                                                                        return (boolean)((byte)(
+                                                                                                                        return (((byte)(
                                                                                                                             483525802
                                                                                                                                 ^ var115
-                                                                                                                        ));
+                                                                                                                        )) != 0);
+
+
+
                                                                                                                     }
                                                                                                                     break label1130;
                                                                                                                 }
@@ -2461,7 +2470,7 @@ public class InvManager extends Module {
                                                                                                             );
                                                                                                             InvManager var52 = this;
                                                                                                             BooleanSetting var53 = var52.f1999;
-                                                                                                            byte var54 = var53.isEnabled();
+                                                                                                            byte var54 = (byte)((var53.isEnabled()) ? 1 : 0);
                                                                                                             if (var54
                                                                                                                 == (
                                                                                                                     1956907057
@@ -2605,7 +2614,7 @@ public class InvManager extends Module {
                                                                                                                                 ^ var115;
                                                                                                                             ItemStack var64 = var103;
                                                                                                                             Item var65 = var64.getItem();
-                                                                                                                            byte var66 = var65 instanceof ItemArmor;
+                                                                                                                            byte var66 = (byte)((var65 instanceof ItemArmor) ? 1 : 0);
                                                                                                                             if (var66
                                                                                                                                 == (
                                                                                                                                     448295287
@@ -2748,10 +2757,13 @@ public class InvManager extends Module {
                                                                                                                                 ItemStack var98 = var103;
                                                                                                                                 Item var99 = var98.getItem();
                                                                                                                                 ItemArmor var100 = (ItemArmor)var99;
-                                                                                                                                byte var68 = var67.m2030(
+                                                                                                                                byte var68 = (byte)((var67.m2030(
                                                                                                                                     var94,
                                                                                                                                     var100
-                                                                                                                                );
+                                                                                                                                )) ? 1 : 0);
+
+
+
                                                                                                                                 if (var68
                                                                                                                                     != (
                                                                                                                                         108930832
@@ -2849,10 +2861,13 @@ public class InvManager extends Module {
                                                                                                                                      {
                                                                                                                                         var115 = 683525629
                                                                                                                                             ^ var115;
-                                                                                                                                        return (boolean)((byte)(
+                                                                                                                                        return (((byte)(
                                                                                                                                             1425135179
                                                                                                                                                 ^ var115
-                                                                                                                                        ));
+                                                                                                                                        )) != 0);
+
+
+
                                                                                                                                     }
                                                                                                                                     break label1036;
                                                                                                                                 }
@@ -3210,7 +3225,7 @@ public class InvManager extends Module {
                                                                                                             var115 ^= 286114242;
                                                                                                             ItemStack var40 = var9;
                                                                                                             Item var41 = var40.getItem();
-                                                                                                            byte var42 = var41 instanceof ItemArmor;
+                                                                                                            byte var42 = (byte)((var41 instanceof ItemArmor) ? 1 : 0);
                                                                                                             if (var42
                                                                                                                 == (
                                                                                                                     385775561
@@ -3288,10 +3303,13 @@ public class InvManager extends Module {
                                                                                                                 ItemStack var3 = var9;
                                                                                                                 Item var96 = var3.getItem();
                                                                                                                 ItemArmor var97 = (ItemArmor)var96;
-                                                                                                                byte var44 = var43.m2030(
+                                                                                                                byte var44 = (byte)((var43.m2030(
                                                                                                                     var89,
                                                                                                                     var97
-                                                                                                                );
+                                                                                                                )) ? 1 : 0);
+
+
+
                                                                                                                 if (var44
                                                                                                                     == (
                                                                                                                         316888048
@@ -4226,7 +4244,7 @@ public class InvManager extends Module {
 
                         if (xrwijzytesdfpioq.ziwgrbydnjojekxy(var11) == -1055885144) {
                             var11 = 1926420338 ^ var11;
-                            return (boolean)var23;
+                            return (var23 != 0);
                         }
                     }
                 }
@@ -4250,7 +4268,7 @@ public class InvManager extends Module {
                     byte var7 = (byte)(1890383827 ^ var11);
                     if (xrwijzytesdfpioq.ziwgrbydnjojekxy(var11) == -2056798565) {
                         var11 = 442249140 ^ var11;
-                        return (boolean)var7;
+                        return (var7 != 0);
                     }
                 }
             }
@@ -4347,7 +4365,7 @@ public class InvManager extends Module {
                             var12.m2054(var16, var17);
                             if (xrwijzytesdfpioq.ziwgrbydnjojekxy(var20) == 442589664) {
                                 var20 = 1877166561 ^ var20;
-                                return (boolean)((byte)(1823434204 ^ var20));
+                                return (((byte)(1823434204 ^ var20)) != 0);
                             }
 
                             do {
@@ -4366,12 +4384,12 @@ public class InvManager extends Module {
                                     break;
                                 case 38093351:
                                     var20 ^= 211958939;
-                                    return (boolean)((byte)(248397003 ^ var20));
+                                    return (((byte)(248397003 ^ var20)) != 0);
                                 case 300649916:
                                 default:
                                     break label82;
                                 case 1415836331:
-                                    return (boolean)((byte)(248397003 ^ var20));
+                                    return (((byte)(248397003 ^ var20)) != 0);
                             }
                         }
                     }
@@ -4395,7 +4413,7 @@ public class InvManager extends Module {
                     }
                 } else {
                     var20 = 2106401697 ^ var20;
-                    return (boolean)((byte)(248397003 ^ var20));
+                    return (((byte)(248397003 ^ var20)) != 0);
                 }
             }
         }
@@ -4465,7 +4483,7 @@ public class InvManager extends Module {
 
                                     var72 ^= 1435785893;
                                     Slot var23 = var8;
-                                    byte var24 = var23.getHasStack();
+                                    byte var24 = (byte)((var23.getHasStack()) ? 1 : 0);
                                     if (var24 != (201714134 ^ var72)) {
                                         if (xrwijzytesdfpioq.ziwgrbydnjojekxy(var72) != 1613713072) {
                                             break label336;
@@ -4476,7 +4494,7 @@ public class InvManager extends Module {
                                         Slot var50 = var8;
                                         ItemStack var51 = var50.getStack();
                                         Item var52 = var51.getItem();
-                                        byte var26 = var25.isInstance(var52);
+                                        byte var26 = (byte)((var25.isInstance(var52)) ? 1 : 0);
                                         if (var26 != (1474868343 ^ var72)) {
                                             if (xrwijzytesdfpioq.ziwgrbydnjojekxy(var72) != -1085955142) {
                                                 break label336;
@@ -4531,7 +4549,7 @@ public class InvManager extends Module {
                                             byte var56 = (byte)(-116774857 ^ var72);
                                             if (var31 == var56) {
                                                 var72 = 1889860884 ^ var72;
-                                                return (boolean)((byte)(1985030876 ^ var72));
+                                                return (((byte)(1985030876 ^ var72)) != 0);
                                             }
 
                                             if (xrwijzytesdfpioq.ziwgrbydnjojekxy(var72) == 934198848) {
@@ -4544,7 +4562,7 @@ public class InvManager extends Module {
                                                 var33.m2054(var57, var63);
                                                 if (xrwijzytesdfpioq.ziwgrbydnjojekxy(var72) == 1134703672) {
                                                     var72 = 853742022 ^ var72;
-                                                    return (boolean)((byte)(982996800 ^ var72));
+                                                    return (((byte)(982996800 ^ var72)) != 0);
                                                 }
 
                                                 do {
@@ -4599,7 +4617,7 @@ public class InvManager extends Module {
                                             Class var41 = par0;
                                             ItemStack var59 = var12;
                                             Item var60 = var59.getItem();
-                                            byte var42 = var41.isInstance(var60);
+                                            byte var42 = (byte)((var41.isInstance(var60)) ? 1 : 0);
                                             if (var42 != (576710450 ^ var72)) {
                                                 if (xrwijzytesdfpioq.ziwgrbydnjojekxy(var72) != 318716305) {
                                                     break;
@@ -4887,7 +4905,7 @@ public class InvManager extends Module {
 
                                         var70 = 643486810 ^ var70;
                                         Slot var19 = var5;
-                                        byte var20 = var19.getHasStack();
+                                        byte var20 = (byte)((var19.getHasStack()) ? 1 : 0);
                                         if (var20 != (1041122009 ^ var70)) {
                                             if (xrwijzytesdfpioq.ziwgrbydnjojekxy(var70) != -260958519) {
                                                 break label460;
@@ -4897,7 +4915,7 @@ public class InvManager extends Module {
                                             Slot var21 = var5;
                                             ItemStack var22 = var21.getStack();
                                             Item var23 = var22.getItem();
-                                            byte var24 = var23 instanceof ItemBow;
+                                            byte var24 = (byte)((var23 instanceof ItemBow) ? 1 : 0);
                                             if (var24 != (1773905552 ^ var70)) {
                                                 if (xrwijzytesdfpioq.ziwgrbydnjojekxy(var70) != 1306342531) {
                                                     do {
@@ -4960,7 +4978,7 @@ public class InvManager extends Module {
                                                 byte var63 = (byte)(-599340527 ^ var70);
                                                 if (var51 == var63) {
                                                     var70 = 755403596 ^ var70;
-                                                    return (boolean)((byte)(247447202 ^ var70));
+                                                    return (((byte)(247447202 ^ var70)) != 0);
                                                 }
 
                                                 if (xrwijzytesdfpioq.ziwgrbydnjojekxy(var70) == 499756913) {
@@ -4973,7 +4991,7 @@ public class InvManager extends Module {
                                                     var52.m2054(var64, var67);
                                                     if (xrwijzytesdfpioq.ziwgrbydnjojekxy(var70) == -1251885469) {
                                                         var70 = 138779645 ^ var70;
-                                                        return (boolean)((byte)(2129243184 ^ var70));
+                                                        return (((byte)(2129243184 ^ var70)) != 0);
                                                     }
 
                                                     while (true) {
@@ -5044,7 +5062,7 @@ public class InvManager extends Module {
                                                 var70 ^= 224634840;
                                                 ItemStack var35 = var9;
                                                 Item var36 = var35.getItem();
-                                                byte var37 = var36 instanceof ItemBow;
+                                                byte var37 = (byte)((var36 instanceof ItemBow) ? 1 : 0);
                                                 if (var37 == (550341655 ^ var70)) {
                                                     if (xrwijzytesdfpioq.ziwgrbydnjojekxy(var70) != 107765945) {
                                                         break label443;
@@ -5139,7 +5157,7 @@ public class InvManager extends Module {
                                                     String var59 = var10;
                                                     Class var65 = var59.getClass();
                                                     Predicate var60 = var59::contains;
-                                                    byte var44 = var43.anyMatch(var60);
+                                                    byte var44 = (byte)((var43.anyMatch(var60)) ? 1 : 0);
                                                     if (var44 != (1623215874 ^ var70)) {
                                                         if (xrwijzytesdfpioq.ziwgrbydnjojekxy(var70) != 100825107) {
                                                             break label442;
@@ -5581,7 +5599,7 @@ public class InvManager extends Module {
                                                                         var130 = 1047570229 ^ var130;
                                                                         ItemStack var25 = var8;
                                                                         Item var26 = var25.getItem();
-                                                                        byte var27 = var26 instanceof ItemBlock;
+                                                                        byte var27 = (byte)((var26 instanceof ItemBlock) ? 1 : 0);
                                                                         if (var27 == (970873383 ^ var130)) {
                                                                             var130 = 239557727 ^ var130;
                                                                             break label546;
@@ -5650,7 +5668,7 @@ public class InvManager extends Module {
                                                                         String var87 = var86.toLowerCase();
                                                                         Class var111 = var87.getClass();
                                                                         Predicate var88 = var87::contains;
-                                                                        byte var33 = var32.noneMatch(var88);
+                                                                        byte var33 = (byte)((var32.noneMatch(var88)) ? 1 : 0);
                                                                         if (var33 == (787606151 ^ var130)) {
                                                                             if (xrwijzytesdfpioq.ziwgrbydnjojekxy(
                                                                                     var130
@@ -5728,7 +5746,7 @@ public class InvManager extends Module {
                                                                 int var93 = var92.intValue();
                                                                 if (var37 <= var93) {
                                                                     var130 = m2074(var130, 1991861402);
-                                                                    return (boolean)((byte)(1784688157 ^ var130));
+                                                                    return (((byte)(1784688157 ^ var130)) != 0);
                                                                 }
 
                                                                 if (xrwijzytesdfpioq.ziwgrbydnjojekxy(var130)
@@ -6030,7 +6048,7 @@ public class InvManager extends Module {
                                                                     int var100 = var116;
                                                                     if (var43 >= var100) {
                                                                         var130 = m2074(var130, 755529947);
-                                                                        return (boolean)((byte)(1784688157 ^ var130));
+                                                                        return (((byte)(1784688157 ^ var130)) != 0);
                                                                     }
 
                                                                     if (xrwijzytesdfpioq.ziwgrbydnjojekxy(var130)
@@ -6094,7 +6112,7 @@ public class InvManager extends Module {
                                                                         if (xrwijzytesdfpioq.ziwgrbydnjojekxy(var130)
                                                                             == -2120940973) {
                                                                             var130 = 513552541 ^ var130;
-                                                                            return (boolean)((byte)(1856934102 ^ var130));
+                                                                            return (((byte)(1856934102 ^ var130)) != 0);
                                                                         }
                                                                         break label547;
                                                                     }
@@ -6145,7 +6163,7 @@ public class InvManager extends Module {
                                                                 var130 = 1490997652 ^ var130;
                                                                 ItemStack var61 = var118;
                                                                 Item var62 = var61.getItem();
-                                                                byte var63 = var62 instanceof ItemBlock;
+                                                                byte var63 = (byte)((var62 instanceof ItemBlock) ? 1 : 0);
                                                                 if (var63 != (679959799 ^ var130)) {
                                                                     if (xrwijzytesdfpioq.ziwgrbydnjojekxy(var130)
                                                                         != 1144711097) {
@@ -6164,9 +6182,11 @@ public class InvManager extends Module {
                                                                     ItemBlock var66 = (ItemBlock)var65;
                                                                     Block var67 = var66.getBlock();
                                                                     byte var103 = (byte)(1253556968 ^ var130);
-                                                                    byte var68 = BlockUtils.isValidBlock(
-                                                                        var67, (boolean)var103
-                                                                    );
+                                                                    byte var68 = (byte)((BlockUtils.isValidBlock(
+                                                                        var67, (var103 != 0)
+                                                                    )) ? 1 : 0);
+
+
                                                                     if (var68 != (1253556969 ^ var130)) {
                                                                         if (xrwijzytesdfpioq.ziwgrbydnjojekxy(var130)
                                                                             != 1438521162) {
@@ -6188,7 +6208,7 @@ public class InvManager extends Module {
                                                                         String var106 = var105.toLowerCase();
                                                                         Class var114 = var106.getClass();
                                                                         Predicate var107 = var106::contains;
-                                                                        byte var72 = var71.noneMatch(var107);
+                                                                        byte var72 = (byte)((var71.noneMatch(var107)) ? 1 : 0);
                                                                         if (var72 != (617100645 ^ var130)) {
                                                                             if (xrwijzytesdfpioq.ziwgrbydnjojekxy(
                                                                                     var130
@@ -6428,7 +6448,7 @@ public class InvManager extends Module {
                                             var34.m2054(var89, var113);
                                             if (xrwijzytesdfpioq.ziwgrbydnjojekxy(var130) == -1127730239) {
                                                 var130 = 489101853 ^ var130;
-                                                return (boolean)((byte)(717102180 ^ var130));
+                                                return (((byte)(717102180 ^ var130)) != 0);
                                             }
                                         }
 
@@ -6660,7 +6680,7 @@ public class InvManager extends Module {
 
                             var57 ^= 1865883073;
                             Slot var18 = var8;
-                            byte var19 = var18.getHasStack();
+                            byte var19 = (byte)((var18.getHasStack()) ? 1 : 0);
                             if (var19 != (1131302943 ^ var57)) {
                                 if (xrwijzytesdfpioq.ziwgrbydnjojekxy(var57) != 460488954) {
                                     break label368;
@@ -6670,7 +6690,7 @@ public class InvManager extends Module {
                                 Slot var20 = var8;
                                 ItemStack var21 = var20.getStack();
                                 Item var22 = var21.getItem();
-                                byte var23 = var22 instanceof ItemAppleGold;
+                                byte var23 = (byte)((var22 instanceof ItemAppleGold) ? 1 : 0);
                                 if (var23 != (999766596 ^ var57)) {
                                     if (xrwijzytesdfpioq.ziwgrbydnjojekxy(var57) != -591801823) {
                                         break label411;
@@ -6722,7 +6742,7 @@ public class InvManager extends Module {
                                                 byte var49 = (byte)(-20549858 ^ var57);
                                                 if (var29 == var49) {
                                                     var57 = 443784379 ^ var57;
-                                                    return (boolean)((byte)(457837658 ^ var57));
+                                                    return (((byte)(457837658 ^ var57)) != 0);
                                                 }
 
                                                 if (xrwijzytesdfpioq.ziwgrbydnjojekxy(var57) != 164398856) {
@@ -6746,7 +6766,7 @@ public class InvManager extends Module {
                                                 var30.m2054(var50, var54);
                                                 if (xrwijzytesdfpioq.ziwgrbydnjojekxy(var57) == -1321230575) {
                                                     var57 = 1250263410 ^ var57;
-                                                    return (boolean)((byte)(2091020945 ^ var57));
+                                                    return (((byte)(2091020945 ^ var57)) != 0);
                                                 }
                                                 break label289;
                                             case 252422734:
@@ -6882,7 +6902,7 @@ public class InvManager extends Module {
                                         var57 ^= 724414897;
                                         ItemStack var40 = var10;
                                         Item var41 = var40.getItem();
-                                        byte var42 = var41 instanceof ItemAppleGold;
+                                        byte var42 = (byte)((var41 instanceof ItemAppleGold) ? 1 : 0);
                                         if (var42 != (491635054 ^ var57)) {
                                             if (xrwijzytesdfpioq.ziwgrbydnjojekxy(var57) != -361886864) {
                                                 do {
@@ -7130,7 +7150,7 @@ public class InvManager extends Module {
                                     byte var2 = (byte)(1890170269 ^ var40);
                                     if (var7 >= var2) {
                                         var40 = m2074(var40, 52982604);
-                                        return (boolean)((byte)(1937884924 ^ var40));
+                                        return (((byte)(1937884924 ^ var40)) != 0);
                                     }
 
                                     if (xrwijzytesdfpioq.ziwgrbydnjojekxy(var40) != -2058506877) {
@@ -7247,7 +7267,7 @@ public class InvManager extends Module {
                                                         int var25 = var4;
                                                         byte var34 = (byte)(1859539520 ^ var40);
                                                         byte var3 = (byte)(1859539521 ^ var40);
-                                                        InventoryUtils.click(var25, var34, (boolean)var3);
+                                                        InventoryUtils.click(var25, var34, (var3 != 0));
                                                         if (xrwijzytesdfpioq.ziwgrbydnjojekxy(var40) != 1991414275) {
                                                             break label326;
                                                         }
@@ -7262,7 +7282,7 @@ public class InvManager extends Module {
                                                             var28.reset();
                                                             if (xrwijzytesdfpioq.ziwgrbydnjojekxy(var40) == -452130525) {
                                                                 var40 = 1948510829 ^ var40;
-                                                                return (boolean)((byte)(142756680 ^ var40));
+                                                                return (((byte)(142756680 ^ var40)) != 0);
                                                             }
                                                             break label326;
                                                         }
@@ -7566,7 +7586,7 @@ public class InvManager extends Module {
 
                                         var29 = 1677155593 ^ var29;
                                         InvManager var9 = this;
-                                        byte var10 = var9.m2055();
+                                        byte var10 = (byte)((var9.m2055()) ? 1 : 0);
                                         if (var10 != (534369188 ^ var29)) {
                                             if (xrwijzytesdfpioq.ziwgrbydnjojekxy(var29) == -20013792) {
                                                 var29 = 447164707 ^ var29;
@@ -7606,7 +7626,7 @@ public class InvManager extends Module {
                                             ItemStack var26 = var7;
                                             int var3 = var5;
                                             byte var4 = (byte)(2051776983 ^ var29);
-                                            byte var19 = var18.isBadItem(var26, var3, (boolean)var4);
+                                            byte var19 = (byte)((var18.isBadItem(var26, var3, (var4 != 0))) ? 1 : 0);
                                             if (var19 != (2051776983 ^ var29)) {
                                                 if (xrwijzytesdfpioq.ziwgrbydnjojekxy(var29) != -765653317) {
                                                     break label245;
@@ -7868,7 +7888,7 @@ public class InvManager extends Module {
 
                                 var40 ^= 1743958401;
                                 Item var12 = var5;
-                                byte var13 = var12 instanceof ItemSword;
+                                byte var13 = (byte)((var12 instanceof ItemSword) ? 1 : 0);
                                 if (var13 != (951888787 ^ var40)) {
                                     if (xrwijzytesdfpioq.ziwgrbydnjojekxy(var40) != -974824295) {
                                         break label112;
@@ -8011,7 +8031,7 @@ public class InvManager extends Module {
             var68 = 113078704 ^ var68;
             ItemStack var1 = par0;
             Item var7 = var1.getItem();
-            byte var8 = var7 instanceof ItemArmor;
+            byte var8 = (byte)((var7 instanceof ItemArmor) ? 1 : 0);
             if (var8 == (1719697859 ^ var68)) {
                 if (xrwijzytesdfpioq.ziwgrbydnjojekxy(var68) == 872680987) {
                     var68 = 1972145968 ^ var68;
@@ -8219,7 +8239,7 @@ public class InvManager extends Module {
                                                         var85 = 1054898147 ^ var85;
                                                         ItemStack var2 = par0;
                                                         Item var7 = var2.getItem();
-                                                        byte var8 = var7 instanceof ItemTool;
+                                                        byte var8 = (byte)((var7 instanceof ItemTool) ? 1 : 0);
                                                         if (var8 == (111558225 ^ var85)) {
                                                             if (xrwijzytesdfpioq.ziwgrbydnjojekxy(var85) == 892465800) {
                                                                 var85 = 906118859 ^ var85;
@@ -8249,7 +8269,7 @@ public class InvManager extends Module {
 
                                                         var85 = 595118890 ^ var85;
                                                         ItemTool var17 = var5;
-                                                        byte var18 = var17 instanceof ItemPickaxe;
+                                                        byte var18 = (byte)((var17 instanceof ItemPickaxe) ? 1 : 0);
                                                         float var73;
                                                         if (var18 != (2005487427 ^ var85)) {
                                                             if (xrwijzytesdfpioq.ziwgrbydnjojekxy(var85) != -1135969765
@@ -8265,7 +8285,7 @@ public class InvManager extends Module {
                                                             float var36 = var35.getStrVsBlock(var56, var69);
                                                             String var57 = var6;
                                                             String var70 = wuejxckvhs(m2064(), var85);
-                                                            byte var58 = var57.contains(var70);
+                                                            byte var58 = (byte)((var57.contains(var70)) ? 1 : 0);
                                                             byte var60;
                                                             if (var58 != (264025359 ^ var85)) {
                                                                 if (xrwijzytesdfpioq.ziwgrbydnjojekxy(var85)
@@ -8447,7 +8467,7 @@ public class InvManager extends Module {
                                                             }
 
                                                             ItemTool var19 = var5;
-                                                            byte var20 = var19 instanceof ItemSpade;
+                                                            byte var20 = (byte)((var19 instanceof ItemSpade) ? 1 : 0);
                                                             if (var20 != (1724233935 ^ var85)) {
                                                                 if (xrwijzytesdfpioq.ziwgrbydnjojekxy(var85)
                                                                     != 908969595) {
@@ -8473,7 +8493,7 @@ public class InvManager extends Module {
                                                                 float var22 = var21.getStrVsBlock(var3, var4);
                                                                 String var38 = var6;
                                                                 String var62 = wuejxckvhs(m2066(), var85);
-                                                                byte var39 = var38.contains(var62);
+                                                                byte var39 = (byte)((var38.contains(var62)) ? 1 : 0);
                                                                 byte var61;
                                                                 if (var39 != (767368598 ^ var85)) {
                                                                     if (xrwijzytesdfpioq.ziwgrbydnjojekxy(var85)
@@ -8615,7 +8635,7 @@ public class InvManager extends Module {
                                                             } else {
                                                                 var85 = 1481400729 ^ var85;
                                                                 ItemTool var29 = var5;
-                                                                byte var30 = var29 instanceof ItemAxe;
+                                                                byte var30 = (byte)((var29 instanceof ItemAxe) ? 1 : 0);
                                                                 if (var30 == (1049221462 ^ var85)) {
                                                                     var85 = m2074(var85, 761279012);
                                                                     return 1.0F;
@@ -8633,7 +8653,7 @@ public class InvManager extends Module {
                                                                 float var33 = var32.getStrVsBlock(var51, var67);
                                                                 String var52 = var6;
                                                                 String var68 = wuejxckvhs(m2065(), var85);
-                                                                byte var53 = var52.contains(var68);
+                                                                byte var53 = (byte)((var52.contains(var68)) ? 1 : 0);
                                                                 byte var55;
                                                                 if (var53 != (1739254474 ^ var85)) {
                                                                     if (xrwijzytesdfpioq.ziwgrbydnjojekxy(var85)
@@ -9050,7 +9070,7 @@ public class InvManager extends Module {
             var39 = 1887158218 ^ var39;
             ItemStack var2 = par0;
             Item var6 = var2.getItem();
-            byte var7 = var6 instanceof ItemBow;
+            byte var7 = (byte)((var6 instanceof ItemBow) ? 1 : 0);
             if (var7 == (1524259588 ^ var39)) {
                 if (xrwijzytesdfpioq.ziwgrbydnjojekxy(var39) == -690825182) {
                     var39 = 1152357663 ^ var39;
@@ -9252,9 +9272,11 @@ public class InvManager extends Module {
                                                                                                                                                         String var5 = var8;
                                                                                                                                                         Class var217 = var5.getClass();
                                                                                                                                                         Predicate var173 = var5::contains;
-                                                                                                                                                        byte var25 = var24.anyMatch(
+                                                                                                                                                        byte var25 = (byte)((var24.anyMatch(
                                                                                                                                                             var173
-                                                                                                                                                        );
+                                                                                                                                                        )) ? 1 : 0);
+
+
                                                                                                                                                         if (var25
                                                                                                                                                             != (
                                                                                                                                                                 592443789
@@ -9280,7 +9302,7 @@ public class InvManager extends Module {
                                                                                                                                                             1669380509
                                                                                                                                                         );
                                                                                                                                                         Item var27 = var7;
-                                                                                                                                                        byte var28 = var27 instanceof ItemBlock;
+                                                                                                                                                        byte var28 = (byte)((var27 instanceof ItemBlock) ? 1 : 0);
                                                                                                                                                         if (var28
                                                                                                                                                             != (
                                                                                                                                                                 1087324176
@@ -9305,10 +9327,13 @@ public class InvManager extends Module {
                                                                                                                                                                 1908918796
                                                                                                                                                                     ^ var242
                                                                                                                                                             );
-                                                                                                                                                            byte var32 = BlockUtils.isValidBlock(
+                                                                                                                                                            byte var32 = (byte)((BlockUtils.isValidBlock(
                                                                                                                                                                 var31,
-                                                                                                                                                                (boolean)var174
-                                                                                                                                                            );
+                                                                                                                                                                (var174 != 0)
+                                                                                                                                                            )) ? 1 : 0);
+
+
+
                                                                                                                                                             if (var32
                                                                                                                                                                 != (
                                                                                                                                                                     1908918797
@@ -9329,7 +9354,7 @@ public class InvManager extends Module {
                                                                                                                                                                  {
                                                                                                                                                                     var242 = 2013640428
                                                                                                                                                                         ^ var242;
-                                                                                                                                                                    return (boolean)var434;
+                                                                                                                                                                    return (var434 != 0);
                                                                                                                                                                 }
                                                                                                                                                                 break label2202;
                                                                                                                                                             }
@@ -9394,7 +9419,7 @@ public class InvManager extends Module {
                                                                                                                                                                      {
                                                                                                                                                                         var242 = 1523635883
                                                                                                                                                                             ^ var242;
-                                                                                                                                                                        return (boolean)var33;
+                                                                                                                                                                        return (var33 != 0);
                                                                                                                                                                     }
                                                                                                                                                                     break label1987;
                                                                                                                                                                 }
@@ -9421,7 +9446,7 @@ public class InvManager extends Module {
                                                                                                                                                             }
                                                                                                                                                         }
 
-                                                                                                                                                        byte var34 = par2;
+                                                                                                                                                        byte var34 = (byte)((par2) ? 1 : 0);
                                                                                                                                                         if (var34
                                                                                                                                                             == (
                                                                                                                                                                 977588971
@@ -9440,7 +9465,7 @@ public class InvManager extends Module {
 
                                                                                                                                                             var242 ^= 376852768;
                                                                                                                                                             Item var35 = var7;
-                                                                                                                                                            byte var36 = var35 instanceof ItemSword;
+                                                                                                                                                            byte var36 = (byte)((var35 instanceof ItemSword) ? 1 : 0);
                                                                                                                                                             if (var36
                                                                                                                                                                 != (
                                                                                                                                                                     741508043
@@ -9483,9 +9508,11 @@ public class InvManager extends Module {
                                                                                                                                                                     ^ var242;
                                                                                                                                                                 InvManager var167 = this;
                                                                                                                                                                 ItemStack var216 = par0;
-                                                                                                                                                                byte var168 = var167.m2040(
+                                                                                                                                                                byte var168 = (byte)((var167.m2040(
                                                                                                                                                                     var216
-                                                                                                                                                                );
+                                                                                                                                                                )) ? 1 : 0);
+
+
                                                                                                                                                                 if (var168
                                                                                                                                                                     != (
                                                                                                                                                                         1805002427
@@ -9509,7 +9536,7 @@ public class InvManager extends Module {
                                                                                                                                                                      {
                                                                                                                                                                         var242 = 1721219070
                                                                                                                                                                             ^ var242;
-                                                                                                                                                                        return (boolean)var437;
+                                                                                                                                                                        return (var437 != 0);
                                                                                                                                                                     }
                                                                                                                                                                     break label1997;
                                                                                                                                                                 }
@@ -9603,7 +9630,7 @@ public class InvManager extends Module {
                                                                                                                                                                  {
                                                                                                                                                                     var242 = 1140508001
                                                                                                                                                                         ^ var242;
-                                                                                                                                                                    return (boolean)var169;
+                                                                                                                                                                    return (var169 != 0);
                                                                                                                                                                 }
                                                                                                                                                                 break label1975;
                                                                                                                                                             }
@@ -9627,7 +9654,7 @@ public class InvManager extends Module {
                                                                                                                                                             }
 
                                                                                                                                                             Item var37 = var7;
-                                                                                                                                                            byte var38 = var37 instanceof ItemPickaxe;
+                                                                                                                                                            byte var38 = (byte)((var37 instanceof ItemPickaxe) ? 1 : 0);
                                                                                                                                                             if (var38
                                                                                                                                                                 != (
                                                                                                                                                                     541912547
@@ -9648,10 +9675,13 @@ public class InvManager extends Module {
                                                                                                                                                                 InvManager var39 = this;
                                                                                                                                                                 ItemStack var175 = par0;
                                                                                                                                                                 Class<ItemPickaxe> var218 = ItemPickaxe.class;
-                                                                                                                                                                byte var40 = var39.m2041(
+                                                                                                                                                                byte var40 = (byte)((var39.m2041(
                                                                                                                                                                     var175,
                                                                                                                                                                     var218
-                                                                                                                                                                );
+                                                                                                                                                                )) ? 1 : 0);
+
+
+
                                                                                                                                                                 if (var40
                                                                                                                                                                     == (
                                                                                                                                                                         1029419495
@@ -9728,11 +9758,11 @@ public class InvManager extends Module {
                                                                                                                                                                                 case 160216799:
                                                                                                                                                                                     var242 = 962330494
                                                                                                                                                                                         ^ var242;
-                                                                                                                                                                                    return (boolean)var439;
+                                                                                                                                                                                    return (var439 != 0);
                                                                                                                                                                                 case 714356169:
                                                                                                                                                                                     break;
                                                                                                                                                                                 case 732393774:
-                                                                                                                                                                                    return (boolean)var439;
+                                                                                                                                                                                    return (var439 != 0);
                                                                                                                                                                                 case 1424325536:
                                                                                                                                                                                 default:
                                                                                                                                                                                     break label2004;
@@ -9771,7 +9801,7 @@ public class InvManager extends Module {
                                                                                                                                                                  {
                                                                                                                                                                     var242 = 1563092605
                                                                                                                                                                         ^ var242;
-                                                                                                                                                                    return (boolean)var171;
+                                                                                                                                                                    return (var171 != 0);
                                                                                                                                                                 }
                                                                                                                                                                 break label2175;
                                                                                                                                                             }
@@ -9794,7 +9824,7 @@ public class InvManager extends Module {
                                                                                                                                                             }
 
                                                                                                                                                             Item var41 = var7;
-                                                                                                                                                            byte var42 = var41 instanceof ItemAxe;
+                                                                                                                                                            byte var42 = (byte)((var41 instanceof ItemAxe) ? 1 : 0);
                                                                                                                                                             if (var42
                                                                                                                                                                 != (
                                                                                                                                                                     929671807
@@ -9812,10 +9842,13 @@ public class InvManager extends Module {
                                                                                                                                                                     InvManager var164 = this;
                                                                                                                                                                     ItemStack var215 = par0;
                                                                                                                                                                     Class<ItemAxe> var236 = ItemAxe.class;
-                                                                                                                                                                    byte var165 = var164.m2041(
+                                                                                                                                                                    byte var165 = (byte)((var164.m2041(
                                                                                                                                                                         var215,
                                                                                                                                                                         var236
-                                                                                                                                                                    );
+                                                                                                                                                                    )) ? 1 : 0);
+
+
+
                                                                                                                                                                     if (var165
                                                                                                                                                                         != (
                                                                                                                                                                             584889649
@@ -9836,7 +9869,7 @@ public class InvManager extends Module {
                                                                                                                                                                          {
                                                                                                                                                                             var242 = 629454784
                                                                                                                                                                                 ^ var242;
-                                                                                                                                                                            return (boolean)var436;
+                                                                                                                                                                            return (var436 != 0);
                                                                                                                                                                         }
                                                                                                                                                                         break label2000;
                                                                                                                                                                     }
@@ -9943,7 +9976,7 @@ public class InvManager extends Module {
                                                                                                                                                                      {
                                                                                                                                                                         var242 = 492542424
                                                                                                                                                                             ^ var242;
-                                                                                                                                                                        return (boolean)var166;
+                                                                                                                                                                        return (var166 != 0);
                                                                                                                                                                     }
                                                                                                                                                                     break label1976;
                                                                                                                                                                 }
@@ -9969,7 +10002,7 @@ public class InvManager extends Module {
                                                                                                                                                             }
 
                                                                                                                                                             Item var43 = var7;
-                                                                                                                                                            byte var44 = var43 instanceof ItemSpade;
+                                                                                                                                                            byte var44 = (byte)((var43 instanceof ItemSpade) ? 1 : 0);
                                                                                                                                                             if (var44
                                                                                                                                                                 != (
                                                                                                                                                                     1245430029
@@ -9990,10 +10023,13 @@ public class InvManager extends Module {
                                                                                                                                                                 InvManager var162 = this;
                                                                                                                                                                 ItemStack var214 = par0;
                                                                                                                                                                 Class<ItemSpade> var235 = ItemSpade.class;
-                                                                                                                                                                byte var163 = var162.m2041(
+                                                                                                                                                                byte var163 = (byte)((var162.m2041(
                                                                                                                                                                     var214,
                                                                                                                                                                     var235
-                                                                                                                                                                );
+                                                                                                                                                                )) ? 1 : 0);
+
+
+
                                                                                                                                                                 if (var163
                                                                                                                                                                     == (
                                                                                                                                                                         1317780132
@@ -10111,7 +10147,7 @@ public class InvManager extends Module {
 
                                                                                                                                                                             var242 = 739212355
                                                                                                                                                                                 ^ var242;
-                                                                                                                                                                            return (boolean)var438;
+                                                                                                                                                                            return (var438 != 0);
                                                                                                                                                                         }
                                                                                                                                                                     }
                                                                                                                                                                     break label2203;
@@ -10130,7 +10166,7 @@ public class InvManager extends Module {
                                                                                                                                                                  {
                                                                                                                                                                     var242 = 108344623
                                                                                                                                                                         ^ var242;
-                                                                                                                                                                    return (boolean)var170;
+                                                                                                                                                                    return (var170 != 0);
                                                                                                                                                                 }
                                                                                                                                                                 break label2204;
                                                                                                                                                             }
@@ -10152,7 +10188,7 @@ public class InvManager extends Module {
                                                                                                                                                             }
 
                                                                                                                                                             Item var45 = var7;
-                                                                                                                                                            byte var46 = var45 instanceof ItemArmor;
+                                                                                                                                                            byte var46 = (byte)((var45 instanceof ItemArmor) ? 1 : 0);
                                                                                                                                                             if (var46
                                                                                                                                                                 != (
                                                                                                                                                                     1125784206
@@ -10181,10 +10217,13 @@ public class InvManager extends Module {
                                                                                                                                                                 );
                                                                                                                                                                 int var222 = var221
                                                                                                                                                                     + var6;
-                                                                                                                                                                byte var48 = var47.m2043(
+                                                                                                                                                                byte var48 = (byte)((var47.m2043(
                                                                                                                                                                     var176,
                                                                                                                                                                     var222
-                                                                                                                                                                );
+                                                                                                                                                                )) ? 1 : 0);
+
+
+
                                                                                                                                                                 if (var48
                                                                                                                                                                     != (
                                                                                                                                                                         1896721775
@@ -10221,7 +10260,7 @@ public class InvManager extends Module {
                                                                                                                                                                      {
                                                                                                                                                                         var242 = 504040759
                                                                                                                                                                             ^ var242;
-                                                                                                                                                                        return (boolean)var440;
+                                                                                                                                                                        return (var440 != 0);
                                                                                                                                                                     }
                                                                                                                                                                     break label2177;
                                                                                                                                                                 }
@@ -10304,7 +10343,7 @@ public class InvManager extends Module {
                                                                                                                                                                             var242,
                                                                                                                                                                             89415483
                                                                                                                                                                         );
-                                                                                                                                                                        return (boolean)var172;
+                                                                                                                                                                        return (var172 != 0);
                                                                                                                                                                     }
                                                                                                                                                                     break label2176;
                                                                                                                                                                 }
@@ -10346,7 +10385,7 @@ public class InvManager extends Module {
                                                                                                                                                             }
                                                                                                                                                         }
 
-                                                                                                                                                        byte var49 = par2;
+                                                                                                                                                        byte var49 = (byte)((par2) ? 1 : 0);
                                                                                                                                                         if (var49
                                                                                                                                                             == (
                                                                                                                                                                 1255593069
@@ -10371,9 +10410,11 @@ public class InvManager extends Module {
                                                                                                                                                             var242 ^= 1489313826;
                                                                                                                                                             InvManager var50 = this;
                                                                                                                                                             ItemStack var177 = par0;
-                                                                                                                                                            byte var51 = var50.m2040(
+                                                                                                                                                            byte var51 = (byte)((var50.m2040(
                                                                                                                                                                 var177
-                                                                                                                                                            );
+                                                                                                                                                            )) ? 1 : 0);
+
+
                                                                                                                                                             if (var51
                                                                                                                                                                 != (
                                                                                                                                                                     303297615
@@ -10387,15 +10428,21 @@ public class InvManager extends Module {
                                                                                                                                                                     )) {
                                                                                                                                                                         case 50772810:
                                                                                                                                                                             var242 ^= 646511807;
-                                                                                                                                                                            return (boolean)((byte)(
+                                                                                                                                                                            return (((byte)(
                                                                                                                                                                                 882575600
                                                                                                                                                                                     ^ var242
-                                                                                                                                                                            ));
+                                                                                                                                                                            )) != 0);
+
+
+
                                                                                                                                                                         case 216462308:
-                                                                                                                                                                            return (boolean)((byte)(
+                                                                                                                                                                            return (((byte)(
                                                                                                                                                                                 882575600
                                                                                                                                                                                     ^ var242
-                                                                                                                                                                            ));
+                                                                                                                                                                            )) != 0);
+
+
+
                                                                                                                                                                         case 1129174630:
                                                                                                                                                                             break;
                                                                                                                                                                         case 1144864331:
@@ -10419,10 +10466,13 @@ public class InvManager extends Module {
                                                                                                                                                             InvManager var52 = this;
                                                                                                                                                             ItemStack var178 = par0;
                                                                                                                                                             Class<ItemAxe> var223 = ItemAxe.class;
-                                                                                                                                                            byte var53 = var52.m2041(
+                                                                                                                                                            byte var53 = (byte)((var52.m2041(
                                                                                                                                                                 var178,
                                                                                                                                                                 var223
-                                                                                                                                                            );
+                                                                                                                                                            )) ? 1 : 0);
+
+
+
                                                                                                                                                             if (var53
                                                                                                                                                                 != (
                                                                                                                                                                     2015263685
@@ -10432,10 +10482,13 @@ public class InvManager extends Module {
                                                                                                                                                              {
                                                                                                                                                                 var242 = 1283814197
                                                                                                                                                                     ^ var242;
-                                                                                                                                                                return (boolean)((byte)(
+                                                                                                                                                                return (((byte)(
                                                                                                                                                                     882575600
                                                                                                                                                                         ^ var242
-                                                                                                                                                                ));
+                                                                                                                                                                )) != 0);
+
+
+
                                                                                                                                                             }
 
                                                                                                                                                             if (xrwijzytesdfpioq.ziwgrbydnjojekxy(
@@ -10452,10 +10505,13 @@ public class InvManager extends Module {
                                                                                                                                                             InvManager var54 = this;
                                                                                                                                                             ItemStack var179 = par0;
                                                                                                                                                             Class<ItemPickaxe> var224 = ItemPickaxe.class;
-                                                                                                                                                            byte var55 = var54.m2041(
+                                                                                                                                                            byte var55 = (byte)((var54.m2041(
                                                                                                                                                                 var179,
                                                                                                                                                                 var224
-                                                                                                                                                            );
+                                                                                                                                                            )) ? 1 : 0);
+
+
+
                                                                                                                                                             if (var55
                                                                                                                                                                 != (
                                                                                                                                                                     1991815507
@@ -10467,10 +10523,13 @@ public class InvManager extends Module {
                                                                                                                                                                     var242,
                                                                                                                                                                     1109637539
                                                                                                                                                                 );
-                                                                                                                                                                return (boolean)((byte)(
+                                                                                                                                                                return (((byte)(
                                                                                                                                                                     882575600
                                                                                                                                                                         ^ var242
-                                                                                                                                                                ));
+                                                                                                                                                                )) != 0);
+
+
+
                                                                                                                                                             }
 
                                                                                                                                                             if (xrwijzytesdfpioq.ziwgrbydnjojekxy(
@@ -10519,9 +10578,11 @@ public class InvManager extends Module {
 
                                                                                                                                                             var242 = 1638575347
                                                                                                                                                                 ^ var242;
-                                                                                                                                                            byte var57 = var56.m2042(
+                                                                                                                                                            byte var57 = (byte)((var56.m2042(
                                                                                                                                                                 var180
-                                                                                                                                                            );
+                                                                                                                                                            )) ? 1 : 0);
+
+
                                                                                                                                                             if (var57
                                                                                                                                                                 != (
                                                                                                                                                                     275438654
@@ -10531,10 +10592,13 @@ public class InvManager extends Module {
                                                                                                                                                              {
                                                                                                                                                                 var242 = 619828430
                                                                                                                                                                     ^ var242;
-                                                                                                                                                                return (boolean)((byte)(
+                                                                                                                                                                return (((byte)(
                                                                                                                                                                     882575600
                                                                                                                                                                         ^ var242
-                                                                                                                                                                ));
+                                                                                                                                                                )) != 0);
+
+
+
                                                                                                                                                             }
 
                                                                                                                                                             if (xrwijzytesdfpioq.ziwgrbydnjojekxy(
@@ -10551,10 +10615,13 @@ public class InvManager extends Module {
                                                                                                                                                             InvManager var58 = this;
                                                                                                                                                             ItemStack var181 = par0;
                                                                                                                                                             Class<ItemSpade> var225 = ItemSpade.class;
-                                                                                                                                                            byte var59 = var58.m2041(
+                                                                                                                                                            byte var59 = (byte)((var58.m2041(
                                                                                                                                                                 var181,
                                                                                                                                                                 var225
-                                                                                                                                                            );
+                                                                                                                                                            )) ? 1 : 0);
+
+
+
                                                                                                                                                             if (var59
                                                                                                                                                                 != (
                                                                                                                                                                     726316559
@@ -10570,10 +10637,13 @@ public class InvManager extends Module {
                                                                                                                                                                  {
                                                                                                                                                                     var242 = 533839615
                                                                                                                                                                         ^ var242;
-                                                                                                                                                                    return (boolean)((byte)(
+                                                                                                                                                                    return (((byte)(
                                                                                                                                                                         882575600
                                                                                                                                                                             ^ var242
-                                                                                                                                                                    ));
+                                                                                                                                                                    )) != 0);
+
+
+
                                                                                                                                                                 }
                                                                                                                                                                 break label1986;
                                                                                                                                                             }
@@ -10583,7 +10653,7 @@ public class InvManager extends Module {
                                                                                                                                                                 382579603
                                                                                                                                                             );
                                                                                                                                                             Item var60 = var7;
-                                                                                                                                                            byte var61 = var60 instanceof ItemArmor;
+                                                                                                                                                            byte var61 = (byte)((var60 instanceof ItemArmor) ? 1 : 0);
                                                                                                                                                             if (var61
                                                                                                                                                                 == (
                                                                                                                                                                     1032258972
@@ -10785,9 +10855,11 @@ public class InvManager extends Module {
                                                                                                                                                                             ItemStack var72 = par0;
                                                                                                                                                                             String var73 = var72.getUnlocalizedName();
                                                                                                                                                                             String var186 = var12;
-                                                                                                                                                                            byte var74 = var73.contains(
+                                                                                                                                                                            byte var74 = (byte)((var73.contains(
                                                                                                                                                                                 var186
-                                                                                                                                                                            );
+                                                                                                                                                                            )) ? 1 : 0);
+
+
                                                                                                                                                                             if (var74
                                                                                                                                                                                 != (
                                                                                                                                                                                     405211990
@@ -10927,10 +10999,13 @@ public class InvManager extends Module {
                                                                                                                                                                         InvManager var78 = this;
                                                                                                                                                                         ItemStack var189 = par0;
                                                                                                                                                                         int var227 = var10;
-                                                                                                                                                                        byte var79 = var78.m2043(
+                                                                                                                                                                        byte var79 = (byte)((var78.m2043(
                                                                                                                                                                             var189,
                                                                                                                                                                             var227
-                                                                                                                                                                        );
+                                                                                                                                                                        )) ? 1 : 0);
+
+
+
                                                                                                                                                                         if (var79
                                                                                                                                                                             != (
                                                                                                                                                                                 540833628
@@ -10946,10 +11021,13 @@ public class InvManager extends Module {
                                                                                                                                                                              {
                                                                                                                                                                                 var242 = 1326311999
                                                                                                                                                                                     ^ var242;
-                                                                                                                                                                                return (boolean)((byte)(
+                                                                                                                                                                                return (((byte)(
                                                                                                                                                                                     1865522531
                                                                                                                                                                                         ^ var242
-                                                                                                                                                                                ));
+                                                                                                                                                                                )) != 0);
+
+
+
                                                                                                                                                                             }
                                                                                                                                                                             break label1984;
                                                                                                                                                                         }
@@ -11196,7 +11274,7 @@ public class InvManager extends Module {
 
                                                                                                                                                         var242 = 27326296
                                                                                                                                                             ^ var242;
-                                                                                                                                                        byte var89 = par2;
+                                                                                                                                                        byte var89 = (byte)((par2) ? 1 : 0);
                                                                                                                                                         if (var89
                                                                                                                                                             == (
                                                                                                                                                                 1505871120
@@ -11273,9 +11351,11 @@ public class InvManager extends Module {
                                                                                                                                                                 InvManager var91 = this;
                                                                                                                                                                 InvManager.ItemType var191 = InvManager.ItemType.WEAPON;
                                                                                                                                                                 ItemStack var192 = var191.getStackInSlot();
-                                                                                                                                                                byte var92 = var91.m2040(
+                                                                                                                                                                byte var92 = (byte)((var91.m2040(
                                                                                                                                                                     var192
-                                                                                                                                                                );
+                                                                                                                                                                )) ? 1 : 0);
+
+
                                                                                                                                                                 if (var92
                                                                                                                                                                     != (
                                                                                                                                                                         798478743
@@ -11288,16 +11368,22 @@ public class InvManager extends Module {
                                                                                                                                                                             var242
                                                                                                                                                                         )) {
                                                                                                                                                                             case 192739508:
-                                                                                                                                                                                return (boolean)((byte)(
+                                                                                                                                                                                return (((byte)(
                                                                                                                                                                                     1979379556
                                                                                                                                                                                         ^ var242
-                                                                                                                                                                                ));
+                                                                                                                                                                                )) != 0);
+
+
+
                                                                                                                                                                             case 204867971:
                                                                                                                                                                                 var242 ^= 1517108979;
-                                                                                                                                                                                return (boolean)((byte)(
+                                                                                                                                                                                return (((byte)(
                                                                                                                                                                                     1979379556
                                                                                                                                                                                         ^ var242
-                                                                                                                                                                                ));
+                                                                                                                                                                                )) != 0);
+
+
+
                                                                                                                                                                             case 381034495:
                                                                                                                                                                                 break;
                                                                                                                                                                             case 1811080702:
@@ -11367,10 +11453,13 @@ public class InvManager extends Module {
                                                                                                                                                                 var242 ^= 1874214065;
                                                                                                                                                                 ItemStack var195 = var194.getStackInSlot();
                                                                                                                                                                 Class<ItemPickaxe> var228 = ItemPickaxe.class;
-                                                                                                                                                                byte var95 = var94.m2041(
+                                                                                                                                                                byte var95 = (byte)((var94.m2041(
                                                                                                                                                                     var195,
                                                                                                                                                                     var228
-                                                                                                                                                                );
+                                                                                                                                                                )) ? 1 : 0);
+
+
+
                                                                                                                                                                 if (var95
                                                                                                                                                                     != (
                                                                                                                                                                         2054593363
@@ -11379,10 +11468,13 @@ public class InvManager extends Module {
                                                                                                                                                                     )
                                                                                                                                                                  {
                                                                                                                                                                     var242 ^= 260863031;
-                                                                                                                                                                    return (boolean)((byte)(
+                                                                                                                                                                    return (((byte)(
                                                                                                                                                                         1979379556
                                                                                                                                                                             ^ var242
-                                                                                                                                                                    ));
+                                                                                                                                                                    )) != 0);
+
+
+
                                                                                                                                                                 }
 
                                                                                                                                                                 if (xrwijzytesdfpioq.ziwgrbydnjojekxy(
@@ -11430,10 +11522,13 @@ public class InvManager extends Module {
                                                                                                                                                                     ^ var242;
                                                                                                                                                                 ItemStack var198 = var197.getStackInSlot();
                                                                                                                                                                 Class<ItemAxe> var229 = ItemAxe.class;
-                                                                                                                                                                byte var98 = var97.m2041(
+                                                                                                                                                                byte var98 = (byte)((var97.m2041(
                                                                                                                                                                     var198,
                                                                                                                                                                     var229
-                                                                                                                                                                );
+                                                                                                                                                                )) ? 1 : 0);
+
+
+
                                                                                                                                                                 if (var98
                                                                                                                                                                     != (
                                                                                                                                                                         974571025
@@ -11443,10 +11538,13 @@ public class InvManager extends Module {
                                                                                                                                                                  {
                                                                                                                                                                     var242 = 1340877173
                                                                                                                                                                         ^ var242;
-                                                                                                                                                                    return (boolean)((byte)(
+                                                                                                                                                                    return (((byte)(
                                                                                                                                                                         1979379556
                                                                                                                                                                             ^ var242
-                                                                                                                                                                    ));
+                                                                                                                                                                    )) != 0);
+
+
+
                                                                                                                                                                 }
 
                                                                                                                                                                 if (xrwijzytesdfpioq.ziwgrbydnjojekxy(
@@ -11510,10 +11608,13 @@ public class InvManager extends Module {
                                                                                                                                                                 var242 ^= 164213950;
                                                                                                                                                                 ItemStack var201 = var200.getStackInSlot();
                                                                                                                                                                 Class<ItemSpade> var230 = ItemSpade.class;
-                                                                                                                                                                byte var101 = var100.m2041(
+                                                                                                                                                                byte var101 = (byte)((var100.m2041(
                                                                                                                                                                     var201,
                                                                                                                                                                     var230
-                                                                                                                                                                );
+                                                                                                                                                                )) ? 1 : 0);
+
+
+
                                                                                                                                                                 if (var101
                                                                                                                                                                     != (
                                                                                                                                                                         1846552947
@@ -11525,10 +11626,13 @@ public class InvManager extends Module {
                                                                                                                                                                         var242,
                                                                                                                                                                         468370967
                                                                                                                                                                     );
-                                                                                                                                                                    return (boolean)((byte)(
+                                                                                                                                                                    return (((byte)(
                                                                                                                                                                         1979379556
                                                                                                                                                                             ^ var242
-                                                                                                                                                                    ));
+                                                                                                                                                                    )) != 0);
+
+
+
                                                                                                                                                                 }
 
                                                                                                                                                                 if (xrwijzytesdfpioq.ziwgrbydnjojekxy(
@@ -11602,7 +11706,7 @@ public class InvManager extends Module {
                                                                                                                                                             }
                                                                                                                                                         }
 
-                                                                                                                                                        byte var103 = par2;
+                                                                                                                                                        byte var103 = (byte)((par2) ? 1 : 0);
                                                                                                                                                         if (var103
                                                                                                                                                             != (
                                                                                                                                                                 917965339
@@ -11626,7 +11730,7 @@ public class InvManager extends Module {
 
                                                                                                                                                             var242 ^= 783343901;
                                                                                                                                                             Item var104 = var7;
-                                                                                                                                                            byte var105 = var104 instanceof ItemArmor;
+                                                                                                                                                            byte var105 = (byte)((var104 instanceof ItemArmor) ? 1 : 0);
                                                                                                                                                             if (var105
                                                                                                                                                                 == (
                                                                                                                                                                     403172102
@@ -11735,10 +11839,13 @@ public class InvManager extends Module {
                                                                                                                                                                             InvManager var156 = this;
                                                                                                                                                                             ItemStack var212 = var15;
                                                                                                                                                                             int var233 = var14;
-                                                                                                                                                                            byte var157 = var156.m2043(
+                                                                                                                                                                            byte var157 = (byte)((var156.m2043(
                                                                                                                                                                                 var212,
                                                                                                                                                                                 var233
-                                                                                                                                                                            );
+                                                                                                                                                                            )) ? 1 : 0);
+
+
+
                                                                                                                                                                             if (var157
                                                                                                                                                                                 != (
                                                                                                                                                                                     1244709248
@@ -11866,10 +11973,13 @@ public class InvManager extends Module {
                                                                                                                                                                         InvManager var158 = this;
                                                                                                                                                                         ItemStack var213 = par0;
                                                                                                                                                                         int var234 = var14;
-                                                                                                                                                                        byte var159 = var158.m2043(
+                                                                                                                                                                        byte var159 = (byte)((var158.m2043(
                                                                                                                                                                             var213,
                                                                                                                                                                             var234
-                                                                                                                                                                        );
+                                                                                                                                                                        )) ? 1 : 0);
+
+
+
                                                                                                                                                                         if (var159
                                                                                                                                                                             != (
                                                                                                                                                                                 211315178
@@ -11885,10 +11995,13 @@ public class InvManager extends Module {
                                                                                                                                                                              {
                                                                                                                                                                                 var242 = 1775880715
                                                                                                                                                                                     ^ var242;
-                                                                                                                                                                                return (boolean)((byte)(
+                                                                                                                                                                                return (((byte)(
                                                                                                                                                                                     1698800609
                                                                                                                                                                                         ^ var242
-                                                                                                                                                                                ));
+                                                                                                                                                                                )) != 0);
+
+
+
                                                                                                                                                                             }
                                                                                                                                                                             break label1997;
                                                                                                                                                                         }
@@ -11990,10 +12103,13 @@ public class InvManager extends Module {
                                                                                                                                                                 var242,
                                                                                                                                                                 1034619032
                                                                                                                                                             );
-                                                                                                                                                            return (boolean)((byte)(
+                                                                                                                                                            return (((byte)(
                                                                                                                                                                 2014183753
                                                                                                                                                                     ^ var242
-                                                                                                                                                            ));
+                                                                                                                                                            )) != 0);
+
+
+
                                                                                                                                                         }
 
                                                                                                                                                         if (xrwijzytesdfpioq.ziwgrbydnjojekxy(
@@ -12015,10 +12131,13 @@ public class InvManager extends Module {
                                                                                                                                                          {
                                                                                                                                                             var242 = 191205001
                                                                                                                                                                 ^ var242;
-                                                                                                                                                            return (boolean)((byte)(
+                                                                                                                                                            return (((byte)(
                                                                                                                                                                 2014183753
                                                                                                                                                                     ^ var242
-                                                                                                                                                            ));
+                                                                                                                                                            )) != 0);
+
+
+
                                                                                                                                                         }
 
                                                                                                                                                         if (xrwijzytesdfpioq.ziwgrbydnjojekxy(
@@ -12055,7 +12174,7 @@ public class InvManager extends Module {
                                                                                                                                                         var242 = 1715066321
                                                                                                                                                             ^ var242;
                                                                                                                                                         Item var110 = var7;
-                                                                                                                                                        byte var111 = var110 instanceof ItemFood;
+                                                                                                                                                        byte var111 = (byte)((var110 instanceof ItemFood) ? 1 : 0);
                                                                                                                                                         if (var111
                                                                                                                                                             != (
                                                                                                                                                                 357718544
@@ -12086,7 +12205,7 @@ public class InvManager extends Module {
                                                                                                                                                             }
 
                                                                                                                                                             var242 ^= 1699490384;
-                                                                                                                                                            byte var114 = var113.isEnabled();
+                                                                                                                                                            byte var114 = (byte)((var113.isEnabled()) ? 1 : 0);
                                                                                                                                                             if (var114
                                                                                                                                                                 != (
                                                                                                                                                                     1831622212
@@ -12105,7 +12224,7 @@ public class InvManager extends Module {
 
                                                                                                                                                                 var242 ^= 372789198;
                                                                                                                                                                 Item var115 = var7;
-                                                                                                                                                                byte var116 = var115 instanceof ItemAppleGold;
+                                                                                                                                                                byte var116 = (byte)((var115 instanceof ItemAppleGold) ? 1 : 0);
                                                                                                                                                                 if (var116
                                                                                                                                                                     == (
                                                                                                                                                                         2064914826
@@ -12115,10 +12234,13 @@ public class InvManager extends Module {
                                                                                                                                                                  {
                                                                                                                                                                     var242 = 52041922
                                                                                                                                                                         ^ var242;
-                                                                                                                                                                    return (boolean)((byte)(
+                                                                                                                                                                    return (((byte)(
                                                                                                                                                                         2014183753
                                                                                                                                                                             ^ var242
-                                                                                                                                                                    ));
+                                                                                                                                                                    )) != 0);
+
+
+
                                                                                                                                                                 }
 
                                                                                                                                                                 if (xrwijzytesdfpioq.ziwgrbydnjojekxy(
@@ -12156,7 +12278,7 @@ public class InvManager extends Module {
                                                                                                                                                         }
 
                                                                                                                                                         Item var117 = var7;
-                                                                                                                                                        byte var118 = var117 instanceof ItemPotion;
+                                                                                                                                                        byte var118 = (byte)((var117 instanceof ItemPotion) ? 1 : 0);
                                                                                                                                                         if (var118
                                                                                                                                                             != (
                                                                                                                                                                 2108122120
@@ -12210,9 +12332,11 @@ public class InvManager extends Module {
 
                                                                                                                                                             var242 = 246045513
                                                                                                                                                                 ^ var242;
-                                                                                                                                                            byte var120 = var119.m2051(
+                                                                                                                                                            byte var120 = (byte)((var119.m2051(
                                                                                                                                                                 var205
-                                                                                                                                                            );
+                                                                                                                                                            )) ? 1 : 0);
+
+
                                                                                                                                                             if (var120
                                                                                                                                                                 != (
                                                                                                                                                                     1982420080
@@ -12228,10 +12352,13 @@ public class InvManager extends Module {
                                                                                                                                                                  {
                                                                                                                                                                     var242 = 237458744
                                                                                                                                                                         ^ var242;
-                                                                                                                                                                    return (boolean)((byte)(
+                                                                                                                                                                    return (((byte)(
                                                                                                                                                                         2014183753
                                                                                                                                                                             ^ var242
-                                                                                                                                                                    ));
+                                                                                                                                                                    )) != 0);
+
+
+
                                                                                                                                                                 }
                                                                                                                                                                 break label1988;
                                                                                                                                                             }
@@ -12279,7 +12406,7 @@ public class InvManager extends Module {
                                                                                                                                                         }
 
                                                                                                                                                         Item var121 = var7;
-                                                                                                                                                        byte var122 = var121 instanceof ItemSword;
+                                                                                                                                                        byte var122 = (byte)((var121 instanceof ItemSword) ? 1 : 0);
                                                                                                                                                         if (var122
                                                                                                                                                             != (
                                                                                                                                                                 1196197082
@@ -12291,10 +12418,13 @@ public class InvManager extends Module {
                                                                                                                                                                 var242,
                                                                                                                                                                 1665895771
                                                                                                                                                             );
-                                                                                                                                                            return (boolean)((byte)(
+                                                                                                                                                            return (((byte)(
                                                                                                                                                                 604440960
                                                                                                                                                                     ^ var242
-                                                                                                                                                            ));
+                                                                                                                                                            )) != 0);
+
+
+
                                                                                                                                                         }
 
                                                                                                                                                         if (xrwijzytesdfpioq.ziwgrbydnjojekxy(
@@ -12331,7 +12461,7 @@ public class InvManager extends Module {
                                                                                                                                                         var242 = 1749191808
                                                                                                                                                             ^ var242;
                                                                                                                                                         Item var123 = var7;
-                                                                                                                                                        byte var124 = var123 instanceof ItemTool;
+                                                                                                                                                        byte var124 = (byte)((var123 instanceof ItemTool) ? 1 : 0);
                                                                                                                                                         if (var124
                                                                                                                                                             != (
                                                                                                                                                                 789448794
@@ -12341,10 +12471,13 @@ public class InvManager extends Module {
                                                                                                                                                          {
                                                                                                                                                             var242 = 185139675
                                                                                                                                                                 ^ var242;
-                                                                                                                                                            return (boolean)((byte)(
+                                                                                                                                                            return (((byte)(
                                                                                                                                                                 604440960
                                                                                                                                                                     ^ var242
-                                                                                                                                                            ));
+                                                                                                                                                            )) != 0);
+
+
+
                                                                                                                                                         }
 
                                                                                                                                                         if (xrwijzytesdfpioq.ziwgrbydnjojekxy(
@@ -12359,7 +12492,7 @@ public class InvManager extends Module {
                                                                                                                                                         var242 = 407334290
                                                                                                                                                             ^ var242;
                                                                                                                                                         Item var125 = var7;
-                                                                                                                                                        byte var126 = var125 instanceof ItemHoe;
+                                                                                                                                                        byte var126 = (byte)((var125 instanceof ItemHoe) ? 1 : 0);
                                                                                                                                                         if (var126
                                                                                                                                                             == (
                                                                                                                                                                 927557064
@@ -12379,7 +12512,7 @@ public class InvManager extends Module {
                                                                                                                                                             var242 = 245720949
                                                                                                                                                                 ^ var242;
                                                                                                                                                             Item var127 = var7;
-                                                                                                                                                            byte var128 = var127 instanceof ItemArmor;
+                                                                                                                                                            byte var128 = (byte)((var127 instanceof ItemArmor) ? 1 : 0);
                                                                                                                                                             if (var128
                                                                                                                                                                 != (
                                                                                                                                                                     971768509
@@ -12389,10 +12522,13 @@ public class InvManager extends Module {
                                                                                                                                                              {
                                                                                                                                                                 var242 = 501943100
                                                                                                                                                                     ^ var242;
-                                                                                                                                                                return (boolean)((byte)(
+                                                                                                                                                                return (((byte)(
                                                                                                                                                                     604440960
                                                                                                                                                                         ^ var242
-                                                                                                                                                                ));
+                                                                                                                                                                )) != 0);
+
+
+
                                                                                                                                                             }
 
                                                                                                                                                             if (xrwijzytesdfpioq.ziwgrbydnjojekxy(
@@ -12408,7 +12544,7 @@ public class InvManager extends Module {
                                                                                                                                                                 ^ var242;
                                                                                                                                                             InvManager var129 = this;
                                                                                                                                                             BooleanSetting var130 = var129.f1993;
-                                                                                                                                                            byte var131 = var130.isEnabled();
+                                                                                                                                                            byte var131 = (byte)((var130.isEnabled()) ? 1 : 0);
                                                                                                                                                             if (var131
                                                                                                                                                                 != (
                                                                                                                                                                     971071130
@@ -12427,7 +12563,7 @@ public class InvManager extends Module {
 
                                                                                                                                                                 var242 ^= 1802683848;
                                                                                                                                                                 Item var132 = var7;
-                                                                                                                                                                byte var133 = var132 instanceof ItemBow;
+                                                                                                                                                                byte var133 = (byte)((var132 instanceof ItemBow) ? 1 : 0);
                                                                                                                                                                 if (var133
                                                                                                                                                                     != (
                                                                                                                                                                         1385405266
@@ -12439,10 +12575,13 @@ public class InvManager extends Module {
                                                                                                                                                                         var242,
                                                                                                                                                                         1117112136
                                                                                                                                                                     );
-                                                                                                                                                                    return (boolean)((byte)(
+                                                                                                                                                                    return (((byte)(
                                                                                                                                                                         268852251
                                                                                                                                                                             ^ var242
-                                                                                                                                                                    ));
+                                                                                                                                                                    )) != 0);
+
+
+
                                                                                                                                                                 }
 
                                                                                                                                                                 if (xrwijzytesdfpioq.ziwgrbydnjojekxy(
@@ -12469,10 +12608,13 @@ public class InvManager extends Module {
                                                                                                                                                                      {
                                                                                                                                                                         var242 = 1592477879
                                                                                                                                                                             ^ var242;
-                                                                                                                                                                        return (boolean)((byte)(
+                                                                                                                                                                        return (((byte)(
                                                                                                                                                                             268852251
                                                                                                                                                                                 ^ var242
-                                                                                                                                                                        ));
+                                                                                                                                                                        )) != 0);
+
+
+
                                                                                                                                                                     }
                                                                                                                                                                     break label1995;
                                                                                                                                                                 }
@@ -12488,7 +12630,7 @@ public class InvManager extends Module {
                                                                                                                                                             label2072: {
                                                                                                                                                                 InvManager var135 = this;
                                                                                                                                                                 BooleanSetting var136 = var135.f1996;
-                                                                                                                                                                byte var137 = var136.isEnabled();
+                                                                                                                                                                byte var137 = (byte)((var136.isEnabled()) ? 1 : 0);
                                                                                                                                                                 if (var137
                                                                                                                                                                     != (
                                                                                                                                                                         854298372
@@ -12511,9 +12653,11 @@ public class InvManager extends Module {
                                                                                                                                                                         m2067(),
                                                                                                                                                                         var242
                                                                                                                                                                     );
-                                                                                                                                                                    byte var139 = var138.contains(
+                                                                                                                                                                    byte var139 = (byte)((var138.contains(
                                                                                                                                                                         var207
-                                                                                                                                                                    );
+                                                                                                                                                                    )) ? 1 : 0);
+
+
                                                                                                                                                                     if (var139
                                                                                                                                                                         != (
                                                                                                                                                                             2053905977
@@ -12569,7 +12713,7 @@ public class InvManager extends Module {
                                                                                                                                                                 }
 
                                                                                                                                                                 Item var140 = var7;
-                                                                                                                                                                byte var141 = var140 instanceof ItemGlassBottle;
+                                                                                                                                                                byte var141 = (byte)((var140 instanceof ItemGlassBottle) ? 1 : 0);
                                                                                                                                                                 if (var141
                                                                                                                                                                     == (
                                                                                                                                                                         1799612115
@@ -12596,9 +12740,11 @@ public class InvManager extends Module {
                                                                                                                                                                     String var208 = var9;
                                                                                                                                                                     Class var231 = var208.getClass();
                                                                                                                                                                     Predicate var209 = var208::contains;
-                                                                                                                                                                    byte var145 = var144.anyMatch(
+                                                                                                                                                                    byte var145 = (byte)((var144.anyMatch(
                                                                                                                                                                         var209
-                                                                                                                                                                    );
+                                                                                                                                                                    )) ? 1 : 0);
+
+
                                                                                                                                                                     if (var145
                                                                                                                                                                         == (
                                                                                                                                                                             1304961347
@@ -12620,7 +12766,7 @@ public class InvManager extends Module {
                                                                                                                                                                          {
                                                                                                                                                                             var242 = 260274172
                                                                                                                                                                                 ^ var242;
-                                                                                                                                                                            return (boolean)var435;
+                                                                                                                                                                            return (var435 != 0);
                                                                                                                                                                         }
                                                                                                                                                                         break label1991;
                                                                                                                                                                     }
@@ -12767,11 +12913,11 @@ public class InvManager extends Module {
                                                                                                                                                                     case 56107733:
                                                                                                                                                                         var242 = 968044170
                                                                                                                                                                             ^ var242;
-                                                                                                                                                                        return (boolean)var146;
+                                                                                                                                                                        return (var146 != 0);
                                                                                                                                                                     case 878743722:
                                                                                                                                                                         break;
                                                                                                                                                                     case 1098186682:
-                                                                                                                                                                        return (boolean)var146;
+                                                                                                                                                                        return (var146 != 0);
                                                                                                                                                                 }
                                                                                                                                                             }
                                                                                                                                                         }
@@ -12782,20 +12928,26 @@ public class InvManager extends Module {
                                                                                                                                                             )) {
                                                                                                                                                                 case 186516090:
                                                                                                                                                                     var242 ^= 323906633;
-                                                                                                                                                                    return (boolean)((byte)(
+                                                                                                                                                                    return (((byte)(
                                                                                                                                                                         604440960
                                                                                                                                                                             ^ var242
-                                                                                                                                                                    ));
+                                                                                                                                                                    )) != 0);
+
+
+
                                                                                                                                                                 case 698813320:
                                                                                                                                                                 default:
                                                                                                                                                                     break label1984;
                                                                                                                                                                 case 1113937144:
                                                                                                                                                                     break;
                                                                                                                                                                 case 1981888072:
-                                                                                                                                                                    return (boolean)((byte)(
+                                                                                                                                                                    return (((byte)(
                                                                                                                                                                         604440960
                                                                                                                                                                             ^ var242
-                                                                                                                                                                    ));
+                                                                                                                                                                    )) != 0);
+
+
+
                                                                                                                                                             }
                                                                                                                                                         }
                                                                                                                                                     }
@@ -14465,7 +14617,7 @@ public class InvManager extends Module {
             ItemStack var2 = par0;
             if (var2 == null) {
                 var47 = 60264528 ^ var47;
-                return (boolean)((byte)(62045346 ^ var47));
+                return (((byte)(62045346 ^ var47)) != 0);
             }
 
             label386:
@@ -14475,11 +14627,11 @@ public class InvManager extends Module {
                         var47 = 2008819527 ^ var47;
                         ItemStack var10 = par0;
                         Item var11 = var10.getItem();
-                        byte var12 = var11 instanceof ItemSword;
+                        byte var12 = (byte)((var11 instanceof ItemSword) ? 1 : 0);
                         if (var12 == (2006518709 ^ var47)) {
                             if (xrwijzytesdfpioq.ziwgrbydnjojekxy(var47) == -1127719509) {
                                 var47 = 1949021975 ^ var47;
-                                return (boolean)((byte)(62045346 ^ var47));
+                                return (((byte)(62045346 ^ var47)) != 0);
                             }
                         } else {
                             label434: {
@@ -14592,9 +14744,9 @@ public class InvManager extends Module {
                                                                                         break;
                                                                                     case 120315961:
                                                                                         var47 = 362019450 ^ var47;
-                                                                                        return (boolean)var87;
+                                                                                        return (var87 != 0);
                                                                                     case 401818059:
-                                                                                        return (boolean)var87;
+                                                                                        return (var87 != 0);
                                                                                     case 1491978576:
                                                                                     default:
                                                                                         break label433;
@@ -14610,7 +14762,7 @@ public class InvManager extends Module {
                                                                 if (xrwijzytesdfpioq.ziwgrbydnjojekxy(var47)
                                                                     == 309518738) {
                                                                     var47 = 1546126518 ^ var47;
-                                                                    return (boolean)var17;
+                                                                    return (var17 != 0);
                                                                 }
                                                                 break label443;
                                                             }
@@ -14666,18 +14818,22 @@ public class InvManager extends Module {
                                                                         switch (xrwijzytesdfpioq.yepwdmrfzvverunt(var47)) {
                                                                             case 168368722:
                                                                                 var47 ^= 993669341;
-                                                                                return (boolean)((byte)(
+                                                                                return (((byte)(
                                                                                     487350372 ^ var47
-                                                                                ));
+                                                                                )) != 0);
+
+
                                                                             case 575820915:
                                                                             default:
                                                                                 break label443;
                                                                             case 1154338041:
                                                                                 break;
                                                                             case 1929317099:
-                                                                                return (boolean)((byte)(
+                                                                                return (((byte)(
                                                                                     487350372 ^ var47
-                                                                                ));
+                                                                                )) != 0);
+
+
                                                                         }
                                                                     }
                                                                 }
@@ -14713,7 +14869,7 @@ public class InvManager extends Module {
 
                                                                 var47 = 1652361421 ^ var47;
                                                                 Slot var27 = var9;
-                                                                byte var28 = var27.getHasStack();
+                                                                byte var28 = (byte)((var27.getHasStack()) ? 1 : 0);
                                                                 if (var28 != (1825262574 ^ var47)) {
                                                                     if (xrwijzytesdfpioq.ziwgrbydnjojekxy(var47)
                                                                         != 1717198707) {
@@ -14724,7 +14880,7 @@ public class InvManager extends Module {
                                                                     Slot var29 = var9;
                                                                     ItemStack var30 = var29.getStack();
                                                                     Item var31 = var30.getItem();
-                                                                    byte var32 = var31 instanceof ItemSword;
+                                                                    byte var32 = (byte)((var31 instanceof ItemSword) ? 1 : 0);
                                                                     if (var32 != (1752741613 ^ var47)) {
                                                                         if (xrwijzytesdfpioq.ziwgrbydnjojekxy(var47)
                                                                             != 1137031019) {
@@ -14750,9 +14906,11 @@ public class InvManager extends Module {
                                                                             if (xrwijzytesdfpioq.ziwgrbydnjojekxy(var47)
                                                                                 == -1236633478) {
                                                                                 var47 = 976398977 ^ var47;
-                                                                                return (boolean)((byte)(
+                                                                                return (((byte)(
                                                                                     1828447630 ^ var47
-                                                                                ));
+                                                                                )) != 0);
+
+
                                                                             }
                                                                             break label433;
                                                                         }
@@ -15007,7 +15165,7 @@ public class InvManager extends Module {
             ItemStack var3 = par0;
             if (var3 == null) {
                 var53 = 274500744 ^ var53;
-                return (boolean)((byte)(741012868 ^ var53));
+                return (((byte)(741012868 ^ var53)) != 0);
             }
 
             if (xrwijzytesdfpioq.ziwgrbydnjojekxy(var53) == -474757023) {
@@ -15015,7 +15173,7 @@ public class InvManager extends Module {
                 Class var11 = par1;
                 ItemStack var4 = par0;
                 Item var36 = var4.getItem();
-                byte var12 = var11.isInstance(var36);
+                byte var12 = (byte)((var11.isInstance(var36)) ? 1 : 0);
                 if (var12 != (983938487 ^ var53)) {
                     label341: {
                         label340: {
@@ -15069,7 +15227,7 @@ public class InvManager extends Module {
                                                     byte var95 = (byte)(1770256385 ^ var53);
                                                     if (xrwijzytesdfpioq.ziwgrbydnjojekxy(var53) == 1277149195) {
                                                         var53 = 1704488054 ^ var53;
-                                                        return (boolean)var95;
+                                                        return (var95 != 0);
                                                     }
                                                     break label340;
                                                 }
@@ -15130,7 +15288,7 @@ public class InvManager extends Module {
 
                                                     if (xrwijzytesdfpioq.ziwgrbydnjojekxy(var53) == -174011557) {
                                                         var53 = m2074(var53, 1924107548);
-                                                        return (boolean)var18;
+                                                        return (var18 != 0);
                                                     }
                                                     break label340;
                                                 }
@@ -15176,7 +15334,7 @@ public class InvManager extends Module {
                                                 byte var42 = (byte)(2050696523 ^ var53);
                                                 if (var22 >= var42) {
                                                     var53 = m2074(var53, 1001314109);
-                                                    return (boolean)((byte)(1100345946 ^ var53));
+                                                    return (((byte)(1100345946 ^ var53)) != 0);
                                                 }
 
                                                 if (xrwijzytesdfpioq.ziwgrbydnjojekxy(var53) != -774296781) {
@@ -15204,7 +15362,7 @@ public class InvManager extends Module {
 
                                                 var53 = 1326427397 ^ var53;
                                                 Slot var28 = var10;
-                                                byte var29 = var28.getHasStack();
+                                                byte var29 = (byte)((var28.getHasStack()) ? 1 : 0);
                                                 if (var29 != (1106787059 ^ var53)) {
                                                     if (xrwijzytesdfpioq.ziwgrbydnjojekxy(var53) != 264361882) {
                                                         do {
@@ -15226,7 +15384,7 @@ public class InvManager extends Module {
                                                     Slot var44 = var10;
                                                     ItemStack var45 = var44.getStack();
                                                     Item var46 = var45.getItem();
-                                                    byte var31 = var30.isInstance(var46);
+                                                    byte var31 = (byte)((var30.isInstance(var46)) ? 1 : 0);
                                                     if (var31 != (186858415 ^ var53)) {
                                                         if (xrwijzytesdfpioq.ziwgrbydnjojekxy(var53) != 1494867320) {
                                                             do {
@@ -15264,7 +15422,7 @@ public class InvManager extends Module {
                                                                 )
                                                              {
                                                                 var53 = 1332179190 ^ var53;
-                                                                return (boolean)((byte)(2058999440 ^ var53));
+                                                                return (((byte)(2058999440 ^ var53)) != 0);
                                                             }
                                                             break label340;
                                                         }
@@ -15423,7 +15581,7 @@ public class InvManager extends Module {
                 }
 
                 var53 = 378486835 ^ var53;
-                return (boolean)((byte)(741012868 ^ var53));
+                return (((byte)(741012868 ^ var53)) != 0);
             }
         }
 
@@ -15454,11 +15612,11 @@ public class InvManager extends Module {
                                 var36 ^= 926153449;
                                 ItemStack var2 = par0;
                                 Item var7 = var2.getItem();
-                                byte var8 = var7 instanceof ItemBow;
+                                byte var8 = (byte)((var7 instanceof ItemBow) ? 1 : 0);
                                 if (var8 == (693359705 ^ var36)) {
                                     if (xrwijzytesdfpioq.ziwgrbydnjojekxy(var36) == 1251910345) {
                                         var36 = 269977537 ^ var36;
-                                        return (boolean)((byte)(960779160 ^ var36));
+                                        return (((byte)(960779160 ^ var36)) != 0);
                                     }
                                     break label241;
                                 }
@@ -15502,12 +15660,12 @@ public class InvManager extends Module {
                                             switch (xrwijzytesdfpioq.yepwdmrfzvverunt(var36)) {
                                                 case 146434889:
                                                     var36 ^= 1054817790;
-                                                    return (boolean)((byte)(1497819374 ^ var36));
+                                                    return (((byte)(1497819374 ^ var36)) != 0);
                                                 case 1834926723:
                                                 default:
                                                     break label228;
                                                 case 1883605235:
-                                                    return (boolean)((byte)(1497819374 ^ var36));
+                                                    return (((byte)(1497819374 ^ var36)) != 0);
                                                 case 2114133754:
                                             }
                                         }
@@ -15544,7 +15702,7 @@ public class InvManager extends Module {
 
                                     var36 = 470139778 ^ var36;
                                     Slot var19 = var6;
-                                    byte var20 = var19.getHasStack();
+                                    byte var20 = (byte)((var19.getHasStack()) ? 1 : 0);
                                     if (var20 == (1002939214 ^ var36)) {
                                         var36 ^= 992793287;
                                     } else {
@@ -15556,7 +15714,7 @@ public class InvManager extends Module {
                                         Slot var21 = var6;
                                         ItemStack var22 = var21.getStack();
                                         Item var23 = var22.getItem();
-                                        byte var24 = var23 instanceof ItemBow;
+                                        byte var24 = (byte)((var23 instanceof ItemBow) ? 1 : 0);
                                         if (var24 != (383251397 ^ var36)) {
                                             if (xrwijzytesdfpioq.ziwgrbydnjojekxy(var36) != -1228956120) {
                                                 break label228;
@@ -15573,7 +15731,7 @@ public class InvManager extends Module {
                                             if (var27 > (1478711800 ^ var36)) {
                                                 if (xrwijzytesdfpioq.ziwgrbydnjojekxy(var36) == -1055207486) {
                                                     var36 = 1914699160 ^ var36;
-                                                    return (boolean)((byte)(708617312 ^ var36));
+                                                    return (((byte)(708617312 ^ var36)) != 0);
                                                 }
                                                 break;
                                             }
@@ -15746,7 +15904,7 @@ public class InvManager extends Module {
                                             ItemStack var3 = par0;
                                             if (var3 == null) {
                                                 var65 = 1665449629 ^ var65;
-                                                return (boolean)((byte)(279301374 ^ var65));
+                                                return (((byte)(279301374 ^ var65)) != 0);
                                             }
 
                                             if (xrwijzytesdfpioq.ziwgrbydnjojekxy(var65) != -1626631397) {
@@ -15756,11 +15914,11 @@ public class InvManager extends Module {
                                             var65 ^= 870767672;
                                             ItemStack var12 = par0;
                                             Item var13 = var12.getItem();
-                                            byte var14 = var13 instanceof ItemArmor;
+                                            byte var14 = (byte)((var13 instanceof ItemArmor) ? 1 : 0);
                                             if (var14 == (1074245211 ^ var65)) {
                                                 if (xrwijzytesdfpioq.ziwgrbydnjojekxy(var65) == 4027098) {
                                                     var65 = 1352819365 ^ var65;
-                                                    return (boolean)((byte)(279301374 ^ var65));
+                                                    return (((byte)(279301374 ^ var65)) != 0);
                                                 }
                                                 break label465;
                                             }
@@ -15788,7 +15946,7 @@ public class InvManager extends Module {
                                                         if (var20 != var53) {
                                                             if (xrwijzytesdfpioq.ziwgrbydnjojekxy(var65) == 603274992) {
                                                                 var65 = 59711943 ^ var65;
-                                                                return (boolean)((byte)(133269017 ^ var65));
+                                                                return (((byte)(133269017 ^ var65)) != 0);
                                                             }
 
                                                             do {
@@ -15875,16 +16033,20 @@ public class InvManager extends Module {
                                                                                 break;
                                                                             case 203557154:
                                                                                 var65 ^= 1450030980;
-                                                                                return (boolean)((byte)(
+                                                                                return (((byte)(
                                                                                     797806006 ^ var65
-                                                                                ));
+                                                                                )) != 0);
+
+
                                                                             case 273460984:
                                                                             default:
                                                                                 break label426;
                                                                             case 860905948:
-                                                                                return (boolean)((byte)(
+                                                                                return (((byte)(
                                                                                     797806006 ^ var65
-                                                                                ));
+                                                                                )) != 0);
+
+
                                                                         }
                                                                     }
                                                                 }
@@ -15908,7 +16070,7 @@ public class InvManager extends Module {
 
                                                                 var65 ^= 1358303583;
                                                                 Slot var34 = var11;
-                                                                byte var35 = var34.getHasStack();
+                                                                byte var35 = (byte)((var34.getHasStack()) ? 1 : 0);
                                                                 if (var35 != (1791812613 ^ var65)) {
                                                                     if (xrwijzytesdfpioq.ziwgrbydnjojekxy(var65)
                                                                         != 1449599019) {
@@ -15919,7 +16081,7 @@ public class InvManager extends Module {
                                                                     Slot var36 = var11;
                                                                     ItemStack var37 = var36.getStack();
                                                                     Item var38 = var37.getItem();
-                                                                    byte var39 = var38 instanceof ItemArmor;
+                                                                    byte var39 = (byte)((var38 instanceof ItemArmor) ? 1 : 0);
                                                                     if (var39 != (1931044957 ^ var65)) {
                                                                         if (xrwijzytesdfpioq.ziwgrbydnjojekxy(var65)
                                                                             != -1731509525) {
@@ -15981,9 +16143,11 @@ public class InvManager extends Module {
                                                                                     )
                                                                                     == -1871513672) {
                                                                                     var65 = 1802338819 ^ var65;
-                                                                                    return (boolean)((byte)(
+                                                                                    return (((byte)(
                                                                                         2036587764 ^ var65
-                                                                                    ));
+                                                                                    )) != 0);
+
+
                                                                                 }
                                                                                 break label465;
                                                                             }
@@ -16125,7 +16289,7 @@ public class InvManager extends Module {
                                                                 if (xrwijzytesdfpioq.ziwgrbydnjojekxy(var65)
                                                                     == -1172051414) {
                                                                     var65 = 454344788 ^ var65;
-                                                                    return (boolean)var105;
+                                                                    return (var105 != 0);
                                                                 }
                                                                 break label472;
                                                             }
@@ -16175,11 +16339,11 @@ public class InvManager extends Module {
                                                                         break label422;
                                                                     case 224987786:
                                                                         var65 = 920239379 ^ var65;
-                                                                        return (boolean)var52;
+                                                                        return (var52 != 0);
                                                                     case 600229867:
                                                                         break;
                                                                     case 1592071783:
-                                                                        return (boolean)var52;
+                                                                        return (var52 != 0);
                                                                 }
                                                             }
                                                         }
@@ -16456,7 +16620,7 @@ public class InvManager extends Module {
                                             var56 ^= 682983397;
                                             ItemStack var24 = var10;
                                             Item var25 = var24.getItem();
-                                            byte var26 = var25 instanceof ItemSword;
+                                            byte var26 = (byte)((var25 instanceof ItemSword) ? 1 : 0);
                                             if (var26 == (1056378613 ^ var56)) {
                                                 if (xrwijzytesdfpioq.ziwgrbydnjojekxy(var56) != -138905687) {
                                                     do {
@@ -16612,7 +16776,7 @@ public class InvManager extends Module {
                                                             int var43 = var8;
                                                             int var3 = var6;
                                                             int var4 = var5;
-                                                            byte var35 = var34.m2048(var43, var3, var4);
+                                                            byte var35 = (byte)((var34.m2048(var43, var3, var4)) ? 1 : 0);
                                                             if (var35 == (1223871512 ^ var56)) {
                                                                 var56 = m2074(var56, 2040508839);
                                                                 break label393;
@@ -16950,7 +17114,7 @@ public class InvManager extends Module {
                                             Class var25 = par0;
                                             ItemStack var41 = var11;
                                             Item var42 = var41.getItem();
-                                            byte var26 = var25.isInstance(var42);
+                                            byte var26 = (byte)((var25.isInstance(var42)) ? 1 : 0);
                                             label301:
                                             if (var26 != (1828773713 ^ var50)) {
                                                 var50 = m2074(var50, 353482961);
@@ -17003,7 +17167,7 @@ public class InvManager extends Module {
                                                         int var47 = var9;
                                                         int var4 = var7;
                                                         int var5 = var6;
-                                                        byte var35 = var34.m2048(var47, var4, var5);
+                                                        byte var35 = (byte)((var34.m2048(var47, var4, var5)) ? 1 : 0);
                                                         if (var35 == (1623131474 ^ var50)) {
                                                             while (true) {
                                                                 switch (xrwijzytesdfpioq.yepwdmrfzvverunt(var50)) {
@@ -17359,7 +17523,7 @@ public class InvManager extends Module {
                                     var57 = 2005729233 ^ var57;
                                     ItemStack var25 = var11;
                                     Item var26 = var25.getItem();
-                                    byte var27 = var26 instanceof ItemArmor;
+                                    byte var27 = (byte)((var26 instanceof ItemArmor) ? 1 : 0);
                                     if (var27 != (1857005932 ^ var57)) {
                                         if (xrwijzytesdfpioq.ziwgrbydnjojekxy(var57) != 1971145571) {
                                             break label344;
@@ -17475,7 +17639,7 @@ public class InvManager extends Module {
                                                         int var50 = var9;
                                                         int var4 = var7;
                                                         int var5 = var6;
-                                                        byte var40 = var39.m2048(var50, var4, var5);
+                                                        byte var40 = (byte)((var39.m2048(var50, var4, var5)) ? 1 : 0);
                                                         if (var40 == (859275811 ^ var57)) {
                                                             var57 = m2074(var57, 1529725819);
                                                             break label357;
@@ -17836,7 +18000,7 @@ public class InvManager extends Module {
                             if (var4 == var5) {
                                 if (xrwijzytesdfpioq.ziwgrbydnjojekxy(var30) == -315476808) {
                                     var30 = 1056060840 ^ var30;
-                                    return (boolean)((byte)(592737086 ^ var30));
+                                    return (((byte)(592737086 ^ var30)) != 0);
                                 }
                                 break label399;
                             }
@@ -17867,7 +18031,7 @@ public class InvManager extends Module {
                             if (var9 == var21) {
                                 if (xrwijzytesdfpioq.ziwgrbydnjojekxy(var30) == -1657355933) {
                                     var30 = 1615413577 ^ var30;
-                                    return (boolean)((byte)(334469477 ^ var30));
+                                    return (((byte)(334469477 ^ var30)) != 0);
                                 }
                             } else {
                                 label410: {
@@ -18096,7 +18260,7 @@ public class InvManager extends Module {
                                     if (var16 != var26) {
                                         if (xrwijzytesdfpioq.ziwgrbydnjojekxy(var30) == 1509368673) {
                                             var30 = 1955279976 ^ var30;
-                                            return (boolean)var6;
+                                            return (var6 != 0);
                                         }
                                     } else {
                                         var30 ^= 615857435;
@@ -18122,7 +18286,7 @@ public class InvManager extends Module {
                                             byte var71 = (byte)(1154605630 ^ var30);
                                             if (xrwijzytesdfpioq.ziwgrbydnjojekxy(var30) == 646910450) {
                                                 var30 = 431480624 ^ var30;
-                                                return (boolean)var71;
+                                                return (var71 != 0);
                                             }
                                             break label436;
                                         }
@@ -18170,11 +18334,11 @@ public class InvManager extends Module {
                                                     break label354;
                                                 case 234131246:
                                                     var30 = 78548469 ^ var30;
-                                                    return (boolean)var18;
+                                                    return (var18 != 0);
                                                 case 277205466:
                                                     break;
                                                 case 1837991927:
-                                                    return (boolean)var18;
+                                                    return (var18 != 0);
                                             }
                                         }
                                     }
@@ -18558,17 +18722,17 @@ public class InvManager extends Module {
                         ItemStack var2 = par0;
                         if (var2 == null) {
                             var33 = m2074(var33, 280854645);
-                            return (boolean)((byte)(2009859501 ^ var33));
+                            return (((byte)(2009859501 ^ var33)) != 0);
                         }
 
                         if (xrwijzytesdfpioq.ziwgrbydnjojekxy(var33) == 999042755) {
                             var33 ^= 777756729;
                             ItemStack var7 = par0;
                             Item var8 = var7.getItem();
-                            byte var9 = var8 instanceof ItemPotion;
+                            byte var9 = (byte)((var8 instanceof ItemPotion) ? 1 : 0);
                             if (var9 == (1227498977 ^ var33)) {
                                 var33 = m2074(var33, 1055268940);
-                                return (boolean)((byte)(2009859501 ^ var33));
+                                return (((byte)(2009859501 ^ var33)) != 0);
                             }
 
                             if (xrwijzytesdfpioq.ziwgrbydnjojekxy(var33) == 1230057226) {
@@ -18590,11 +18754,11 @@ public class InvManager extends Module {
                                         switch (xrwijzytesdfpioq.yepwdmrfzvverunt(var33)) {
                                             case 96856859:
                                                 var33 ^= 503204531;
-                                                return (boolean)((byte)(1663556908 ^ var33));
+                                                return (((byte)(1663556908 ^ var33)) != 0);
                                             case 477776077:
                                                 break;
                                             case 892386620:
-                                                return (boolean)((byte)(1663556908 ^ var33));
+                                                return (((byte)(1663556908 ^ var33)) != 0);
                                             case 1694345708:
                                             default:
                                                 break label255;
@@ -18619,7 +18783,7 @@ public class InvManager extends Module {
                                 label252:
                                 while (true) {
                                     Iterator var17 = var5;
-                                    byte var18 = var17.hasNext();
+                                    byte var18 = (byte)((var17.hasNext()) ? 1 : 0);
                                     if (var18 == (1385172023 ^ var33)) {
                                         label241:
                                         while (true) {
@@ -18660,7 +18824,7 @@ public class InvManager extends Module {
 
                                             if (xrwijzytesdfpioq.ziwgrbydnjojekxy(var33) == -1445114855) {
                                                 var33 = 1123527726 ^ var33;
-                                                return (boolean)((byte)(2009859501 ^ var33));
+                                                return (((byte)(2009859501 ^ var33)) != 0);
                                             }
                                             break label256;
                                         }
@@ -18706,11 +18870,11 @@ public class InvManager extends Module {
                                     PotionEffect var28 = var6;
                                     int var29 = var28.getPotionID();
                                     Integer var30 = var29;
-                                    byte var25 = var24.contains(var30);
+                                    byte var25 = (byte)((var24.contains(var30)) ? 1 : 0);
                                     if (var25 != (533609404 ^ var33)) {
                                         if (xrwijzytesdfpioq.ziwgrbydnjojekxy(var33) == -26092064) {
                                             var33 = 1296997186 ^ var33;
-                                            return (boolean)((byte)(1384161535 ^ var33));
+                                            return (((byte)(1384161535 ^ var33)) != 0);
                                         }
                                         break label272;
                                     }
@@ -18848,7 +19012,7 @@ public class InvManager extends Module {
         }
     }
 
-    @Override
+
     public void onPacketSendEvent(SendPacketEvent par0) {
         int var23;
         label200: {
@@ -18859,7 +19023,7 @@ public class InvManager extends Module {
                     if (xrwijzytesdfpioq.ziwgrbydnjojekxy(var23) == -206315391) {
                         var23 = 1463744352 ^ var23;
                         InvManager var2 = this;
-                        byte var5 = var2.f2012;
+                        byte var5 = (byte)((var2.f2012) ? 1 : 0);
                         if (var5 == (1766361968 ^ var23)) {
                             while (true) {
                                 switch (xrwijzytesdfpioq.yepwdmrfzvverunt(var23)) {
@@ -18898,7 +19062,7 @@ public class InvManager extends Module {
                         label206: {
                             var23 = 2017898804 ^ var23;
                             Packet var8 = var4;
-                            byte var9 = var8 instanceof C16PacketClientStatus;
+                            byte var9 = (byte)((var8 instanceof C16PacketClientStatus) ? 1 : 0);
                             if (var9 != (1977560560 ^ var23)) {
                                 if (xrwijzytesdfpioq.ziwgrbydnjojekxy(var23) != -1359384701) {
                                     break label198;
@@ -18954,11 +19118,11 @@ public class InvManager extends Module {
                             }
 
                             Packet var13 = var4;
-                            byte var14 = var13 instanceof C0DPacketCloseWindow;
+                            byte var14 = (byte)((var13 instanceof C0DPacketCloseWindow) ? 1 : 0);
                             if (var14 == (471829444 ^ var23)) {
                                 var23 = 418402569 ^ var23;
                                 Packet var16 = var4;
-                                byte var17 = var16 instanceof C02PacketUseEntity;
+                                byte var17 = (byte)((var16 instanceof C02PacketUseEntity) ? 1 : 0);
                                 if (var17 == (82827981 ^ var23)) {
                                     var23 = m2074(var23, 799024890);
                                     return;
@@ -19109,7 +19273,7 @@ public class InvManager extends Module {
                     if (xrwijzytesdfpioq.ziwgrbydnjojekxy(var18) == -7703950) {
                         var18 = 20024714 ^ var18;
                         InvManager var1 = this;
-                        byte var3 = var1.f2012;
+                        byte var3 = (byte)((var1.f2012) ? 1 : 0);
                         if (var3 != (1589691332 ^ var18)) {
                             while (true) {
                                 switch (xrwijzytesdfpioq.yepwdmrfzvverunt(var18)) {
@@ -19142,7 +19306,7 @@ public class InvManager extends Module {
                         var5.reset();
                         if (xrwijzytesdfpioq.ziwgrbydnjojekxy(var18) == -2006790638) {
                             var18 = 948928162 ^ var18;
-                            byte var6 = Disabler.isHypixelInvMoveActive();
+                            byte var6 = (byte)((Disabler.isHypixelInvMoveActive()) ? 1 : 0);
                             if (var6 != (1770202976 ^ var18)) {
                                 var18 = m2074(var18, 1175400039);
                                 break label133;
@@ -19161,7 +19325,7 @@ public class InvManager extends Module {
                             var18 = 1155446971 ^ var18;
                             InvManager var7 = this;
                             BooleanSetting var8 = var7.f1991;
-                            byte var9 = var8.isEnabled();
+                            byte var9 = (byte)((var8.isEnabled()) ? 1 : 0);
                             if (var9 != (761110491 ^ var18)) {
                                 var18 ^= 47290076;
                                 break label133;
@@ -19174,7 +19338,7 @@ public class InvManager extends Module {
                             var18 ^= 1557028319;
                             InvManager var10 = this;
                             BooleanSetting var11 = var10.f1989;
-                            byte var12 = var11.isEnabled();
+                            byte var12 = (byte)((var11.isEnabled()) ? 1 : 0);
                             if (var12 != (1905508868 ^ var18)) {
                                 if (xrwijzytesdfpioq.ziwgrbydnjojekxy(var18) != -1935798237) {
                                     break label151;
@@ -19227,7 +19391,7 @@ public class InvManager extends Module {
 
                 InvManager var14 = this;
                 byte var15 = (byte)(797706502 ^ var18);
-                var14.f2012 = (boolean)var15;
+                var14.f2012 = (var15 != 0);
                 if (xrwijzytesdfpioq.ziwgrbydnjojekxy(var18) != 2086684729) {
                     while (true) {
                         while (xrwijzytesdfpioq.ziwgrbydnjojekxy(var18) != -1320238661) {
@@ -19280,7 +19444,7 @@ public class InvManager extends Module {
             if (xrwijzytesdfpioq.ziwgrbydnjojekxy(var20) == -799478789) {
                 var20 = 1788535596 ^ var20;
                 InvManager var1 = this;
-                byte var3 = var1.f2012;
+                byte var3 = (byte)((var1.f2012) ? 1 : 0);
                 if (var3 == (278003283 ^ var20)) {
                     var20 = m2074(var20, 488262591);
                     return;
@@ -19291,7 +19455,7 @@ public class InvManager extends Module {
                 }
 
                 var20 ^= 1068819374;
-                byte var4 = Disabler.isHypixelInvMoveActive();
+                byte var4 = (byte)((Disabler.isHypixelInvMoveActive()) ? 1 : 0);
                 if (var4 == (790961661 ^ var20)) {
                     if (xrwijzytesdfpioq.ziwgrbydnjojekxy(var20) != 2032725993) {
                         break label85;
@@ -19300,7 +19464,7 @@ public class InvManager extends Module {
                     var20 ^= 869222366;
                     InvManager var5 = this;
                     BooleanSetting var6 = var5.f1991;
-                    byte var7 = var6.isEnabled();
+                    byte var7 = (byte)((var6.isEnabled()) ? 1 : 0);
                     if (var7 == (485120547 ^ var20)) {
                         if (xrwijzytesdfpioq.ziwgrbydnjojekxy(var20) != -414002920) {
                             break label85;
@@ -19309,7 +19473,7 @@ public class InvManager extends Module {
                         var20 = 430310327 ^ var20;
                         InvManager var8 = this;
                         BooleanSetting var9 = var8.f1989;
-                        byte var10 = var9.isEnabled();
+                        byte var10 = (byte)((var9.isEnabled()) ? 1 : 0);
                         if (var10 != (88889748 ^ var20)) {
                             if (xrwijzytesdfpioq.ziwgrbydnjojekxy(var20) != 711117984) {
                                 break label84;
@@ -19339,7 +19503,7 @@ public class InvManager extends Module {
 
                 InvManager var12 = this;
                 byte var13 = (byte)(1634256457 ^ var20);
-                var12.f2012 = (boolean)var13;
+                var12.f2012 = (var13 != 0);
                 if (xrwijzytesdfpioq.ziwgrbydnjojekxy(var20) == 189149771) {
                     var20 = 1826845605 ^ var20;
                     return;
@@ -19472,11 +19636,11 @@ public class InvManager extends Module {
                             label186:
                             if (xrwijzytesdfpioq.ziwgrbydnjojekxy(var16) == -496289086) {
                                 var16 ^= 1515248967;
-                                byte var1 = Disabler.isHypixelInvMoveActive();
+                                byte var1 = (byte)((Disabler.isHypixelInvMoveActive()) ? 1 : 0);
                                 if (var1 != (102611487 ^ var16)) {
                                     if (xrwijzytesdfpioq.ziwgrbydnjojekxy(var16) == 820891896) {
                                         var16 = 778832455 ^ var16;
-                                        return (boolean)((byte)(678539352 ^ var16));
+                                        return (((byte)(678539352 ^ var16)) != 0);
                                     }
                                     break label229;
                                 }
@@ -19486,7 +19650,7 @@ public class InvManager extends Module {
                                         var16 = m2074(var16, 779379172);
                                         InvManager var3 = this;
                                         BooleanSetting var4 = var3.f1991;
-                                        byte var5 = var4.isEnabled();
+                                        byte var5 = (byte)((var4.isEnabled()) ? 1 : 0);
                                         if (var5 != (678026235 ^ var16)) {
                                             if (xrwijzytesdfpioq.ziwgrbydnjojekxy(var16) != 1129242585) {
                                                 break label252;
@@ -19495,7 +19659,7 @@ public class InvManager extends Module {
                                             var16 ^= 801146635;
                                             Minecraft var6 = mc;
                                             GuiScreen var7 = var6.currentScreen;
-                                            byte var8 = var7 instanceof GuiInventory;
+                                            byte var8 = (byte)((var7 instanceof GuiInventory) ? 1 : 0);
                                             if (var8 == (128539888 ^ var16)) {
                                                 while (true) {
                                                     switch (xrwijzytesdfpioq.yepwdmrfzvverunt(var16)) {
@@ -19542,7 +19706,7 @@ public class InvManager extends Module {
                                         }
 
                                         var16 ^= 155105659;
-                                        byte var11 = var10.isEnabled();
+                                        byte var11 = (byte)((var10.isEnabled()) ? 1 : 0);
                                         if (var11 == (1500325347 ^ var16)) {
                                             while (true) {
                                                 switch (xrwijzytesdfpioq.yepwdmrfzvverunt(var16)) {
@@ -19582,7 +19746,7 @@ public class InvManager extends Module {
                                         }
 
                                         var16 ^= 45261278;
-                                        byte var12 = MovementUtils.isMoving();
+                                        byte var12 = (byte)((MovementUtils.isMoving()) ? 1 : 0);
                                         if (var12 == (1541375037 ^ var16)) {
                                             var16 ^= 1401985305;
                                             break label234;
@@ -19641,14 +19805,14 @@ public class InvManager extends Module {
                                         switch (xrwijzytesdfpioq.yepwdmrfzvverunt(var16)) {
                                             case 227566564:
                                                 var16 = 578446796 ^ var16;
-                                                return (boolean)var13;
+                                                return (var13 != 0);
                                             case 608078166:
                                                 break;
                                             case 1063891836:
                                             default:
                                                 break label226;
                                             case 1878696112:
-                                                return (boolean)var13;
+                                                return (var13 != 0);
                                         }
                                     }
                                 }
@@ -19656,7 +19820,7 @@ public class InvManager extends Module {
                                 byte var34 = (byte)(139402532 ^ var16);
                                 if (xrwijzytesdfpioq.ziwgrbydnjojekxy(var16) == 1115220256) {
                                     var16 = 1939979195 ^ var16;
-                                    return (boolean)var34;
+                                    return (var34 != 0);
                                 }
                                 break label252;
                             }
@@ -20305,15 +20469,15 @@ public class InvManager extends Module {
     }
 
     private enum ItemType {
-        WEAPON,
-        PICKAXE,
-        AXE,
-        SHOVEL,
-        BLOCK,
-        BOW,
-        GAPPLE;
+        WEAPON(f2000),
+        PICKAXE(f2001),
+        AXE(f2002),
+        SHOVEL(f2003),
+        BLOCK(f2004),
+        BOW(f2005),
+        GAPPLE(f2006);
 
-        private final NumberSetting f765;
+        private NumberSetting f765;
         private static byte[] f767 = m553();
 
         public int getDesiredSlot() {
@@ -20418,7 +20582,7 @@ public class InvManager extends Module {
         }
 
         ItemType(NumberSetting par2) {
-        super(par0, par1);
+            int var11 = 1572368711 ^ 1893015668;
             int var11 = 1572368711 ^ 1893015668;
             
             String var5 = par0;
@@ -20444,136 +20608,6 @@ public class InvManager extends Module {
             }
         }
 
-        // $VF: Failed to inline enum fields
-        // Please report this to the Vineflower issue tracker, at https://github.com/Vineflower/vineflower/issues with a copy of the class file (if you have the rights to distribute it!)
-        static {
-            int var46 = 816677590 ^ 789784041 ^ Integer.parseInt("1725561507");
-            var46 = 503225651 ^ var46;
-            String var1 = ulscecglhd(m558(), var46);
-            byte var2 = (byte)(1687797935 ^ var46);
-            NumberSetting var3 = InvManager.access$000();
-            InvManager.ItemType var0 = new InvManager.ItemType(var3);
-            WEAPON = var0;
-            if (xrwijzytesdfpioq.ziwgrbydnjojekxy(var46) == 617481595) {
-                var46 ^= 1566648958;
-                String var12 = ulscecglhd(m554(), var46);
-                byte var25 = (byte)(972614352 ^ var46);
-                NumberSetting var38 = InvManager.access$100();
-                InvManager.ItemType var4 = new InvManager.ItemType(var38);
-                PICKAXE = var4;
-                if (xrwijzytesdfpioq.ziwgrbydnjojekxy(var46) == -809019767) {
-                    var46 ^= 986806599;
-                    String var13 = ulscecglhd(m555(), var46);
-                    byte var26 = (byte)(53056404 ^ var46);
-                    NumberSetting var39 = InvManager.access$200();
-                    InvManager.ItemType var5 = new InvManager.ItemType(var39);
-                    AXE = var5;
-                    if (xrwijzytesdfpioq.ziwgrbydnjojekxy(var46) == 424451248) {
-                        var46 ^= 350925478;
-                        String var14 = ulscecglhd(m556(), var46);
-                        byte var27 = (byte)(398663987 ^ var46);
-                        NumberSetting var40 = InvManager.access$300();
-                        InvManager.ItemType var6 = new InvManager.ItemType(var40);
-                        SHOVEL = var6;
-                        if (xrwijzytesdfpioq.ziwgrbydnjojekxy(var46) == -1105655424) {
-                            var46 = 1274491859 ^ var46;
-                            String var15 = ulscecglhd(m557(), var46);
-                            byte var28 = (byte)(1546916583 ^ var46);
-                            NumberSetting var41 = InvManager.access$400();
-                            InvManager.ItemType var7 = new InvManager.ItemType(var41);
-                            BLOCK = var7;
-                            if (xrwijzytesdfpioq.ziwgrbydnjojekxy(var46) == -509569254) {
-                                var46 ^= 1259202089;
-                                String var16 = ulscecglhd(m560(), var46);
-                                byte var29 = (byte)(389674191 ^ var46);
-                                NumberSetting var42 = InvManager.access$500();
-                                InvManager.ItemType var8 = new InvManager.ItemType(var42);
-                                BOW = var8;
-                                if (xrwijzytesdfpioq.ziwgrbydnjojekxy(var46) == -1177573808) {
-                                    var46 ^= 622623971;
-                                    String var17 = ulscecglhd(m559(), var46);
-                                    byte var30 = (byte)(841320495 ^ var46);
-                                    NumberSetting var43 = InvManager.access$600();
-                                    InvManager.ItemType var9 = new InvManager.ItemType(var43);
-                                    GAPPLE = var9;
-                                    if (xrwijzytesdfpioq.ziwgrbydnjojekxy(var46) == -1859370679) {
-                                        var46 = 292007861 ^ var46;
-                                        byte var10 = (byte)(591538075 ^ var46);
-                                        InvManager.ItemType[] var11 = new InvManager.ItemType[var10];
-                                        byte var18 = (byte)(591538076 ^ var46);
-                                        InvManager.ItemType var31 = WEAPON;
-                                        var11[var18] = var31;
-                                        byte var19 = (byte)(591538077 ^ var46);
-                                        InvManager.ItemType var32 = PICKAXE;
-                                        var11[var19] = var32;
-                                        byte var20 = (byte)(591538078 ^ var46);
-                                        InvManager.ItemType var33 = AXE;
-                                        var11[var20] = var33;
-                                        byte var21 = (byte)(591538079 ^ var46);
-                                        InvManager.ItemType var34 = SHOVEL;
-                                        var11[var21] = var34;
-                                        byte var22 = (byte)(591538072 ^ var46);
-                                        InvManager.ItemType var35 = BLOCK;
-                                        var11[var22] = var35;
-                                        byte var23 = (byte)(591538073 ^ var46);
-                                        InvManager.ItemType var36 = BOW;
-                                        var11[var23] = var36;
-                                        byte var24 = (byte)(591538074 ^ var46);
-                                        InvManager.ItemType var37 = GAPPLE;
-                                        var11[var24] = var37;
-                                        return;
-                                    }
-                                }
-                            }
-
-                            while (true) {
-                                while (xrwijzytesdfpioq.ziwgrbydnjojekxy(var46) != -1177573808) {
-                                }
-
-                                if (xrwijzytesdfpioq.ziwgrbydnjojekxy(var46) == (1947223548 ^ var46)) {
-                                    int var54 = 1338214831 ^ var46;
-                                    if (xrwijzytesdfpioq.ziwgrbydnjojekxy(var46) == -1859370679
-                                        && xrwijzytesdfpioq.ziwgrbydnjojekxy(var46) == (1832011240 ^ var46)) {
-                                        var54 = 417524928 ^ var46;
-                                        if (xrwijzytesdfpioq.ziwgrbydnjojekxy(var46) == -509569254
-                                            && xrwijzytesdfpioq.ziwgrbydnjojekxy(var46) == (2127492287 ^ var46)) {
-                                            var54 = 637553937 ^ var46;
-                                            throw new RuntimeException("double");
-                                        }
-                                    }
-                                }
-                            }
-                        }
-                    }
-                }
-            }
-
-            while (true) {
-                while (xrwijzytesdfpioq.ziwgrbydnjojekxy(var46) != 437337313) {
-                }
-
-                if (xrwijzytesdfpioq.ziwgrbydnjojekxy(var46) == (1149111426 ^ var46)) {
-                    int var10000 = 1613346651 ^ var46;
-                    if (xrwijzytesdfpioq.ziwgrbydnjojekxy(var46) == 617481595
-                        && xrwijzytesdfpioq.ziwgrbydnjojekxy(var46) == (437750405 ^ var46)) {
-                        var10000 = 1521099280 ^ var46;
-                        if (xrwijzytesdfpioq.ziwgrbydnjojekxy(var46) == -1105655424
-                            && xrwijzytesdfpioq.ziwgrbydnjojekxy(var46) == (1504616405 ^ var46)) {
-                            var10000 = 416830590 ^ var46;
-                            if (xrwijzytesdfpioq.ziwgrbydnjojekxy(var46) == 424451248
-                                && xrwijzytesdfpioq.ziwgrbydnjojekxy(var46) == (1943332571 ^ var46)) {
-                                var10000 = 1220918207 ^ var46;
-                                if (xrwijzytesdfpioq.ziwgrbydnjojekxy(var46) == -809019767
-                                    && xrwijzytesdfpioq.ziwgrbydnjojekxy(var46) == (1429401952 ^ var46)) {
-                                    var10000 = 997194110 ^ var46;
-                                    throw new IOException();
-                                }
-                            }
-                        }
-                    }
-                }
-            }
-        }
 
         public static String ulscecglhd(byte[] par0, int par1) {
             int var2 = par1;

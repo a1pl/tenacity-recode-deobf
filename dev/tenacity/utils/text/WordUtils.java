@@ -52,7 +52,7 @@ public class WordUtils {
             int var3 = par1;
             Object var4 = null;
             byte var5 = (byte)(1184194148 ^ var9);
-            return wrap(var2, var3, (String)var4, (boolean)var5);
+            return wrap(var2, var3, (String)var4, (var5 != 0));
         }
 
         while (true) {
@@ -267,9 +267,11 @@ public class WordUtils {
                                                                                                 }
 
                                                                                                 String var26 = par4;
-                                                                                                byte var27 = StringUtils.isBlank(
+                                                                                                byte var27 = (byte)((StringUtils.isBlank(
                                                                                                     var26
-                                                                                                );
+                                                                                                )) ? 1 : 0);
+
+
                                                                                                 if (var27
                                                                                                     != (
                                                                                                         314720213
@@ -529,7 +531,7 @@ public class WordUtils {
                                                                                                         var180 = 1541403515
                                                                                                             ^ var180;
                                                                                                         Matcher var40 = var20;
-                                                                                                        byte var41 = var40.find();
+                                                                                                        byte var41 = (byte)((var40.find()) ? 1 : 0);
                                                                                                         if (var41
                                                                                                             != (
                                                                                                                 1220382888
@@ -741,7 +743,7 @@ public class WordUtils {
 
                                                                                                             while (true) {
                                                                                                                 Matcher var53 = var20;
-                                                                                                                byte var54 = var53.find();
+                                                                                                                byte var54 = (byte)((var53.find()) ? 1 : 0);
                                                                                                                 if (var54
                                                                                                                     == (
                                                                                                                         1702285701
@@ -917,7 +919,7 @@ public class WordUtils {
                                                                                                                             var180,
                                                                                                                             675893956
                                                                                                                         );
-                                                                                                                        byte var62 = par3;
+                                                                                                                        byte var62 = (byte)((par3) ? 1 : 0);
                                                                                                                         if (var62
                                                                                                                             != (
                                                                                                                                 834599653
@@ -1160,7 +1162,7 @@ public class WordUtils {
                                                                                                                             var180 = 1254416591
                                                                                                                                 ^ var180;
                                                                                                                             Matcher var65 = var168;
-                                                                                                                            byte var66 = var65.find();
+                                                                                                                            byte var66 = (byte)((var65.find()) ? 1 : 0);
                                                                                                                             if (var66
                                                                                                                                 != (
                                                                                                                                     1255299540
@@ -2804,7 +2806,7 @@ public class WordUtils {
                                             if (xrwijzytesdfpioq.ziwgrbydnjojekxy(var67) == 1503015738) {
                                                 var67 = 1420867017 ^ var67;
                                                 String var2 = par0;
-                                                byte var15 = StringUtils.isEmpty(var2);
+                                                byte var15 = (byte)((StringUtils.isEmpty(var2)) ? 1 : 0);
                                                 if (var15 != (528642990 ^ var67)) {
                                                     if (xrwijzytesdfpioq.ziwgrbydnjojekxy(var67) == -65823376) {
                                                         var67 = 682086380 ^ var67;
@@ -2929,7 +2931,7 @@ public class WordUtils {
                                                     Set var29 = var7;
                                                     int var47 = var13;
                                                     Integer var48 = var47;
-                                                    byte var30 = var29.contains(var48);
+                                                    byte var30 = (byte)((var29.contains(var48)) ? 1 : 0);
                                                     if (var30 != (1647689996 ^ var67)) {
                                                         if (xrwijzytesdfpioq.ziwgrbydnjojekxy(var67) != 296618083) {
                                                             break label434;
@@ -3406,7 +3408,7 @@ public class WordUtils {
             if (xrwijzytesdfpioq.ziwgrbydnjojekxy(var13) == -1248179750) {
                 var13 ^= 1770475030;
                 String var2 = par0;
-                byte var4 = StringUtils.isEmpty(var2);
+                byte var4 = (byte)((StringUtils.isEmpty(var2)) ? 1 : 0);
                 if (var4 != (1060374317 ^ var13)) {
                     if (xrwijzytesdfpioq.ziwgrbydnjojekxy(var13) == -106940055) {
                         var13 = 136165162 ^ var13;
@@ -3501,7 +3503,7 @@ public class WordUtils {
                                     if (xrwijzytesdfpioq.ziwgrbydnjojekxy(var63) == 154411859) {
                                         var63 ^= 1772799650;
                                         String var2 = par0;
-                                        byte var15 = StringUtils.isEmpty(var2);
+                                        byte var15 = (byte)((StringUtils.isEmpty(var2)) ? 1 : 0);
                                         if (var15 != (143409864 ^ var63)) {
                                             if (xrwijzytesdfpioq.ziwgrbydnjojekxy(var63) == 1147278912) {
                                                 var63 = 790754920 ^ var63;
@@ -3598,7 +3600,7 @@ public class WordUtils {
                                             Set var29 = var7;
                                             int var47 = var13;
                                             Integer var48 = var47;
-                                            byte var30 = var29.contains(var48);
+                                            byte var30 = (byte)((var29.contains(var48)) ? 1 : 0);
                                             if (var30 != (1124325359 ^ var63)) {
                                                 if (xrwijzytesdfpioq.ziwgrbydnjojekxy(var63) != 404668282) {
                                                     break label404;
@@ -4052,7 +4054,7 @@ public class WordUtils {
                                 if (xrwijzytesdfpioq.ziwgrbydnjojekxy(var70) == -267125958) {
                                     var70 = 1297320565 ^ var70;
                                     String var1 = par0;
-                                    byte var12 = StringUtils.isEmpty(var1);
+                                    byte var12 = (byte)((StringUtils.isEmpty(var1)) ? 1 : 0);
                                     if (var12 != (324138258 ^ var70)) {
                                         if (xrwijzytesdfpioq.ziwgrbydnjojekxy(var70) == -1701861232) {
                                             var70 = 991802112 ^ var70;
@@ -4153,7 +4155,7 @@ public class WordUtils {
                                         label470: {
                                             var70 = 1159408907 ^ var70;
                                             int var25 = var11;
-                                            byte var26 = Character.isUpperCase(var25);
+                                            byte var26 = (byte)((Character.isUpperCase(var25)) ? 1 : 0);
                                             if (var26 == (171325823 ^ var70)) {
                                                 if (xrwijzytesdfpioq.ziwgrbydnjojekxy(var70) != 1370606584) {
                                                     do {
@@ -4169,11 +4171,11 @@ public class WordUtils {
 
                                                 var70 = 1889662890 ^ var70;
                                                 int var27 = var11;
-                                                byte var28 = Character.isTitleCase(var27);
+                                                byte var28 = (byte)((Character.isTitleCase(var27)) ? 1 : 0);
                                                 if (var28 == (2056769237 ^ var70)) {
                                                     var70 = 82906274 ^ var70;
                                                     int var29 = var11;
-                                                    byte var30 = Character.isLowerCase(var29);
+                                                    byte var30 = (byte)((Character.isLowerCase(var29)) ? 1 : 0);
                                                     if (var30 != (2120663671 ^ var70)) {
                                                         if (xrwijzytesdfpioq.ziwgrbydnjojekxy(var70) != -214559813) {
                                                             break label460;
@@ -4293,7 +4295,7 @@ public class WordUtils {
                                                     } else {
                                                         var70 = m932(var70, 1313922814);
                                                         int var40 = var11;
-                                                        byte var41 = Character.isWhitespace(var40);
+                                                        byte var41 = (byte)((Character.isWhitespace(var40)) ? 1 : 0);
                                                         var9 = var41;
                                                         if (xrwijzytesdfpioq.ziwgrbydnjojekxy(var70) != -2119113655) {
                                                             break label463;
@@ -4651,7 +4653,7 @@ public class WordUtils {
                                 if (xrwijzytesdfpioq.ziwgrbydnjojekxy(var60) == -448586277) {
                                     var60 = 1370492349 ^ var60;
                                     String var2 = par0;
-                                    byte var14 = StringUtils.isEmpty(var2);
+                                    byte var14 = (byte)((StringUtils.isEmpty(var2)) ? 1 : 0);
                                     if (var14 != (756575750 ^ var60)) {
                                         if (xrwijzytesdfpioq.ziwgrbydnjojekxy(var60) == 1757638705) {
                                             var60 = 128714002 ^ var60;
@@ -4804,7 +4806,7 @@ public class WordUtils {
                                                 Set var34 = var7;
                                                 int var49 = var13;
                                                 Integer var50 = var49;
-                                                byte var35 = var34.contains(var50);
+                                                byte var35 = (byte)((var34.contains(var50)) ? 1 : 0);
                                                 label335:
                                                 if (var35 == (483592455 ^ var60)) {
                                                     if (xrwijzytesdfpioq.ziwgrbydnjojekxy(var60) != -426227656) {
@@ -4820,7 +4822,7 @@ public class WordUtils {
 
                                                         var60 = 1027814340 ^ var60;
                                                         int var37 = var13;
-                                                        byte var38 = Character.isWhitespace(var37);
+                                                        byte var38 = (byte)((Character.isWhitespace(var37)) ? 1 : 0);
                                                         if (var38 != (1680392674 ^ var60)) {
                                                             if (xrwijzytesdfpioq.ziwgrbydnjojekxy(var60) != 558239507) {
                                                                 break label370;
@@ -5130,10 +5132,10 @@ public class WordUtils {
                 if (xrwijzytesdfpioq.ziwgrbydnjojekxy(var45) == -97716904) {
                     var45 = 949957811 ^ var45;
                     CharSequence var2 = par0;
-                    byte var9 = StringUtils.isEmpty(var2);
+                    byte var9 = (byte)((StringUtils.isEmpty(var2)) ? 1 : 0);
                     if (var9 != (668641816 ^ var45)) {
                         var45 = m932(var45, 1204541953);
-                        return (boolean)((byte)(1611755545 ^ var45));
+                        return (((byte)(1611755545 ^ var45)) != 0);
                     }
 
                     if (xrwijzytesdfpioq.ziwgrbydnjojekxy(var45) != 1054167233) {
@@ -5142,11 +5144,11 @@ public class WordUtils {
 
                     var45 = 302184670 ^ var45;
                     CharSequence[] var10 = par1;
-                    byte var11 = ArrayUtils.isEmpty(var10);
+                    byte var11 = (byte)((ArrayUtils.isEmpty(var10)) ? 1 : 0);
                     if (var11 != (903369414 ^ var45)) {
                         if (xrwijzytesdfpioq.ziwgrbydnjojekxy(var45) == -1362979279) {
                             var45 = 1439245023 ^ var45;
-                            return (boolean)((byte)(1611755545 ^ var45));
+                            return (((byte)(1611755545 ^ var45)) != 0);
                         }
                     } else {
                         var45 = 1360191470 ^ var45;
@@ -5178,12 +5180,12 @@ public class WordUtils {
                                     switch (xrwijzytesdfpioq.yepwdmrfzvverunt(var45)) {
                                         case 19602104:
                                             var45 ^= 1859370417;
-                                            return (boolean)((byte)(746109339 ^ var45));
+                                            return (((byte)(746109339 ^ var45)) != 0);
                                         case 725570127:
                                         default:
                                             break label217;
                                         case 1150152501:
-                                            return (boolean)((byte)(746109339 ^ var45));
+                                            return (((byte)(746109339 ^ var45)) != 0);
                                         case 1968438185:
                                     }
                                 }
@@ -5216,11 +5218,11 @@ public class WordUtils {
 
                             var45 = 590869923 ^ var45;
                             CharSequence var20 = var7;
-                            byte var21 = StringUtils.isBlank(var20);
+                            byte var21 = (byte)((StringUtils.isBlank(var20)) ? 1 : 0);
                             if (var21 != (1298521079 ^ var45)) {
                                 if (xrwijzytesdfpioq.ziwgrbydnjojekxy(var45) == 1798234042) {
                                     var45 = 1683998746 ^ var45;
-                                    return (boolean)((byte)(691672045 ^ var45));
+                                    return (((byte)(691672045 ^ var45)) != 0);
                                 }
                                 break label217;
                             }
@@ -5244,11 +5246,11 @@ public class WordUtils {
                             Pattern var28 = var8;
                             CharSequence var38 = par0;
                             Matcher var29 = var28.matcher(var38);
-                            byte var30 = var29.matches();
+                            byte var30 = (byte)((var29.matches()) ? 1 : 0);
                             if (var30 == (1782177267 ^ var45)) {
                                 if (xrwijzytesdfpioq.ziwgrbydnjojekxy(var45) == 1372516251) {
                                     var45 = 968553157 ^ var45;
-                                    return (boolean)((byte)(1401106230 ^ var45));
+                                    return (((byte)(1401106230 ^ var45)) != 0);
                                 }
                                 break label228;
                             }
@@ -5409,12 +5411,12 @@ public class WordUtils {
                                     switch (xrwijzytesdfpioq.yepwdmrfzvverunt(var24)) {
                                         case 256626113:
                                             var24 ^= 1036366145;
-                                            return (boolean)((byte)(493805694 ^ var24));
+                                            return (((byte)(493805694 ^ var24)) != 0);
                                         case 900807404:
                                         default:
                                             break label174;
                                         case 1175123172:
-                                            return (boolean)((byte)(493805694 ^ var24));
+                                            return (((byte)(493805694 ^ var24)) != 0);
                                         case 1936845710:
                                     }
                                 }
@@ -5445,7 +5447,7 @@ public class WordUtils {
                             if (var15 == var21) {
                                 if (xrwijzytesdfpioq.ziwgrbydnjojekxy(var24) == -514691293) {
                                     var24 = 1372508701 ^ var24;
-                                    return (boolean)((byte)(769957880 ^ var24));
+                                    return (((byte)(769957880 ^ var24)) != 0);
                                 }
                                 break;
                             }
@@ -5625,7 +5627,7 @@ public class WordUtils {
                     int var15 = var3.length;
                     if (var7 >= var15) {
                         var20 = 1789097990 ^ var20;
-                        return (boolean)((byte)(749649877 ^ var20));
+                        return (((byte)(749649877 ^ var20)) != 0);
                     }
 
                     if (xrwijzytesdfpioq.ziwgrbydnjojekxy(var20) != 812531354) {
@@ -5653,7 +5655,7 @@ public class WordUtils {
                     if (var11 == var17) {
                         if (xrwijzytesdfpioq.ziwgrbydnjojekxy(var20) == -881542614) {
                             var20 = 1507813215 ^ var20;
-                            return (boolean)((byte)(11661339 ^ var20));
+                            return (((byte)(11661339 ^ var20)) != 0);
                         }
                         break;
                     }
@@ -5853,7 +5855,7 @@ public class WordUtils {
                                             String var44 = jcijwoiflb(m930(), var94);
                                             byte var6 = (byte)(345864752 ^ var94);
                                             Object[] var67 = new Object[var6];
-                                            Validate.isTrue((boolean)var10, var44, var67);
+                                            Validate.isTrue((var10 != 0), var44, var67);
                                             if (xrwijzytesdfpioq.ziwgrbydnjojekxy(var94) == -1528049280) {
                                                 byte var43;
                                                 label585: {
@@ -5976,7 +5978,7 @@ public class WordUtils {
                                                 String var47 = jcijwoiflb(m929(), var94);
                                                 byte var68 = (byte)(643927013 ^ var94);
                                                 Object[] var69 = new Object[var68];
-                                                Validate.isTrue((boolean)var43, var47, var69);
+                                                Validate.isTrue((var43 != 0), var47, var69);
                                                 if (xrwijzytesdfpioq.ziwgrbydnjojekxy(var94) != 856448809) {
                                                     do {
                                                         while (xrwijzytesdfpioq.ziwgrbydnjojekxy(var94) != 856448809) {
@@ -5991,7 +5993,7 @@ public class WordUtils {
 
                                                 var94 = 1232405752 ^ var94;
                                                 String var13 = par0;
-                                                byte var14 = StringUtils.isEmpty(var13);
+                                                byte var14 = (byte)((StringUtils.isEmpty(var13)) ? 1 : 0);
                                                 if (var14 != (1863618333 ^ var94)) {
                                                     if (xrwijzytesdfpioq.ziwgrbydnjojekxy(var94) == 2024044779) {
                                                         var94 = 1583878515 ^ var94;

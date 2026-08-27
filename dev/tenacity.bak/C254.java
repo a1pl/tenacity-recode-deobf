@@ -30,10 +30,10 @@ import net.minecraft.util.BlockPos;
 import thpirxhcgbnlbfjy.xrwijzytesdfpioq;
 
 public class C254 extends C73 {
-    private final C61 f1535;
-    private final C61 f1536;
-    private final C297 f1537;
-    private final C313 f1538;
+    private C61 f1535;
+    private C61 f1536;
+    private C297 f1537;
+    private C313 f1538;
     public static boolean isPotting;
     private float f1539;
     private static int f1540;

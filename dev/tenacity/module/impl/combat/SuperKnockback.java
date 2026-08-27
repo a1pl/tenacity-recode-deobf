@@ -34,7 +34,7 @@ public final class SuperKnockback extends Module {
         var7 = 1167434550 ^ var7;
     }
 
-    @Override
+
     public void onAttackEvent(AttackEvent par0) {
         int var26;
         label84: {
@@ -55,7 +55,7 @@ public final class SuperKnockback extends Module {
                 var26 = 1429821087 ^ var26;
                 Minecraft var6 = mc;
                 EntityPlayerSP var7 = var6.thePlayer;
-                byte var8 = var7.isSprinting();
+                byte var8 = (byte)((var7.isSprinting()) ? 1 : 0);
                 if (var8 != (1467902829 ^ var26)) {
                     if (xrwijzytesdfpioq.ziwgrbydnjojekxy(var26) != -1141679254) {
                         do {

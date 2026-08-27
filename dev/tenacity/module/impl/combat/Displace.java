@@ -71,16 +71,16 @@ public class Displace extends Module {
     private static final double[] f2711;
     private static final double[] f2712;
     private static final int f2713 = 2;
-    private final NumberSetting f2714;
-    private final ModeSetting f2715;
-    private final NumberSetting f2716;
-    private final ModeSetting f2717;
-    private final BooleanSetting f2718;
-    private final BooleanSetting f2719;
-    private final BooleanSetting f2720;
-    private final BooleanSetting f2721;
-    private final BooleanSetting f2722;
-    private final StringSetting f2723;
+    private NumberSetting f2714;
+    private ModeSetting f2715;
+    private NumberSetting f2716;
+    private ModeSetting f2717;
+    private BooleanSetting f2718;
+    private BooleanSetting f2719;
+    private BooleanSetting f2720;
+    private BooleanSetting f2721;
+    private BooleanSetting f2722;
+    private StringSetting f2723;
     private boolean f2724;
     private boolean f2725;
     private boolean f2726;
@@ -97,7 +97,7 @@ public class Displace extends Module {
     private EntityPlayer f2737;
     private long f2738;
     private int f2739;
-    private final Map<Integer, Integer> f2740;
+    private Map<Integer, Integer> f2740;
     private static int f2741;
     private transient int f2742;
     private static String[] f2743;
@@ -330,7 +330,7 @@ public class Displace extends Module {
                 var25 = 543307810 ^ var25;
                 Displace var3 = this;
                 byte var2 = (byte)(783976839 ^ var25);
-                var3.f2724 = (boolean)var2;
+                var3.f2724 = (var2 != 0);
                 if (xrwijzytesdfpioq.ziwgrbydnjojekxy(var25) != 1976847417) {
                     do {
                         while (xrwijzytesdfpioq.ziwgrbydnjojekxy(var25) != 1976847417) {
@@ -344,17 +344,17 @@ public class Displace extends Module {
                 var25 = 2141168109 ^ var25;
                 Displace var4 = this;
                 byte var15 = (byte)(1361389674 ^ var25);
-                var4.f2725 = (boolean)var15;
+                var4.f2725 = (var15 != 0);
                 if (xrwijzytesdfpioq.ziwgrbydnjojekxy(var25) == -1993784494) {
                     var25 ^= 2079736934;
                     Displace var5 = this;
                     byte var16 = (byte)(718498828 ^ var25);
-                    var5.f2726 = (boolean)var16;
+                    var5.f2726 = (var16 != 0);
                     if (xrwijzytesdfpioq.ziwgrbydnjojekxy(var25) == 1453023329) {
                         var25 = 980516874 ^ var25;
                         Displace var6 = this;
                         byte var17 = (byte)(279112710 ^ var25);
-                        var6.f2727 = (boolean)var17;
+                        var6.f2727 = (var17 != 0);
                         if (xrwijzytesdfpioq.ziwgrbydnjojekxy(var25) != -2062065616) {
                             do {
                                 while (xrwijzytesdfpioq.ziwgrbydnjojekxy(var25) != -2062065616) {
@@ -368,7 +368,7 @@ public class Displace extends Module {
                         var25 = 39794251 ^ var25;
                         Displace var7 = this;
                         byte var18 = (byte)(318626381 ^ var25);
-                        var7.f2729 = (boolean)var18;
+                        var7.f2729 = (var18 != 0);
                         if (xrwijzytesdfpioq.ziwgrbydnjojekxy(var25) != -1745956248) {
                             do {
                                 while (xrwijzytesdfpioq.ziwgrbydnjojekxy(var25) != -1745956248) {
@@ -509,7 +509,7 @@ public class Displace extends Module {
                 var20 = 1871488306 ^ var20;
                 Displace var3 = this;
                 byte var2 = (byte)(1451490170 ^ var20);
-                var3.f2725 = (boolean)var2;
+                var3.f2725 = (var2 != 0);
                 if (xrwijzytesdfpioq.ziwgrbydnjojekxy(var20) != -1272980526) {
                     do {
                         while (xrwijzytesdfpioq.ziwgrbydnjojekxy(var20) != -1272980526) {
@@ -523,12 +523,12 @@ public class Displace extends Module {
                 var20 = 554894624 ^ var20;
                 Displace var4 = this;
                 byte var12 = (byte)(2005991002 ^ var20);
-                var4.f2727 = (boolean)var12;
+                var4.f2727 = (var12 != 0);
                 if (xrwijzytesdfpioq.ziwgrbydnjojekxy(var20) == -1131941165) {
                     var20 = 1346162320 ^ var20;
                     Displace var5 = this;
                     byte var13 = (byte)(665596106 ^ var20);
-                    var5.f2729 = (boolean)var13;
+                    var5.f2729 = (var13 != 0);
                     if (xrwijzytesdfpioq.ziwgrbydnjojekxy(var20) == 1029801553) {
                         var20 = 1195745689 ^ var20;
                         Displace var6 = this;
@@ -688,7 +688,7 @@ public class Displace extends Module {
                         Minecraft var1 = mc;
                         GameSettings var2 = var1.gameSettings;
                         KeyBinding var3 = var2.keyBindForward;
-                        byte var4 = var3.isKeyDown();
+                        byte var4 = (byte)((var3.isKeyDown()) ? 1 : 0);
                         if (var4 == (1901876573 ^ var22)) {
                             if (xrwijzytesdfpioq.ziwgrbydnjojekxy(var22) != -1964856597) {
                                 break label196;
@@ -703,7 +703,7 @@ public class Displace extends Module {
                             }
 
                             var22 ^= 1410992700;
-                            byte var8 = var7.isKeyDown();
+                            byte var8 = (byte)((var7.isKeyDown()) ? 1 : 0);
                             if (var8 == (886512910 ^ var22)) {
                                 if (xrwijzytesdfpioq.ziwgrbydnjojekxy(var22) != -1497831311) {
                                     break label197;
@@ -718,7 +718,7 @@ public class Displace extends Module {
                                 }
 
                                 var22 ^= 2116531747;
-                                byte var12 = var11.isKeyDown();
+                                byte var12 = (byte)((var11.isKeyDown()) ? 1 : 0);
                                 if (var12 == (1815455959 ^ var22)) {
                                     if (xrwijzytesdfpioq.ziwgrbydnjojekxy(var22) != 1638745787) {
                                         do {
@@ -745,13 +745,13 @@ public class Displace extends Module {
                                     }
 
                                     var22 = 2118400865 ^ var22;
-                                    byte var16 = var15.isKeyDown();
+                                    byte var16 = (byte)((var15.isKeyDown()) ? 1 : 0);
                                     if (var16 == (1562092450 ^ var22)) {
                                         var22 = 843612427 ^ var22;
                                         byte var17 = (byte)(1867719337 ^ var22);
                                         if (xrwijzytesdfpioq.ziwgrbydnjojekxy(var22) == 2056852811) {
                                             var22 = 739207482 ^ var22;
-                                            return (boolean)var17;
+                                            return (var17 != 0);
                                         }
                                         break label196;
                                     }
@@ -846,9 +846,9 @@ public class Displace extends Module {
                             switch (xrwijzytesdfpioq.yepwdmrfzvverunt(var22)) {
                                 case 37031335:
                                     var22 = 1090973738 ^ var22;
-                                    return (boolean)var40;
+                                    return (var40 != 0);
                                 case 50517009:
-                                    return (boolean)var40;
+                                    return (var40 != 0);
                                 case 237486804:
                                 default:
                                     break label206;
@@ -1491,9 +1491,11 @@ public class Displace extends Module {
                                                                                         EntityPlayer var233 = par0;
                                                                                         double var234 = var233.posY;
                                                                                         double var9 = var33;
-                                                                                        byte var79 = var78.m2772(
+                                                                                        byte var79 = (byte)((var78.m2772(
                                                                                             var161, var234, var9
-                                                                                        );
+                                                                                        )) ? 1 : 0);
+
+
                                                                                         if (var79
                                                                                             == (1053197689 ^ var281)) {
                                                                                             if (xrwijzytesdfpioq.ziwgrbydnjojekxy(
@@ -3158,14 +3160,21 @@ public class Displace extends Module {
                                                                         double var163 = par2;
                                                                         double var20 = var30;
                                                                         double var22 = var35;
-                                                                        byte var67 = var66.m2770(
+                                                                        byte var67 = (byte)((var66.m2770(
                                                                             var112,
                                                                             var118,
                                                                             var146,
                                                                             var163,
                                                                             var20,
                                                                             var22
-                                                                        );
+                                                                        )) ? 1 : 0);
+
+
+
+
+
+
+
                                                                         if (var67 == (1142733778 ^ var168)) {
                                                                             if (xrwijzytesdfpioq.ziwgrbydnjojekxy(
                                                                                     var168
@@ -3582,9 +3591,11 @@ public class Displace extends Module {
                                                                             EntityPlayer var148 = par0;
                                                                             double var149 = var148.posY;
                                                                             double var165 = var43;
-                                                                            byte var99 = var98.m2772(
+                                                                            byte var99 = (byte)((var98.m2772(
                                                                                 var114, var149, var165
-                                                                            );
+                                                                            )) ? 1 : 0);
+
+
                                                                             if (var99 != (873493965 ^ var168)) {
                                                                                 if (xrwijzytesdfpioq.ziwgrbydnjojekxy(
                                                                                         var168
@@ -4303,7 +4314,7 @@ public class Displace extends Module {
                         int var32 = (var72 = var30 - var48) == 0.0 ? 0 : (var72 < 0.0 ? -1 : 1);
                         if (var32 > (1762877735 ^ var60)) {
                             var60 = m2789(var60, 1601358917);
-                            return (boolean)((byte)(912371043 ^ var60));
+                            return (((byte)(912371043 ^ var60)) != 0);
                         }
 
                         if (xrwijzytesdfpioq.ziwgrbydnjojekxy(var60) != 1218119995) {
@@ -4329,11 +4340,11 @@ public class Displace extends Module {
                         Displace var36 = this;
                         EntityPlayer var45 = par0;
                         AxisAlignedBB var50 = var27;
-                        byte var37 = var36.m2771(var45, var50);
+                        byte var37 = (byte)((var36.m2771(var45, var50)) ? 1 : 0);
                         if (var37 != (879469627 ^ var60)) {
                             if (xrwijzytesdfpioq.ziwgrbydnjojekxy(var60) == -1554177575) {
                                 var60 = 211126413 ^ var60;
-                                return (boolean)((byte)(956181686 ^ var60));
+                                return (((byte)(956181686 ^ var60)) != 0);
                             }
 
                             do {
@@ -4570,11 +4581,11 @@ public class Displace extends Module {
                                                         switch (xrwijzytesdfpioq.yepwdmrfzvverunt(var99)) {
                                                             case 128759236:
                                                                 var99 ^= 2046811156;
-                                                                return (boolean)((byte)(1283296941 ^ var99));
+                                                                return (((byte)(1283296941 ^ var99)) != 0);
                                                             case 1224372347:
                                                                 break;
                                                             case 1436082916:
-                                                                return (boolean)((byte)(1283296941 ^ var99));
+                                                                return (((byte)(1283296941 ^ var99)) != 0);
                                                             case 1482717511:
                                                             default:
                                                                 break label533;
@@ -4708,11 +4719,11 @@ public class Displace extends Module {
                                                     byte var6 = (byte)(2033608166 ^ var99);
                                                     int var7 = var19;
                                                     BlockPos.MutableBlockPos var80 = var79.set(var91, var6, var7);
-                                                    byte var59 = var58.isBlockLoaded(var80);
+                                                    byte var59 = (byte)((var58.isBlockLoaded(var80)) ? 1 : 0);
                                                     if (var59 == (2033608102 ^ var99)) {
                                                         if (xrwijzytesdfpioq.ziwgrbydnjojekxy(var99) == -911004365) {
                                                             var99 = 1816525943 ^ var99;
-                                                            return (boolean)((byte)(359897552 ^ var99));
+                                                            return (((byte)(359897552 ^ var99)) != 0);
                                                         }
 
                                                         do {
@@ -4842,7 +4853,7 @@ public class Displace extends Module {
                                                         int var62 = var20;
                                                         if (var62 < (1301480418 ^ var99)) {
                                                             var99 = 2078096049 ^ var99;
-                                                            return (boolean)((byte)(911096146 ^ var99));
+                                                            return (((byte)(911096146 ^ var99)) != 0);
                                                         }
 
                                                         if (xrwijzytesdfpioq.ziwgrbydnjojekxy(var99) != 1821908754) {
@@ -4855,7 +4866,7 @@ public class Displace extends Module {
                                                         if (var63 >= var82) {
                                                             if (xrwijzytesdfpioq.ziwgrbydnjojekxy(var99) == 1981180753) {
                                                                 var99 = 411890745 ^ var99;
-                                                                return (boolean)((byte)(911096146 ^ var99));
+                                                                return (((byte)(911096146 ^ var99)) != 0);
                                                             }
                                                             break label571;
                                                         }
@@ -4912,11 +4923,11 @@ public class Displace extends Module {
 
                                                         var99 = 252089991 ^ var99;
                                                         ArrayList var72 = var16;
-                                                        byte var73 = var72.isEmpty();
+                                                        byte var73 = (byte)((var72.isEmpty()) ? 1 : 0);
                                                         if (var73 == (1231386152 ^ var99)) {
                                                             if (xrwijzytesdfpioq.ziwgrbydnjojekxy(var99) == 1261154626) {
                                                                 var99 = 772344855 ^ var99;
-                                                                return (boolean)((byte)(1735162430 ^ var99));
+                                                                return (((byte)(1735162430 ^ var99)) != 0);
                                                             }
                                                             break label564;
                                                         }
@@ -5227,11 +5238,11 @@ public class Displace extends Module {
                                     switch (xrwijzytesdfpioq.yepwdmrfzvverunt(var42)) {
                                         case 95469887:
                                             var42 ^= 1496022559;
-                                            return (boolean)((byte)(799522807 ^ var42));
+                                            return (((byte)(799522807 ^ var42)) != 0);
                                         case 546363558:
                                             break;
                                         case 847970649:
-                                            return (boolean)((byte)(799522807 ^ var42));
+                                            return (((byte)(799522807 ^ var42)) != 0);
                                         case 1882973465:
                                         default:
                                             break label168;
@@ -5250,11 +5261,11 @@ public class Displace extends Module {
                             int var12 = var18;
                             int var13 = var15;
                             BlockPos var39 = new BlockPos(var11, var12, var13);
-                            byte var33 = var32.isAirBlock(var39);
+                            byte var33 = (byte)((var32.isAirBlock(var39)) ? 1 : 0);
                             if (var33 == (1224712405 ^ var42)) {
                                 if (xrwijzytesdfpioq.ziwgrbydnjojekxy(var42) == 1207764650) {
                                     var42 = 1060437635 ^ var42;
-                                    return (boolean)((byte)(2009816662 ^ var42));
+                                    return (((byte)(2009816662 ^ var42)) != 0);
                                 }
                                 break label171;
                             }
@@ -5535,7 +5546,7 @@ public class Displace extends Module {
                                         var72 = 653421965 ^ var72;
                                     }
 
-                                    var47.f2728 = (boolean)var49;
+                                    var47.f2728 = (var49 != 0);
                                     if (xrwijzytesdfpioq.ziwgrbydnjojekxy(var72) == -84950911) {
                                         var72 = 170950685 ^ var72;
                                         return;
@@ -5644,7 +5655,7 @@ public class Displace extends Module {
                     label181:
                     if (xrwijzytesdfpioq.ziwgrbydnjojekxy(var20) == -795284566) {
                         var20 ^= 748347714;
-                        byte var1 = FakeRotationUtil.isActived();
+                        byte var1 = (byte)((FakeRotationUtil.isActived()) ? 1 : 0);
                         float var15;
                         if (var1 != (1988754487 ^ var20)) {
                             if (xrwijzytesdfpioq.ziwgrbydnjojekxy(var20) != -1269833285) {
@@ -5725,7 +5736,7 @@ public class Displace extends Module {
 
                         var20 ^= 1195598361;
                         Displace var9 = this;
-                        byte var10 = var9.f2728;
+                        byte var10 = (byte)((var9.f2728) ? 1 : 0);
                         if (var10 != (1357004443 ^ var20)) {
                             if (xrwijzytesdfpioq.ziwgrbydnjojekxy(var20) == -2028866342) {
                                 var20 ^= 1454508432;
@@ -5880,22 +5891,22 @@ public class Displace extends Module {
                 var19 = 1217753545 ^ var19;
                 Displace var3 = this;
                 byte var2 = (byte)(783439017 ^ var19);
-                var3.f2725 = (boolean)var2;
+                var3.f2725 = (var2 != 0);
                 if (xrwijzytesdfpioq.ziwgrbydnjojekxy(var19) == 1972544841) {
                     var19 ^= 49548864;
                     Displace var4 = this;
                     byte var10 = (byte)(742808297 ^ var19);
-                    var4.f2724 = (boolean)var10;
+                    var4.f2724 = (var10 != 0);
                     if (xrwijzytesdfpioq.ziwgrbydnjojekxy(var19) == 1647499081) {
                         var19 ^= 1550910252;
                         Displace var5 = this;
                         byte var11 = (byte)(1882675653 ^ var19);
-                        var5.f2727 = (boolean)var11;
+                        var5.f2727 = (var11 != 0);
                         if (xrwijzytesdfpioq.ziwgrbydnjojekxy(var19) == -2118463957) {
                             var19 ^= 394781405;
                             Displace var6 = this;
                             byte var12 = (byte)(1739635480 ^ var19);
-                            var6.f2729 = (boolean)var12;
+                            var6.f2729 = (var12 != 0);
                             if (xrwijzytesdfpioq.ziwgrbydnjojekxy(var19) == 1032181955) {
                                 var19 = 110461742 ^ var19;
                                 Displace var7 = this;
@@ -6128,7 +6139,7 @@ public class Displace extends Module {
                             var39 ^= 395916857;
                             Displace var11 = this;
                             EntityPlayer var12 = var11.f2737;
-                            byte var13 = var12.isDead;
+                            byte var13 = (byte)((var12.isDead) ? 1 : 0);
                             if (var13 == (1728376078 ^ var39)) {
                                 if (xrwijzytesdfpioq.ziwgrbydnjojekxy(var39) != 942106739) {
                                     break label118;
@@ -6357,7 +6368,7 @@ public class Displace extends Module {
                             label203:
                             while (true) {
                                 Iterator var13 = var3;
-                                byte var14 = var13.hasNext();
+                                byte var14 = (byte)((var13.hasNext()) ? 1 : 0);
                                 if (var14 == (644281992 ^ var34)) {
                                     var34 = 1490972490 ^ var34;
                                     return;
@@ -6392,7 +6403,7 @@ public class Displace extends Module {
                                 label212: {
                                     var34 ^= 1280461299;
                                     Entity var21 = var5;
-                                    byte var22 = var21 instanceof EntityPlayer;
+                                    byte var22 = (byte)((var21 instanceof EntityPlayer) ? 1 : 0);
                                     if (var22 != (1732385892 ^ var34)) {
                                         if (xrwijzytesdfpioq.ziwgrbydnjojekxy(var34) != 974185251) {
                                             break;
@@ -6400,7 +6411,7 @@ public class Displace extends Module {
 
                                         var34 ^= 1362599075;
                                         Entity var23 = var5;
-                                        byte var24 = var23.isDead;
+                                        byte var24 = (byte)((var23.isDead) ? 1 : 0);
                                         if (var24 == (913670343 ^ var34)) {
                                             if (xrwijzytesdfpioq.ziwgrbydnjojekxy(var34) != -1280571847) {
                                                 break label207;
@@ -6582,7 +6593,7 @@ public class Displace extends Module {
                             if (var3 == null) {
                                 if (xrwijzytesdfpioq.ziwgrbydnjojekxy(var48) == 602998627) {
                                     var48 = 1518590052 ^ var48;
-                                    return (boolean)((byte)(1056831625 ^ var48));
+                                    return (((byte)(1056831625 ^ var48)) != 0);
                                 }
                             } else {
                                 label235:
@@ -6672,7 +6683,7 @@ public class Displace extends Module {
                                                 if (var30 <= (537453980 ^ var48)) {
                                                     if (xrwijzytesdfpioq.ziwgrbydnjojekxy(var48) == 4664545) {
                                                         var48 = 1656968462 ^ var48;
-                                                        return (boolean)((byte)(1120645267 ^ var48));
+                                                        return (((byte)(1120645267 ^ var48)) != 0);
                                                     }
                                                 } else {
                                                     label213:
@@ -6758,14 +6769,14 @@ public class Displace extends Module {
                                                                 switch (xrwijzytesdfpioq.yepwdmrfzvverunt(var48)) {
                                                                     case 253973402:
                                                                         var48 = 875516573 ^ var48;
-                                                                        return (boolean)var35;
+                                                                        return (var35 != 0);
                                                                     case 924885128:
                                                                     default:
                                                                         break label239;
                                                                     case 1370477577:
                                                                         break;
                                                                     case 1761904961:
-                                                                        return (boolean)var35;
+                                                                        return (var35 != 0);
                                                                 }
                                                             }
                                                         }
@@ -6779,7 +6790,7 @@ public class Displace extends Module {
                                                                     if (xrwijzytesdfpioq.ziwgrbydnjojekxy(var48)
                                                                         == 908838305) {
                                                                         var48 = 733392924 ^ var48;
-                                                                        return (boolean)var76;
+                                                                        return (var76 != 0);
                                                                     }
                                                                 case 231910335:
                                                                 default:
@@ -6859,7 +6870,7 @@ public class Displace extends Module {
                 Object var22 = var21.put(var41, var45);
                 if (xrwijzytesdfpioq.ziwgrbydnjojekxy(var48) == 558900818) {
                     var48 = 1799576117 ^ var48;
-                    return (boolean)((byte)(795434750 ^ var48));
+                    return (((byte)(795434750 ^ var48)) != 0);
                 }
             }
 
@@ -6897,13 +6908,13 @@ public class Displace extends Module {
         }
     }
 
-    @Override
+
     public void onMotionEvent(Location par0) {
         int var174 = 339869311 ^ 1186007477 ^ 1540456015;
         if (xrwijzytesdfpioq.ziwgrbydnjojekxy(var174) == 1225542696) {
             var174 = 1626372050 ^ var174;
             Displace var2 = this;
-            byte var10 = var2.isEnabled();
+            byte var10 = (byte)((var2.isEnabled()) ? 1 : 0);
             if (var10 != (1775369815 ^ var174)) {
                 if (xrwijzytesdfpioq.ziwgrbydnjojekxy(var174) != 1318056635) {
                     do {
@@ -6952,7 +6963,7 @@ public class Displace extends Module {
                                                                                                         1366080701
                                                                                                     );
                                                                                                     Displace var13 = this;
-                                                                                                    byte var14 = var13.isInGame();
+                                                                                                    byte var14 = (byte)((var13.isInGame()) ? 1 : 0);
                                                                                                     if (var14
                                                                                                         == (
                                                                                                             2036555409
@@ -7088,7 +7099,7 @@ public class Displace extends Module {
                                                                                                                                                                                     ^ var174;
                                                                                                                                                                                 Displace var21 = this;
                                                                                                                                                                                 BooleanSetting var22 = var21.f2721;
-                                                                                                                                                                                byte var23 = var22.isEnabled();
+                                                                                                                                                                                byte var23 = (byte)((var22.isEnabled()) ? 1 : 0);
                                                                                                                                                                                 if (var23
                                                                                                                                                                                     == (
                                                                                                                                                                                         2146525448
@@ -7109,7 +7120,7 @@ public class Displace extends Module {
                                                                                                                                                                                         ^ var174;
                                                                                                                                                                                     Displace var24 = this;
                                                                                                                                                                                     BooleanSetting var25 = var24.f2722;
-                                                                                                                                                                                    byte var26 = var25.isEnabled();
+                                                                                                                                                                                    byte var26 = (byte)((var25.isEnabled()) ? 1 : 0);
                                                                                                                                                                                     if (var26
                                                                                                                                                                                         == (
                                                                                                                                                                                             385276644
@@ -7142,7 +7153,7 @@ public class Displace extends Module {
                                                                                                                                                                                 label1829: {
                                                                                                                                                                                     Displace var27 = this;
                                                                                                                                                                                     BooleanSetting var28 = var27.f2721;
-                                                                                                                                                                                    byte var29 = var28.isEnabled();
+                                                                                                                                                                                    byte var29 = (byte)((var28.isEnabled()) ? 1 : 0);
                                                                                                                                                                                     if (var29
                                                                                                                                                                                         != (
                                                                                                                                                                                             1375411989
@@ -7332,7 +7343,7 @@ public class Displace extends Module {
                                                                                                                                                                                         ^ var174;
                                                                                                                                                                                     Displace var34 = this;
                                                                                                                                                                                     BooleanSetting var35 = var34.f2722;
-                                                                                                                                                                                    byte var36 = var35.isEnabled();
+                                                                                                                                                                                    byte var36 = (byte)((var35.isEnabled()) ? 1 : 0);
                                                                                                                                                                                     if (var36
                                                                                                                                                                                         != (
                                                                                                                                                                                             621191803
@@ -7355,9 +7366,11 @@ public class Displace extends Module {
                                                                                                                                                                                         Minecraft var115 = mc;
                                                                                                                                                                                         EntityPlayerSP var116 = var115.thePlayer;
                                                                                                                                                                                         ItemStack var117 = var116.getHeldItem();
-                                                                                                                                                                                        byte var38 = var37.m2782(
+                                                                                                                                                                                        byte var38 = (byte)((var37.m2782(
                                                                                                                                                                                             var117
-                                                                                                                                                                                        );
+                                                                                                                                                                                        )) ? 1 : 0);
+
+
                                                                                                                                                                                         if (var38
                                                                                                                                                                                             == (
                                                                                                                                                                                                 1163726930
@@ -7770,7 +7783,7 @@ public class Displace extends Module {
                                                                                                                                                                                     Minecraft var44 = mc;
                                                                                                                                                                                     GameSettings var45 = var44.gameSettings;
                                                                                                                                                                                     KeyBinding var46 = var45.keyBindAttack;
-                                                                                                                                                                                    byte var47 = var46.isKeyDown();
+                                                                                                                                                                                    byte var47 = (byte)((var46.isKeyDown()) ? 1 : 0);
                                                                                                                                                                                     if (var47
                                                                                                                                                                                         == (
                                                                                                                                                                                             855912816
@@ -7831,7 +7844,7 @@ public class Displace extends Module {
                                                                                                                                                                                         }
 
                                                                                                                                                                                         var174 ^= 1855486187;
-                                                                                                                                                                                        byte var50 = var49.m2781();
+                                                                                                                                                                                        byte var50 = (byte)((var49.m2781()) ? 1 : 0);
                                                                                                                                                                                         if (var50
                                                                                                                                                                                             == (
                                                                                                                                                                                                 116140563
@@ -8319,7 +8332,7 @@ public class Displace extends Module {
                                                                                                                                                                                         var174 = 1940678040
                                                                                                                                                                                             ^ var174;
                                                                                                                                                                                         Displace var120 = this;
-                                                                                                                                                                                        byte var121 = var120.m2764();
+                                                                                                                                                                                        byte var121 = (byte)((var120.m2764()) ? 1 : 0);
                                                                                                                                                                                         if (var121
                                                                                                                                                                                             != (
                                                                                                                                                                                                 486655977
@@ -8473,7 +8486,7 @@ public class Displace extends Module {
                                                                                                                                                                                 );
                                                                                                                                                                             }
 
-                                                                                                                                                                            var58.f2725 = (boolean)var162;
+                                                                                                                                                                            var58.f2725 = (var162 != 0);
                                                                                                                                                                             if (xrwijzytesdfpioq.ziwgrbydnjojekxy(
                                                                                                                                                                                     var174
                                                                                                                                                                                 )
@@ -8508,7 +8521,7 @@ public class Displace extends Module {
                                                                                                                                                                             var174 = 457288846
                                                                                                                                                                                 ^ var174;
                                                                                                                                                                             Displace var59 = this;
-                                                                                                                                                                            byte var60 = var59.f2725;
+                                                                                                                                                                            byte var60 = (byte)((var59.f2725) ? 1 : 0);
                                                                                                                                                                             if (var60
                                                                                                                                                                                 == (
                                                                                                                                                                                     1446063677
@@ -8627,7 +8640,7 @@ public class Displace extends Module {
                                                                                                                                                                             );
                                                                                                                                                                             Displace var62 = this;
                                                                                                                                                                             Displace var122 = this;
-                                                                                                                                                                            byte var123 = var122.m2765();
+                                                                                                                                                                            byte var123 = (byte)((var122.m2765()) ? 1 : 0);
                                                                                                                                                                             Float var161;
                                                                                                                                                                             if (var123
                                                                                                                                                                                 != (
@@ -8737,7 +8750,7 @@ public class Displace extends Module {
 
                                                                                                                                                                                 var174 = 538793087
                                                                                                                                                                                     ^ var174;
-                                                                                                                                                                                byte var158 = var157.isEnabled();
+                                                                                                                                                                                byte var158 = (byte)((var157.isEnabled()) ? 1 : 0);
                                                                                                                                                                                 if (var158
                                                                                                                                                                                     != (
                                                                                                                                                                                         1318073447
@@ -8898,7 +8911,7 @@ public class Displace extends Module {
                                                                                                                                                                                 var174 = 360777642
                                                                                                                                                                                     ^ var174;
                                                                                                                                                                                 Displace var65 = this;
-                                                                                                                                                                                byte var66 = var65.m2765();
+                                                                                                                                                                                byte var66 = (byte)((var65.m2765()) ? 1 : 0);
                                                                                                                                                                                 if (var66
                                                                                                                                                                                     == (
                                                                                                                                                                                         1722427198
@@ -9031,7 +9044,7 @@ public class Displace extends Module {
                                                                                                                                                                                 var174 = 1478021788
                                                                                                                                                                                     ^ var174;
                                                                                                                                                                                 Displace var152 = this;
-                                                                                                                                                                                byte var153 = var152.m2765();
+                                                                                                                                                                                byte var153 = (byte)((var152.m2765()) ? 1 : 0);
                                                                                                                                                                                 if (var153
                                                                                                                                                                                     != (
                                                                                                                                                                                         574221858
@@ -9344,7 +9357,7 @@ public class Displace extends Module {
                                                                                                                                                                                     case 384237248:
                                                                                                                                                                                         Displace var73 = this;
                                                                                                                                                                                         byte var134 = var8;
-                                                                                                                                                                                        var73.f2726 = (boolean)var134;
+                                                                                                                                                                                        var73.f2726 = (var134 != 0);
                                                                                                                                                                                         if (xrwijzytesdfpioq.ziwgrbydnjojekxy(
                                                                                                                                                                                                 var174
                                                                                                                                                                                             )
@@ -9355,7 +9368,7 @@ public class Displace extends Module {
                                                                                                                                                                                                 ^ var174;
                                                                                                                                                                                             Displace var74 = this;
                                                                                                                                                                                             Displace var135 = this;
-                                                                                                                                                                                            byte var136 = var135.f2724;
+                                                                                                                                                                                            byte var136 = (byte)((var135.f2724) ? 1 : 0);
                                                                                                                                                                                             byte var137;
                                                                                                                                                                                             if (var136
                                                                                                                                                                                                 == (
@@ -9467,7 +9480,7 @@ public class Displace extends Module {
                                                                                                                                                                                                     ^ var174;
                                                                                                                                                                                             }
 
-                                                                                                                                                                                            var74.f2724 = (boolean)var137;
+                                                                                                                                                                                            var74.f2724 = (var137 != 0);
                                                                                                                                                                                             if (xrwijzytesdfpioq.ziwgrbydnjojekxy(
                                                                                                                                                                                                     var174
                                                                                                                                                                                                 )
@@ -9502,7 +9515,7 @@ public class Displace extends Module {
                                                                                                                                                                                             var174 = 1527015180
                                                                                                                                                                                                 ^ var174;
                                                                                                                                                                                             Displace var75 = this;
-                                                                                                                                                                                            byte var76 = var75.f2724;
+                                                                                                                                                                                            byte var76 = (byte)((var75.f2724) ? 1 : 0);
                                                                                                                                                                                             if (var76
                                                                                                                                                                                                 != (
                                                                                                                                                                                                     1300686794
@@ -9524,10 +9537,13 @@ public class Displace extends Module {
                                                                                                                                                                                                 Displace var77 = this;
                                                                                                                                                                                                 EntityPlayer var138 = var170;
                                                                                                                                                                                                 int var168 = var4;
-                                                                                                                                                                                                byte var78 = var77.m2780(
+                                                                                                                                                                                                byte var78 = (byte)((var77.m2780(
                                                                                                                                                                                                     var138,
                                                                                                                                                                                                     var168
-                                                                                                                                                                                                );
+                                                                                                                                                                                                )) ? 1 : 0);
+
+
+
                                                                                                                                                                                                 if (var78
                                                                                                                                                                                                     == (
                                                                                                                                                                                                         1041679395
@@ -9586,7 +9602,7 @@ public class Displace extends Module {
                                                                                                                                                                                                         1854511770
                                                                                                                                                                                                             ^ var174
                                                                                                                                                                                                     );
-                                                                                                                                                                                                    var80.f2724 = (boolean)var139;
+                                                                                                                                                                                                    var80.f2724 = (var139 != 0);
                                                                                                                                                                                                     if (xrwijzytesdfpioq.ziwgrbydnjojekxy(
                                                                                                                                                                                                             var174
                                                                                                                                                                                                         )
@@ -9625,7 +9641,7 @@ public class Displace extends Module {
                                                                                                                                                                                                         2129051611
                                                                                                                                                                                                             ^ var174
                                                                                                                                                                                                     );
-                                                                                                                                                                                                    var81.f2727 = (boolean)var140;
+                                                                                                                                                                                                    var81.f2727 = (var140 != 0);
                                                                                                                                                                                                     if (xrwijzytesdfpioq.ziwgrbydnjojekxy(
                                                                                                                                                                                                             var174
                                                                                                                                                                                                         )
@@ -9664,7 +9680,7 @@ public class Displace extends Module {
                                                                                                                                                                                                         1697324149
                                                                                                                                                                                                             ^ var174
                                                                                                                                                                                                     );
-                                                                                                                                                                                                    var82.f2729 = (boolean)var141;
+                                                                                                                                                                                                    var82.f2729 = (var141 != 0);
                                                                                                                                                                                                     if (xrwijzytesdfpioq.ziwgrbydnjojekxy(
                                                                                                                                                                                                             var174
                                                                                                                                                                                                         )
@@ -9764,7 +9780,7 @@ public class Displace extends Module {
                                                                                                                                                                                             }
 
                                                                                                                                                                                             Displace var86 = this;
-                                                                                                                                                                                            byte var87 = var86.f2724;
+                                                                                                                                                                                            byte var87 = (byte)((var86.f2724) ? 1 : 0);
                                                                                                                                                                                             if (var87
                                                                                                                                                                                                 == (
                                                                                                                                                                                                     78427236
@@ -9806,7 +9822,7 @@ public class Displace extends Module {
                                                                                                                                                                                                 var174 = 498000014
                                                                                                                                                                                                     ^ var174;
                                                                                                                                                                                                 Displace var88 = this;
-                                                                                                                                                                                                byte var89 = var88.f2729;
+                                                                                                                                                                                                byte var89 = (byte)((var88.f2729) ? 1 : 0);
                                                                                                                                                                                                 if (var89
                                                                                                                                                                                                     != (
                                                                                                                                                                                                         419583210
@@ -9944,7 +9960,7 @@ public class Displace extends Module {
 
                                                                                                                                                                                             var174 ^= 1776177045;
                                                                                                                                                                                             Displace var97 = this;
-                                                                                                                                                                                            byte var98 = var97.f2724;
+                                                                                                                                                                                            byte var98 = (byte)((var97.f2724) ? 1 : 0);
                                                                                                                                                                                             if (var98
                                                                                                                                                                                                 == (
                                                                                                                                                                                                     826366161
@@ -11734,7 +11750,7 @@ public class Displace extends Module {
 
                     var13 = 1834673993 ^ var13;
                     KillAura var8 = var3;
-                    byte var9 = var8.isEnabled();
+                    byte var9 = (byte)((var8.isEnabled()) ? 1 : 0);
                     if (var9 != (1313419768 ^ var13)) {
                         if (xrwijzytesdfpioq.ziwgrbydnjojekxy(var13) != 1917423554) {
                             break label138;
@@ -11786,7 +11802,7 @@ public class Displace extends Module {
                                 }
 
                                 var13 = m2789(var13, 1569447252);
-                                return (boolean)var10;
+                                return (var10 != 0);
                             }
                         }
                         break label129;
@@ -11800,7 +11816,7 @@ public class Displace extends Module {
                 byte var27 = (byte)(1891942025 ^ var13);
                 if (xrwijzytesdfpioq.ziwgrbydnjojekxy(var13) == -2044332981) {
                     var13 = 1617645619 ^ var13;
-                    return (boolean)var27;
+                    return (var27 != 0);
                 }
                 break label138;
             }
@@ -11852,7 +11868,7 @@ public class Displace extends Module {
                             if (var2 == null) {
                                 if (xrwijzytesdfpioq.ziwgrbydnjojekxy(var48) == 647075800) {
                                     var48 = 781570425 ^ var48;
-                                    return (boolean)((byte)(709354370 ^ var48));
+                                    return (((byte)(709354370 ^ var48)) != 0);
                                 }
                                 break label309;
                             }
@@ -11876,7 +11892,7 @@ public class Displace extends Module {
                             String var14 = var4;
                             if (var14 == null) {
                                 var48 = 2048142808 ^ var48;
-                                return (boolean)((byte)(2087665368 ^ var48));
+                                return (((byte)(2087665368 ^ var48)) != 0);
                             }
 
                             if (xrwijzytesdfpioq.ziwgrbydnjojekxy(var48) != 869832704) {
@@ -11886,7 +11902,7 @@ public class Displace extends Module {
                             var48 = 1633271302 ^ var48;
                             String var15 = var4;
                             String var16 = var15.trim();
-                            byte var17 = var16.isEmpty();
+                            byte var17 = (byte)((var16.isEmpty()) ? 1 : 0);
                             if (var17 != (1730325766 ^ var48)) {
                                 if (xrwijzytesdfpioq.ziwgrbydnjojekxy(var48) != 957704243) {
                                     do {
@@ -11899,7 +11915,7 @@ public class Displace extends Module {
                                 }
 
                                 var48 = 458068958 ^ var48;
-                                return (boolean)((byte)(2087665368 ^ var48));
+                                return (((byte)(2087665368 ^ var48)) != 0);
                             }
 
                             label305:
@@ -11942,7 +11958,7 @@ public class Displace extends Module {
                                     int var40 = var7;
                                     if (var25 >= var40) {
                                         var48 = 219475761 ^ var48;
-                                        return (boolean)((byte)(929769495 ^ var48));
+                                        return (((byte)(929769495 ^ var48)) != 0);
                                     }
 
                                     if (xrwijzytesdfpioq.ziwgrbydnjojekxy(var48) != -738313935) {
@@ -11992,7 +12008,7 @@ public class Displace extends Module {
 
                                     var48 = 1448844206 ^ var48;
                                     String var32 = var10;
-                                    byte var33 = var32.isEmpty();
+                                    byte var33 = (byte)((var32.isEmpty()) ? 1 : 0);
                                     if (var33 != (37622363 ^ var48)) {
                                         if (xrwijzytesdfpioq.ziwgrbydnjojekxy(var48) != 300978904) {
                                             break label309;
@@ -12054,11 +12070,11 @@ public class Displace extends Module {
                                         String var34 = var5;
                                         String var35 = var34.toLowerCase();
                                         String var42 = var10;
-                                        byte var36 = var35.contains(var42);
+                                        byte var36 = (byte)((var35.contains(var42)) ? 1 : 0);
                                         if (var36 != (1280591084 ^ var48)) {
                                             if (xrwijzytesdfpioq.ziwgrbydnjojekxy(var48) == 1654794082) {
                                                 var48 = 165263451 ^ var48;
-                                                return (boolean)((byte)(1166933174 ^ var48));
+                                                return (((byte)(1166933174 ^ var48)) != 0);
                                             }
 
                                             do {
@@ -12214,7 +12230,7 @@ public class Displace extends Module {
         throw new RuntimeException("double");
     }
 
-    @Override
+
     public void onMoveEvent(SmoothVector3f par0) {
         int var10;
         label79: {
@@ -12222,7 +12238,7 @@ public class Displace extends Module {
             if (xrwijzytesdfpioq.ziwgrbydnjojekxy(var10) == -1790397856) {
                 var10 ^= 1531699895;
                 Displace var2 = this;
-                byte var3 = var2.f2725;
+                byte var3 = (byte)((var2.f2725) ? 1 : 0);
                 if (var3 == (1239610619 ^ var10)) {
                     var10 = 805750819 ^ var10;
                     return;
@@ -12234,7 +12250,7 @@ public class Displace extends Module {
 
                 var10 ^= 1123158274;
                 Displace var4 = this;
-                byte var5 = var4.f2724;
+                byte var5 = (byte)((var4.f2724) ? 1 : 0);
                 if (var5 == (185662969 ^ var10)) {
                     if (xrwijzytesdfpioq.ziwgrbydnjojekxy(var10) == 1485303752) {
                         var10 = 1928642849 ^ var10;
@@ -12242,7 +12258,7 @@ public class Displace extends Module {
                     }
                 } else {
                     var10 = m2789(var10, 728031498);
-                    byte var6 = FakeRotationUtil.isActived();
+                    byte var6 = (byte)((FakeRotationUtil.isActived()) ? 1 : 0);
                     if (var6 == (544480499 ^ var10)) {
                         while (true) {
                             switch (xrwijzytesdfpioq.yepwdmrfzvverunt(var10)) {
@@ -12314,7 +12330,7 @@ public class Displace extends Module {
         }
     }
 
-    @Override
+
     public void onMoveInputEvent(MoveInputEvent par0) {
         int var32;
         label299: {
@@ -12330,13 +12346,13 @@ public class Displace extends Module {
                                 if (xrwijzytesdfpioq.ziwgrbydnjojekxy(var32) == 1499571779) {
                                     var32 ^= 528182026;
                                     Displace var2 = this;
-                                    byte var4 = var2.f2725;
+                                    byte var4 = (byte)((var2.f2725) ? 1 : 0);
                                     if (var4 == (1951883202 ^ var32)) {
                                         if (xrwijzytesdfpioq.ziwgrbydnjojekxy(var32) == -1564803565) {
                                             var32 = 1149916732 ^ var32;
                                             Displace var5 = this;
                                             byte var3 = (byte)(819792382 ^ var32);
-                                            var5.f2727 = (boolean)var3;
+                                            var5.f2727 = (var3 != 0);
                                             if (xrwijzytesdfpioq.ziwgrbydnjojekxy(var32) == -2031595535) {
                                                 var32 = 537160611 ^ var32;
                                                 return;
@@ -12355,7 +12371,7 @@ public class Displace extends Module {
 
                                     var32 ^= 1927425425;
                                     Displace var6 = this;
-                                    byte var7 = var6.f2727;
+                                    byte var7 = (byte)((var6.f2727) ? 1 : 0);
                                     if (var7 != (112554579 ^ var32)) {
                                         if (xrwijzytesdfpioq.ziwgrbydnjojekxy(var32) != 900436632) {
                                             break label275;
@@ -12363,7 +12379,7 @@ public class Displace extends Module {
 
                                         var32 ^= 345144752;
                                         Displace var8 = this;
-                                        byte var9 = var8.f2724;
+                                        byte var9 = (byte)((var8.f2724) ? 1 : 0);
                                         if (var9 == (304549859 ^ var32)) {
                                             if (xrwijzytesdfpioq.ziwgrbydnjojekxy(var32) != -1858568424) {
                                                 break label329;
@@ -12372,7 +12388,7 @@ public class Displace extends Module {
                                             var32 ^= 1807750623;
                                             Displace var10 = this;
                                             byte var24 = (byte)(2045188668 ^ var32);
-                                            var10.f2727 = (boolean)var24;
+                                            var10.f2727 = (var24 != 0);
                                             if (xrwijzytesdfpioq.ziwgrbydnjojekxy(var32) != -818359837) {
                                                 break label329;
                                             }
@@ -12382,7 +12398,7 @@ public class Displace extends Module {
                                             EntityPlayerSP var12 = var11.thePlayer;
                                             var13 = var12.movementInput;
                                             Displace var25 = this;
-                                            byte var26 = var25.f2728;
+                                            byte var26 = (byte)((var25.f2728) ? 1 : 0);
                                             if (var26 != (1623303751 ^ var32)) {
                                                 if (xrwijzytesdfpioq.ziwgrbydnjojekxy(var32) != 101528123) {
                                                     do {
@@ -12504,7 +12520,7 @@ public class Displace extends Module {
                                     }
 
                                     Displace var14 = this;
-                                    byte var15 = var14.f2724;
+                                    byte var15 = (byte)((var14.f2724) ? 1 : 0);
                                     if (var15 == (2041060627 ^ var32)) {
                                         while (true) {
                                             switch (xrwijzytesdfpioq.yepwdmrfzvverunt(var32)) {
@@ -12533,11 +12549,11 @@ public class Displace extends Module {
 
                                     var32 ^= 149651575;
                                     Displace var16 = this;
-                                    byte var17 = var16.f2726;
+                                    byte var17 = (byte)((var16.f2726) ? 1 : 0);
                                     if (var17 == (1900256612 ^ var32)) {
                                         var32 = 1747421801 ^ var32;
                                         Displace var18 = this;
-                                        byte var19 = var18.m2764();
+                                        byte var19 = (byte)((var18.m2764()) ? 1 : 0);
                                         if (var19 == (425989901 ^ var32)) {
                                             if (xrwijzytesdfpioq.ziwgrbydnjojekxy(var32) == -887048088) {
                                                 var32 = 1466206792 ^ var32;
@@ -12563,7 +12579,7 @@ public class Displace extends Module {
                                             var32 = 782032255 ^ var32;
                                             Displace var23 = this;
                                             byte var29 = (byte)(1511899044 ^ var32);
-                                            var23.f2727 = (boolean)var29;
+                                            var23.f2727 = (var29 != 0);
                                             if (xrwijzytesdfpioq.ziwgrbydnjojekxy(var32) == -789709526) {
                                                 var32 = 197920401 ^ var32;
                                                 return;
@@ -12685,7 +12701,7 @@ public class Displace extends Module {
         throw new IllegalAccessException("double");
     }
 
-    @Override
+
     public void onRender3DEvent(Render3DEvent par0) {
         int var621;
         label1064: {
@@ -12721,7 +12737,7 @@ public class Displace extends Module {
                                                                                                     var621 = 1102802057
                                                                                                         ^ var621;
                                                                                                     Displace var2 = this;
-                                                                                                    byte var62 = var2.isInGame();
+                                                                                                    byte var62 = (byte)((var2.isInGame()) ? 1 : 0);
                                                                                                     if (var62
                                                                                                         != (
                                                                                                             315729413
@@ -12740,7 +12756,7 @@ public class Displace extends Module {
                                                                                                             ^ var621;
                                                                                                         Displace var63 = this;
                                                                                                         BooleanSetting var64 = var63.f2718;
-                                                                                                        byte var65 = var64.isEnabled();
+                                                                                                        byte var65 = (byte)((var64.isEnabled()) ? 1 : 0);
                                                                                                         if (var65
                                                                                                             != (
                                                                                                                 1819671471
@@ -12764,7 +12780,7 @@ public class Displace extends Module {
                                                                                                                 var621 = 1940764635
                                                                                                                     ^ var621;
                                                                                                                 Displace var68 = this;
-                                                                                                                byte var69 = var68.f2725;
+                                                                                                                byte var69 = (byte)((var68.f2725) ? 1 : 0);
                                                                                                                 if (var69
                                                                                                                     != (
                                                                                                                         1625449929
@@ -12817,7 +12833,7 @@ public class Displace extends Module {
                                                                                                                                 ^ var621;
                                                                                                                             Displace var74 = this;
                                                                                                                             EntityPlayer var75 = var74.f2732;
-                                                                                                                            byte var76 = var75.isDead;
+                                                                                                                            byte var76 = (byte)((var75.isDead) ? 1 : 0);
                                                                                                                             if (var76
                                                                                                                                 == (
                                                                                                                                     1044002931
@@ -13199,7 +13215,7 @@ public class Displace extends Module {
                                                                                                                                     ^ var621;
                                                                                                                                 Displace var230 = this;
                                                                                                                                 EntityPlayer var231 = var230.f2734;
-                                                                                                                                byte var232 = var231.isDead;
+                                                                                                                                byte var232 = (byte)((var231.isDead) ? 1 : 0);
                                                                                                                                 if (var232
                                                                                                                                     != (
                                                                                                                                         1054116596
@@ -14130,7 +14146,7 @@ public class Displace extends Module {
                                                                                                                         ^ var621
                                                                                                                 );
                                                                                                                 GL11.glDepthMask(
-                                                                                                                    (boolean)var179
+                                                                                                                    (var179 != 0)
                                                                                                                 );
                                                                                                                 if (xrwijzytesdfpioq.ziwgrbydnjojekxy(
                                                                                                                         var621

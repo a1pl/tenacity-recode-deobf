@@ -17,7 +17,7 @@ import thpirxhcgbnlbfjy.xrwijzytesdfpioq;
 
 public class C399 extends C73 {
     public static final File INSULT_DIR;
-    private final List<String> f2504;
+    private List<String> f2504;
     private int f2505;
     private static int f2506;
     private transient int f2507;

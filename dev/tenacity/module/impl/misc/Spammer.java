@@ -20,15 +20,15 @@ import net.minecraft.client.entity.EntityPlayerSP;
 import thpirxhcgbnlbfjy.xrwijzytesdfpioq;
 
 public final class Spammer extends Module {
-    private final StringSetting f2362;
-    private final NumberSetting f2363;
-    private final MultipleBoolSetting f2364;
-    private final TimerUtil f2365;
+    private StringSetting f2362;
+    private NumberSetting f2363;
+    private MultipleBoolSetting f2364;
+    private TimerUtil f2365;
     private static int f2366;
     private transient int f2367;
     private static String[] f2368 = new String[19];
 
-    @Override
+
     public void onMotionEvent(Location par0) {
         int var45;
         label211: {
@@ -65,7 +65,7 @@ public final class Spammer extends Module {
                         MultipleBoolSetting var25 = var3.f2364;
                         String var4 = nbgpbgfiks(m2385(), m2383(), var45);
                         BooleanSetting var26 = var25.getSetting(var4);
-                        byte var27 = var26.isEnabled();
+                        byte var27 = (byte)((var26.isEnabled()) ? 1 : 0);
                         long var31;
                         if (var27 != (141980754 ^ var45)) {
                             if (xrwijzytesdfpioq.ziwgrbydnjojekxy(var45) != 1135846032) {
@@ -129,7 +129,7 @@ public final class Spammer extends Module {
                             var45 = 851128584 ^ var45;
                         }
 
-                        byte var11 = var10.hasTimeElapsed(var31);
+                        byte var11 = (byte)((var10.hasTimeElapsed(var31)) ? 1 : 0);
                         if (var11 == (303670423 ^ var45)) {
                             var45 = 2008280260 ^ var45;
                             return;
@@ -144,7 +144,7 @@ public final class Spammer extends Module {
                         MultipleBoolSetting var13 = var12.f2364;
                         String var33 = nbgpbgfiks(m2386(), m2383(), var45);
                         BooleanSetting var14 = var13.getSetting(var33);
-                        byte var15 = var14.isEnabled();
+                        byte var15 = (byte)((var14.isEnabled()) ? 1 : 0);
                         if (var15 != (624979180 ^ var45)) {
                             if (xrwijzytesdfpioq.ziwgrbydnjojekxy(var45) != 704866145) {
                                 break label211;

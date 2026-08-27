@@ -24,7 +24,7 @@ public class PlayerList extends Module {
         super("PlayerList", Category.RENDER, "Displays a list of players in your world");
     }
 
-    @Override
+
     public void onRender2DEvent(LockedResolution par0) {
         if (mc.thePlayer != null && mc.theWorld != null) {
             List var2 = mc.theWorld

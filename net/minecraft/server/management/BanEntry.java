@@ -10,7 +10,7 @@ public abstract class BanEntry<T> extends UserListEntry<T> {
     protected final Date banStartDate;
     protected final String bannedBy;
     protected final Date banEndDate;
-    protected final String reason;
+    protected String reason;
 
     public BanEntry(T par0, Date par1, String par2, Date par3, String par4) {
         super((T)par0);

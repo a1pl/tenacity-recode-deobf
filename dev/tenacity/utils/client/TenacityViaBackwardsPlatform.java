@@ -11,7 +11,7 @@ import java.util.logging.Logger;
 import thpirxhcgbnlbfjy.xrwijzytesdfpioq;
 
 public class TenacityViaBackwardsPlatform implements ViaBackwardsPlatform {
-    private final File f2665;
+    private File f2665;
     private static int f2666;
     private transient int f2667;
     private static byte[] f2668 = m2736();
@@ -97,7 +97,7 @@ public class TenacityViaBackwardsPlatform implements ViaBackwardsPlatform {
         int var4 = 364260229 ^ 51700002 ^ 714162954;
         if (xrwijzytesdfpioq.ziwgrbydnjojekxy(var4) == -509850263) {
             var4 = 612279536 ^ var4;
-            return (boolean)((byte)(407711069 ^ var4));
+            return (((byte)(407711069 ^ var4)) != 0);
         }
 
         while (true) {

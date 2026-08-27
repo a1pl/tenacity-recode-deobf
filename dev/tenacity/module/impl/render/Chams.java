@@ -39,7 +39,7 @@ public class Chams extends Module {
         this.addSettings(this.f1687, this.f1688, this.f1689, this.f1690, this.f1691, this.f1692, this.f1693);
     }
 
-    @Override
+
     public void onRenderChestEvent(RenderChestEvent par0) {
         if (this.f1687.isEnabled("Chests")) {
             Color var2 = Color.WHITE;
@@ -94,7 +94,7 @@ public class Chams extends Module {
         }
     }
 
-    @Override
+
     public void onRenderModelEvent(RenderModelEvent par0) {
         if (this.m1529(par0.getEntity())) {
             Pair var2 = HUDMod.getClientColors();

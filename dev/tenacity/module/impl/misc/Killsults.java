@@ -26,7 +26,7 @@ import thpirxhcgbnlbfjy.xrwijzytesdfpioq;
 
 public class Killsults extends Module {
     public static final File INSULT_DIR;
-    private final List<String> f2504;
+    private List<String> f2504;
     private int f2505;
     private static int f2506;
     private transient int f2507;
@@ -87,7 +87,7 @@ public class Killsults extends Module {
                             var77 = 866635569 ^ var77;
                             String var10 = var6;
                             String var3 = uryytghphp(m2503(), m2500(), var77);
-                            byte var11 = var10.contains(var3);
+                            byte var11 = (byte)((var10.contains(var3)) ? 1 : 0);
                             if (var11 != (1981897309 ^ var77)) {
                                 var77 = 540475555 ^ var77;
                                 return;
@@ -118,7 +118,7 @@ public class Killsults extends Module {
                             String var54 = var53.getName();
                             StringBuilder var28 = var27.append(var54);
                             String var29 = var28.toString();
-                            byte var13 = var12.contains(var29);
+                            byte var13 = (byte)((var12.contains(var29)) ? 1 : 0);
                             if (var13 == (1115772315 ^ var77)) {
                                 if (xrwijzytesdfpioq.ziwgrbydnjojekxy(var77) != 336243930) {
                                     break label261;
@@ -139,7 +139,7 @@ public class Killsults extends Module {
                                 String var58 = var57.getName();
                                 StringBuilder var32 = var31.append(var58);
                                 String var33 = var32.toString();
-                                byte var15 = var14.contains(var33);
+                                byte var15 = (byte)((var14.contains(var33)) ? 1 : 0);
                                 if (var15 == (939318914 ^ var77)) {
                                     if (xrwijzytesdfpioq.ziwgrbydnjojekxy(var77) != -1075383279) {
                                         break label273;
@@ -160,7 +160,7 @@ public class Killsults extends Module {
                                     String var62 = var61.getName();
                                     StringBuilder var36 = var35.append(var62);
                                     String var37 = var36.toString();
-                                    byte var17 = var16.contains(var37);
+                                    byte var17 = (byte)((var16.contains(var37)) ? 1 : 0);
                                     if (var17 == (1628948145 ^ var77)) {
                                         while (true) {
                                             switch (xrwijzytesdfpioq.yepwdmrfzvverunt(var77)) {
@@ -248,7 +248,7 @@ public class Killsults extends Module {
                             }
 
                             StringBuilder var21 = new StringBuilder();
-                            byte var42 = ServerUtils.isGeniuneHypixel();
+                            byte var42 = (byte)((ServerUtils.isGeniuneHypixel()) ? 1 : 0);
                             String var50;
                             if (var42 != (1913024153 ^ var77)) {
                                 if (xrwijzytesdfpioq.ziwgrbydnjojekxy(var77) != -1875675957) {
@@ -456,7 +456,7 @@ public class Killsults extends Module {
                         if (xrwijzytesdfpioq.ziwgrbydnjojekxy(var20) == -759675368) {
                             var20 ^= 228050037;
                             File var6 = INSULT_DIR;
-                            byte var7 = var6.exists();
+                            byte var7 = (byte)((var6.exists()) ? 1 : 0);
                             if (var7 != (398511286 ^ var20)) {
                                 if (xrwijzytesdfpioq.ziwgrbydnjojekxy(var20) != -1106877008) {
                                     break label160;
@@ -740,7 +740,7 @@ public class Killsults extends Module {
                                                                         while (true) {
                                                                             try {
                                                                                 Scanner var11 = var5;
-                                                                                byte var12 = var11.hasNextLine();
+                                                                                byte var12 = (byte)((var11.hasNextLine()) ? 1 : 0);
                                                                                 if (var12 == (1028130080 ^ var25)) {
                                                                                     break;
                                                                                 }

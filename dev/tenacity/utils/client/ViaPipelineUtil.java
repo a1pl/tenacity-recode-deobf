@@ -65,7 +65,7 @@ public class ViaPipelineUtil {
                                                     var34 = 603267259 ^ var34;
                                                     String var25 = var8;
                                                     String var31 = xhwvrngglt(m296(), m290(), var34);
-                                                    byte var26 = var25.equals(var31);
+                                                    byte var26 = (byte)((var25.equals(var31)) ? 1 : 0);
                                                     if (var26 != (511972966 ^ var34)) {
                                                         if (xrwijzytesdfpioq.ziwgrbydnjojekxy(var34) != -199183568) {
                                                             break label287;
@@ -101,7 +101,7 @@ public class ViaPipelineUtil {
 
                                                     String var13 = var8;
                                                     String var5 = xhwvrngglt(m295(), m290(), var34);
-                                                    byte var14 = var13.equals(var5);
+                                                    byte var14 = (byte)((var13.equals(var5)) ? 1 : 0);
                                                     if (var14 != (1778741136 ^ var34)) {
                                                         if (xrwijzytesdfpioq.ziwgrbydnjojekxy(var34) != 1345027203) {
                                                             break label288;

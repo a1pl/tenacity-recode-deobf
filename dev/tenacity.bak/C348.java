@@ -28,8 +28,8 @@ import net.minecraft.util.StringUtils;
 import thpirxhcgbnlbfjy.xrwijzytesdfpioq;
 
 public class C348 extends C73 {
-    private final C297 f2205;
-    private final C297 f2206;
+    private C297 f2205;
+    private C297 f2206;
     private static int f2207;
     private transient int f2208;
     private static String[] f2209 = new String[15];

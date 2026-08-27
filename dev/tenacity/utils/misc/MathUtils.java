@@ -91,7 +91,7 @@ public class MathUtils {
     }
 
     public static float[][] getArcVertices(final float radius, final float angleStart, final float angleEnd, final int segments) {
-        final float range = Math.max(angleStart, angleEnd) - Math.min(angleStart, angleEnd);
+        float range = Math.max(angleStart, angleEnd) - Math.min(angleStart, angleEnd);
         final int nSegments = Math.max(2, Math.round(360.0f / range * segments));
         final float segDeg = range / nSegments;
         final float[][] vertices = new float[nSegments + 1][2];
@@ -197,7 +197,7 @@ public class MathUtils {
     }
 
     public static long getRandom(final long min, final long max) {
-        final long range = max - min;
+        long range = max - min;
         long scaled = MathUtils.random.nextLong() * range;
         if (scaled > max) {
             scaled = max;
@@ -210,7 +210,7 @@ public class MathUtils {
     }
 
     public static double getRandom(final double min, final double max) {
-        final double range = max - min;
+        double range = max - min;
         double scaled = MathUtils.random.nextDouble() * range;
         if (scaled > max) {
             scaled = max;

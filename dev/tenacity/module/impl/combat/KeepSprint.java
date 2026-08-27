@@ -30,7 +30,7 @@ public final class KeepSprint extends Module {
         var7 = 943957602 ^ var7;
     }
 
-    @Override
+
     public void onKeepSprintEvent(KeepSprintEvent par0) {
         int var5 = 825785949 ^ 1412114457 ^ 1388267815;
         if (xrwijzytesdfpioq.ziwgrbydnjojekxy(var5) == -1117717735) {

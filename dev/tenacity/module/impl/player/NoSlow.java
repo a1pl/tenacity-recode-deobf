@@ -43,8 +43,8 @@ import thpirxhcgbnlbfjy.xrwijzytesdfpioq;
 
 public class NoSlow extends Module {
     private static final int f660 = 2;
-    private final ModeSetting f661;
-    private final MultipleBoolSetting f662;
+    private ModeSetting f661;
+    private MultipleBoolSetting f662;
     private boolean f663;
     private boolean f664;
     public int tick;
@@ -168,11 +168,11 @@ public class NoSlow extends Module {
                                                     switch (xrwijzytesdfpioq.yepwdmrfzvverunt(var47)) {
                                                         case 43426565:
                                                             var47 ^= 695773903;
-                                                            return (boolean)((byte)(1657802983 ^ var47));
+                                                            return (((byte)(1657802983 ^ var47)) != 0);
                                                         case 786820763:
                                                             break;
                                                         case 1199501596:
-                                                            return (boolean)((byte)(1657802983 ^ var47));
+                                                            return (((byte)(1657802983 ^ var47)) != 0);
                                                         case 1981323114:
                                                         default:
                                                             while (true) {
@@ -205,11 +205,11 @@ public class NoSlow extends Module {
                                             var47 ^= 1631542226;
                                             Minecraft var6 = mc;
                                             EntityPlayerSP var7 = var6.thePlayer;
-                                            byte var8 = var7.isUsingItem();
+                                            byte var8 = (byte)((var7.isUsingItem()) ? 1 : 0);
                                             if (var8 == (714596858 ^ var47)) {
                                                 if (xrwijzytesdfpioq.ziwgrbydnjojekxy(var47) == 1421807569) {
                                                     var47 ^= 1212674333;
-                                                    return (boolean)((byte)(1657802983 ^ var47));
+                                                    return (((byte)(1657802983 ^ var47)) != 0);
                                                 }
                                                 break label425;
                                             }
@@ -228,7 +228,7 @@ public class NoSlow extends Module {
                                             if (var12 == null) {
                                                 if (xrwijzytesdfpioq.ziwgrbydnjojekxy(var47) == -1442261448) {
                                                     var47 = 208498477 ^ var47;
-                                                    return (boolean)((byte)(422344170 ^ var47));
+                                                    return (((byte)(422344170 ^ var47)) != 0);
                                                 }
                                                 break label386;
                                             }
@@ -258,7 +258,7 @@ public class NoSlow extends Module {
 
                                             var47 ^= 1819655270;
                                             Item var16 = var4;
-                                            byte var17 = var16 instanceof ItemSword;
+                                            byte var17 = (byte)((var16 instanceof ItemSword) ? 1 : 0);
                                             if (var17 != (1182374062 ^ var47)) {
                                                 if (xrwijzytesdfpioq.ziwgrbydnjojekxy(var47) == 869057906) {
                                                     var47 = 1932358976 ^ var47;
@@ -272,7 +272,7 @@ public class NoSlow extends Module {
 
                                             var47 = 393330682 ^ var47;
                                             Item var18 = var4;
-                                            byte var19 = var18 instanceof ItemFood;
+                                            byte var19 = (byte)((var18 instanceof ItemFood) ? 1 : 0);
                                             if (var19 != (1359488852 ^ var47)) {
                                                 if (xrwijzytesdfpioq.ziwgrbydnjojekxy(var47) == -2008991070) {
                                                     var47 = 1704303990 ^ var47;
@@ -286,7 +286,7 @@ public class NoSlow extends Module {
 
                                             var47 = m484(var47, 910764779);
                                             Item var23 = var4;
-                                            byte var24 = var23 instanceof ItemPotion;
+                                            byte var24 = (byte)((var23 instanceof ItemPotion) ? 1 : 0);
                                             label369:
                                             if (var24 != (1732316607 ^ var47)) {
                                                 if (xrwijzytesdfpioq.ziwgrbydnjojekxy(var47) != 973630971) {
@@ -296,7 +296,7 @@ public class NoSlow extends Module {
                                                 var47 ^= 2030946168;
                                                 ItemStack var30 = var3;
                                                 int var31 = var30.getMetadata();
-                                                byte var32 = ItemPotion.isSplash(var31);
+                                                byte var32 = (byte)((ItemPotion.isSplash(var31)) ? 1 : 0);
                                                 if (var32 == (508349127 ^ var47)) {
                                                     if (xrwijzytesdfpioq.ziwgrbydnjojekxy(var47) != -228174280) {
                                                         break label369;
@@ -306,7 +306,7 @@ public class NoSlow extends Module {
                                                     NoSlow var33 = this;
                                                     MultipleBoolSetting var34 = var33.f662;
                                                     String var43 = wsuhkspvbh(m471(), var47);
-                                                    byte var35 = var34.isEnabled(var43);
+                                                    byte var35 = (byte)((var34.isEnabled(var43)) ? 1 : 0);
                                                     if (var35 != (1066562507 ^ var47)) {
                                                         if (xrwijzytesdfpioq.ziwgrbydnjojekxy(var47) != -57434535) {
                                                             break label383;
@@ -347,11 +347,11 @@ public class NoSlow extends Module {
                                                                         break label426;
                                                                     case 188378537:
                                                                         var47 = 445348319 ^ var47;
-                                                                        return (boolean)var36;
+                                                                        return (var36 != 0);
                                                                     case 485597585:
                                                                         break;
                                                                     case 2145395600:
-                                                                        return (boolean)var36;
+                                                                        return (var36 != 0);
                                                                 }
                                                             }
                                                         }
@@ -394,13 +394,13 @@ public class NoSlow extends Module {
                                                 byte var86 = (byte)(676916611 ^ var47);
                                                 if (xrwijzytesdfpioq.ziwgrbydnjojekxy(var47) == 1120365593) {
                                                     var47 = 742544263 ^ var47;
-                                                    return (boolean)var86;
+                                                    return (var86 != 0);
                                                 }
                                                 break label424;
                                             } else {
                                                 var47 ^= 2137931139;
                                                 Item var25 = var4;
-                                                byte var26 = var25 instanceof ItemBow;
+                                                byte var26 = (byte)((var25 instanceof ItemBow) ? 1 : 0);
                                                 if (var26 != (405745724 ^ var47)) {
                                                     if (xrwijzytesdfpioq.ziwgrbydnjojekxy(var47) != -1049001504) {
                                                         break label405;
@@ -410,7 +410,7 @@ public class NoSlow extends Module {
                                                     NoSlow var27 = this;
                                                     MultipleBoolSetting var28 = var27.f662;
                                                     String var42 = wsuhkspvbh(m470(), var47);
-                                                    byte var29 = var28.isEnabled(var42);
+                                                    byte var29 = (byte)((var28.isEnabled(var42)) ? 1 : 0);
                                                     if (var29 != (756365841 ^ var47)) {
                                                         if (xrwijzytesdfpioq.ziwgrbydnjojekxy(var47) == 1755959433) {
                                                             var47 = 998050601 ^ var47;
@@ -465,9 +465,9 @@ public class NoSlow extends Module {
                                                                 switch (xrwijzytesdfpioq.yepwdmrfzvverunt(var47)) {
                                                                     case 197683982:
                                                                         var47 = 770421651 ^ var47;
-                                                                        return (boolean)var87;
+                                                                        return (var87 != 0);
                                                                     case 1063994032:
-                                                                        return (boolean)var87;
+                                                                        return (var87 != 0);
                                                                     case 1542546217:
                                                                         break;
                                                                     case 1636870064:
@@ -501,7 +501,7 @@ public class NoSlow extends Module {
                                                 byte var41 = (byte)(156638818 ^ var47);
                                                 if (xrwijzytesdfpioq.ziwgrbydnjojekxy(var47) == 1253110544) {
                                                     var47 = 841263861 ^ var47;
-                                                    return (boolean)var41;
+                                                    return (var41 != 0);
                                                 }
                                             }
                                         }
@@ -660,7 +660,7 @@ public class NoSlow extends Module {
         }
     }
 
-    @Override
+
     public void onSlowDownEvent(SlowDownEvent par0) {
         int var11;
         label92: {
@@ -668,7 +668,7 @@ public class NoSlow extends Module {
             if (xrwijzytesdfpioq.ziwgrbydnjojekxy(var11) == 1052825217) {
                 var11 ^= 2022720261;
                 NoSlow var2 = this;
-                byte var4 = var2.isUsingAllowedNoSlowItem();
+                byte var4 = (byte)((var2.isUsingAllowedNoSlowItem()) ? 1 : 0);
                 if (var4 == (1598577109 ^ var11)) {
                     if (xrwijzytesdfpioq.ziwgrbydnjojekxy(var11) == -96285014) {
                         var11 = 570910536 ^ var11;
@@ -711,7 +711,7 @@ public class NoSlow extends Module {
         NoSlow var5 = this;
         ModeSetting var6 = var5.f661;
         String var3 = wsuhkspvbh(m473(), var11);
-        byte var7 = var6.is(var3);
+        byte var7 = (byte)((var6.is(var3)) ? 1 : 0);
         if (var7 == (324673625 ^ var11)) {
             if (xrwijzytesdfpioq.ziwgrbydnjojekxy(var11) != -1697578296) {
                 do {
@@ -748,13 +748,13 @@ public class NoSlow extends Module {
         }
     }
 
-    @Override
+
     public void onSprintEvent(SprintEvent par0) {
         int var29 = 1229312402 ^ 1882258131 ^ 1781263726;
         if (xrwijzytesdfpioq.ziwgrbydnjojekxy(var29) == -1695141510) {
             var29 = 1300394973 ^ var29;
             NoSlow var2 = this;
-            byte var6 = var2.isUsingAllowedNoSlowItem();
+            byte var6 = (byte)((var2.isUsingAllowedNoSlowItem()) ? 1 : 0);
             if (var6 == (517780978 ^ var29)) {
                 if (xrwijzytesdfpioq.ziwgrbydnjojekxy(var29) == -152719472) {
                     var29 = 1240731023 ^ var29;
@@ -773,7 +773,7 @@ public class NoSlow extends Module {
                     NoSlow var7 = this;
                     ModeSetting var8 = var7.f661;
                     String var3 = wsuhkspvbh(m475(), var29);
-                    byte var9 = var8.is(var3);
+                    byte var9 = (byte)((var8.is(var3)) ? 1 : 0);
                     if (var9 == (377577097 ^ var29)) {
                         if (xrwijzytesdfpioq.ziwgrbydnjojekxy(var29) != -1274350520) {
                             do {
@@ -789,7 +789,7 @@ public class NoSlow extends Module {
                         NoSlow var10 = this;
                         ModeSetting var11 = var10.f661;
                         String var25 = wsuhkspvbh(m474(), var29);
-                        byte var12 = var11.is(var25);
+                        byte var12 = (byte)((var11.is(var25)) ? 1 : 0);
                         if (var12 == (1772504345 ^ var29)) {
                             var29 = m484(var29, 1534815854);
                             return;
@@ -816,7 +816,7 @@ public class NoSlow extends Module {
                         var29 = 589186240 ^ var29;
                         Minecraft var20 = mc;
                         EntityPlayerSP var21 = var20.thePlayer;
-                        byte var22 = var21.isCollidedHorizontally;
+                        byte var22 = (byte)((var21.isCollidedHorizontally) ? 1 : 0);
                         if (var22 != (1554091558 ^ var29)) {
                             if (xrwijzytesdfpioq.ziwgrbydnjojekxy(var29) == -452169422) {
                                 var29 = 1611617607 ^ var29;
@@ -850,7 +850,7 @@ public class NoSlow extends Module {
                                     Minecraft var23 = mc;
                                     EntityPlayerSP var24 = var23.thePlayer;
                                     byte var26 = (byte)(878780141 ^ var29);
-                                    var24.setSprinting((boolean)var26);
+                                    var24.setSprinting((var26 != 0));
                                     if (xrwijzytesdfpioq.ziwgrbydnjojekxy(var29) != -1559693471) {
                                         do {
                                             while (xrwijzytesdfpioq.ziwgrbydnjojekxy(var29) != -1559693471) {
@@ -908,7 +908,7 @@ public class NoSlow extends Module {
         }
     }
 
-    @Override
+
     public void onMoveInputEvent(MoveInputEvent par0) {
         int var49;
         label199: {
@@ -920,7 +920,7 @@ public class NoSlow extends Module {
                         if (xrwijzytesdfpioq.ziwgrbydnjojekxy(var49) == -1291826966) {
                             var49 = 1453990471 ^ var49;
                             NoSlow var2 = this;
-                            byte var5 = var2.isUsingAllowedNoSlowItem();
+                            byte var5 = (byte)((var2.isUsingAllowedNoSlowItem()) ? 1 : 0);
                             if (var5 == (13249370 ^ var49)) {
                                 if (xrwijzytesdfpioq.ziwgrbydnjojekxy(var49) == 105994960) {
                                     var49 = 1020085062 ^ var49;
@@ -933,7 +933,7 @@ public class NoSlow extends Module {
                             NoSlow var6 = this;
                             ModeSetting var7 = var6.f661;
                             String var3 = wsuhkspvbh(m476(), var49);
-                            byte var8 = var7.is(var3);
+                            byte var8 = (byte)((var7.is(var3)) ? 1 : 0);
                             if (var8 != (1397819510 ^ var49)) {
                                 if (xrwijzytesdfpioq.ziwgrbydnjojekxy(var49) != -1702345806) {
                                     do {
@@ -948,21 +948,21 @@ public class NoSlow extends Module {
                                 var49 = 963623975 ^ var49;
                                 Minecraft var9 = mc;
                                 EntityPlayerSP var10 = var9.thePlayer;
-                                byte var11 = var10.isUsingItem();
+                                byte var11 = (byte)((var10.isUsingItem()) ? 1 : 0);
                                 if (var11 != (1782494289 ^ var49)) {
                                     if (xrwijzytesdfpioq.ziwgrbydnjojekxy(var49) != 1375052427) {
                                         break label198;
                                     }
 
                                     var49 = 856836112 ^ var49;
-                                    byte var12 = MovementUtils.isMoving();
+                                    byte var12 = (byte)((MovementUtils.isMoving()) ? 1 : 0);
                                     if (var12 != (1496120385 ^ var49)) {
                                         if (xrwijzytesdfpioq.ziwgrbydnjojekxy(var49) != -915938806) {
                                             break label180;
                                         }
 
                                         var49 = 232268025 ^ var49;
-                                        byte var13 = FakeRotationUtil.isActived();
+                                        byte var13 = (byte)((FakeRotationUtil.isActived()) ? 1 : 0);
                                         if (var13 != (1425333432 ^ var49)) {
                                             if (xrwijzytesdfpioq.ziwgrbydnjojekxy(var49) != -1482234430) {
                                                 break label199;
@@ -1021,7 +1021,7 @@ public class NoSlow extends Module {
                                         GameSettings var24 = var23.gameSettings;
                                         KeyBinding var25 = var24.keyBindSprint;
                                         byte var39 = (byte)(807383407 ^ var49);
-                                        var25.pressed = (boolean)var39;
+                                        var25.pressed = (var39 != 0);
                                         if (xrwijzytesdfpioq.ziwgrbydnjojekxy(var49) != -2130867343) {
                                             do {
                                                 while (xrwijzytesdfpioq.ziwgrbydnjojekxy(var49) != -2130867343) {
@@ -1068,7 +1068,7 @@ public class NoSlow extends Module {
                             NoSlow var26 = this;
                             ModeSetting var27 = var26.f661;
                             String var40 = wsuhkspvbh(m477(), var49);
-                            byte var28 = var27.is(var40);
+                            byte var28 = (byte)((var27.is(var40)) ? 1 : 0);
                             if (var28 == (805111460 ^ var49)) {
                                 var49 = m484(var49, 1169629650);
                                 return;
@@ -1077,7 +1077,7 @@ public class NoSlow extends Module {
                             if (xrwijzytesdfpioq.ziwgrbydnjojekxy(var49) == 2145924385) {
                                 var49 = 444897417 ^ var49;
                                 NoSlow var29 = this;
-                                byte var30 = var29.f664;
+                                byte var30 = (byte)((var29.f664) ? 1 : 0);
                                 if (var30 == (897162797 ^ var49)) {
                                     var49 = 1597225307 ^ var49;
                                     return;
@@ -1092,7 +1092,7 @@ public class NoSlow extends Module {
                                 EntityPlayerSP var32 = var31.thePlayer;
                                 MovementInput var33 = var32.movementInput;
                                 byte var41 = (byte)(1143077795 ^ var49);
-                                var33.jump = (boolean)var41;
+                                var33.jump = (var41 != 0);
                                 if (xrwijzytesdfpioq.ziwgrbydnjojekxy(var49) == 554687770) {
                                     var49 = 778820821 ^ var49;
                                     return;
@@ -1184,7 +1184,7 @@ public class NoSlow extends Module {
         }
     }
 
-    @Override
+
     public void onMotionEvent(Location par0) {
         int var191;
         label1206: {
@@ -1234,7 +1234,7 @@ public class NoSlow extends Module {
                                                                                                     var191 = 983469517
                                                                                                         ^ var191;
                                                                                                     NoSlow var11 = this;
-                                                                                                    byte var12 = var11.isUsingAllowedNoSlowItem();
+                                                                                                    byte var12 = (byte)((var11.isUsingAllowedNoSlowItem()) ? 1 : 0);
                                                                                                     if (var12
                                                                                                         == (
                                                                                                             1714550452
@@ -1294,7 +1294,7 @@ public class NoSlow extends Module {
                                                                                                             1474711148
                                                                                                                 ^ var191
                                                                                                         );
-                                                                                                        var13.f664 = (boolean)var119;
+                                                                                                        var13.f664 = (var119 != 0);
                                                                                                         if (xrwijzytesdfpioq.ziwgrbydnjojekxy(
                                                                                                                 var191
                                                                                                             )
@@ -1387,9 +1387,11 @@ public class NoSlow extends Module {
                                                                                                                         m479(),
                                                                                                                         var191
                                                                                                                     );
-                                                                                                                    byte var115 = var114.equals(
+                                                                                                                    byte var115 = (byte)((var114.equals(
                                                                                                                         var156
-                                                                                                                    );
+                                                                                                                    )) ? 1 : 0);
+
+
                                                                                                                     if (var115
                                                                                                                         != (
                                                                                                                             1984863313
@@ -1519,9 +1521,11 @@ public class NoSlow extends Module {
                                                                                                                         m482(),
                                                                                                                         var191
                                                                                                                     );
-                                                                                                                    byte var109 = var108.equals(
+                                                                                                                    byte var109 = (byte)((var108.equals(
                                                                                                                         var154
-                                                                                                                    );
+                                                                                                                    )) ? 1 : 0);
+
+
                                                                                                                     if (var109
                                                                                                                         != (
                                                                                                                             762400724
@@ -1617,9 +1621,11 @@ public class NoSlow extends Module {
                                                                                                                         m480(),
                                                                                                                         var191
                                                                                                                     );
-                                                                                                                    byte var106 = var105.equals(
+                                                                                                                    byte var106 = (byte)((var105.equals(
                                                                                                                         var153
-                                                                                                                    );
+                                                                                                                    )) ? 1 : 0);
+
+
                                                                                                                     if (var106
                                                                                                                         != (
                                                                                                                             2032969178
@@ -1727,9 +1733,11 @@ public class NoSlow extends Module {
                                                                                                                         m481(),
                                                                                                                         var191
                                                                                                                     );
-                                                                                                                    byte var112 = var111.equals(
+                                                                                                                    byte var112 = (byte)((var111.equals(
                                                                                                                         var155
-                                                                                                                    );
+                                                                                                                    )) ? 1 : 0);
+
+
                                                                                                                     if (var112
                                                                                                                         != (
                                                                                                                             1353749719
@@ -1819,9 +1827,11 @@ public class NoSlow extends Module {
                                                                                                                         m478(),
                                                                                                                         var191
                                                                                                                     );
-                                                                                                                    byte var22 = var21.equals(
+                                                                                                                    byte var22 = (byte)((var21.equals(
                                                                                                                         var121
-                                                                                                                    );
+                                                                                                                    )) ? 1 : 0);
+
+
                                                                                                                     if (var22
                                                                                                                         != (
                                                                                                                             1154971227
@@ -1944,7 +1954,7 @@ public class NoSlow extends Module {
                                                                                                                         var191 ^= 1054411625;
                                                                                                                         Minecraft var82 = mc;
                                                                                                                         EntityPlayerSP var83 = var82.thePlayer;
-                                                                                                                        byte var84 = var83.isUsingItem();
+                                                                                                                        byte var84 = (byte)((var83.isUsingItem()) ? 1 : 0);
                                                                                                                         if (var84
                                                                                                                             != (
                                                                                                                                 569373652
@@ -1983,7 +1993,7 @@ public class NoSlow extends Module {
                                                                                                                                 }
 
                                                                                                                                 var191 ^= 247500204;
-                                                                                                                                byte var87 = MovementUtils.isMoving();
+                                                                                                                                byte var87 = (byte)((MovementUtils.isMoving()) ? 1 : 0);
                                                                                                                                 if (var87
                                                                                                                                     != (
                                                                                                                                         2009886194
@@ -2003,7 +2013,7 @@ public class NoSlow extends Module {
                                                                                                                                     var191 ^= 1651511072;
                                                                                                                                     Minecraft var88 = mc;
                                                                                                                                     EntityPlayerSP var89 = var88.thePlayer;
-                                                                                                                                    byte var90 = var89.isCollidedHorizontally;
+                                                                                                                                    byte var90 = (byte)((var89.isCollidedHorizontally) ? 1 : 0);
                                                                                                                                     if (var90
                                                                                                                                         == (
                                                                                                                                             364667602
@@ -2024,7 +2034,7 @@ public class NoSlow extends Module {
                                                                                                                                             ^ var191;
                                                                                                                                         Minecraft var91 = mc;
                                                                                                                                         EntityPlayerSP var92 = var91.thePlayer;
-                                                                                                                                        byte var93 = var92.isSneaking();
+                                                                                                                                        byte var93 = (byte)((var92.isSneaking()) ? 1 : 0);
                                                                                                                                         if (var93
                                                                                                                                             == (
                                                                                                                                                 1396918263
@@ -2046,7 +2056,7 @@ public class NoSlow extends Module {
                                                                                                                                             Minecraft var94 = mc;
                                                                                                                                             GameSettings var95 = var94.gameSettings;
                                                                                                                                             KeyBinding var96 = var95.keyBindForward;
-                                                                                                                                            byte var97 = var96.isKeyDown();
+                                                                                                                                            byte var97 = (byte)((var96.isKeyDown()) ? 1 : 0);
                                                                                                                                             if (var97
                                                                                                                                                 != (
                                                                                                                                                     723796610
@@ -2112,7 +2122,7 @@ public class NoSlow extends Module {
                                                                                                                                                         ^ var191
                                                                                                                                                 );
                                                                                                                                                 var99.setSprinting(
-                                                                                                                                                    (boolean)var143
+                                                                                                                                                    (var143 != 0)
                                                                                                                                                 );
                                                                                                                                                 if (xrwijzytesdfpioq.ziwgrbydnjojekxy(
                                                                                                                                                         var191
@@ -2537,7 +2547,7 @@ public class NoSlow extends Module {
                                                                                                                             ^ var191;
                                                                                                                         Minecraft var27 = mc;
                                                                                                                         EntityPlayerSP var28 = var27.thePlayer;
-                                                                                                                        byte var29 = var28.isUsingItem();
+                                                                                                                        byte var29 = (byte)((var28.isUsingItem()) ? 1 : 0);
                                                                                                                         if (var29
                                                                                                                             != (
                                                                                                                                 83647313
@@ -2698,7 +2708,7 @@ public class NoSlow extends Module {
                                                                                                                         1368330777
                                                                                                                             ^ var191
                                                                                                                     );
-                                                                                                                    var52.f664 = (boolean)var131;
+                                                                                                                    var52.f664 = (var131 != 0);
                                                                                                                     if (xrwijzytesdfpioq.ziwgrbydnjojekxy(
                                                                                                                             var191
                                                                                                                         )
@@ -2737,7 +2747,7 @@ public class NoSlow extends Module {
                                                                                                                         ^ var191;
                                                                                                                     Minecraft var55 = mc;
                                                                                                                     EntityPlayerSP var56 = var55.thePlayer;
-                                                                                                                    byte var57 = var56.isUsingItem();
+                                                                                                                    byte var57 = (byte)((var56.isUsingItem()) ? 1 : 0);
                                                                                                                     if (var57
                                                                                                                         == (
                                                                                                                             1633027547
@@ -2788,7 +2798,7 @@ public class NoSlow extends Module {
                                                                                                                             Minecraft var62 = mc;
                                                                                                                             GameSettings var63 = var62.gameSettings;
                                                                                                                             KeyBinding var64 = var63.keyBindJump;
-                                                                                                                            byte var65 = var64.isKeyDown();
+                                                                                                                            byte var65 = (byte)((var64.isKeyDown()) ? 1 : 0);
                                                                                                                             if (var65
                                                                                                                                 != (
                                                                                                                                     1188625381
@@ -2808,7 +2818,7 @@ public class NoSlow extends Module {
                                                                                                                                 var191 ^= 1084512697;
                                                                                                                                 Minecraft var66 = mc;
                                                                                                                                 EntityPlayerSP var67 = var66.thePlayer;
-                                                                                                                                byte var68 = var67.onGround;
+                                                                                                                                byte var68 = (byte)((var67.onGround) ? 1 : 0);
                                                                                                                                 if (var68
                                                                                                                                     != (
                                                                                                                                         108831324
@@ -2870,7 +2880,7 @@ public class NoSlow extends Module {
                                                                                                                                 409765506
                                                                                                                                     ^ var191
                                                                                                                             );
-                                                                                                                            var71.f664 = (boolean)var135;
+                                                                                                                            var71.f664 = (var135 != 0);
                                                                                                                             if (xrwijzytesdfpioq.ziwgrbydnjojekxy(
                                                                                                                                     var191
                                                                                                                                 )
@@ -3092,7 +3102,7 @@ public class NoSlow extends Module {
 
                                                                                                             Minecraft var39 = mc;
                                                                                                             EntityPlayerSP var40 = var39.thePlayer;
-                                                                                                            byte var41 = var40.isUsingItem();
+                                                                                                            byte var41 = (byte)((var40.isUsingItem()) ? 1 : 0);
                                                                                                             if (var41
                                                                                                                 == (
                                                                                                                     1785391878

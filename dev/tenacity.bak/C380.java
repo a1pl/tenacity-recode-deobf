@@ -9,10 +9,10 @@ import net.minecraft.client.entity.EntityPlayerSP;
 import thpirxhcgbnlbfjy.xrwijzytesdfpioq;
 
 public final class C380 extends C73 {
-    private final C469 f2362;
-    private final C61 f2363;
-    private final C216 f2364;
-    private final C313 f2365;
+    private C469 f2362;
+    private C61 f2363;
+    private C216 f2364;
+    private C313 f2365;
     private static int f2366;
     private transient int f2367;
     private static String[] f2368 = new String[19];

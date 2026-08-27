@@ -18,12 +18,12 @@ import net.minecraft.util.IChatComponent;
 import thpirxhcgbnlbfjy.xrwijzytesdfpioq;
 
 public final class AntiFreeze extends Module {
-    private final ModeSetting f2397;
+    private ModeSetting f2397;
     private static int f2398;
     private transient int f2399;
     private static String[] f2400 = new String[15];
 
-    @Override
+
     public void onPacketReceiveEvent(ReceivePacketEvent par0) {
         int var33;
         label213: {
@@ -35,7 +35,7 @@ public final class AntiFreeze extends Module {
                         var33 ^= 1002356873;
                         ReceivePacketEvent var2 = par0;
                         Packet var4 = var2.getPacket();
-                        byte var5 = var4 instanceof S2DPacketOpenWindow;
+                        byte var5 = (byte)((var4 instanceof S2DPacketOpenWindow) ? 1 : 0);
                         if (var5 != (1041772691 ^ var33)) {
                             if (xrwijzytesdfpioq.ziwgrbydnjojekxy(var33) != -255753063) {
                                 break label212;
@@ -65,7 +65,7 @@ public final class AntiFreeze extends Module {
                             IChatComponent var9 = var8.getWindowTitle();
                             String var10 = var9.getUnformattedText();
                             String var3 = hpamqqgifl(m2422(), m2419(), var33);
-                            byte var11 = var10.contains(var3);
+                            byte var11 = (byte)((var10.contains(var3)) ? 1 : 0);
                             if (var11 != (712734215 ^ var33)) {
                                 if (xrwijzytesdfpioq.ziwgrbydnjojekxy(var33) == 1406906425) {
                                     var33 ^= 822896448;
@@ -138,7 +138,7 @@ public final class AntiFreeze extends Module {
 
                         ReceivePacketEvent var13 = par0;
                         Packet var14 = var13.getPacket();
-                        byte var15 = var14 instanceof S02PacketChat;
+                        byte var15 = (byte)((var14 instanceof S02PacketChat) ? 1 : 0);
                         if (var15 != (2089282542 ^ var33)) {
                             label226: {
                                 if (xrwijzytesdfpioq.ziwgrbydnjojekxy(var33) == -465608845) {
@@ -152,7 +152,7 @@ public final class AntiFreeze extends Module {
                                         IChatComponent var19 = var18.getChatComponent();
                                         String var20 = var19.getUnformattedText();
                                         String var28 = hpamqqgifl(m2421(), m2419(), var33);
-                                        byte var21 = var20.contains(var28);
+                                        byte var21 = (byte)((var20.contains(var28)) ? 1 : 0);
                                         if (var21 == (630652233 ^ var33)) {
                                             var33 = m2423(var33, 1132995853);
                                             return;
@@ -166,7 +166,7 @@ public final class AntiFreeze extends Module {
                                         AntiFreeze var22 = this;
                                         ModeSetting var23 = var22.f2397;
                                         String var29 = hpamqqgifl(m2420(), m2419(), var33);
-                                        byte var24 = var23.is(var29);
+                                        byte var24 = (byte)((var23.is(var29)) ? 1 : 0);
                                         if (var24 != (735546819 ^ var33)) {
                                             if (xrwijzytesdfpioq.ziwgrbydnjojekxy(var33) != 1589407257) {
                                                 break label179;

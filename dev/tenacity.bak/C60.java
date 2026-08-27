@@ -8,14 +8,14 @@ import net.minecraft.entity.EntityLivingBase;
 import thpirxhcgbnlbfjy.xrwijzytesdfpioq;
 
 public class C60 {
-    private final EntityLivingBase f310;
-    private final String f311;
-    private final String f312;
-    private final String f313;
-    private final String f314;
-    private final String f315;
-    private final String f316;
-    private final boolean f317;
+    private EntityLivingBase f310;
+    private String f311;
+    private String f312;
+    private String f313;
+    private String f314;
+    private String f315;
+    private String f316;
+    private boolean f317;
     private static int f318;
     private transient int f319;
     private static String[] f320 = new String[18];

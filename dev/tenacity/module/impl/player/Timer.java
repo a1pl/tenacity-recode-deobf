@@ -14,13 +14,13 @@ import java.util.Random;
 import thpirxhcgbnlbfjy.xrwijzytesdfpioq;
 
 public final class Timer extends Module {
-    private final NumberSetting f616;
+    private NumberSetting f616;
     private static int f617;
     private transient int f618;
     private static byte[] f619 = m435();
     private static String[] f620 = new String[13];
 
-    @Override
+
     public void onMotionEvent(Location par0) {
         int var10 = 633841920 ^ 8278624 ^ 488514970;
         if (xrwijzytesdfpioq.ziwgrbydnjojekxy(var10) == -985729071) {

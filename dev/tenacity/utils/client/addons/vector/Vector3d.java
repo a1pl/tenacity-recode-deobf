@@ -6,9 +6,9 @@ package dev.tenacity.utils.client.addons.vector;
  */
 public class Vector3d {
 
-    private final double x;
-    private final double y;
-    private final double z;
+    private double x;
+    private double y;
+    private double z;
 
     public Vector3d(final double x, final double y, final double z) {
         this.x = x;

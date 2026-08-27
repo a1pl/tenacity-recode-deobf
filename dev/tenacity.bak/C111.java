@@ -27,8 +27,8 @@ import thpirxhcgbnlbfjy.xrwijzytesdfpioq;
 
 public class C111 extends C73 {
     private static final int f660 = 2;
-    private final C53 f661;
-    private final C216 f662;
+    private C53 f661;
+    private C216 f662;
     private boolean f663;
     private boolean f664;
     public int tick;

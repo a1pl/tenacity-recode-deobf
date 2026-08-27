@@ -135,9 +135,9 @@ public class Location {
     }
 
     public double distanceTo(final Location loc) {
-        final double dx = loc.x - this.x;
-        final double dz = loc.z - this.z;
-        final double dy = loc.y - this.y;
+        double dx = loc.x - this.x;
+        double dz = loc.z - this.z;
+        double dy = loc.y - this.y;
         return Math.sqrt(dx * dx + dy * dy + dz * dz);
     }
 }

@@ -9,7 +9,7 @@ import net.minecraft.client.entity.EntityPlayerSP;
 import thpirxhcgbnlbfjy.xrwijzytesdfpioq;
 
 public class C222 extends C73 {
-    private final C53 f1311;
+    private C53 f1311;
     private boolean f1312;
     public int tick;
     public boolean block;

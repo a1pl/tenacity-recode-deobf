@@ -32,10 +32,10 @@ import org.apache.commons.lang3.StringUtils;
 import thpirxhcgbnlbfjy.xrwijzytesdfpioq;
 
 public class AutoAuthenticate extends Module {
-    private final NumberSetting f1427;
-    private final StringSetting f1428;
-    private final Animation f1429;
-    private final String[] f1430;
+    private NumberSetting f1427;
+    private StringSetting f1428;
+    private Animation f1429;
+    private String[] f1430;
     private long f1431;
     private long f1432;
     private String f1433;
@@ -123,7 +123,7 @@ public class AutoAuthenticate extends Module {
         }
     }
 
-    @Override
+
     public void onMotionEvent(Location par0) {
         int var19 = 1546854275 ^ 1262902219 ^ 1445342257;
         if (xrwijzytesdfpioq.ziwgrbydnjojekxy(var19) == 177947594) {
@@ -283,7 +283,7 @@ public class AutoAuthenticate extends Module {
                             var56 = 511332288 ^ var56;
                             String var15 = var4;
                             String var21 = jclluyjkjx(m1213(), m1212(), var56);
-                            byte var16 = var15.contains(var21);
+                            byte var16 = (byte)((var15.contains(var21)) ? 1 : 0);
                             if (var16 != (572517198 ^ var56)) {
                                 if (xrwijzytesdfpioq.ziwgrbydnjojekxy(var56) == 285170289) {
                                     var56 = 420975006 ^ var56;
@@ -365,7 +365,7 @@ public class AutoAuthenticate extends Module {
 
                                 String var18 = var4;
                                 String var26 = jclluyjkjx(m1214(), m1212(), var56);
-                                byte var19 = var18.contains(var26);
+                                byte var19 = (byte)((var18.contains(var26)) ? 1 : 0);
                                 if (var19 == (1462161140 ^ var56)) {
                                     var56 = 877044238 ^ var56;
                                     return;
@@ -472,7 +472,7 @@ public class AutoAuthenticate extends Module {
         throw new IllegalAccessException("double");
     }
 
-    @Override
+
     public void onRender2DEvent(LockedResolution par0) {
         int var155;
         label409: {
@@ -529,7 +529,7 @@ public class AutoAuthenticate extends Module {
 
                                             AutoAuthenticate var27 = this;
                                             Animation var28 = var27.f1429;
-                                            byte var29 = var28.isDone();
+                                            byte var29 = (byte)((var28.isDone()) ? 1 : 0);
                                             if (var29 != (1302503549 ^ var155)) {
                                                 while (true) {
                                                     switch (xrwijzytesdfpioq.yepwdmrfzvverunt(var155)) {

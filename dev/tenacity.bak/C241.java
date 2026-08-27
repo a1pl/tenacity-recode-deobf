@@ -14,10 +14,10 @@ import org.apache.commons.lang3.StringUtils;
 import thpirxhcgbnlbfjy.xrwijzytesdfpioq;
 
 public class C241 extends C73 {
-    private final C61 f1427;
-    private final C469 f1428;
-    private final C148 f1429;
-    private final String[] f1430;
+    private C61 f1427;
+    private C469 f1428;
+    private C148 f1429;
+    private String[] f1430;
     private long f1431;
     private long f1432;
     private String f1433;

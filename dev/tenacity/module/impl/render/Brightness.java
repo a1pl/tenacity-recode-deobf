@@ -5,7 +5,7 @@ import dev.tenacity.module.Category;
 import dev.tenacity.utils.client.addons.rise.Location;
 import dev.tenacity.module.Module;
 public final class Brightness extends Module {
-    @Override
+
     public void onMotionEvent(Location par0) {
         mc.gameSettings.gammaSetting = 100.0F;
     }

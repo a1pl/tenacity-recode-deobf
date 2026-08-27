@@ -48,23 +48,23 @@ import net.minecraft.util.MovingObjectPosition;
 import thpirxhcgbnlbfjy.xrwijzytesdfpioq;
 
 public class Velocity extends Module {
-    public final ModeSetting mode;
-    public final NumberSetting horizontal;
-    public final NumberSetting vertical;
-    public final NumberSetting chance;
-    public final NumberSetting reduce;
-    public final BooleanSetting onlyWhileMoving;
-    public final BooleanSetting fakeCheck;
+    public ModeSetting mode;
+    public NumberSetting horizontal;
+    public NumberSetting vertical;
+    public NumberSetting chance;
+    public NumberSetting reduce;
+    public BooleanSetting onlyWhileMoving;
+    public BooleanSetting fakeCheck;
     private boolean f2340;
-    public final BooleanSetting smartFov;
-    public final NumberSetting hurtTimeThreshold;
-    public final BooleanSetting requireMouseDown;
-    public final BooleanSetting requireMovingForward;
-    public final BooleanSetting requireAim;
+    public BooleanSetting smartFov;
+    public NumberSetting hurtTimeThreshold;
+    public BooleanSetting requireMouseDown;
+    public BooleanSetting requireMovingForward;
+    public BooleanSetting requireAim;
     private boolean f2341;
     private boolean f2342;
     private float f2343;
-    public final BooleanSetting staffCheck;
+    public BooleanSetting staffCheck;
     private long f2344;
     private long f2345;
     private int f2346;
@@ -364,7 +364,7 @@ public class Velocity extends Module {
                             var7x = 975651135 ^ var7x;
                             ModeSetting var1x = par0;
                             String var2x = ztzmbcaekx(m2353(), var7x);
-                            byte var3x = var1x.is(var2x);
+                            byte var3x = (byte)((var1x.is(var2x)) ? 1 : 0);
                             if (var3x == (620648784 ^ var7x)) {
                                 if (xrwijzytesdfpioq.ziwgrbydnjojekxy(var7x) != 670222977) {
                                     do {
@@ -411,14 +411,14 @@ public class Velocity extends Module {
 
                                 if (xrwijzytesdfpioq.ziwgrbydnjojekxy(var7x) == 2083369755) {
                                     var7x = m2370(var7x, 1057360503);
-                                    return (boolean)var4x;
+                                    return (var4x != 0);
                                 }
                             } else {
                                 var7x = m2370(var7x, 295973841);
                                 byte var20x = (byte)(895117953 ^ var7x);
                                 if (xrwijzytesdfpioq.ziwgrbydnjojekxy(var7x) == -1428990967) {
                                     var7x = 1708775061 ^ var7x;
-                                    return (boolean)var20x;
+                                    return (var20x != 0);
                                 }
                             }
 
@@ -528,7 +528,7 @@ public class Velocity extends Module {
         }
     }
 
-    @Override
+
     public void onPacketSendEvent(SendPacketEvent par0) {
         int var15 = 1698505285 ^ 106708316 ^ 691792319;
         if (xrwijzytesdfpioq.ziwgrbydnjojekxy(var15) == 1389868338) {
@@ -536,7 +536,7 @@ public class Velocity extends Module {
             Velocity var2 = this;
             ModeSetting var4 = var2.mode;
             String var3 = ztzmbcaekx(m2357(), var15);
-            byte var5 = var4.is(var3);
+            byte var5 = (byte)((var4.is(var3)) ? 1 : 0);
             if (var5 == (511922508 ^ var15)) {
                 var15 = m2370(var15, 92401809);
                 return;
@@ -546,7 +546,7 @@ public class Velocity extends Module {
                 var15 = 719794388 ^ var15;
                 SendPacketEvent var6 = par0;
                 Packet var7 = var6.getPacket();
-                byte var8 = var7 instanceof C0FPacketConfirmTransaction;
+                byte var8 = (byte)((var7 instanceof C0FPacketConfirmTransaction) ? 1 : 0);
                 if (var8 == (878993816 ^ var15)) {
                     var15 = 795263045 ^ var15;
                     return;
@@ -616,7 +616,7 @@ public class Velocity extends Module {
         }
     }
 
-    @Override
+
     public void onPacketReceiveEvent(ReceivePacketEvent par0) {
         int var495;
         label2676: {
@@ -713,9 +713,11 @@ public class Velocity extends Module {
                                                                                                                                                                                                                 m2358(),
                                                                                                                                                                                                                 var495
                                                                                                                                                                                                             );
-                                                                                                                                                                                                            byte var24 = var23.is(
+                                                                                                                                                                                                            byte var24 = (byte)((var23.is(
                                                                                                                                                                                                                 var215
-                                                                                                                                                                                                            );
+                                                                                                                                                                                                            )) ? 1 : 0);
+
+
                                                                                                                                                                                                             if (var24
                                                                                                                                                                                                                 != (
                                                                                                                                                                                                                     763103042
@@ -731,7 +733,7 @@ public class Velocity extends Module {
                                                                                                                                                                                                                  {
                                                                                                                                                                                                                     var495 ^= 829724323;
                                                                                                                                                                                                                     Packet var204 = var10;
-                                                                                                                                                                                                                    byte var205 = var204 instanceof S12PacketEntityVelocity;
+                                                                                                                                                                                                                    byte var205 = (byte)((var204 instanceof S12PacketEntityVelocity) ? 1 : 0);
                                                                                                                                                                                                                     if (var205
                                                                                                                                                                                                                         == (
                                                                                                                                                                                                                             470323681
@@ -881,7 +883,7 @@ public class Velocity extends Module {
 
                                                                                                                                                                                                                 Velocity var25 = this;
                                                                                                                                                                                                                 BooleanSetting var26 = var25.onlyWhileMoving;
-                                                                                                                                                                                                                byte var27 = var26.isEnabled();
+                                                                                                                                                                                                                byte var27 = (byte)((var26.isEnabled()) ? 1 : 0);
                                                                                                                                                                                                                 if (var27
                                                                                                                                                                                                                     != (
                                                                                                                                                                                                                         841371304
@@ -922,7 +924,7 @@ public class Velocity extends Module {
 
                                                                                                                                                                                                                     var495 = 170623153
                                                                                                                                                                                                                         ^ var495;
-                                                                                                                                                                                                                    byte var28 = MovementUtils.isMoving();
+                                                                                                                                                                                                                    byte var28 = (byte)((MovementUtils.isMoving()) ? 1 : 0);
                                                                                                                                                                                                                     if (var28
                                                                                                                                                                                                                         == (
                                                                                                                                                                                                                             940428825
@@ -1088,9 +1090,11 @@ public class Velocity extends Module {
                                                                                                                                                                                                                             m2360(),
                                                                                                                                                                                                                             var495
                                                                                                                                                                                                                         );
-                                                                                                                                                                                                                        byte var42 = var41.equals(
+                                                                                                                                                                                                                        byte var42 = (byte)((var41.equals(
                                                                                                                                                                                                                             var222
-                                                                                                                                                                                                                        );
+                                                                                                                                                                                                                        )) ? 1 : 0);
+
+
                                                                                                                                                                                                                         if (var42
                                                                                                                                                                                                                             != (
                                                                                                                                                                                                                                 570057012
@@ -1191,9 +1195,11 @@ public class Velocity extends Module {
                                                                                                                                                                                                                             m2359(),
                                                                                                                                                                                                                             var495
                                                                                                                                                                                                                         );
-                                                                                                                                                                                                                        byte var199 = var198.equals(
+                                                                                                                                                                                                                        byte var199 = (byte)((var198.equals(
                                                                                                                                                                                                                             var338
-                                                                                                                                                                                                                        );
+                                                                                                                                                                                                                        )) ? 1 : 0);
+
+
                                                                                                                                                                                                                         if (var199
                                                                                                                                                                                                                             != (
                                                                                                                                                                                                                                 131998276
@@ -1325,9 +1331,11 @@ public class Velocity extends Module {
                                                                                                                                                                                                                             m2361(),
                                                                                                                                                                                                                             var495
                                                                                                                                                                                                                         );
-                                                                                                                                                                                                                        byte var193 = var192.equals(
+                                                                                                                                                                                                                        byte var193 = (byte)((var192.equals(
                                                                                                                                                                                                                             var336
-                                                                                                                                                                                                                        );
+                                                                                                                                                                                                                        )) ? 1 : 0);
+
+
                                                                                                                                                                                                                         if (var193
                                                                                                                                                                                                                             != (
                                                                                                                                                                                                                                 1525197092
@@ -1419,9 +1427,11 @@ public class Velocity extends Module {
                                                                                                                                                                                                                             m2362(),
                                                                                                                                                                                                                             var495
                                                                                                                                                                                                                         );
-                                                                                                                                                                                                                        byte var196 = var195.equals(
+                                                                                                                                                                                                                        byte var196 = (byte)((var195.equals(
                                                                                                                                                                                                                             var337
-                                                                                                                                                                                                                        );
+                                                                                                                                                                                                                        )) ? 1 : 0);
+
+
                                                                                                                                                                                                                         if (var196
                                                                                                                                                                                                                             != (
                                                                                                                                                                                                                                 22222917
@@ -1514,9 +1524,11 @@ public class Velocity extends Module {
                                                                                                                                                                                                                             m2363(),
                                                                                                                                                                                                                             var495
                                                                                                                                                                                                                         );
-                                                                                                                                                                                                                        byte var202 = var201.equals(
+                                                                                                                                                                                                                        byte var202 = (byte)((var201.equals(
                                                                                                                                                                                                                             var339
-                                                                                                                                                                                                                        );
+                                                                                                                                                                                                                        )) ? 1 : 0);
+
+
                                                                                                                                                                                                                         if (var202
                                                                                                                                                                                                                             != (
                                                                                                                                                                                                                                 1752032553
@@ -1628,7 +1640,7 @@ public class Velocity extends Module {
                                                                                                                                                                                                                             1687434985
                                                                                                                                                                                                                         );
                                                                                                                                                                                                                         Packet var93 = var10;
-                                                                                                                                                                                                                        byte var94 = var93 instanceof S12PacketEntityVelocity;
+                                                                                                                                                                                                                        byte var94 = (byte)((var93 instanceof S12PacketEntityVelocity) ? 1 : 0);
                                                                                                                                                                                                                         if (var94
                                                                                                                                                                                                                             != (
                                                                                                                                                                                                                                 1493734092
@@ -1648,7 +1660,7 @@ public class Velocity extends Module {
                                                                                                                                                                                                                             var495 ^= 1401237592;
                                                                                                                                                                                                                             Velocity var95 = this;
                                                                                                                                                                                                                             Velocity var292 = this;
-                                                                                                                                                                                                                            byte var293 = var292.f2347;
+                                                                                                                                                                                                                            byte var293 = (byte)((var292.f2347) ? 1 : 0);
                                                                                                                                                                                                                             byte var294;
                                                                                                                                                                                                                             if (var293
                                                                                                                                                                                                                                 == (
@@ -1775,7 +1787,7 @@ public class Velocity extends Module {
                                                                                                                                                                                                                                 var495 ^= 565543671;
                                                                                                                                                                                                                             }
 
-                                                                                                                                                                                                                            var95.f2347 = (boolean)var294;
+                                                                                                                                                                                                                            var95.f2347 = (var294 != 0);
                                                                                                                                                                                                                             if (xrwijzytesdfpioq.ziwgrbydnjojekxy(
                                                                                                                                                                                                                                     var495
                                                                                                                                                                                                                                 )
@@ -1810,7 +1822,7 @@ public class Velocity extends Module {
                                                                                                                                                                                                                             var495 = 1352085835
                                                                                                                                                                                                                                 ^ var495;
                                                                                                                                                                                                                             Velocity var96 = this;
-                                                                                                                                                                                                                            byte var97 = var96.f2347;
+                                                                                                                                                                                                                            byte var97 = (byte)((var96.f2347) ? 1 : 0);
                                                                                                                                                                                                                             if (var97
                                                                                                                                                                                                                                 != (
                                                                                                                                                                                                                                     1799634751
@@ -1898,7 +1910,7 @@ public class Velocity extends Module {
                                                                                                                                                                                                                         }
 
                                                                                                                                                                                                                         Packet var99 = var10;
-                                                                                                                                                                                                                        byte var100 = var99 instanceof S27PacketExplosion;
+                                                                                                                                                                                                                        byte var100 = (byte)((var99 instanceof S27PacketExplosion) ? 1 : 0);
                                                                                                                                                                                                                         if (var100
                                                                                                                                                                                                                             == (
                                                                                                                                                                                                                                 160958989
@@ -1984,7 +1996,7 @@ public class Velocity extends Module {
                                                                                                                                                                                                                             1317747372
                                                                                                                                                                                                                         );
                                                                                                                                                                                                                         Packet var78 = var10;
-                                                                                                                                                                                                                        byte var79 = var78 instanceof S12PacketEntityVelocity;
+                                                                                                                                                                                                                        byte var79 = (byte)((var78 instanceof S12PacketEntityVelocity) ? 1 : 0);
                                                                                                                                                                                                                         if (var79
                                                                                                                                                                                                                             == (
                                                                                                                                                                                                                                 1930927753
@@ -2310,7 +2322,7 @@ public class Velocity extends Module {
                                                                                                                                                                                                                         var495 = 1123214321
                                                                                                                                                                                                                             ^ var495;
                                                                                                                                                                                                                         Packet var102 = var10;
-                                                                                                                                                                                                                        byte var103 = var102 instanceof S12PacketEntityVelocity;
+                                                                                                                                                                                                                        byte var103 = (byte)((var102 instanceof S12PacketEntityVelocity) ? 1 : 0);
                                                                                                                                                                                                                         if (var103
                                                                                                                                                                                                                             == (
                                                                                                                                                                                                                                 2137933780
@@ -2636,7 +2648,7 @@ public class Velocity extends Module {
                                                                                                                                                                                                                         }
 
                                                                                                                                                                                                                         Packet var113 = var10;
-                                                                                                                                                                                                                        byte var114 = var113 instanceof S19PacketEntityStatus;
+                                                                                                                                                                                                                        byte var114 = (byte)((var113 instanceof S19PacketEntityStatus) ? 1 : 0);
                                                                                                                                                                                                                         if (var114
                                                                                                                                                                                                                             != (
                                                                                                                                                                                                                                 1709417276
@@ -2849,7 +2861,7 @@ public class Velocity extends Module {
                                                                                                                                                                                                                                 1993008388
                                                                                                                                                                                                                                     ^ var495
                                                                                                                                                                                                                             );
-                                                                                                                                                                                                                            var191.f2340 = (boolean)var335;
+                                                                                                                                                                                                                            var191.f2340 = (var335 != 0);
                                                                                                                                                                                                                             if (xrwijzytesdfpioq.ziwgrbydnjojekxy(
                                                                                                                                                                                                                                     var495
                                                                                                                                                                                                                                 )
@@ -2968,7 +2980,7 @@ public class Velocity extends Module {
                                                                                                                                                                                                                             1654666641
                                                                                                                                                                                                                         );
                                                                                                                                                                                                                         Packet var115 = var10;
-                                                                                                                                                                                                                        byte var116 = var115 instanceof S12PacketEntityVelocity;
+                                                                                                                                                                                                                        byte var116 = (byte)((var115 instanceof S12PacketEntityVelocity) ? 1 : 0);
                                                                                                                                                                                                                         if (var116
                                                                                                                                                                                                                             == (
                                                                                                                                                                                                                                 121869997
@@ -3222,7 +3234,7 @@ public class Velocity extends Module {
 
                                                                                                                                                                                                                         Velocity var123 = this;
                                                                                                                                                                                                                         BooleanSetting var124 = var123.fakeCheck;
-                                                                                                                                                                                                                        byte var125 = var124.isEnabled();
+                                                                                                                                                                                                                        byte var125 = (byte)((var124.isEnabled()) ? 1 : 0);
                                                                                                                                                                                                                         if (var125
                                                                                                                                                                                                                             != (
                                                                                                                                                                                                                                 562080582
@@ -3241,7 +3253,7 @@ public class Velocity extends Module {
 
                                                                                                                                                                                                                             var495 ^= 951798313;
                                                                                                                                                                                                                             Velocity var126 = this;
-                                                                                                                                                                                                                            byte var127 = var126.f2340;
+                                                                                                                                                                                                                            byte var127 = (byte)((var126.f2340) ? 1 : 0);
                                                                                                                                                                                                                             if (var127
                                                                                                                                                                                                                                 != (
                                                                                                                                                                                                                                     423354735
@@ -3359,7 +3371,7 @@ public class Velocity extends Module {
                                                                                                                                                                                                                             1954174242
                                                                                                                                                                                                                                 ^ var495
                                                                                                                                                                                                                         );
-                                                                                                                                                                                                                        var128.f2340 = (boolean)var319;
+                                                                                                                                                                                                                        var128.f2340 = (var319 != 0);
                                                                                                                                                                                                                         if (xrwijzytesdfpioq.ziwgrbydnjojekxy(
                                                                                                                                                                                                                                 var495
                                                                                                                                                                                                                             )
@@ -3564,7 +3576,7 @@ public class Velocity extends Module {
                                                                                                                                                                                                                         }
 
                                                                                                                                                                                                                         Velocity var132 = this;
-                                                                                                                                                                                                                        byte var133 = var132.m2344();
+                                                                                                                                                                                                                        byte var133 = (byte)((var132.m2344()) ? 1 : 0);
                                                                                                                                                                                                                         if (var133
                                                                                                                                                                                                                             == (
                                                                                                                                                                                                                                 241555885
@@ -3686,7 +3698,7 @@ public class Velocity extends Module {
                                                                                                                                                                                                                             var495 ^= 241911015;
                                                                                                                                                                                                                             Velocity var136 = this;
                                                                                                                                                                                                                             BooleanSetting var137 = var136.smartFov;
-                                                                                                                                                                                                                            byte var138 = var137.isEnabled();
+                                                                                                                                                                                                                            byte var138 = (byte)((var137.isEnabled()) ? 1 : 0);
                                                                                                                                                                                                                             if (var138
                                                                                                                                                                                                                                 != (
                                                                                                                                                                                                                                     73796644
@@ -4012,7 +4024,7 @@ public class Velocity extends Module {
 
                                                                                                                                                                                                                             Minecraft var175 = mc;
                                                                                                                                                                                                                             EntityPlayerSP var176 = var175.thePlayer;
-                                                                                                                                                                                                                            byte var177 = var176.onGround;
+                                                                                                                                                                                                                            byte var177 = (byte)((var176.onGround) ? 1 : 0);
                                                                                                                                                                                                                             if (var177
                                                                                                                                                                                                                                 == (
                                                                                                                                                                                                                                     2104482567
@@ -4083,7 +4095,7 @@ public class Velocity extends Module {
                                                                                                                                                                                                                                 18663079
                                                                                                                                                                                                                                     ^ var495
                                                                                                                                                                                                                             );
-                                                                                                                                                                                                                            var182.f2341 = (boolean)var330;
+                                                                                                                                                                                                                            var182.f2341 = (var330 != 0);
                                                                                                                                                                                                                             if (xrwijzytesdfpioq.ziwgrbydnjojekxy(
                                                                                                                                                                                                                                     var495
                                                                                                                                                                                                                                 )
@@ -4208,7 +4220,7 @@ public class Velocity extends Module {
                                                                                                                                                                                                                         }
 
                                                                                                                                                                                                                         Packet var45 = var10;
-                                                                                                                                                                                                                        byte var46 = var45 instanceof S12PacketEntityVelocity;
+                                                                                                                                                                                                                        byte var46 = (byte)((var45 instanceof S12PacketEntityVelocity) ? 1 : 0);
                                                                                                                                                                                                                         if (var46
                                                                                                                                                                                                                             != (
                                                                                                                                                                                                                                 760786454
@@ -4340,9 +4352,11 @@ public class Velocity extends Module {
                                                                                                                                                                                                                                     var495 ^= 1987138328;
                                                                                                                                                                                                                                     Velocity var73 = this;
                                                                                                                                                                                                                                     ReceivePacketEvent var251 = par0;
-                                                                                                                                                                                                                                    byte var74 = var73.m2346(
+                                                                                                                                                                                                                                    byte var74 = (byte)((var73.m2346(
                                                                                                                                                                                                                                         var251
-                                                                                                                                                                                                                                    );
+                                                                                                                                                                                                                                    )) ? 1 : 0);
+
+
                                                                                                                                                                                                                                     if (var74
                                                                                                                                                                                                                                         != (
                                                                                                                                                                                                                                             272015121
@@ -4667,7 +4681,7 @@ public class Velocity extends Module {
                                                                                                                                                                                                                         }
 
                                                                                                                                                                                                                         Packet var47 = var10;
-                                                                                                                                                                                                                        byte var48 = var47 instanceof S27PacketExplosion;
+                                                                                                                                                                                                                        byte var48 = (byte)((var47 instanceof S27PacketExplosion) ? 1 : 0);
                                                                                                                                                                                                                         if (var48
                                                                                                                                                                                                                             == (
                                                                                                                                                                                                                                 1632585630
@@ -4677,7 +4691,7 @@ public class Velocity extends Module {
                                                                                                                                                                                                                          {
                                                                                                                                                                                                                             var495 ^= 888632662;
                                                                                                                                                                                                                             Packet var56 = var10;
-                                                                                                                                                                                                                            byte var57 = var56 instanceof S19PacketEntityStatus;
+                                                                                                                                                                                                                            byte var57 = (byte)((var56 instanceof S19PacketEntityStatus) ? 1 : 0);
                                                                                                                                                                                                                             if (var57
                                                                                                                                                                                                                                 == (
                                                                                                                                                                                                                                     1438134984
@@ -4914,9 +4928,11 @@ public class Velocity extends Module {
                                                                                                                                                                                                                             var495 ^= 1793643308;
                                                                                                                                                                                                                             Velocity var49 = this;
                                                                                                                                                                                                                             ReceivePacketEvent var223 = par0;
-                                                                                                                                                                                                                            byte var50 = var49.m2346(
+                                                                                                                                                                                                                            byte var50 = (byte)((var49.m2346(
                                                                                                                                                                                                                                 var223
-                                                                                                                                                                                                                            );
+                                                                                                                                                                                                                            )) ? 1 : 0);
+
+
                                                                                                                                                                                                                             if (var50
                                                                                                                                                                                                                                 != (
                                                                                                                                                                                                                                     195531954
@@ -7146,7 +7162,7 @@ public class Velocity extends Module {
                                                 Velocity var2 = this;
                                                 ModeSetting var12 = var2.mode;
                                                 String var3 = ztzmbcaekx(m2364(), var93);
-                                                byte var13 = var12.is(var3);
+                                                byte var13 = (byte)((var12.is(var3)) ? 1 : 0);
                                                 if (var13 != (946032423 ^ var93)) {
                                                     if (xrwijzytesdfpioq.ziwgrbydnjojekxy(var93) != -1021675207) {
                                                         break label441;
@@ -7154,7 +7170,7 @@ public class Velocity extends Module {
 
                                                     var93 = 918890444 ^ var93;
                                                     Velocity var14 = this;
-                                                    byte var15 = var14.isInGame();
+                                                    byte var15 = (byte)((var14.isInGame()) ? 1 : 0);
                                                     if (var15 == (245786859 ^ var93)) {
                                                         var93 = m2370(var93, 596961938);
                                                         return;
@@ -7221,7 +7237,7 @@ public class Velocity extends Module {
 
                                                     var93 ^= 1533580303;
                                                     KillAura var24 = var8;
-                                                    byte var25 = var24.isEnabled();
+                                                    byte var25 = (byte)((var24.isEnabled()) ? 1 : 0);
                                                     if (var25 == (666867796 ^ var93)) {
                                                         if (xrwijzytesdfpioq.ziwgrbydnjojekxy(var93) == 1039975073) {
                                                             var93 = 1161221289 ^ var93;
@@ -7275,7 +7291,7 @@ public class Velocity extends Module {
                                                         var93 = m2370(var93, 936225532);
                                                         Minecraft var30 = mc;
                                                         EntityPlayerSP var31 = var30.thePlayer;
-                                                        byte var32 = var31.isInWeb;
+                                                        byte var32 = (byte)((var31.isInWeb) ? 1 : 0);
                                                         if (var32 != (1095373483 ^ var93)) {
                                                             var93 = m2370(var93, 905077839);
                                                             return;
@@ -7288,7 +7304,7 @@ public class Velocity extends Module {
                                                         var93 = 1849211788 ^ var93;
                                                         Minecraft var33 = mc;
                                                         EntityPlayerSP var34 = var33.thePlayer;
-                                                        byte var35 = var34.isSprinting();
+                                                        byte var35 = (byte)((var34.isSprinting()) ? 1 : 0);
                                                         if (var35 == (796043559 ^ var93)) {
                                                             var93 = 1540022211 ^ var93;
                                                             return;
@@ -7296,7 +7312,7 @@ public class Velocity extends Module {
 
                                                         if (xrwijzytesdfpioq.ziwgrbydnjojekxy(var93) == 2073381177) {
                                                             var93 = 244051566 ^ var93;
-                                                            byte var36 = MovementUtils.isMoving();
+                                                            byte var36 = (byte)((MovementUtils.isMoving()) ? 1 : 0);
                                                             if (var36 == (569984841 ^ var93)) {
                                                                 if (xrwijzytesdfpioq.ziwgrbydnjojekxy(var93)
                                                                     == 264911433) {
@@ -7316,7 +7332,7 @@ public class Velocity extends Module {
 
                                                             var93 = 273430455 ^ var93;
                                                             PlayerStateManager var39 = var10;
-                                                            byte var40 = var39.swapping;
+                                                            byte var40 = (byte)((var39.swapping) ? 1 : 0);
                                                             if (var40 != (1280969037 ^ var93)) {
                                                                 var93 = 170379077 ^ var93;
                                                                 return;
@@ -7325,7 +7341,7 @@ public class Velocity extends Module {
                                                             if (xrwijzytesdfpioq.ziwgrbydnjojekxy(var93) == 1657817706) {
                                                                 var93 = 1660357589 ^ var93;
                                                                 PlayerStateManager var41 = var10;
-                                                                byte var42 = var41.attacking;
+                                                                byte var42 = (byte)((var41.attacking) ? 1 : 0);
                                                                 if (var42 != (783090328 ^ var93)) {
                                                                     var93 = 1758514320 ^ var93;
                                                                     return;
@@ -7338,7 +7354,7 @@ public class Velocity extends Module {
 
                                                                 var93 = 1173921126 ^ var93;
                                                                 PlayerStateManager var43 = var10;
-                                                                byte var44 = var43.swinging;
+                                                                byte var44 = (byte)((var43.swinging) ? 1 : 0);
                                                                 if (var44 != (1800773630 ^ var93)) {
                                                                     var93 = m2370(var93, 757617142);
                                                                     return;
@@ -7351,7 +7367,7 @@ public class Velocity extends Module {
 
                                                                 var93 = 1547195720 ^ var93;
                                                                 PlayerStateManager var45 = var10;
-                                                                byte var46 = var45.placing;
+                                                                byte var46 = (byte)((var45.placing) ? 1 : 0);
                                                                 if (var46 != (929942198 ^ var93)) {
                                                                     var93 = m2370(var93, 1896875198);
                                                                     return;
@@ -7364,7 +7380,7 @@ public class Velocity extends Module {
 
                                                                 var93 = 2053194165 ^ var93;
                                                                 PlayerStateManager var47 = var10;
-                                                                byte var48 = var47.digging;
+                                                                byte var48 = (byte)((var47.digging) ? 1 : 0);
                                                                 if (var48 != (1292667651 ^ var93)) {
                                                                     var93 = m2370(var93, 191972619);
                                                                     return;
@@ -7377,7 +7393,7 @@ public class Velocity extends Module {
 
                                                                 var93 = 1197248803 ^ var93;
                                                                 PlayerStateManager var49 = var10;
-                                                                byte var50 = var49.inventory;
+                                                                byte var50 = (byte)((var49.inventory) ? 1 : 0);
                                                                 if (var50 != (173021728 ^ var93)) {
                                                                     if (xrwijzytesdfpioq.ziwgrbydnjojekxy(var93)
                                                                         == 1384173824) {
@@ -7446,7 +7462,7 @@ public class Velocity extends Module {
                                                                         }
                                                                     }
                                                                 };
-                                                                byte var52 = ActionScheduler.runAttack(var51, var67);
+                                                                byte var52 = (byte)((ActionScheduler.runAttack(var51, var67)) ? 1 : 0);
                                                                 byte var11 = var52;
                                                                 if (xrwijzytesdfpioq.ziwgrbydnjojekxy(var93)
                                                                     != -1202034565) {
@@ -7521,7 +7537,7 @@ public class Velocity extends Module {
                                                                 Minecraft var58 = mc;
                                                                 EntityPlayerSP var59 = var58.thePlayer;
                                                                 byte var76 = (byte)(1581458886 ^ var93);
-                                                                var59.setSprinting((boolean)var76);
+                                                                var59.setSprinting((var76 != 0));
                                                                 if (xrwijzytesdfpioq.ziwgrbydnjojekxy(var93)
                                                                     == -233230798) {
                                                                     var93 = 755817551 ^ var93;
@@ -7536,7 +7552,7 @@ public class Velocity extends Module {
                                                                     var82.f2349 = var86;
                                                                     StringBuilder var79 = var78.append(var86);
                                                                     String var80 = var79.toString();
-                                                                    ChatUtil.print((boolean)var60, var80);
+                                                                    ChatUtil.print((var60 != 0), var80);
                                                                     if (xrwijzytesdfpioq.ziwgrbydnjojekxy(var93)
                                                                         == -1702900661) {
                                                                         var93 = 64104318 ^ var93;
@@ -7836,7 +7852,7 @@ public class Velocity extends Module {
         }
     }
 
-    @Override
+
     public void onMotionEvent(Location par0) {
         int var88;
         label328: {
@@ -7864,7 +7880,7 @@ public class Velocity extends Module {
                                         Velocity var7 = this;
                                         ModeSetting var8 = var7.mode;
                                         String var3 = ztzmbcaekx(m2366(), var88);
-                                        byte var9 = var8.is(var3);
+                                        byte var9 = (byte)((var8.is(var3)) ? 1 : 0);
                                         if (var9 != (347945267 ^ var88)) {
                                             if (xrwijzytesdfpioq.ziwgrbydnjojekxy(var88) != -1511405160) {
                                                 break label327;
@@ -7882,7 +7898,7 @@ public class Velocity extends Module {
                                                 var88 = 843587116 ^ var88;
                                                 Minecraft var13 = mc;
                                                 EntityPlayerSP var14 = var13.thePlayer;
-                                                byte var15 = var14.onGround;
+                                                byte var15 = (byte)((var14.onGround) ? 1 : 0);
                                                 if (var15 == (1941683038 ^ var88)) {
                                                     if (xrwijzytesdfpioq.ziwgrbydnjojekxy(var88) != -1646404877) {
                                                         break label320;
@@ -7930,7 +7946,7 @@ public class Velocity extends Module {
                                         Velocity var20 = this;
                                         ModeSetting var21 = var20.mode;
                                         String var60 = ztzmbcaekx(m2367(), var88);
-                                        byte var22 = var21.is(var60);
+                                        byte var22 = (byte)((var21.is(var60)) ? 1 : 0);
                                         if (var22 == (1450039064 ^ var88)) {
                                             if (xrwijzytesdfpioq.ziwgrbydnjojekxy(var88) == -1284589374) {
                                                 var88 = 571301240 ^ var88;
@@ -7942,7 +7958,7 @@ public class Velocity extends Module {
                                         var88 = 321605930 ^ var88;
                                         Minecraft var23 = mc;
                                         EntityPlayerSP var24 = var23.thePlayer;
-                                        byte var25 = var24.onGround;
+                                        byte var25 = (byte)((var24.onGround) ? 1 : 0);
                                         if (var25 == (1162249778 ^ var88)) {
                                             var88 = m2370(var88, 794632360);
                                         } else {
@@ -7980,7 +7996,7 @@ public class Velocity extends Module {
                                                 Minecraft var29 = mc;
                                                 EntityPlayerSP var30 = var29.thePlayer;
                                                 PlayerCapabilities var31 = var30.capabilities;
-                                                byte var32 = var31.allowFlying;
+                                                byte var32 = (byte)((var31.allowFlying) ? 1 : 0);
                                                 if (var32 == (1115279035 ^ var88)) {
                                                     if (xrwijzytesdfpioq.ziwgrbydnjojekxy(var88) != 332297690) {
                                                         break label327;
@@ -7989,7 +8005,7 @@ public class Velocity extends Module {
                                                     var88 ^= 1527665578;
                                                     Velocity var33 = this;
                                                     byte var62 = (byte)(427269392 ^ var88);
-                                                    var33.f2342 = (boolean)var62;
+                                                    var33.f2342 = (var62 != 0);
                                                     if (xrwijzytesdfpioq.ziwgrbydnjojekxy(var88) != -876812152) {
                                                         break label328;
                                                     }
@@ -8040,7 +8056,7 @@ public class Velocity extends Module {
 
                                         var88 = 479284366 ^ var88;
                                         Velocity var35 = this;
-                                        byte var36 = var35.f2341;
+                                        byte var36 = (byte)((var35.f2341) ? 1 : 0);
                                         if (var36 == (1988815380 ^ var88)) {
                                             label266:
                                             while (true) {
@@ -8088,7 +8104,7 @@ public class Velocity extends Module {
                                                 EntityPlayerSP var41 = var40.thePlayer;
                                                 MovementInput var42 = var41.movementInput;
                                                 byte var70 = (byte)(1194007142 ^ var88);
-                                                var42.jump = (boolean)var70;
+                                                var42.jump = (var70 != 0);
                                                 if (xrwijzytesdfpioq.ziwgrbydnjojekxy(var88) != 962122554) {
                                                     break label327;
                                                 }
@@ -8115,7 +8131,7 @@ public class Velocity extends Module {
 
                                         Minecraft var43 = mc;
                                         EntityPlayerSP var44 = var43.thePlayer;
-                                        byte var45 = var44.onGround;
+                                        byte var45 = (byte)((var44.onGround) ? 1 : 0);
                                         if (var45 != (102241480 ^ var88)) {
                                             var88 = m2370(var88, 1383927247);
                                             return;
@@ -8124,7 +8140,7 @@ public class Velocity extends Module {
                                         if (xrwijzytesdfpioq.ziwgrbydnjojekxy(var88) == 817931840) {
                                             var88 ^= 2062321218;
                                             Velocity var46 = this;
-                                            byte var47 = var46.f2341;
+                                            byte var47 = (byte)((var46.f2341) ? 1 : 0);
                                             if (var47 == (2096403082 ^ var88)) {
                                                 while (true) {
                                                     switch (xrwijzytesdfpioq.yepwdmrfzvverunt(var88)) {
@@ -8176,7 +8192,7 @@ public class Velocity extends Module {
                                                 var88 = 1818130563 ^ var88;
                                                 Velocity var51 = this;
                                                 byte var76 = (byte)(161224067 ^ var88);
-                                                var51.f2341 = (boolean)var76;
+                                                var51.f2341 = (var76 != 0);
                                                 if (xrwijzytesdfpioq.ziwgrbydnjojekxy(var88) == 1289792536) {
                                                     var88 = 1576602756 ^ var88;
                                                     return;
@@ -8327,7 +8343,7 @@ public class Velocity extends Module {
                 label195: {
                     var39 = 37080861 ^ var39;
                     Velocity var1 = this;
-                    byte var3 = var1.f2342;
+                    byte var3 = (byte)((var1.f2342) ? 1 : 0);
                     if (var3 != (2065503267 ^ var39)) {
                         if (xrwijzytesdfpioq.ziwgrbydnjojekxy(var39) != -655843045) {
                             while (true) {
@@ -8348,17 +8364,17 @@ public class Velocity extends Module {
                         var39 = 385321953 ^ var39;
                         Velocity var4 = this;
                         byte var2 = (byte)(1844092866 ^ var39);
-                        var4.f2342 = (boolean)var2;
+                        var4.f2342 = (var2 != 0);
                         if (xrwijzytesdfpioq.ziwgrbydnjojekxy(var39) == 1867841043) {
                             var39 = 869175302 ^ var39;
-                            return (boolean)((byte)(1579421636 ^ var39));
+                            return (((byte)(1579421636 ^ var39)) != 0);
                         }
                     } else {
                         label223: {
                             var39 = m2370(var39, 1193820764);
                             Velocity var6 = this;
                             BooleanSetting var7 = var6.requireMouseDown;
-                            byte var8 = var7.isEnabled();
+                            byte var8 = (byte)((var7.isEnabled()) ? 1 : 0);
                             if (var8 != (1010128511 ^ var39)) {
                                 if (xrwijzytesdfpioq.ziwgrbydnjojekxy(var39) != -508906503) {
                                     break label195;
@@ -8368,11 +8384,11 @@ public class Velocity extends Module {
                                 Minecraft var9 = mc;
                                 GameSettings var10 = var9.gameSettings;
                                 KeyBinding var11 = var10.keyBindAttack;
-                                byte var12 = var11.isKeyDown();
+                                byte var12 = (byte)((var11.isKeyDown()) ? 1 : 0);
                                 if (var12 == (218821972 ^ var39)) {
                                     if (xrwijzytesdfpioq.ziwgrbydnjojekxy(var39) == 1750575776) {
                                         var39 = 220510060 ^ var39;
-                                        return (boolean)((byte)(3031608 ^ var39));
+                                        return (((byte)(3031608 ^ var39)) != 0);
                                     }
 
                                     while (true) {
@@ -8398,7 +8414,7 @@ public class Velocity extends Module {
                             label209: {
                                 Velocity var14 = this;
                                 BooleanSetting var15 = var14.requireMovingForward;
-                                byte var16 = var15.isEnabled();
+                                byte var16 = (byte)((var15.isEnabled()) ? 1 : 0);
                                 if (var16 != (1800925120 ^ var39)) {
                                     if (xrwijzytesdfpioq.ziwgrbydnjojekxy(var39) != 1522499075) {
                                         break label196;
@@ -8408,11 +8424,11 @@ public class Velocity extends Module {
                                     Minecraft var17 = mc;
                                     GameSettings var18 = var17.gameSettings;
                                     KeyBinding var19 = var18.keyBindForward;
-                                    byte var20 = var19.isKeyDown();
+                                    byte var20 = (byte)((var19.isKeyDown()) ? 1 : 0);
                                     if (var20 == (517812689 ^ var39)) {
                                         if (xrwijzytesdfpioq.ziwgrbydnjojekxy(var39) == -152465784) {
                                             var39 = 422081759 ^ var39;
-                                            return (boolean)((byte)(133514510 ^ var39));
+                                            return (((byte)(133514510 ^ var39)) != 0);
                                         }
                                         break label209;
                                     }
@@ -8437,7 +8453,7 @@ public class Velocity extends Module {
 
                                 Velocity var22 = this;
                                 BooleanSetting var23 = var22.requireAim;
-                                byte var24 = var23.isEnabled();
+                                byte var24 = (byte)((var23.isEnabled()) ? 1 : 0);
                                 if (var24 != (991825869 ^ var39)) {
                                     if (xrwijzytesdfpioq.ziwgrbydnjojekxy(var39) == -655327639) {
                                         var39 = 126284185 ^ var39;
@@ -8445,7 +8461,7 @@ public class Velocity extends Module {
                                         MovingObjectPosition var26 = var25.objectMouseOver;
                                         if (var26 == null) {
                                             var39 = 1621267256 ^ var39;
-                                            return (boolean)((byte)(1547332972 ^ var39));
+                                            return (((byte)(1547332972 ^ var39)) != 0);
                                         }
 
                                         if (xrwijzytesdfpioq.ziwgrbydnjojekxy(var39) != -456658271) {
@@ -8459,7 +8475,7 @@ public class Velocity extends Module {
                                         MovingObjectPosition.MovingObjectType var36 = MovingObjectPosition.MovingObjectType.ENTITY;
                                         if (var29 != var36) {
                                             var39 = m2370(var39, 1450946527);
-                                            return (boolean)((byte)(1547332972 ^ var39));
+                                            return (((byte)(1547332972 ^ var39)) != 0);
                                         }
 
                                         if (xrwijzytesdfpioq.ziwgrbydnjojekxy(var39) != 1376654744) {
@@ -8470,15 +8486,15 @@ public class Velocity extends Module {
                                         Minecraft var30 = mc;
                                         MovingObjectPosition var31 = var30.objectMouseOver;
                                         Entity var32 = var31.entityHit;
-                                        byte var33 = var32 instanceof EntityPlayer;
+                                        byte var33 = (byte)((var32 instanceof EntityPlayer) ? 1 : 0);
                                         if (var33 != (1848659547 ^ var39)) {
                                             var39 ^= 1116583322;
-                                            return (boolean)((byte)(750648256 ^ var39));
+                                            return (((byte)(750648256 ^ var39)) != 0);
                                         }
 
                                         if (xrwijzytesdfpioq.ziwgrbydnjojekxy(var39) == 1904374491) {
                                             var39 = 839525175 ^ var39;
-                                            return (boolean)((byte)(1547332972 ^ var39));
+                                            return (((byte)(1547332972 ^ var39)) != 0);
                                         }
                                     }
                                     break label223;
@@ -8489,14 +8505,14 @@ public class Velocity extends Module {
                                     switch (xrwijzytesdfpioq.yepwdmrfzvverunt(var39)) {
                                         case 42599811:
                                             var39 ^= 396620812;
-                                            return (boolean)((byte)(750648256 ^ var39));
+                                            return (((byte)(750648256 ^ var39)) != 0);
                                         case 497448777:
                                         default:
                                             break label180;
                                         case 504667468:
                                             break;
                                         case 1201969446:
-                                            return (boolean)((byte)(750648256 ^ var39));
+                                            return (((byte)(750648256 ^ var39)) != 0);
                                     }
                                 }
                             }
@@ -8586,7 +8602,7 @@ public class Velocity extends Module {
                 var19 = 494343119 ^ var19;
                 Velocity var1 = this;
                 byte var2 = (byte)(1103097268 ^ var19);
-                var1.f2347 = (boolean)var2;
+                var1.f2347 = (var2 != 0);
                 if (xrwijzytesdfpioq.ziwgrbydnjojekxy(var19) != 234843554) {
                     do {
                         while (xrwijzytesdfpioq.ziwgrbydnjojekxy(var19) != 234843554) {
@@ -8600,7 +8616,7 @@ public class Velocity extends Module {
                 var19 = 481230259 ^ var19;
                 Velocity var3 = this;
                 byte var10 = (byte)(1561399303 ^ var19);
-                var3.f2341 = (boolean)var10;
+                var3.f2341 = (var10 != 0);
                 if (xrwijzytesdfpioq.ziwgrbydnjojekxy(var19) != -393707462) {
                     break label95;
                 }
@@ -8608,7 +8624,7 @@ public class Velocity extends Module {
                 var19 = 294656571 ^ var19;
                 Velocity var4 = this;
                 byte var11 = (byte)(1283525181 ^ var19);
-                var4.f2340 = (boolean)var11;
+                var4.f2340 = (var11 != 0);
                 if (xrwijzytesdfpioq.ziwgrbydnjojekxy(var19) != 1678266850) {
                     do {
                         while (xrwijzytesdfpioq.ziwgrbydnjojekxy(var19) != 1678266850) {
@@ -8627,7 +8643,7 @@ public class Velocity extends Module {
                     var19 = 1949358585 ^ var19;
                     Velocity var6 = this;
                     byte var13 = (byte)(1378365035 ^ var19);
-                    var6.f2342 = (boolean)var13;
+                    var6.f2342 = (var13 != 0);
                     if (xrwijzytesdfpioq.ziwgrbydnjojekxy(var19) != -1857981606) {
                         do {
                             while (xrwijzytesdfpioq.ziwgrbydnjojekxy(var19) != -1857981606) {
@@ -8713,12 +8729,12 @@ public class Velocity extends Module {
                     var17 = 64524677 ^ var17;
                     Velocity var1 = this;
                     byte var2 = (byte)(351164831 ^ var17);
-                    var1.f2347 = (boolean)var2;
+                    var1.f2347 = (var2 != 0);
                     if (xrwijzytesdfpioq.ziwgrbydnjojekxy(var17) == -1485648648) {
                         var17 = 127117621 ^ var17;
                         Velocity var3 = this;
                         byte var10 = (byte)(327020714 ^ var17);
-                        var3.f2341 = (boolean)var10;
+                        var3.f2341 = (var10 != 0);
                         if (xrwijzytesdfpioq.ziwgrbydnjojekxy(var17) != -1678801584) {
                             do {
                                 while (xrwijzytesdfpioq.ziwgrbydnjojekxy(var17) != -1678801584) {
@@ -8732,7 +8748,7 @@ public class Velocity extends Module {
                         var17 = 1269026039 ^ var17;
                         Velocity var4 = this;
                         byte var11 = (byte)(1490959452 ^ var17);
-                        var4.f2340 = (boolean)var11;
+                        var4.f2340 = (var11 != 0);
                         if (xrwijzytesdfpioq.ziwgrbydnjojekxy(var17) != -957226262) {
                             break label97;
                         }
@@ -8748,7 +8764,7 @@ public class Velocity extends Module {
                         var17 ^= 1474851926;
                         Velocity var6 = this;
                         byte var13 = (byte)(184294617 ^ var17);
-                        var6.f2342 = (boolean)var13;
+                        var6.f2342 = (var13 != 0);
                         if (xrwijzytesdfpioq.ziwgrbydnjojekxy(var17) != 1474356936) {
                             break label98;
                         }
@@ -8852,7 +8868,7 @@ public class Velocity extends Module {
                 var18 = 137647611 ^ var18;
                 Velocity var2 = this;
                 byte var3 = (byte)(247302486 ^ var18);
-                var2.f2347 = (boolean)var3;
+                var2.f2347 = (var3 != 0);
                 if (xrwijzytesdfpioq.ziwgrbydnjojekxy(var18) != 1978419888) {
                     break label88;
                 }
@@ -8860,7 +8876,7 @@ public class Velocity extends Module {
                 var18 ^= 257780144;
                 Velocity var4 = this;
                 byte var10 = (byte)(31514855 ^ var18);
-                var4.f2340 = (boolean)var10;
+                var4.f2340 = (var10 != 0);
                 if (xrwijzytesdfpioq.ziwgrbydnjojekxy(var18) != 252118832) {
                     break label88;
                 }
@@ -8882,7 +8898,7 @@ public class Velocity extends Module {
                 var18 = 18888795 ^ var18;
                 Velocity var6 = this;
                 byte var12 = (byte)(1209287660 ^ var18);
-                var6.f2341 = (boolean)var12;
+                var6.f2341 = (var12 != 0);
                 if (xrwijzytesdfpioq.ziwgrbydnjojekxy(var18) != 1084366690) {
                     do {
                         while (xrwijzytesdfpioq.ziwgrbydnjojekxy(var18) != 1084366690) {
@@ -8896,7 +8912,7 @@ public class Velocity extends Module {
                 var18 = 959212148 ^ var18;
                 Velocity var7 = this;
                 byte var13 = (byte)(1899506072 ^ var18);
-                var7.f2342 = (boolean)var13;
+                var7.f2342 = (var13 != 0);
                 if (xrwijzytesdfpioq.ziwgrbydnjojekxy(var18) != -1983820605) {
                     do {
                         while (xrwijzytesdfpioq.ziwgrbydnjojekxy(var18) != -1983820605) {
@@ -9012,7 +9028,7 @@ public class Velocity extends Module {
                     var46 ^= 1395577340;
                     Velocity var2 = this;
                     BooleanSetting var6 = var2.staffCheck;
-                    byte var7 = var6.isEnabled();
+                    byte var7 = (byte)((var6.isEnabled()) ? 1 : 0);
                     if (var7 != (1404436342 ^ var46)) {
                         if (xrwijzytesdfpioq.ziwgrbydnjojekxy(var46) != -1649411150) {
                             break label183;
@@ -9041,7 +9057,7 @@ public class Velocity extends Module {
                             int var17 = (var63 = var15 - var41) == 0L ? 0 : (var63 < 0L ? -1 : 1);
                             if (var17 <= (413923769 ^ var46)) {
                                 var46 = m2370(var46, 649562124);
-                                return (boolean)((byte)(1042051508 ^ var46));
+                                return (((byte)(1042051508 ^ var46)) != 0);
                             }
 
                             if (xrwijzytesdfpioq.ziwgrbydnjojekxy(var46) == -983577144) {
@@ -9067,7 +9083,7 @@ public class Velocity extends Module {
                                 var19.f2345 = var32;
                                 if (xrwijzytesdfpioq.ziwgrbydnjojekxy(var46) == -1870887302) {
                                     var46 = 1813242234 ^ var46;
-                                    return (boolean)((byte)(1042051508 ^ var46));
+                                    return (((byte)(1042051508 ^ var46)) != 0);
                                 }
                                 break label199;
                             }
@@ -9117,7 +9133,7 @@ public class Velocity extends Module {
                     int var24 = var23.intValue();
                     if (var24 != (1874235011 ^ var46)) {
                         var46 = m2370(var46, 822891110);
-                        return (boolean)((byte)(1589304549 ^ var46));
+                        return (((byte)(1589304549 ^ var46)) != 0);
                     }
 
                     if (xrwijzytesdfpioq.ziwgrbydnjojekxy(var46) == 2108978203) {
@@ -9133,7 +9149,7 @@ public class Velocity extends Module {
                                 var29.cancel();
                                 if (xrwijzytesdfpioq.ziwgrbydnjojekxy(var46) == 2136501363) {
                                     var46 = 1968239613 ^ var46;
-                                    return (boolean)((byte)(448527986 ^ var46));
+                                    return (((byte)(448527986 ^ var46)) != 0);
                                 }
 
                                 while (true) {
@@ -9158,14 +9174,14 @@ public class Velocity extends Module {
                             switch (xrwijzytesdfpioq.yepwdmrfzvverunt(var46)) {
                                 case 20452490:
                                     var46 ^= 574286166;
-                                    return (boolean)((byte)(1589304549 ^ var46));
+                                    return (((byte)(1589304549 ^ var46)) != 0);
                                 case 229839943:
                                     break;
                                 case 464258074:
                                 default:
                                     break label145;
                                 case 620399510:
-                                    return (boolean)((byte)(1589304549 ^ var46));
+                                    return (((byte)(1589304549 ^ var46)) != 0);
                             }
                         }
                     }

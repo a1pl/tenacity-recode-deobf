@@ -32,7 +32,7 @@ public class JumpCircle extends Module {
         this.addSettings(f1915);
     }
 
-    @Override
+
     public void onMotionEvent(Location par0) {
         if (par0.isPre()) {
             if (!par0.isOnGround()) {
@@ -44,7 +44,7 @@ public class JumpCircle extends Module {
         }
     }
 
-    @Override
+
     public void onRender3DEvent(Render3DEvent par0) {
         for (JumpCircle.Circle var3 : this.f1917) {
             var3.drawCircle();

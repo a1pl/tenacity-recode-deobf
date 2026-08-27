@@ -49,7 +49,7 @@ public class Hitmarkers extends Module {
         );
     }
 
-    @Override
+
     public void onRender2DEvent(LockedResolution par0) {
         if (this.f917.finished(Direction.FORWARDS)) {
             this.f917.changeDirection();
@@ -79,7 +79,7 @@ public class Hitmarkers extends Module {
         );
     }
 
-    @Override
+
     public void onAttackEvent(AttackEvent par0) {
         this.f917.setDirection(Direction.FORWARDS);
         if (this.f908.isEnabled()) {
@@ -87,7 +87,7 @@ public class Hitmarkers extends Module {
         }
     }
 
-    @Override
+
     public void onMotionEvent(Location par0) {
         if (par0.isPre() && this.f908.isEnabled() && this.f919 != null && this.f919.hurtResistantTime == 19) {
             if (mc.thePlayer.getDistanceToEntity(this.f919) < 10.0F) {

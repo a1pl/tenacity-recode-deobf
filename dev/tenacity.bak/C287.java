@@ -8,7 +8,7 @@ import java.util.Random;
 import thpirxhcgbnlbfjy.xrwijzytesdfpioq;
 
 public class C287 extends C41 {
-    private final String[] f1751;
+    private String[] f1751;
     private int f1752;
     private static int f1753;
     private transient int f1754;

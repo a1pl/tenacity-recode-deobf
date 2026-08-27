@@ -21,21 +21,21 @@ import net.minecraft.item.ItemStack;
 import thpirxhcgbnlbfjy.xrwijzytesdfpioq;
 
 public final class FastPlace extends Module {
-    private final NumberSetting f2946;
-    private final BooleanSetting f2947;
-    private final BooleanSetting f2948;
+    private NumberSetting f2946;
+    private BooleanSetting f2947;
+    private BooleanSetting f2948;
     private static int f2949;
     private transient int f2950;
     private static byte[] f2951 = m3116();
     private static String[] f2952 = new String[13];
 
-    @Override
+
     public void onMotionEvent(Location par0) {
         int var14 = 1361061413 ^ 475229249 ^ 20126651;
         if (xrwijzytesdfpioq.ziwgrbydnjojekxy(var14) == 1644334842) {
             var14 ^= 207486272;
             FastPlace var2 = this;
-            byte var5 = var2.m3115();
+            byte var5 = (byte)((var2.m3115()) ? 1 : 0);
             if (var5 != (1075686559 ^ var14)) {
                 if (xrwijzytesdfpioq.ziwgrbydnjojekxy(var14) == 15557882) {
                     var14 ^= 1508901203;
@@ -140,7 +140,7 @@ public final class FastPlace extends Module {
             EntityPlayerSP var3 = var1.thePlayer;
             if (var3 == null) {
                 var31 = m3117(var31, 697541046);
-                return (boolean)((byte)(1700039299 ^ var31));
+                return (((byte)(1700039299 ^ var31)) != 0);
             }
 
             label229: {
@@ -153,7 +153,7 @@ public final class FastPlace extends Module {
                         ItemStack var6 = var5.getCurrentEquippedItem();
                         if (var6 == null) {
                             var31 = 676538012 ^ var31;
-                            return (boolean)((byte)(1700039299 ^ var31));
+                            return (((byte)(1700039299 ^ var31)) != 0);
                         }
 
                         if (xrwijzytesdfpioq.ziwgrbydnjojekxy(var31) != 1748852986) {
@@ -174,7 +174,7 @@ public final class FastPlace extends Module {
                         if (var10 == null) {
                             if (xrwijzytesdfpioq.ziwgrbydnjojekxy(var31) == 1132095617) {
                                 var31 = 1295763347 ^ var31;
-                                return (boolean)((byte)(1700039299 ^ var31));
+                                return (((byte)(1700039299 ^ var31)) != 0);
                             }
                             break label228;
                         }
@@ -194,7 +194,7 @@ public final class FastPlace extends Module {
                                 var31 ^= 117878455;
                                 FastPlace var16 = this;
                                 BooleanSetting var17 = var16.f2947;
-                                byte var18 = var17.isEnabled();
+                                byte var18 = (byte)((var17.isEnabled()) ? 1 : 0);
                                 if (var18 != (1380327193 ^ var31)) {
                                     if (xrwijzytesdfpioq.ziwgrbydnjojekxy(var31) != -1842284342) {
                                         break label228;
@@ -202,7 +202,7 @@ public final class FastPlace extends Module {
 
                                     var31 ^= 1064243371;
                                     Item var19 = var2;
-                                    byte var20 = var19 instanceof ItemBlock;
+                                    byte var20 = (byte)((var19 instanceof ItemBlock) ? 1 : 0);
                                     if (var20 != (1831407538 ^ var31)) {
                                         var31 ^= 1468217724;
                                         break label245;
@@ -219,7 +219,7 @@ public final class FastPlace extends Module {
 
                                 FastPlace var21 = this;
                                 BooleanSetting var22 = var21.f2948;
-                                byte var23 = var22.isEnabled();
+                                byte var23 = (byte)((var22.isEnabled()) ? 1 : 0);
                                 if (var23 == (1942909514 ^ var31)) {
                                     while (true) {
                                         switch (xrwijzytesdfpioq.yepwdmrfzvverunt(var31)) {
@@ -255,7 +255,7 @@ public final class FastPlace extends Module {
 
                                 var31 ^= 965772425;
                                 Item var24 = var2;
-                                byte var25 = var24 instanceof ItemSnowball;
+                                byte var25 = (byte)((var24 instanceof ItemSnowball) ? 1 : 0);
                                 if (var25 == (1247737539 ^ var31)) {
                                     if (xrwijzytesdfpioq.ziwgrbydnjojekxy(var31) != 1391965722) {
                                         break label227;
@@ -263,7 +263,7 @@ public final class FastPlace extends Module {
 
                                     var31 ^= 1517326904;
                                     Item var26 = var2;
-                                    byte var27 = var26 instanceof ItemEgg;
+                                    byte var27 = (byte)((var26 instanceof ItemEgg) ? 1 : 0);
                                     if (var27 == (271475963 ^ var31)) {
                                         while (true) {
                                             switch (xrwijzytesdfpioq.yepwdmrfzvverunt(var31)) {
@@ -339,7 +339,7 @@ public final class FastPlace extends Module {
 
                             if (xrwijzytesdfpioq.ziwgrbydnjojekxy(var31) == -350082920) {
                                 var31 = 294562319 ^ var31;
-                                return (boolean)var28;
+                                return (var28 != 0);
                             }
                             break label229;
                         }
@@ -347,7 +347,7 @@ public final class FastPlace extends Module {
                         byte var54 = (byte)(1474283042 ^ var31);
                         if (xrwijzytesdfpioq.ziwgrbydnjojekxy(var31) == -1090637550) {
                             var31 = 1530210622 ^ var31;
-                            return (boolean)var54;
+                            return (var54 != 0);
                         }
                         break label228;
                     }

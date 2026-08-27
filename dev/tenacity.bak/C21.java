@@ -14,9 +14,9 @@ import net.minecraft.network.play.client.C03PacketPlayer;
 import thpirxhcgbnlbfjy.xrwijzytesdfpioq;
 
 public final class C21 extends C73 {
-    private final C53 f79;
-    private final List<Packet<?>> f80;
-    private final C313 f81;
+    private C53 f79;
+    private List<Packet<?>> f80;
+    private C313 f81;
     private double f82;
     private double f83;
     private double f84;

@@ -18,8 +18,8 @@ import thpirxhcgbnlbfjy.xrwijzytesdfpioq;
 
 public final class C146 extends C73 {
     private C74.BlockHandle f864;
-    private final C297 f865;
-    private final C61 f866;
+    private C297 f865;
+    private C61 f866;
     private EntityOtherPlayerMP f867;
     List<Vec3> path;
     private static int f868;

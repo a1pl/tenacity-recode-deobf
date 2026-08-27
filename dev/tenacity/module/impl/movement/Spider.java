@@ -16,7 +16,7 @@ import net.minecraft.client.entity.EntityPlayerSP;
 import thpirxhcgbnlbfjy.xrwijzytesdfpioq;
 
 public final class Spider extends Module {
-    private final ModeSetting f1593;
+    private ModeSetting f1593;
     private static int f1594;
     private transient int f1595;
     private static String f1596 = ByteBuffer.wrap(m1384()).asCharBuffer().toString();
@@ -87,7 +87,7 @@ public final class Spider extends Module {
         var23 = 1166054763 ^ var23;
     }
 
-    @Override
+
     public void onMotionEvent(Location par0) {
         int var45;
         label278: {
@@ -111,7 +111,7 @@ public final class Spider extends Module {
                                 var45 = 298600220 ^ var45;
                                 Minecraft var6 = mc;
                                 EntityPlayerSP var7 = var6.thePlayer;
-                                byte var8 = var7.isCollidedHorizontally;
+                                byte var8 = (byte)((var7.isCollidedHorizontally) ? 1 : 0);
                                 if (var8 == (59832416 ^ var45)) {
                                     var45 = m1385(var45, 1891145474);
                                     return;
@@ -124,7 +124,7 @@ public final class Spider extends Module {
                                 var45 ^= 373085654;
                                 Minecraft var9 = mc;
                                 EntityPlayerSP var10 = var9.thePlayer;
-                                byte var11 = var10.onGround;
+                                byte var11 = (byte)((var10.onGround) ? 1 : 0);
                                 if (var11 == (363605430 ^ var45)) {
                                     if (xrwijzytesdfpioq.ziwgrbydnjojekxy(var45) != -1386123856) {
                                         break label278;
@@ -133,7 +133,7 @@ public final class Spider extends Module {
                                     var45 = 1167426994 ^ var45;
                                     Minecraft var12 = mc;
                                     EntityPlayerSP var13 = var12.thePlayer;
-                                    byte var14 = var13.isCollidedVertically;
+                                    byte var14 = (byte)((var13.isCollidedVertically) ? 1 : 0);
                                     if (var14 != (1345955844 ^ var45)) {
                                         if (xrwijzytesdfpioq.ziwgrbydnjojekxy(var45) == -2117255134) {
                                             var45 = 1321667617 ^ var45;
@@ -163,7 +163,7 @@ public final class Spider extends Module {
                                         var45 = m1385(var45, 883889761);
                                         String var21 = var4;
                                         String var38 = iaecduwiri(m1383(), var45);
-                                        byte var22 = var21.equals(var38);
+                                        byte var22 = (byte)((var21.equals(var38)) ? 1 : 0);
                                         if (var22 != (25300554 ^ var45)) {
                                             if (xrwijzytesdfpioq.ziwgrbydnjojekxy(var45) != 202404432) {
                                                 break label273;
@@ -197,7 +197,7 @@ public final class Spider extends Module {
                                         var45 = 659588801 ^ var45;
                                         String var33 = var4;
                                         String var42 = iaecduwiri(m1382(), var45);
-                                        byte var34 = var33.equals(var42);
+                                        byte var34 = (byte)((var33.equals(var42)) ? 1 : 0);
                                         if (var34 != (310222570 ^ var45)) {
                                             if (xrwijzytesdfpioq.ziwgrbydnjojekxy(var45) != -1813186736) {
                                                 break label274;

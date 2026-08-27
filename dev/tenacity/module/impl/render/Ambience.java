@@ -71,7 +71,7 @@ public class Ambience extends Module {
         }
     }
 
-    @Override
+
     public void onPacketReceiveEvent(ReceivePacketEvent par0) {
         if (par0.getPacket() instanceof S03PacketTimeUpdate) {
             par0.cancel();

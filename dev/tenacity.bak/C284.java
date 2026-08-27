@@ -33,16 +33,16 @@ import thpirxhcgbnlbfjy.xrwijzytesdfpioq;
 
 public class C284 extends C73 {
     private static final Vec3 f1726;
-    private final C61 f1727;
-    private final C61 f1728;
-    private final C61 f1729;
-    private final C61 f1730;
-    private final C61 f1731;
-    private final C61 f1732;
-    private final C297 f1733;
-    private final Queue<C284.TimedPacket> f1734;
-    private final Object f1735;
-    private final C163 f1736;
+    private C61 f1727;
+    private C61 f1728;
+    private C61 f1729;
+    private C61 f1730;
+    private C61 f1731;
+    private C61 f1732;
+    private C297 f1733;
+    private Queue<C284.TimedPacket> f1734;
+    private Object f1735;
+    private C163 f1736;
     private volatile EntityPlayer f1737;
     private volatile long f1738;
     private static int f1739;
@@ -4786,8 +4786,8 @@ public class C284 extends C73 {
     }
 
     private static final class TimedPacket {
-        private final Packet<?> f2850;
-        private final long f2851;
+        private Packet<?> f2850;
+        private long f2851;
         private static int f2852;
         private transient int f2853;
         private static byte[] f2854 = m3002();

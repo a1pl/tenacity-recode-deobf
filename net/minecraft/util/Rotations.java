@@ -4,9 +4,9 @@ import net.minecraft.nbt.NBTTagFloat;
 import net.minecraft.nbt.NBTTagList;
 
 public class Rotations {
-    protected final float x;
-    protected final float y;
-    protected final float z;
+    protected float x;
+    protected float y;
+    protected float z;
 
     public Rotations(float par0, float par1, float par2) {
         this.x = par0;

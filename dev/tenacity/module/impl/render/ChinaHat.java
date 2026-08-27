@@ -37,7 +37,7 @@ public class ChinaHat extends Module {
         this.addSettings(this.f787, this.f788, this.f789, this.f790);
     }
 
-    @Override
+
     public void onRender3DEvent(Render3DEvent par0) {
         if (mc.thePlayer != null && mc.theWorld != null) {
             float var2 = par0.getTicks();

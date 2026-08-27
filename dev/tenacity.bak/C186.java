@@ -42,13 +42,13 @@ public class C186 extends C73 {
     private static final double f2081 = 0.3;
     private static final double[][] f2082;
     private static final int f2083 = 4;
-    private final C61 f2084;
-    private final C61 f2085;
-    private final C61 f2086;
-    private final C61 f2087;
-    private final C61 f2088;
-    private final C297 f2089;
-    private final C61 f2090;
+    private C61 f2084;
+    private C61 f2085;
+    private C61 f2086;
+    private C61 f2087;
+    private C61 f2088;
+    private C297 f2089;
+    private C61 f2090;
     private BlockPos f2091;
     private EnumFacing f2092;
     private Vec3 f2093;
@@ -17377,9 +17377,9 @@ public class C186 extends C73 {
     }
 
     private static class AimResult {
-        final MovingObjectPosition ray;
-        final float yaw;
-        final float pitch;
+        MovingObjectPosition ray;
+        float yaw;
+        float pitch;
         private static int f1092;
         private transient int f1093;
         private static String[] f1094 = new String[15];
@@ -17428,8 +17428,8 @@ public class C186 extends C73 {
     }
 
     private static class BlockCandidate {
-        final double score;
-        final BlockPos pos;
+        double score;
+        BlockPos pos;
         private static int f1164;
         private transient int f1165;
         private static String[] f1166 = new String[13];
@@ -19150,9 +19150,9 @@ public class C186 extends C73 {
     }
 
     private static class RotationCandidate {
-        final double cost;
-        final float yaw;
-        final float pitch;
+        double cost;
+        float yaw;
+        float pitch;
         private static int f1631;
         private transient int f1632;
         private static String[] f1633 = new String[19];

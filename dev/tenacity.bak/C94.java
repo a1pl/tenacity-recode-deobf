@@ -15,9 +15,9 @@ import org.lwjgl.input.Mouse;
 import thpirxhcgbnlbfjy.xrwijzytesdfpioq;
 
 public final class C94 extends C73 {
-    private final C53 f542;
-    private final C61 f543;
-    private final C313 f544;
+    private C53 f542;
+    private C61 f543;
+    private C313 f544;
     private static int f545;
     private transient int f546;
     private static String[] f547 = new String[13];

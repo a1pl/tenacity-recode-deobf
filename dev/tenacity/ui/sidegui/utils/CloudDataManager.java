@@ -29,11 +29,11 @@ import java.util.function.Consumer;
 import thpirxhcgbnlbfjy.xrwijzytesdfpioq;
 
 public class CloudDataManager {
-    private final List<ConfigCloudData> f102;
-    private final List<ScriptCloudData> f103;
+    private List<ConfigCloudData> f102;
+    private List<ScriptCloudData> f103;
     private boolean f104;
-    private final Map<String, Votes> f105;
-    private final Map<String, Boolean> f106;
+    private Map<String, Votes> f105;
+    private Map<String, Boolean> f106;
     private boolean f107;
     private static int f108;
     private transient int f109;
@@ -128,7 +128,7 @@ public class CloudDataManager {
                                                                                                         1033426990
                                                                                                             ^ var124
                                                                                                     );
-                                                                                                    var1.f104 = (boolean)var2;
+                                                                                                    var1.f104 = (var2 != 0);
                                                                                                     if (xrwijzytesdfpioq.ziwgrbydnjojekxy(
                                                                                                             var124
                                                                                                         )
@@ -526,7 +526,7 @@ public class CloudDataManager {
                                                                                                                                                                                                                     label1028: {
                                                                                                                                                                                                                         try {
                                                                                                                                                                                                                             Iterator var40 = var12;
-                                                                                                                                                                                                                            byte var41 = var40.hasNext();
+                                                                                                                                                                                                                            byte var41 = (byte)((var40.hasNext()) ? 1 : 0);
                                                                                                                                                                                                                             if (var41
                                                                                                                                                                                                                                 == (
                                                                                                                                                                                                                                     436566857
@@ -729,7 +729,7 @@ public class CloudDataManager {
                                                                                                                                                                                                                             JsonElement var75 = var74.get(
                                                                                                                                                                                                                                 var105
                                                                                                                                                                                                                             );
-                                                                                                                                                                                                                            byte var76 = var75.getAsBoolean();
+                                                                                                                                                                                                                            byte var76 = (byte)((var75.getAsBoolean()) ? 1 : 0);
                                                                                                                                                                                                                             if (var76
                                                                                                                                                                                                                                 == (
                                                                                                                                                                                                                                     1374634126
@@ -749,9 +749,11 @@ public class CloudDataManager {
                                                                                                                                                                                                                                 var124 ^= 965452413;
                                                                                                                                                                                                                                 ReleaseType var77 = Client.RELEASE;
                                                                                                                                                                                                                                 ReleaseType var106 = ReleaseType.DEV;
-                                                                                                                                                                                                                                byte var78 = var77.equals(
+                                                                                                                                                                                                                                byte var78 = (byte)((var77.equals(
                                                                                                                                                                                                                                     var106
-                                                                                                                                                                                                                                );
+                                                                                                                                                                                                                                )) ? 1 : 0);
+
+
                                                                                                                                                                                                                                 if (var78
                                                                                                                                                                                                                                     == (
                                                                                                                                                                                                                                         1751442163
@@ -1095,9 +1097,11 @@ public class CloudDataManager {
                                                                                                                                                                                                                                 ^ var124
                                                                                                                                                                                                                         );
                                                                                                                                                                                                                         String var80 = var79[var107];
-                                                                                                                                                                                                                        byte var81 = Boolean.parseBoolean(
+                                                                                                                                                                                                                        byte var81 = (byte)((Boolean.parseBoolean(
                                                                                                                                                                                                                             var80
-                                                                                                                                                                                                                        );
+                                                                                                                                                                                                                        )) ? 1 : 0);
+
+
                                                                                                                                                                                                                         byte var23 = var81;
                                                                                                                                                                                                                         if (xrwijzytesdfpioq.ziwgrbydnjojekxy(
                                                                                                                                                                                                                                 var124
@@ -1160,7 +1164,7 @@ public class CloudDataManager {
                                                                                                                                                                                                                                 var118,
                                                                                                                                                                                                                                 var119,
                                                                                                                                                                                                                                 var120,
-                                                                                                                                                                                                                                (boolean)var121
+                                                                                                                                                                                                                                (var121 != 0)
                                                                                                                                                                                                                             );
                                                                                                                                                                                                                             boolean var90 = var89.add(
                                                                                                                                                                                                                                 var110
@@ -1256,7 +1260,7 @@ public class CloudDataManager {
                                                                                                                                                                                                                             var7,
                                                                                                                                                                                                                             var8,
                                                                                                                                                                                                                             var9,
-                                                                                                                                                                                                                            (boolean)var10
+                                                                                                                                                                                                                            (var10 != 0)
                                                                                                                                                                                                                         );
                                                                                                                                                                                                                         boolean var87 = var86.add(
                                                                                                                                                                                                                             var109
@@ -1672,7 +1676,7 @@ public class CloudDataManager {
                                                                                                                                                                                                             16465895
                                                                                                                                                                                                                 ^ var124
                                                                                                                                                                                                         );
-                                                                                                                                                                                                        var43.f104 = (boolean)var95;
+                                                                                                                                                                                                        var43.f104 = (var95 != 0);
                                                                                                                                                                                                         if (xrwijzytesdfpioq.ziwgrbydnjojekxy(
                                                                                                                                                                                                                 var124
                                                                                                                                                                                                             )
@@ -1927,7 +1931,7 @@ public class CloudDataManager {
                                                                                                         1049042657
                                                                                                             ^ var124
                                                                                                     );
-                                                                                                    var45.f104 = (boolean)var96;
+                                                                                                    var45.f104 = (var96 != 0);
                                                                                                     if (xrwijzytesdfpioq.ziwgrbydnjojekxy(
                                                                                                             var124
                                                                                                         )
@@ -2188,7 +2192,7 @@ public class CloudDataManager {
 
                                                                     CloudDataManager var93 = this;
                                                                     byte var113 = (byte)(223522843 ^ var124);
-                                                                    var93.f104 = (boolean)var113;
+                                                                    var93.f104 = (var113 != 0);
                                                                     if (xrwijzytesdfpioq.ziwgrbydnjojekxy(var124)
                                                                         == 1788182744) {
                                                                         var124 = 669767561 ^ var124;
@@ -2557,7 +2561,7 @@ public class CloudDataManager {
                                                 var63 = 1676041136 ^ var63;
                                                 CloudDataManager var12 = this;
                                                 byte var43 = (byte)(616967776 ^ var63);
-                                                var12.f107 = (boolean)var43;
+                                                var12.f107 = (var43 != 0);
                                                 if (xrwijzytesdfpioq.ziwgrbydnjojekxy(var63) == 640774913) {
                                                     var63 = 592009921 ^ var63;
                                                     return;
@@ -2618,7 +2622,7 @@ public class CloudDataManager {
                                 var63 = 1505279150 ^ var63;
                                 JsonObject var17 = var5;
                                 String var44 = dqbdudrtxe(m111(), var63);
-                                byte var18 = var17.has(var44);
+                                byte var18 = (byte)((var17.has(var44)) ? 1 : 0);
                                 if (var18 == (2088174930 ^ var63)) {
                                     var63 ^= 52163926;
                                     break label343;
@@ -2634,7 +2638,7 @@ public class CloudDataManager {
                                 JsonElement var20 = var19.get(var45);
                                 String var21 = var20.toString();
                                 String var46 = dqbdudrtxe(m113(), var63);
-                                byte var22 = var21.equals(var46);
+                                byte var22 = (byte)((var21.equals(var46)) ? 1 : 0);
                                 if (var22 != (1700442177 ^ var63)) {
                                     var63 = m120(var63, 439763013);
                                     break label343;
@@ -2718,7 +2722,7 @@ public class CloudDataManager {
                                 var63 = 1338531921 ^ var63;
                                 JsonObject var26 = var5;
                                 String var50 = dqbdudrtxe(m115(), var63);
-                                byte var27 = var26.has(var50);
+                                byte var27 = (byte)((var26.has(var50)) ? 1 : 0);
                                 if (var27 != (1093364511 ^ var63)) {
                                     if (xrwijzytesdfpioq.ziwgrbydnjojekxy(var63) != 156981498) {
                                         do {
@@ -2744,7 +2748,7 @@ public class CloudDataManager {
 
                                     while (true) {
                                         Iterator var31 = var6;
-                                        byte var32 = var31.hasNext();
+                                        byte var32 = (byte)((var31.hasNext()) ? 1 : 0);
                                         if (var32 == (284702359 ^ var63)) {
                                             while (true) {
                                                 switch (xrwijzytesdfpioq.yepwdmrfzvverunt(var63)) {
@@ -2922,7 +2926,7 @@ public class CloudDataManager {
 
                 CloudDataManager var41 = this;
                 byte var55 = (byte)(2137845765 ^ var63);
-                var41.f107 = (boolean)var55;
+                var41.f107 = (var55 != 0);
                 if (xrwijzytesdfpioq.ziwgrbydnjojekxy(var63) == -77103069) {
                     var63 = 90447474 ^ var63;
                     return;
@@ -2976,7 +2980,7 @@ public class CloudDataManager {
         if (xrwijzytesdfpioq.ziwgrbydnjojekxy(var15) == 587233266) {
             var15 = 1336708425 ^ var15;
             CloudDataManager var1 = this;
-            byte var3 = var1.f107;
+            byte var3 = (byte)((var1.f107) ? 1 : 0);
             if (var3 != (197952439 ^ var15)) {
                 if (xrwijzytesdfpioq.ziwgrbydnjojekxy(var15) == 1583619512) {
                     var15 = 1089160041 ^ var15;
@@ -3018,7 +3022,7 @@ public class CloudDataManager {
                                                     CloudDataManager var16x = this;
                                                     Map var17x = var16x.f106;
                                                     String var22x = var7x;
-                                                    byte var18x = var17x.containsKey(var22x);
+                                                    byte var18x = (byte)((var17x.containsKey(var22x)) ? 1 : 0);
                                                     if (var18x == (1225198424 ^ var31)) {
                                                         while (true) {
                                                             switch (xrwijzytesdfpioq.yepwdmrfzvverunt(var31)) {
@@ -3293,7 +3297,7 @@ public class CloudDataManager {
                                             CloudDataManager var16x = this;
                                             Map var17x = var16x.f106;
                                             String var22x = var7x;
-                                            byte var18x = var17x.containsKey(var22x);
+                                            byte var18x = (byte)((var17x.containsKey(var22x)) ? 1 : 0);
                                             if (var18x != (1052966719 ^ var34)) {
                                                 if (xrwijzytesdfpioq.ziwgrbydnjojekxy(var34) != -166200839) {
                                                     while (true) {
@@ -3429,7 +3433,7 @@ public class CloudDataManager {
                             var15 ^= 56736417;
                             CloudDataManager var8 = this;
                             byte var12 = (byte)(1113831664 ^ var15);
-                            var8.f107 = (boolean)var12;
+                            var8.f107 = (var12 != 0);
                             if (xrwijzytesdfpioq.ziwgrbydnjojekxy(var15) == 320718722) {
                                 var15 = 1927816849 ^ var15;
                                 return;

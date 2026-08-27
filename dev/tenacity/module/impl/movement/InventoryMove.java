@@ -40,9 +40,9 @@ import thpirxhcgbnlbfjy.xrwijzytesdfpioq;
 
 public final class InventoryMove extends Module {
     private static final List<KeyBinding> f1366;
-    private final ModeSetting f1367;
-    private final BooleanSetting f1368;
-    private final Queue<C0EPacketClickWindow> f1369;
+    private ModeSetting f1367;
+    private BooleanSetting f1368;
+    private Queue<C0EPacketClickWindow> f1369;
     private C16PacketClientStatus f1370;
     private boolean f1371;
     private int f1372;
@@ -172,7 +172,7 @@ public final class InventoryMove extends Module {
                 var16 = 1168539948 ^ var16;
                 Client var6 = Client.INSTANCE;
                 Class<Sprint> var12 = Sprint.class;
-                byte var7 = var6.isEnabled(var12);
+                byte var7 = (byte)((var6.isEnabled(var12)) ? 1 : 0);
                 if (var7 == (1398304951 ^ var16)) {
                     var16 = 1500408315 ^ var16;
                     return;
@@ -185,7 +185,7 @@ public final class InventoryMove extends Module {
                     KeyBinding var10 = var9.keyBindSprint;
                     int var11 = var10.getKeyCode();
                     byte var13 = (byte)(6327480 ^ var16);
-                    KeyBinding.setKeyBindState(var11, (boolean)var13);
+                    KeyBinding.setKeyBindState(var11, (var13 != 0));
                     if (xrwijzytesdfpioq.ziwgrbydnjojekxy(var16) != 50619848) {
                         do {
                             while (xrwijzytesdfpioq.ziwgrbydnjojekxy(var16) != 50619848) {
@@ -247,7 +247,7 @@ public final class InventoryMove extends Module {
         }
     }
 
-    @Override
+
     public void onMotionEvent(Location par0) {
         int var28;
         label238: {
@@ -311,7 +311,7 @@ public final class InventoryMove extends Module {
             label197:
             if (xrwijzytesdfpioq.ziwgrbydnjojekxy(var28) == -1106161606) {
                 var28 = 866548769 ^ var28;
-                byte var7 = m1156();
+                byte var7 = (byte)((m1156()) ? 1 : 0);
                 if (var7 != (1684297254 ^ var28)) {
                     if (xrwijzytesdfpioq.ziwgrbydnjojekxy(var28) != 589476147) {
                         break label239;
@@ -320,7 +320,7 @@ public final class InventoryMove extends Module {
                     var28 = 1896849336 ^ var28;
                     InventoryMove var8 = this;
                     BooleanSetting var9 = var8.f1368;
-                    byte var10 = var9.isEnabled();
+                    byte var10 = (byte)((var9.isEnabled()) ? 1 : 0);
                     if (var10 != (359385502 ^ var28)) {
                         if (xrwijzytesdfpioq.ziwgrbydnjojekxy(var28) == -1419883280) {
                             var28 = 792480605 ^ var28;
@@ -360,7 +360,7 @@ public final class InventoryMove extends Module {
                 }
 
                 InventoryMove var11 = this;
-                byte var12 = var11.m1155();
+                byte var12 = (byte)((var11.m1155()) ? 1 : 0);
                 if (var12 != (1157865116 ^ var28)) {
                     if (xrwijzytesdfpioq.ziwgrbydnjojekxy(var28) != 672986338) {
                         break label197;
@@ -518,7 +518,7 @@ public final class InventoryMove extends Module {
         }
     }
 
-    @Override
+
     public void onPacketSendEvent(SendPacketEvent par0) {
         int var77;
         label538: {
@@ -536,7 +536,7 @@ public final class InventoryMove extends Module {
                                                     var77 = 1730036016 ^ var77;
                                                     SendPacketEvent var2 = par0;
                                                     Packet var5 = var2.getPacket();
-                                                    byte var6 = var5 instanceof C16PacketClientStatus;
+                                                    byte var6 = (byte)((var5 instanceof C16PacketClientStatus) ? 1 : 0);
                                                     if (var6 != (1428334730 ^ var77)) {
                                                         if (xrwijzytesdfpioq.ziwgrbydnjojekxy(var77) != -1458224046) {
                                                             break label488;
@@ -552,7 +552,7 @@ public final class InventoryMove extends Module {
                                                             InventoryMove var10 = this;
                                                             ModeSetting var11 = var10.f1367;
                                                             String var3 = eicxueslaj(m1164(), var77);
-                                                            byte var12 = var11.is(var3);
+                                                            byte var12 = (byte)((var11.is(var3)) ? 1 : 0);
                                                             if (var12 == (1063691101 ^ var77)) {
                                                                 var77 = 348612799 ^ var77;
                                                                 return;
@@ -596,7 +596,7 @@ public final class InventoryMove extends Module {
                                                         var77 = 1352397477 ^ var77;
                                                         SendPacketEvent var17 = par0;
                                                         Packet var18 = var17.getPacket();
-                                                        byte var19 = var18 instanceof C0DPacketCloseWindow;
+                                                        byte var19 = (byte)((var18 instanceof C0DPacketCloseWindow) ? 1 : 0);
                                                         if (var19 != (96033327 ^ var77)) {
                                                             if (xrwijzytesdfpioq.ziwgrbydnjojekxy(var77) != 768266616) {
                                                                 do {
@@ -682,7 +682,7 @@ public final class InventoryMove extends Module {
                                                         var77 = m1167(var77, 1155658122);
                                                         SendPacketEvent var29 = par0;
                                                         Packet var30 = var29.getPacket();
-                                                        byte var31 = var30 instanceof C0EPacketClickWindow;
+                                                        byte var31 = (byte)((var30 instanceof C0EPacketClickWindow) ? 1 : 0);
                                                         if (var31 == (1096330149 ^ var77)) {
                                                             if (xrwijzytesdfpioq.ziwgrbydnjojekxy(var77) == 180706602) {
                                                                 var77 = 775669870 ^ var77;
@@ -735,13 +735,13 @@ public final class InventoryMove extends Module {
                                                         InventoryMove var35 = this;
                                                         ModeSetting var36 = var35.f1367;
                                                         String var64 = eicxueslaj(m1163(), var77);
-                                                        byte var37 = var36.is(var64);
+                                                        byte var37 = (byte)((var36.is(var64)) ? 1 : 0);
                                                         if (var37 == (439946871 ^ var77)) {
                                                             var77 = 1734854692 ^ var77;
                                                             InventoryMove var50 = this;
                                                             ModeSetting var51 = var50.f1367;
                                                             String var66 = eicxueslaj(m1162(), var77);
-                                                            byte var52 = var51.is(var66);
+                                                            byte var52 = (byte)((var51.is(var66)) ? 1 : 0);
                                                             if (var52 != (2103363155 ^ var77)) {
                                                                 if (xrwijzytesdfpioq.ziwgrbydnjojekxy(var77)
                                                                     != -352963941) {
@@ -750,7 +750,7 @@ public final class InventoryMove extends Module {
 
                                                                 var77 = 21271951 ^ var77;
                                                                 C0EPacketClickWindow var53 = var70;
-                                                                byte var54 = m1157(var53);
+                                                                byte var54 = (byte)((m1157(var53)) ? 1 : 0);
                                                                 if (var54 != (2082100188 ^ var77)) {
                                                                     if (xrwijzytesdfpioq.ziwgrbydnjojekxy(var77)
                                                                         != -523067677) {
@@ -907,7 +907,7 @@ public final class InventoryMove extends Module {
 
                                                         var77 = 775828743 ^ var77;
                                                         C0EPacketClickWindow var40 = var70;
-                                                        byte var41 = m1157(var40);
+                                                        byte var41 = (byte)((m1157(var40)) ? 1 : 0);
                                                         if (var41 != (141793558 ^ var77)) {
                                                             if (xrwijzytesdfpioq.ziwgrbydnjojekxy(var77) == 1134348464) {
                                                                 var77 = 758663273 ^ var77;
@@ -1313,7 +1313,7 @@ public final class InventoryMove extends Module {
                 var5 ^= 222121493;
                 InventoryMove var1 = this;
                 byte var2 = (byte)(889501009 ^ var5);
-                var1.f1371 = (boolean)var2;
+                var1.f1371 = (var2 != 0);
                 if (xrwijzytesdfpioq.ziwgrbydnjojekxy(var5) == -1473926527) {
                     var5 = 656672261 ^ var5;
                     return;
@@ -1347,7 +1347,7 @@ public final class InventoryMove extends Module {
             if (xrwijzytesdfpioq.ziwgrbydnjojekxy(var10) == 1143340617) {
                 var10 = 472507513 ^ var10;
                 InventoryMove var1 = this;
-                byte var3 = var1.f1371;
+                byte var3 = (byte)((var1.f1371) ? 1 : 0);
                 if (var3 == (883776432 ^ var10)) {
                     var10 = m1167(var10, 1100518660);
                     return;
@@ -1378,7 +1378,7 @@ public final class InventoryMove extends Module {
 
                 InventoryMove var6 = this;
                 byte var2 = (byte)(1974481300 ^ var10);
-                var6.f1371 = (boolean)var2;
+                var6.f1371 = (var2 != 0);
                 if (xrwijzytesdfpioq.ziwgrbydnjojekxy(var10) == -1384018781) {
                     var10 = 8781600 ^ var10;
                     return;
@@ -1431,11 +1431,11 @@ public final class InventoryMove extends Module {
                 var32 ^= 416676975;
                 Minecraft var1 = mc;
                 GuiScreen var3 = var1.currentScreen;
-                byte var4 = var3 instanceof GuiContainer;
+                byte var4 = (byte)((var3 instanceof GuiContainer) ? 1 : 0);
                 if (var4 == (663067931 ^ var32)) {
                     if (xrwijzytesdfpioq.ziwgrbydnjojekxy(var32) == 1009576153) {
                         var32 = 703389687 ^ var32;
-                        return (boolean)((byte)(241779436 ^ var32));
+                        return (((byte)(241779436 ^ var32)) != 0);
                     }
                     break label243;
                 }
@@ -1448,7 +1448,7 @@ public final class InventoryMove extends Module {
                         case 738850126:
                             Minecraft var6 = mc;
                             GuiScreen var7 = var6.currentScreen;
-                            byte var8 = var7 instanceof GuiContainerCreative;
+                            byte var8 = (byte)((var7 instanceof GuiContainerCreative) ? 1 : 0);
                             if (var8 == (1732178495 ^ var32)) {
                                 label237: {
                                     label253: {
@@ -1462,7 +1462,7 @@ public final class InventoryMove extends Module {
                                                         InventoryMove var10 = this;
                                                         ModeSetting var11 = var10.f1367;
                                                         String var2 = eicxueslaj(m1165(), var32);
-                                                        byte var12 = var11.is(var2);
+                                                        byte var12 = (byte)((var11.is(var2)) ? 1 : 0);
                                                         if (var12 == (239807686 ^ var32)) {
                                                             while (true) {
                                                                 switch (xrwijzytesdfpioq.yepwdmrfzvverunt(var32)) {
@@ -1483,7 +1483,7 @@ public final class InventoryMove extends Module {
                                                             var32 ^= 254584951;
                                                             Minecraft var13 = mc;
                                                             GuiScreen var14 = var13.currentScreen;
-                                                            byte var15 = var14 instanceof GuiInventory;
+                                                            byte var15 = (byte)((var14 instanceof GuiInventory) ? 1 : 0);
                                                             if (var15 != (23561393 ^ var32)) {
                                                                 if (xrwijzytesdfpioq.ziwgrbydnjojekxy(var32)
                                                                     != 188491144) {
@@ -1502,7 +1502,7 @@ public final class InventoryMove extends Module {
                                                                     var32 ^= 1007861125;
                                                                     InventoryMove var18 = this;
                                                                     Queue var19 = var18.f1369;
-                                                                    byte var20 = var19.isEmpty();
+                                                                    byte var20 = (byte)((var19.isEmpty()) ? 1 : 0);
                                                                     if (var20 != (775447995 ^ var32)) {
                                                                         if (xrwijzytesdfpioq.ziwgrbydnjojekxy(var32)
                                                                             != 1908616665) {
@@ -1559,7 +1559,7 @@ public final class InventoryMove extends Module {
                                                                             if (xrwijzytesdfpioq.ziwgrbydnjojekxy(var32)
                                                                                 == -502191991) {
                                                                                 var32 = 2086689521 ^ var32;
-                                                                                return (boolean)var21;
+                                                                                return (var21 != 0);
                                                                             }
                                                                         }
                                                                         break label215;
@@ -1591,7 +1591,7 @@ public final class InventoryMove extends Module {
                                                                 )
                                                              {
                                                                 var32 = 361316340 ^ var32;
-                                                                return (boolean)var53;
+                                                                return (var53 != 0);
                                                             }
                                                             break label243;
                                                         }
@@ -1640,10 +1640,10 @@ public final class InventoryMove extends Module {
                                     InventoryMove var22 = this;
                                     ModeSetting var23 = var22.f1367;
                                     String var29 = eicxueslaj(m1166(), var32);
-                                    byte var24 = var23.is(var29);
+                                    byte var24 = (byte)((var23.is(var29)) ? 1 : 0);
                                     if (var24 == (1775688771 ^ var32)) {
                                         var32 = 1496598474 ^ var32;
-                                        return (boolean)((byte)(820157320 ^ var32));
+                                        return (((byte)(820157320 ^ var32)) != 0);
                                     }
 
                                     if (xrwijzytesdfpioq.ziwgrbydnjojekxy(var32) == 1320608283) {
@@ -1671,7 +1671,7 @@ public final class InventoryMove extends Module {
 
                             if (xrwijzytesdfpioq.ziwgrbydnjojekxy(var32) == 972526075) {
                                 var32 = 741652348 ^ var32;
-                                return (boolean)((byte)(1258964291 ^ var32));
+                                return (((byte)(1258964291 ^ var32)) != 0);
                             }
                             break label230;
                         case 1645614193:
@@ -1735,7 +1735,7 @@ public final class InventoryMove extends Module {
                     var20 = 682854867 ^ var20;
                     Minecraft var0 = mc;
                     GuiScreen var1 = var0.currentScreen;
-                    byte var2 = var1 instanceof DropdownClickGUI;
+                    byte var2 = (byte)((var1 instanceof DropdownClickGUI) ? 1 : 0);
                     if (var2 == (987739822 ^ var20)) {
                         if (xrwijzytesdfpioq.ziwgrbydnjojekxy(var20) != -688016015) {
                             while (true) {
@@ -1756,7 +1756,7 @@ public final class InventoryMove extends Module {
                         var20 = 1048619610 ^ var20;
                         Minecraft var3 = mc;
                         GuiScreen var4 = var3.currentScreen;
-                        byte var5 = var4 instanceof OldTenacityClickGui;
+                        byte var5 = (byte)((var4 instanceof OldTenacityClickGui) ? 1 : 0);
                         if (var5 == (73342196 ^ var20)) {
                             if (xrwijzytesdfpioq.ziwgrbydnjojekxy(var20) != 586737568) {
                                 break label125;
@@ -1765,7 +1765,7 @@ public final class InventoryMove extends Module {
                             var20 ^= 566462168;
                             Minecraft var6 = mc;
                             GuiScreen var7 = var6.currentScreen;
-                            byte var8 = var7 instanceof CompactClickgui;
+                            byte var8 = (byte)((var7 instanceof CompactClickgui) ? 1 : 0);
                             if (var8 == (631020076 ^ var20)) {
                                 if (xrwijzytesdfpioq.ziwgrbydnjojekxy(var20) != 753193313) {
                                     break label125;
@@ -1774,13 +1774,13 @@ public final class InventoryMove extends Module {
                                 var20 = 955134285 ^ var20;
                                 Minecraft var9 = mc;
                                 GuiScreen var10 = var9.currentScreen;
-                                byte var11 = var10 instanceof ModernClickGui;
+                                byte var11 = (byte)((var10 instanceof ModernClickGui) ? 1 : 0);
                                 if (var11 == (494054241 ^ var20)) {
                                     var20 = 748107235 ^ var20;
                                     byte var12 = (byte)(837131906 ^ var20);
                                     if (xrwijzytesdfpioq.ziwgrbydnjojekxy(var20) == -1892879343) {
                                         var20 = 1368235929 ^ var20;
-                                        return (boolean)var12;
+                                        return (var12 != 0);
                                     }
                                     break label126;
                                 }
@@ -1825,7 +1825,7 @@ public final class InventoryMove extends Module {
 
                         if (xrwijzytesdfpioq.ziwgrbydnjojekxy(var20) == 614944632) {
                             var20 = m1167(var20, 1694296308);
-                            return (boolean)var33;
+                            return (var33 != 0);
                         }
                         break label126;
                     }
@@ -1983,7 +1983,7 @@ public final class InventoryMove extends Module {
                                     }
 
                                     var13 = 62046777 ^ var13;
-                                    return (boolean)var27;
+                                    return (var27 != 0);
                                 }
                             }
                         }
@@ -2008,7 +2008,7 @@ public final class InventoryMove extends Module {
                 byte var8 = (byte)(1936259121 ^ var13);
                 if (xrwijzytesdfpioq.ziwgrbydnjojekxy(var13) == -1689796213) {
                     var13 = 686267515 ^ var13;
-                    return (boolean)var8;
+                    return (var8 != 0);
                 }
                 break label148;
             }
@@ -2116,7 +2116,7 @@ public final class InventoryMove extends Module {
             while (true) {
                 InventoryMove var1 = this;
                 Queue var2 = var1.f1369;
-                byte var3 = var2.isEmpty();
+                byte var3 = (byte)((var2.isEmpty()) ? 1 : 0);
                 if (var3 != (29545531 ^ var10)) {
                     var10 = 1453285811 ^ var10;
                     return;

@@ -43,10 +43,10 @@ import net.minecraft.util.BlockPos;
 import thpirxhcgbnlbfjy.xrwijzytesdfpioq;
 
 public class AutoPot extends Module {
-    private final NumberSetting f1535;
-    private final NumberSetting f1536;
-    private final BooleanSetting f1537;
-    private final TimerUtil f1538;
+    private NumberSetting f1535;
+    private NumberSetting f1536;
+    private BooleanSetting f1537;
+    private TimerUtil f1538;
     public static boolean isPotting;
     private float f1539;
     private static int f1540;
@@ -114,7 +114,7 @@ public class AutoPot extends Module {
         var46 = 1216735283 ^ var46;
     }
 
-    @Override
+
     public void onMotionEvent(Location par0) {
         int var198 = 1758470602 ^ 951313700 ^ 634622686;
         if (xrwijzytesdfpioq.ziwgrbydnjojekxy(var198) == -1383943805) {
@@ -148,9 +148,11 @@ public class AutoPot extends Module {
                                                                                                                         ^ var198;
                                                                                                                     Client var2 = Client.INSTANCE;
                                                                                                                     Class<Scaffold> var3 = Scaffold.class;
-                                                                                                                    byte var10 = var2.isEnabled(
+                                                                                                                    byte var10 = (byte)((var2.isEnabled(
                                                                                                                         var3
-                                                                                                                    );
+                                                                                                                    )) ? 1 : 0);
+
+
                                                                                                                     label1252:
                                                                                                                     if (var10
                                                                                                                         == (
@@ -171,7 +173,7 @@ public class AutoPot extends Module {
                                                                                                                         var198 ^= 894357392;
                                                                                                                         Minecraft var11 = mc;
                                                                                                                         GuiScreen var12 = var11.currentScreen;
-                                                                                                                        byte var13 = var12 instanceof GuiChest;
+                                                                                                                        byte var13 = (byte)((var12 instanceof GuiChest) ? 1 : 0);
                                                                                                                         if (var13
                                                                                                                             != (
                                                                                                                                 175169359
@@ -255,9 +257,11 @@ public class AutoPot extends Module {
                                                                                                                             var198 = 1177294654
                                                                                                                                 ^ var198;
                                                                                                                             double var20 = 1.0E-5;
-                                                                                                                            byte var22 = MovementUtils.isOnGround(
+                                                                                                                            byte var22 = (byte)((MovementUtils.isOnGround(
                                                                                                                                 var20
-                                                                                                                            );
+                                                                                                                            )) ? 1 : 0);
+
+
                                                                                                                             if (var22
                                                                                                                                 == (
                                                                                                                                     1443442378
@@ -311,7 +315,7 @@ public class AutoPot extends Module {
                                                                                                                                     var107
                                                                                                                                 );
                                                                                                                                 Block var26 = var25.getBlock();
-                                                                                                                                byte var27 = var26 instanceof BlockGlass;
+                                                                                                                                byte var27 = (byte)((var26 instanceof BlockGlass) ? 1 : 0);
                                                                                                                                 if (var27
                                                                                                                                     != (
                                                                                                                                         1857743270
@@ -347,9 +351,11 @@ public class AutoPot extends Module {
                                                                                                                                         }
 
                                                                                                                                         var198 ^= 1493951794;
-                                                                                                                                        byte var30 = var29.isPotionActive(
+                                                                                                                                        byte var30 = (byte)((var29.isPotionActive(
                                                                                                                                             var108
-                                                                                                                                        );
+                                                                                                                                        )) ? 1 : 0);
+
+
                                                                                                                                         if (var30
                                                                                                                                             != (
                                                                                                                                                 1761686981
@@ -445,9 +451,11 @@ public class AutoPot extends Module {
                                                                                                                                             ^ var198;
                                                                                                                                         Double var113 = var112.getValue();
                                                                                                                                         long var114 = var113.longValue();
-                                                                                                                                        byte var37 = var36.hasTimeElapsed(
+                                                                                                                                        byte var37 = (byte)((var36.hasTimeElapsed(
                                                                                                                                             var114
-                                                                                                                                        );
+                                                                                                                                        )) ? 1 : 0);
+
+
                                                                                                                                         if (var37
                                                                                                                                             == (
                                                                                                                                                 1836916566
@@ -473,7 +481,7 @@ public class AutoPot extends Module {
                                                                                                                                                 ^ var198;
                                                                                                                                             Minecraft var38 = mc;
                                                                                                                                             EntityPlayerSP var39 = var38.thePlayer;
-                                                                                                                                            byte var40 = var39.isUsingItem();
+                                                                                                                                            byte var40 = (byte)((var39.isUsingItem()) ? 1 : 0);
                                                                                                                                             if (var40
                                                                                                                                                 != (
                                                                                                                                                     1565329112
@@ -498,7 +506,7 @@ public class AutoPot extends Module {
                                                                                                                                                 var198 = 217094559
                                                                                                                                                     ^ var198;
                                                                                                                                                 AutoPot var41 = this;
-                                                                                                                                                byte var42 = var41.m1319();
+                                                                                                                                                byte var42 = (byte)((var41.m1319()) ? 1 : 0);
                                                                                                                                                 if (var42
                                                                                                                                                     == (
                                                                                                                                                         1371381575
@@ -602,9 +610,11 @@ public class AutoPot extends Module {
                                                                                                                                                                 var163
                                                                                                                                                             );
                                                                                                                                                             ItemStack var121 = var120.getStack();
-                                                                                                                                                            byte var46 = var45.m1326(
+                                                                                                                                                            byte var46 = (byte)((var45.m1326(
                                                                                                                                                                 var121
-                                                                                                                                                            );
+                                                                                                                                                            )) ? 1 : 0);
+
+
                                                                                                                                                             if (var46
                                                                                                                                                                 == (
                                                                                                                                                                     1900884711
@@ -738,7 +748,7 @@ public class AutoPot extends Module {
                                                                                                                                                                 62225340
                                                                                                                                                                     ^ var198
                                                                                                                                                             );
-                                                                                                                                                            isPotting = (boolean)var47;
+                                                                                                                                                            isPotting = (var47 != 0);
                                                                                                                                                             if (xrwijzytesdfpioq.ziwgrbydnjojekxy(
                                                                                                                                                                     var198
                                                                                                                                                                 )
@@ -916,7 +926,7 @@ public class AutoPot extends Module {
                                                                                                                                                             260402429
                                                                                                                                                                 ^ var198
                                                                                                                                                         );
-                                                                                                                                                        isPotting = (boolean)var53;
+                                                                                                                                                        isPotting = (var53 != 0);
                                                                                                                                                         if (xrwijzytesdfpioq.ziwgrbydnjojekxy(
                                                                                                                                                                 var198
                                                                                                                                                             )
@@ -997,9 +1007,11 @@ public class AutoPot extends Module {
                                                                                                                             Minecraft var54 = mc;
                                                                                                                             EntityPlayerSP var55 = var54.thePlayer;
                                                                                                                             Potion var128 = Potion.regeneration;
-                                                                                                                            byte var56 = var55.isPotionActive(
+                                                                                                                            byte var56 = (byte)((var55.isPotionActive(
                                                                                                                                 var128
-                                                                                                                            );
+                                                                                                                            )) ? 1 : 0);
+
+
                                                                                                                             if (var56
                                                                                                                                 != (
                                                                                                                                     696389394
@@ -1094,9 +1106,11 @@ public class AutoPot extends Module {
                                                                                                                                     var198 ^= 1940219768;
                                                                                                                                     Double var131 = var130.getValue();
                                                                                                                                     long var132 = var131.longValue();
-                                                                                                                                    byte var65 = var64.hasTimeElapsed(
+                                                                                                                                    byte var65 = (byte)((var64.hasTimeElapsed(
                                                                                                                                         var132
-                                                                                                                                    );
+                                                                                                                                    )) ? 1 : 0);
+
+
                                                                                                                                     if (var65
                                                                                                                                         == (
                                                                                                                                             901220038
@@ -1133,7 +1147,7 @@ public class AutoPot extends Module {
 
                                                                                                                                         var198 ^= 1457424735;
                                                                                                                                         AutoPot var66 = this;
-                                                                                                                                        byte var67 = var66.m1321();
+                                                                                                                                        byte var67 = (byte)((var66.m1321()) ? 1 : 0);
                                                                                                                                         if (var67
                                                                                                                                             == (
                                                                                                                                                 1667829657
@@ -1213,9 +1227,11 @@ public class AutoPot extends Module {
                                                                                                                                                         var181
                                                                                                                                                     );
                                                                                                                                                     ItemStack var156 = var155.getStack();
-                                                                                                                                                    byte var95 = var94.m1328(
+                                                                                                                                                    byte var95 = (byte)((var94.m1328(
                                                                                                                                                         var156
-                                                                                                                                                    );
+                                                                                                                                                    )) ? 1 : 0);
+
+
                                                                                                                                                     if (var95
                                                                                                                                                         == (
                                                                                                                                                             1106282659
@@ -1295,7 +1311,7 @@ public class AutoPot extends Module {
                                                                                                                                                         1428083776
                                                                                                                                                             ^ var198
                                                                                                                                                     );
-                                                                                                                                                    isPotting = (boolean)var96;
+                                                                                                                                                    isPotting = (var96 != 0);
                                                                                                                                                     if (xrwijzytesdfpioq.ziwgrbydnjojekxy(
                                                                                                                                                             var198
                                                                                                                                                         )
@@ -1474,7 +1490,7 @@ public class AutoPot extends Module {
                                                                                                                                                     1338688129
                                                                                                                                                         ^ var198
                                                                                                                                                 );
-                                                                                                                                                isPotting = (boolean)var102;
+                                                                                                                                                isPotting = (var102 != 0);
                                                                                                                                                 if (xrwijzytesdfpioq.ziwgrbydnjojekxy(
                                                                                                                                                         var198
                                                                                                                                                     )
@@ -1653,9 +1669,11 @@ public class AutoPot extends Module {
                                                                                                                             NumberSetting var135 = var134.f1535;
                                                                                                                             Double var136 = var135.getValue();
                                                                                                                             long var137 = var136.longValue();
-                                                                                                                            byte var77 = var76.hasTimeElapsed(
+                                                                                                                            byte var77 = (byte)((var76.hasTimeElapsed(
                                                                                                                                 var137
-                                                                                                                            );
+                                                                                                                            )) ? 1 : 0);
+
+
                                                                                                                             if (var77
                                                                                                                                 == (
                                                                                                                                     712024212
@@ -1702,7 +1720,7 @@ public class AutoPot extends Module {
                                                                                                                             var198 = 730840111
                                                                                                                                 ^ var198;
                                                                                                                             AutoPot var78 = this;
-                                                                                                                            byte var79 = var78.m1320();
+                                                                                                                            byte var79 = (byte)((var78.m1320()) ? 1 : 0);
                                                                                                                             if (var79
                                                                                                                                 == (
                                                                                                                                     33496251
@@ -1858,9 +1876,11 @@ public class AutoPot extends Module {
                                                                                                                                         var177
                                                                                                                                     );
                                                                                                                                     ItemStack var144 = var143.getStack();
-                                                                                                                                    byte var84 = var83.m1327(
+                                                                                                                                    byte var84 = (byte)((var83.m1327(
                                                                                                                                         var144
-                                                                                                                                    );
+                                                                                                                                    )) ? 1 : 0);
+
+
                                                                                                                                     if (var84
                                                                                                                                         == (
                                                                                                                                             1024385029
@@ -1985,7 +2005,7 @@ public class AutoPot extends Module {
                                                                                                                                         45222088
                                                                                                                                             ^ var198
                                                                                                                                     );
-                                                                                                                                    isPotting = (boolean)var85;
+                                                                                                                                    isPotting = (var85 != 0);
                                                                                                                                     if (xrwijzytesdfpioq.ziwgrbydnjojekxy(
                                                                                                                                             var198
                                                                                                                                         )
@@ -2189,7 +2209,7 @@ public class AutoPot extends Module {
                                                                                                                                     1258399823
                                                                                                                                         ^ var198
                                                                                                                                 );
-                                                                                                                                isPotting = (boolean)var91;
+                                                                                                                                isPotting = (var91 != 0);
                                                                                                                                 if (xrwijzytesdfpioq.ziwgrbydnjojekxy(
                                                                                                                                         var198
                                                                                                                                     )
@@ -2305,7 +2325,7 @@ public class AutoPot extends Module {
                                                                                                                                 1105960569
                                                                                                                                     ^ var198
                                                                                                                             );
-                                                                                                                            isPotting = (boolean)var106;
+                                                                                                                            isPotting = (var106 != 0);
                                                                                                                             if (xrwijzytesdfpioq.ziwgrbydnjojekxy(
                                                                                                                                     var198
                                                                                                                                 )
@@ -3494,7 +3514,7 @@ public class AutoPot extends Module {
                     byte var2 = (byte)(1645134754 ^ var17);
                     if (var5 >= var2) {
                         var17 = 1007581634 ^ var17;
-                        return (boolean)((byte)(1577105997 ^ var17));
+                        return (((byte)(1577105997 ^ var17)) != 0);
                     }
 
                     if (xrwijzytesdfpioq.ziwgrbydnjojekxy(var17) != 276175995) {
@@ -3509,11 +3529,11 @@ public class AutoPot extends Module {
                     int var3 = var4;
                     Slot var13 = var12.getSlot(var3);
                     ItemStack var14 = var13.getStack();
-                    byte var8 = var7.m1326(var14);
+                    byte var8 = (byte)((var7.m1326(var14)) ? 1 : 0);
                     if (var8 != (113551065 ^ var17)) {
                         if (xrwijzytesdfpioq.ziwgrbydnjojekxy(var17) == 908408520) {
                             var17 = 415230683 ^ var17;
-                            return (boolean)((byte)(511396867 ^ var17));
+                            return (((byte)(511396867 ^ var17)) != 0);
                         }
 
                         while (true) {
@@ -3635,7 +3655,7 @@ public class AutoPot extends Module {
                     byte var2 = (byte)(1214405141 ^ var17);
                     if (var5 >= var2) {
                         var17 = 1710180013 ^ var17;
-                        return (boolean)((byte)(764222613 ^ var17));
+                        return (((byte)(764222613 ^ var17)) != 0);
                     }
 
                     if (xrwijzytesdfpioq.ziwgrbydnjojekxy(var17) != 1125306818) {
@@ -3656,11 +3676,11 @@ public class AutoPot extends Module {
                     int var3 = var4;
                     Slot var13 = var12.getSlot(var3);
                     ItemStack var14 = var13.getStack();
-                    byte var8 = var7.m1327(var14);
+                    byte var8 = (byte)((var7.m1327(var14)) ? 1 : 0);
                     if (var8 != (1574364512 ^ var17)) {
                         if (xrwijzytesdfpioq.ziwgrbydnjojekxy(var17) == -289985790) {
                             var17 = 174723785 ^ var17;
-                            return (boolean)((byte)(1472001960 ^ var17));
+                            return (((byte)(1472001960 ^ var17)) != 0);
                         }
                     } else {
                         var17 = m1332(var17, 1253885871);
@@ -3785,7 +3805,7 @@ public class AutoPot extends Module {
                     byte var2 = (byte)(98670283 ^ var17);
                     if (var5 >= var2) {
                         var17 = 518126443 ^ var17;
-                        return (boolean)((byte)(453012877 ^ var17));
+                        return (((byte)(453012877 ^ var17)) != 0);
                     }
 
                     if (xrwijzytesdfpioq.ziwgrbydnjojekxy(var17) != 789362480) {
@@ -3800,11 +3820,11 @@ public class AutoPot extends Module {
                     int var3 = var4;
                     Slot var13 = var12.getSlot(var3);
                     ItemStack var14 = var13.getStack();
-                    byte var7 = var6.m1328(var14);
+                    byte var7 = (byte)((var6.m1328(var14)) ? 1 : 0);
                     if (var7 != (863802656 ^ var17)) {
                         if (xrwijzytesdfpioq.ziwgrbydnjojekxy(var17) == -1679513343) {
                             var17 = 559168270 ^ var17;
-                            return (boolean)((byte)(304655919 ^ var17));
+                            return (((byte)(304655919 ^ var17)) != 0);
                         }
 
                         do {
@@ -3975,7 +3995,7 @@ public class AutoPot extends Module {
                             var31 = 1832444945 ^ var31;
                             AutoPot var13 = this;
                             ItemStack var21 = var5;
-                            byte var14 = var13.m1327(var21);
+                            byte var14 = (byte)((var13.m1327(var21)) ? 1 : 0);
                             if (var14 == (1351097342 ^ var31)) {
                                 if (xrwijzytesdfpioq.ziwgrbydnjojekxy(var31) != -2076123150) {
                                     break label189;
@@ -3984,7 +4004,7 @@ public class AutoPot extends Module {
                                 var31 = 1550948311 ^ var31;
                                 AutoPot var15 = this;
                                 ItemStack var22 = var5;
-                                byte var16 = var15.m1327(var22);
+                                byte var16 = (byte)((var15.m1327(var22)) ? 1 : 0);
                                 if (var16 == (217680937 ^ var31)) {
                                     if (xrwijzytesdfpioq.ziwgrbydnjojekxy(var31) != 1741447496) {
                                         break label180;
@@ -3993,7 +4013,7 @@ public class AutoPot extends Module {
                                     var31 ^= 2097291093;
                                     AutoPot var17 = this;
                                     ItemStack var23 = var5;
-                                    byte var18 = var17.m1328(var23);
+                                    byte var18 = (byte)((var17.m1328(var23)) ? 1 : 0);
                                     if (var18 == (1912312700 ^ var31)) {
                                         var31 = m1332(var31, 950616828);
                                         break label185;
@@ -4130,7 +4150,7 @@ public class AutoPot extends Module {
                             var37 = 746223913 ^ var37;
                             Minecraft var1 = mc;
                             GuiScreen var9 = var1.currentScreen;
-                            byte var10 = var9 instanceof GuiChest;
+                            byte var10 = (byte)((var9 instanceof GuiChest) ? 1 : 0);
                             if (var10 != (1337334839 ^ var37)) {
                                 if (xrwijzytesdfpioq.ziwgrbydnjojekxy(var37) == 2108744122) {
                                     var37 = 960480272 ^ var37;
@@ -4240,7 +4260,7 @@ public class AutoPot extends Module {
                                                             var37 = m1332(var37, 53442180);
                                                             AutoPot var19 = this;
                                                             BooleanSetting var20 = var19.f1537;
-                                                            byte var21 = var20.isEnabled();
+                                                            byte var21 = (byte)((var20.isEnabled()) ? 1 : 0);
                                                             if (var21 == (1086659398 ^ var37)) {
                                                                 if (xrwijzytesdfpioq.ziwgrbydnjojekxy(var37)
                                                                     != 103340594) {
@@ -4251,7 +4271,7 @@ public class AutoPot extends Module {
                                                                 ItemStack var22 = var8;
                                                                 String var23 = var22.getDisplayName();
                                                                 String var31 = rmcoqmuhmo(m1330(), var37);
-                                                                byte var24 = var23.contains(var31);
+                                                                byte var24 = (byte)((var23.contains(var31)) ? 1 : 0);
                                                                 if (var24 != (1915800015 ^ var37)) {
                                                                     if (xrwijzytesdfpioq.ziwgrbydnjojekxy(var37)
                                                                         != -1853469061) {
@@ -4314,7 +4334,7 @@ public class AutoPot extends Module {
 
                                                             AutoPot var25 = this;
                                                             ItemStack var32 = var8;
-                                                            byte var26 = var25.m1326(var32);
+                                                            byte var26 = (byte)((var25.m1326(var32)) ? 1 : 0);
                                                             if (var26 != (265873363 ^ var37)) {
                                                                 if (xrwijzytesdfpioq.ziwgrbydnjojekxy(var37)
                                                                     == 2126986904) {
@@ -4565,7 +4585,7 @@ public class AutoPot extends Module {
             var29 = 363700642 ^ var29;
             Minecraft var1 = mc;
             GuiScreen var9 = var1.currentScreen;
-            byte var10 = var9 instanceof GuiChest;
+            byte var10 = (byte)((var9 instanceof GuiChest) ? 1 : 0);
             if (var10 != (366974404 ^ var29)) {
                 if (xrwijzytesdfpioq.ziwgrbydnjojekxy(var29) == -1359172064) {
                     var29 = 1689444736 ^ var29;
@@ -4623,7 +4643,7 @@ public class AutoPot extends Module {
                                 var29 = 230910349 ^ var29;
                                 AutoPot var18 = this;
                                 ItemStack var24 = var8;
-                                byte var19 = var18.m1327(var24);
+                                byte var19 = (byte)((var18.m1327(var24)) ? 1 : 0);
                                 if (var19 != (776465831 ^ var29)) {
                                     if (xrwijzytesdfpioq.ziwgrbydnjojekxy(var29) == 1916759353) {
                                         var29 = 328097345 ^ var29;
@@ -4812,7 +4832,7 @@ public class AutoPot extends Module {
             var29 = 1643930972 ^ var29;
             Minecraft var1 = mc;
             GuiScreen var9 = var1.currentScreen;
-            byte var10 = var9 instanceof GuiChest;
+            byte var10 = (byte)((var9 instanceof GuiChest) ? 1 : 0);
             if (var10 != (193109063 ^ var29)) {
                 if (xrwijzytesdfpioq.ziwgrbydnjojekxy(var29) == 1544872504) {
                     var29 = 697958025 ^ var29;
@@ -4868,7 +4888,7 @@ public class AutoPot extends Module {
                                     var29 = 1042050994 ^ var29;
                                     AutoPot var18 = this;
                                     ItemStack var24 = var8;
-                                    byte var19 = var18.m1328(var24);
+                                    byte var19 = (byte)((var18.m1328(var24)) ? 1 : 0);
                                     if (var19 != (1941082761 ^ var29)) {
                                         if (xrwijzytesdfpioq.ziwgrbydnjojekxy(var29) != -1651207093) {
                                             do {
@@ -5088,17 +5108,17 @@ public class AutoPot extends Module {
                                 ItemStack var2 = par0;
                                 if (var2 == null) {
                                     var42 = m1332(var42, 763907177);
-                                    return (boolean)((byte)(742553282 ^ var42));
+                                    return (((byte)(742553282 ^ var42)) != 0);
                                 }
 
                                 if (xrwijzytesdfpioq.ziwgrbydnjojekxy(var42) == 240244056) {
                                     var42 ^= 1810096012;
                                     ItemStack var6 = par0;
                                     Item var7 = var6.getItem();
-                                    byte var8 = var7 instanceof ItemPotion;
+                                    byte var8 = (byte)((var7 instanceof ItemPotion) ? 1 : 0);
                                     if (var8 == (1781130535 ^ var42)) {
                                         var42 ^= 1181455333;
-                                        return (boolean)((byte)(742553282 ^ var42));
+                                        return (((byte)(742553282 ^ var42)) != 0);
                                     }
 
                                     if (xrwijzytesdfpioq.ziwgrbydnjojekxy(var42) != 1364142395) {
@@ -5108,7 +5128,7 @@ public class AutoPot extends Module {
                                     var42 ^= 118382293;
                                     AutoPot var9 = this;
                                     BooleanSetting var10 = var9.f1537;
-                                    byte var11 = var10.isEnabled();
+                                    byte var11 = (byte)((var10.isEnabled()) ? 1 : 0);
                                     if (var11 == (1831320562 ^ var42)) {
                                         if (xrwijzytesdfpioq.ziwgrbydnjojekxy(var42) != 1765662611) {
                                             break label278;
@@ -5118,11 +5138,11 @@ public class AutoPot extends Module {
                                         ItemStack var12 = par0;
                                         String var13 = var12.getDisplayName();
                                         String var3 = rmcoqmuhmo(m1331(), var42);
-                                        byte var14 = var13.contains(var3);
+                                        byte var14 = (byte)((var13.contains(var3)) ? 1 : 0);
                                         if (var14 != (2025241860 ^ var42)) {
                                             if (xrwijzytesdfpioq.ziwgrbydnjojekxy(var42) == -977934301) {
                                                 var42 = 540450372 ^ var42;
-                                                return (boolean)((byte)(1484792640 ^ var42));
+                                                return (((byte)(1484792640 ^ var42)) != 0);
                                             }
                                             break label262;
                                         }
@@ -5146,15 +5166,15 @@ public class AutoPot extends Module {
 
                                     ItemStack var15 = par0;
                                     int var16 = var15.getItemDamage();
-                                    byte var17 = ItemPotion.isSplash(var16);
+                                    byte var17 = (byte)((ItemPotion.isSplash(var16)) ? 1 : 0);
                                     if (var17 == (958652665 ^ var42)) {
                                         while (true) {
                                             switch (xrwijzytesdfpioq.yepwdmrfzvverunt(var42)) {
                                                 case 246790849:
                                                     var42 ^= 358716987;
-                                                    return (boolean)((byte)(742553282 ^ var42));
+                                                    return (((byte)(742553282 ^ var42)) != 0);
                                                 case 1474987966:
-                                                    return (boolean)((byte)(742553282 ^ var42));
+                                                    return (((byte)(742553282 ^ var42)) != 0);
                                                 case 1727711056:
                                                 default:
                                                     break label263;
@@ -5183,18 +5203,18 @@ public class AutoPot extends Module {
 
                                     while (true) {
                                         Iterator var23 = var4;
-                                        byte var24 = var23.hasNext();
+                                        byte var24 = (byte)((var23.hasNext()) ? 1 : 0);
                                         if (var24 == (944182409 ^ var42)) {
                                             while (true) {
                                                 switch (xrwijzytesdfpioq.yepwdmrfzvverunt(var42)) {
                                                     case 218730382:
                                                         var42 ^= 335897163;
-                                                        return (boolean)((byte)(742553282 ^ var42));
+                                                        return (((byte)(742553282 ^ var42)) != 0);
                                                     case 1062093778:
                                                     default:
                                                         break label293;
                                                     case 1568390973:
-                                                        return (boolean)((byte)(742553282 ^ var42));
+                                                        return (((byte)(742553282 ^ var42)) != 0);
                                                     case 2003020504:
                                                 }
                                             }
@@ -5237,7 +5257,7 @@ public class AutoPot extends Module {
                                             if (var32 != var39) {
                                                 if (xrwijzytesdfpioq.ziwgrbydnjojekxy(var42) == 1782253769) {
                                                     var42 = 199728168 ^ var42;
-                                                    return (boolean)((byte)(648084784 ^ var42));
+                                                    return (((byte)(648084784 ^ var42)) != 0);
                                                 }
                                                 break label293;
                                             }
@@ -5420,22 +5440,22 @@ public class AutoPot extends Module {
                 ItemStack var2 = par0;
                 if (var2 == null) {
                     var30 ^= 364216748;
-                    return (boolean)((byte)(127472987 ^ var30));
+                    return (((byte)(127472987 ^ var30)) != 0);
                 }
 
                 if (xrwijzytesdfpioq.ziwgrbydnjojekxy(var30) == -1855674440) {
                     var30 ^= 364204592;
                     ItemStack var6 = par0;
                     Item var7 = var6.getItem();
-                    byte var8 = var7 instanceof ItemPotion;
+                    byte var8 = (byte)((var7 instanceof ItemPotion) ? 1 : 0);
                     if (var8 == (127518407 ^ var30)) {
                         while (true) {
                             switch (xrwijzytesdfpioq.yepwdmrfzvverunt(var30)) {
                                 case 119549379:
                                     var30 ^= 54172;
-                                    return (boolean)((byte)(127472987 ^ var30));
+                                    return (((byte)(127472987 ^ var30)) != 0);
                                 case 733287074:
-                                    return (boolean)((byte)(127472987 ^ var30));
+                                    return (((byte)(127472987 ^ var30)) != 0);
                                 case 922205480:
                                     break;
                                 case 1841827602:
@@ -5449,10 +5469,10 @@ public class AutoPot extends Module {
                         var30 ^= 35300031;
                         ItemStack var9 = par0;
                         int var10 = var9.getItemDamage();
-                        byte var11 = ItemPotion.isSplash(var10);
+                        byte var11 = (byte)((ItemPotion.isSplash(var10)) ? 1 : 0);
                         if (var11 == (92497016 ^ var30)) {
                             var30 ^= 35287331;
-                            return (boolean)((byte)(127472987 ^ var30));
+                            return (((byte)(127472987 ^ var30)) != 0);
                         }
 
                         if (xrwijzytesdfpioq.ziwgrbydnjojekxy(var30) != 739976128) {
@@ -5473,10 +5493,10 @@ public class AutoPot extends Module {
                             label193:
                             while (true) {
                                 Iterator var17 = var4;
-                                byte var18 = var17.hasNext();
+                                byte var18 = (byte)((var17.hasNext()) ? 1 : 0);
                                 if (var18 == (2960680 ^ var30)) {
                                     var30 ^= 129251443;
-                                    return (boolean)((byte)(127472987 ^ var30));
+                                    return (((byte)(127472987 ^ var30)) != 0);
                                 }
 
                                 if (xrwijzytesdfpioq.ziwgrbydnjojekxy(var30) != 23685440) {
@@ -5506,7 +5526,7 @@ public class AutoPot extends Module {
                                 if (var23 == var27) {
                                     if (xrwijzytesdfpioq.ziwgrbydnjojekxy(var30) == 226206864) {
                                         var30 = 876529081 ^ var30;
-                                        return (boolean)((byte)(898740522 ^ var30));
+                                        return (((byte)(898740522 ^ var30)) != 0);
                                     }
 
                                     do {
@@ -5640,7 +5660,7 @@ public class AutoPot extends Module {
             ItemStack var2 = par0;
             if (var2 == null) {
                 var30 = m1332(var30, 1631830262);
-                return (boolean)((byte)(2034965921 ^ var30));
+                return (((byte)(2034965921 ^ var30)) != 0);
             }
 
             label210: {
@@ -5649,10 +5669,10 @@ public class AutoPot extends Module {
                         var30 ^= 1475648922;
                         ItemStack var6 = par0;
                         Item var7 = var6.getItem();
-                        byte var8 = var7 instanceof ItemPotion;
+                        byte var8 = (byte)((var7 instanceof ItemPotion) ? 1 : 0);
                         if (var8 == (1341931725 ^ var30)) {
                             var30 = 917986668 ^ var30;
-                            return (boolean)((byte)(2034965921 ^ var30));
+                            return (((byte)(2034965921 ^ var30)) != 0);
                         }
 
                         if (xrwijzytesdfpioq.ziwgrbydnjojekxy(var30) != 2145519210) {
@@ -5662,10 +5682,10 @@ public class AutoPot extends Module {
                         var30 = 168675997 ^ var30;
                         ItemStack var9 = par0;
                         int var10 = var9.getItemDamage();
-                        byte var11 = ItemPotion.isSplash(var10);
+                        byte var11 = (byte)((ItemPotion.isSplash(var10)) ? 1 : 0);
                         if (var11 == (1173457488 ^ var30)) {
                             var30 = m1332(var30, 1018861553);
-                            return (boolean)((byte)(2034965921 ^ var30));
+                            return (((byte)(2034965921 ^ var30)) != 0);
                         }
 
                         if (xrwijzytesdfpioq.ziwgrbydnjojekxy(var30) != 797725314) {
@@ -5695,10 +5715,10 @@ public class AutoPot extends Module {
                         label178:
                         while (true) {
                             Iterator var17 = var4;
-                            byte var18 = var17.hasNext();
+                            byte var18 = (byte)((var17.hasNext()) ? 1 : 0);
                             if (var18 == (917218096 ^ var30)) {
                                 var30 = 1340128913 ^ var30;
-                                return (boolean)((byte)(2034965921 ^ var30));
+                                return (((byte)(2034965921 ^ var30)) != 0);
                             }
 
                             if (xrwijzytesdfpioq.ziwgrbydnjojekxy(var30) != -1252189823) {
@@ -5722,7 +5742,7 @@ public class AutoPot extends Module {
                             if (var23 == var27) {
                                 if (xrwijzytesdfpioq.ziwgrbydnjojekxy(var30) == -540377703) {
                                     var30 = 2143851484 ^ var30;
-                                    return (boolean)((byte)(1144118382 ^ var30));
+                                    return (((byte)(1144118382 ^ var30)) != 0);
                                 }
                                 break;
                             }

@@ -2206,8 +2206,8 @@ public class C117 implements C389 {
     }
 
     public static class BlockCache {
-        private final BlockPos f1785;
-        private final EnumFacing f1786;
+        private BlockPos f1785;
+        private EnumFacing f1786;
         private static int f1787;
         private transient int f1788;
         private static byte[] f1789 = m1576();

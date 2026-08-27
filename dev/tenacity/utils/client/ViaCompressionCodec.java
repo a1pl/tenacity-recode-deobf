@@ -55,7 +55,7 @@ public class ViaCompressionCodec {
 
                         var43 ^= 884096489;
                         ChannelHandler var10 = var5;
-                        byte var11 = var10 instanceof MessageToMessageDecoder;
+                        byte var11 = (byte)((var10 instanceof MessageToMessageDecoder) ? 1 : 0);
                         ByteBuf var29;
                         if (var11 != (306202793 ^ var43)) {
                             if (xrwijzytesdfpioq.ziwgrbydnjojekxy(var43) != -1845344952) {

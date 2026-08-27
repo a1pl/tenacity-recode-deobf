@@ -76,7 +76,7 @@ public class TenacityViaPlatformLoader implements ViaPlatformLoader {
                         if (xrwijzytesdfpioq.ziwgrbydnjojekxy(var11) == -1443375303) {
                             var11 ^= 967855721;
                             UserConnection var2x = par0;
-                            byte var4x = var2x.isClientSide();
+                            byte var4x = (byte)((var2x.isClientSide()) ? 1 : 0);
                             if (var4x != (210678926 ^ var11)) {
                                 if (xrwijzytesdfpioq.ziwgrbydnjojekxy(var11) == 1685431408) {
                                     var11 = 797228240 ^ var11;

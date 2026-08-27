@@ -4,9 +4,9 @@ import com.google.common.base.MoreObjects;
 
 public class Vec3i implements Comparable<Vec3i> {
     public static final Vec3i NULL_VECTOR = new Vec3i(0, 0, 0);
-    private final int x;
-    private final int y;
-    private final int z;
+    private int x;
+    private int y;
+    private int z;
 
     public Vec3i(int par0, int par1, int par2) {
         this.x = par0;

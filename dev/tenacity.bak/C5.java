@@ -44,8 +44,8 @@ import thpirxhcgbnlbfjy.xrwijzytesdfpioq;
 public class C5 extends C73 {
     private static final Minecraft f2908;
     private static final double[] f2909;
-    private final C53 f2910;
-    private final C148 f2911;
+    private C53 f2910;
+    private C148 f2911;
     private int f2912;
     private int f2913;
     private int f2914;
@@ -76,21 +76,21 @@ public class C5 extends C73 {
     private boolean f2939;
     private float f2940;
     private double f2941;
-    public final C53 rotationMode;
-    public final C53 moveFix;
-    public final C53 sprintMode;
-    public final C61 groundMotion;
-    public final C61 airMotion;
-    public final C61 speedMotion;
-    public final C53 tower;
-    public final C53 keepY;
-    public final C297 keepY2ExtraBlock;
-    public final C297 keepYonPress;
-    public final C297 multiplace;
-    public final C297 safeWalk;
-    public final C297 swing;
-    public final C297 itemSpoof;
-    public final C297 blockCounter;
+    public C53 rotationMode;
+    public C53 moveFix;
+    public C53 sprintMode;
+    public C61 groundMotion;
+    public C61 airMotion;
+    public C61 speedMotion;
+    public C53 tower;
+    public C53 keepY;
+    public C297 keepY2ExtraBlock;
+    public C297 keepYonPress;
+    public C297 multiplace;
+    public C297 safeWalk;
+    public C297 swing;
+    public C297 itemSpoof;
+    public C297 blockCounter;
     private static int f2942;
     private transient int f2943;
     private static String f2944 = ByteBuffer.wrap(m3113()).asCharBuffer().toString();
@@ -38078,8 +38078,8 @@ public class C5 extends C73 {
     }
 
     public static class BlockData {
-        private final BlockPos f2990;
-        private final EnumFacing f2991;
+        private BlockPos f2990;
+        private EnumFacing f2991;
         private static int f2992;
         private transient int f2993;
         private static String[] f2994 = new String[15];

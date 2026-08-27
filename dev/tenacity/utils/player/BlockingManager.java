@@ -68,14 +68,14 @@ public final class BlockingManager {
             if (xrwijzytesdfpioq.ziwgrbydnjojekxy(var9) == 791039099) {
                 var9 = 1372597816 ^ var9;
                 BlockingManager var1 = this;
-                byte var2 = var1.f796;
+                byte var2 = (byte)((var1.f796) ? 1 : 0);
                 if (var2 != (875882423 ^ var9)) {
                     if (xrwijzytesdfpioq.ziwgrbydnjojekxy(var9) != -1582875207) {
                         break label130;
                     }
 
                     var9 = 902152392 ^ var9;
-                    byte var3 = ItemComponent.isHoldingSword();
+                    byte var3 = (byte)((ItemComponent.isHoldingSword()) ? 1 : 0);
                     if (var3 != (32581503 ^ var9)) {
                         if (xrwijzytesdfpioq.ziwgrbydnjojekxy(var9) != 260652024) {
                             do {
@@ -142,14 +142,14 @@ public final class BlockingManager {
                             switch (xrwijzytesdfpioq.yepwdmrfzvverunt(var9)) {
                                 case 16071649:
                                     var9 = 525230479 ^ var9;
-                                    return (boolean)var4;
+                                    return (var4 != 0);
                                 case 1073886762:
                                     break;
                                 case 1596655701:
                                 default:
                                     break label108;
                                 case 1965927626:
-                                    return (boolean)var4;
+                                    return (var4 != 0);
                             }
                         }
                     }
@@ -162,7 +162,7 @@ public final class BlockingManager {
                 byte var23 = (byte)(1909569948 ^ var9);
                 if (xrwijzytesdfpioq.ziwgrbydnjojekxy(var9) == -1903309597) {
                     var9 = 902464295 ^ var9;
-                    return (boolean)var23;
+                    return (var23 != 0);
                 }
                 break label130;
             }
@@ -230,7 +230,7 @@ public final class BlockingManager {
                     var12 ^= 178309294;
                     Minecraft var1 = f794;
                     EntityPlayerSP var2 = var1.thePlayer;
-                    byte var3 = var2.isUsingItem();
+                    byte var3 = (byte)((var2.isUsingItem()) ? 1 : 0);
                     if (var3 == (2120959088 ^ var12)) {
                         if (xrwijzytesdfpioq.ziwgrbydnjojekxy(var12) != -212196477) {
                             break label107;
@@ -238,7 +238,7 @@ public final class BlockingManager {
 
                         var12 ^= 1008912353;
                         BlockingManager var4 = this;
-                        byte var5 = var4.f795;
+                        byte var5 = (byte)((var4.f795) ? 1 : 0);
                         if (var5 == (1112114065 ^ var12)) {
                             var12 = m602(var12, 823933456);
                             break label121;
@@ -253,7 +253,7 @@ public final class BlockingManager {
                         var12 = m602(var12, 61263405);
                     }
 
-                    byte var6 = ItemComponent.isHoldingSword();
+                    byte var6 = (byte)((ItemComponent.isHoldingSword()) ? 1 : 0);
                     if (var6 != (2110622301 ^ var12)) {
                         if (xrwijzytesdfpioq.ziwgrbydnjojekxy(var12) != -294890773) {
                             break label125;
@@ -285,7 +285,7 @@ public final class BlockingManager {
 
                             if (xrwijzytesdfpioq.ziwgrbydnjojekxy(var12) == 1614932897) {
                                 var12 = m602(var12, 854261041);
-                                return (boolean)var25;
+                                return (var25 != 0);
                             }
                             break label125;
                         }
@@ -298,7 +298,7 @@ public final class BlockingManager {
                 byte var7 = (byte)(1934997889 ^ var12);
                 if (xrwijzytesdfpioq.ziwgrbydnjojekxy(var12) == -1699886069) {
                     var12 = 1840740804 ^ var12;
-                    return (boolean)var7;
+                    return (var7 != 0);
                 }
             }
 
@@ -397,7 +397,7 @@ public final class BlockingManager {
                     var13 ^= 1676773058;
                     BlockingManager var6 = this;
                     byte var8 = (byte)(1941641176 ^ var13);
-                    var6.f795 = (boolean)var8;
+                    var6.f795 = (var8 != 0);
                     if (xrwijzytesdfpioq.ziwgrbydnjojekxy(var13) == -1646739765) {
                         var13 = 475103705 ^ var13;
                         return;
@@ -451,7 +451,7 @@ public final class BlockingManager {
                     var11 ^= 236279071;
                     BlockingManager var7 = this;
                     byte var8 = (byte)(1164106203 ^ var11);
-                    var7.f795 = (boolean)var8;
+                    var7.f795 = (var8 != 0);
                     if (xrwijzytesdfpioq.ziwgrbydnjojekxy(var11) == 722915034) {
                         var11 = 1381771058 ^ var11;
                         return;
@@ -803,7 +803,7 @@ public final class BlockingManager {
                                         var93 ^= 50457139;
                                         BlockingManager var37 = this;
                                         byte var43 = (byte)(859989973 ^ var93);
-                                        var37.f795 = (boolean)var43;
+                                        var37.f795 = (var43 != 0);
                                         if (xrwijzytesdfpioq.ziwgrbydnjojekxy(var93) == -1710014815) {
                                             var93 = 460556634 ^ var93;
                                             return;
@@ -916,7 +916,7 @@ public final class BlockingManager {
             var5 = 1940425505 ^ var5;
             BlockingManager var1 = this;
             byte var2 = (byte)(1424737288 ^ var5);
-            var1.m597((boolean)var2);
+            var1.m597((var2 != 0));
             if (xrwijzytesdfpioq.ziwgrbydnjojekxy(var5) == -1487003582) {
                 var5 = 1374838646 ^ var5;
             } else {
@@ -951,7 +951,7 @@ public final class BlockingManager {
             var5 ^= 1628620741;
             BlockingManager var1 = this;
             byte var2 = (byte)(1249750614 ^ var5);
-            var1.m597((boolean)var2);
+            var1.m597((var2 != 0));
             if (xrwijzytesdfpioq.ziwgrbydnjojekxy(var5) == 1408070330) {
                 var5 = 2115266426 ^ var5;
                 return;
@@ -1023,7 +1023,7 @@ public final class BlockingManager {
                             byte var15;
                             label246: {
                                 var20 ^= 926672131;
-                                byte var2 = par0;
+                                byte var2 = (byte)((par0) ? 1 : 0);
                                 if (var2 != (1321687435 ^ var20)) {
                                     if (xrwijzytesdfpioq.ziwgrbydnjojekxy(var20) != 1983564890) {
                                         break label240;
@@ -1031,7 +1031,7 @@ public final class BlockingManager {
 
                                     var20 ^= 267911325;
                                     BlockingManager var5 = this;
-                                    byte var6 = var5.f795;
+                                    byte var6 = (byte)((var5.f795) ? 1 : 0);
                                     if (var6 != (1094670614 ^ var20)) {
                                         if (xrwijzytesdfpioq.ziwgrbydnjojekxy(var20) != 167430322) {
                                             break label242;
@@ -1194,7 +1194,7 @@ public final class BlockingManager {
                                 var20 ^= 1917871443;
                             }
 
-                            byte var11 = par0;
+                            byte var11 = (byte)((par0) ? 1 : 0);
                             if (var11 != (849464883 ^ var20)) {
                                 if (xrwijzytesdfpioq.ziwgrbydnjojekxy(var20) != -1794215527) {
                                     break label238;
@@ -1203,7 +1203,7 @@ public final class BlockingManager {
                                 var20 ^= 869257570;
                                 BlockingManager var12 = this;
                                 byte var3 = (byte)(23994193 ^ var20);
-                                var12.f795 = (boolean)var3;
+                                var12.f795 = (var3 != 0);
                                 if (xrwijzytesdfpioq.ziwgrbydnjojekxy(var20) != 191953544) {
                                     break label239;
                                 }
@@ -1229,12 +1229,12 @@ public final class BlockingManager {
 
                             BlockingManager var13 = this;
                             byte var16 = (byte)(136342715 ^ var20);
-                            var13.f797 = (boolean)var16;
+                            var13.f797 = (var16 != 0);
                             if (xrwijzytesdfpioq.ziwgrbydnjojekxy(var20) == 1090741720) {
                                 var20 ^= 523999402;
                                 BlockingManager var14 = this;
                                 byte var17 = (byte)(387707921 ^ var20);
-                                var14.f796 = (boolean)var17;
+                                var14.f796 = (var17 != 0);
                                 if (xrwijzytesdfpioq.ziwgrbydnjojekxy(var20) == -1193303928) {
                                     var20 = 2094577188 ^ var20;
                                     return;
@@ -1348,12 +1348,12 @@ public final class BlockingManager {
             label172: {
                 var20 = 1455827619 ^ var20;
                 Packet var2 = par0;
-                byte var4 = var2 instanceof C07PacketPlayerDigging;
+                byte var4 = (byte)((var2 instanceof C07PacketPlayerDigging) ? 1 : 0);
                 label148:
                 if (var4 == (678673902 ^ var20)) {
                     var20 = 1744243988 ^ var20;
                     Packet var9 = par0;
-                    byte var10 = var9 instanceof C09PacketHeldItemChange;
+                    byte var10 = (byte)((var9 instanceof C09PacketHeldItemChange) ? 1 : 0);
                     if (var10 == (1334096122 ^ var20)) {
                         var20 = 1070373444 ^ var20;
                         return;
@@ -1363,14 +1363,14 @@ public final class BlockingManager {
                         var20 = 1810152661 ^ var20;
                         BlockingManager var11 = this;
                         byte var17 = (byte)(610274351 ^ var20);
-                        var11.f795 = (boolean)var17;
+                        var11.f795 = (var17 != 0);
                         if (xrwijzytesdfpioq.ziwgrbydnjojekxy(var20) != 587227513) {
                             break label148;
                         }
 
                         var20 = 2136637545 ^ var20;
                         BlockingManager var12 = this;
-                        byte var13 = var12.f797;
+                        byte var13 = (byte)((var12.f797) ? 1 : 0);
                         if (var13 == (1530563654 ^ var20)) {
                             var20 = 728934136 ^ var20;
                             return;
@@ -1437,7 +1437,7 @@ public final class BlockingManager {
                     var20 = 799347007 ^ var20;
                     BlockingManager var8 = this;
                     byte var16 = (byte)(1388946673 ^ var20);
-                    var8.f795 = (boolean)var16;
+                    var8.f795 = (var16 != 0);
                     if (xrwijzytesdfpioq.ziwgrbydnjojekxy(var20) != -1773328502) {
                         do {
                             while (xrwijzytesdfpioq.ziwgrbydnjojekxy(var20) != -1773328502) {
@@ -1545,7 +1545,7 @@ public final class BlockingManager {
                 } else {
                     var20 = m602(var20, 1603178444);
                     BlockingManager var6 = this;
-                    byte var7 = var6.isPlayerBlocking();
+                    byte var7 = (byte)((var6.isPlayerBlocking()) ? 1 : 0);
                     if (var7 == (1985231728 ^ var20)) {
                         var20 = m602(var20, 2033180322);
                         return;
@@ -1555,7 +1555,7 @@ public final class BlockingManager {
                         var20 ^= 1050896187;
                         Minecraft var8 = f794;
                         EntityPlayerSP var9 = var8.thePlayer;
-                        byte var10 = var9.isBlocking();
+                        byte var10 = (byte)((var9.isBlocking()) ? 1 : 0);
                         if (var10 != (1224170571 ^ var20)) {
                             while (true) {
                                 switch (xrwijzytesdfpioq.yepwdmrfzvverunt(var20)) {
@@ -1661,7 +1661,7 @@ public final class BlockingManager {
             var5 = 109292780 ^ var5;
             BlockingManager var1 = this;
             byte var2 = (byte)(1475335038 ^ var5);
-            var1.m597((boolean)var2);
+            var1.m597((var2 != 0));
             if (xrwijzytesdfpioq.ziwgrbydnjojekxy(var5) == -1082221574) {
                 var5 = 1689403332 ^ var5;
             } else {
@@ -1718,7 +1718,7 @@ public final class BlockingManager {
                                                             var89 = 45112114 ^ var89;
                                                             Client var9 = Client.INSTANCE;
                                                             PlayerStateManager var10 = var9.getPlayerStateManager();
-                                                            byte var11 = var10.digging;
+                                                            byte var11 = (byte)((var10.digging) ? 1 : 0);
                                                             byte var5 = var11;
                                                             if (xrwijzytesdfpioq.ziwgrbydnjojekxy(var89) != -1074961909
                                                                 )
@@ -1741,7 +1741,7 @@ public final class BlockingManager {
                                                             var89 = 1213328023 ^ var89;
                                                             Client var12 = Client.INSTANCE;
                                                             PlayerStateManager var13 = var12.getPlayerStateManager();
-                                                            byte var14 = var13.placing;
+                                                            byte var14 = (byte)((var13.placing) ? 1 : 0);
                                                             byte var6 = var14;
                                                             if (xrwijzytesdfpioq.ziwgrbydnjojekxy(var89) != -43895119) {
                                                                 do {
@@ -1772,7 +1772,7 @@ public final class BlockingManager {
                                                                     var89 = 1939037160 ^ var89;
                                                                     String var59 = var7;
                                                                     String var76 = kprhpgczmp(m599(), var89);
-                                                                    byte var60 = var59.equals(var76);
+                                                                    byte var60 = (byte)((var59.equals(var76)) ? 1 : 0);
                                                                     if (var60 != (124454389 ^ var89)) {
                                                                         if (xrwijzytesdfpioq.ziwgrbydnjojekxy(var89)
                                                                             != 995635112) {
@@ -1811,7 +1811,7 @@ public final class BlockingManager {
 
                                                                     String var56 = var7;
                                                                     String var75 = kprhpgczmp(m600(), var89);
-                                                                    byte var57 = var56.equals(var75);
+                                                                    byte var57 = (byte)((var56.equals(var75)) ? 1 : 0);
                                                                     if (var57 != (1585000416 ^ var89)) {
                                                                         if (xrwijzytesdfpioq.ziwgrbydnjojekxy(var89)
                                                                             != -204898558) {
@@ -1880,7 +1880,7 @@ public final class BlockingManager {
                                                                     var89 = 1797986548 ^ var89;
                                                                     String var19 = var7;
                                                                     String var62 = kprhpgczmp(m601(), var89);
-                                                                    byte var20 = var19.equals(var62);
+                                                                    byte var20 = (byte)((var19.equals(var62)) ? 1 : 0);
                                                                     if (var20 != (533939945 ^ var89)) {
                                                                         if (xrwijzytesdfpioq.ziwgrbydnjojekxy(var89)
                                                                             != -23447736) {
@@ -1968,7 +1968,7 @@ public final class BlockingManager {
                                                             switch (xrwijzytesdfpioq.yepwdmrfzvverunt(var81)) {
                                                                 case 190383213:
                                                                     var89 ^= 481919881;
-                                                                    byte var42 = PlayerUtils.isUsingItem();
+                                                                    byte var42 = (byte)((PlayerUtils.isUsingItem()) ? 1 : 0);
                                                                     if (var42 != (978988340 ^ var89)) {
                                                                         if (xrwijzytesdfpioq.ziwgrbydnjojekxy(var89)
                                                                             != -758027871) {
@@ -1978,7 +1978,7 @@ public final class BlockingManager {
                                                                         var89 = 1361027651 ^ var89;
                                                                         BlockingManager var50 = this;
                                                                         byte var73 = (byte)(1799720822 ^ var89);
-                                                                        var50.f797 = (boolean)var73;
+                                                                        var50.f797 = (var73 != 0);
                                                                         if (xrwijzytesdfpioq.ziwgrbydnjojekxy(var89)
                                                                             != 1512864699) {
                                                                             do {
@@ -2000,7 +2000,7 @@ public final class BlockingManager {
 
                                                                         var89 = 1255446000 ^ var89;
                                                                         BlockingManager var51 = this;
-                                                                        byte var52 = var51.isPlayerBlocking();
+                                                                        byte var52 = (byte)((var51.isPlayerBlocking()) ? 1 : 0);
                                                                         if (var52 == (563157639 ^ var89)) {
                                                                             if (xrwijzytesdfpioq.ziwgrbydnjojekxy(var89)
                                                                                 != 210293817) {
@@ -2032,7 +2032,7 @@ public final class BlockingManager {
                                                                                     byte var74 = (byte)(
                                                                                         1702668405 ^ var89
                                                                                     );
-                                                                                    var55.swap = (boolean)var74;
+                                                                                    var55.swap = (var74 != 0);
                                                                                     if (xrwijzytesdfpioq.ziwgrbydnjojekxy(
                                                                                             var89
                                                                                         )
@@ -2144,7 +2144,7 @@ public final class BlockingManager {
                                                                         var89 = m602(var89, 1801963118);
                                                                         BlockingManager var43 = this;
                                                                         byte var71 = (byte)(1363012442 ^ var89);
-                                                                        var43.f797 = (boolean)var71;
+                                                                        var43.f797 = (var71 != 0);
                                                                         if (xrwijzytesdfpioq.ziwgrbydnjojekxy(var89)
                                                                             != -1980802350) {
                                                                             do {
@@ -2166,7 +2166,7 @@ public final class BlockingManager {
 
                                                                         var89 = 1662046707 ^ var89;
                                                                         BlockingManager var44 = this;
-                                                                        byte var45 = var44.isPlayerBlocking();
+                                                                        byte var45 = (byte)((var44.isPlayerBlocking()) ? 1 : 0);
                                                                         if (var45 != (841824937 ^ var89)) {
                                                                             if (xrwijzytesdfpioq.ziwgrbydnjojekxy(var89)
                                                                                 != -1855335095) {
@@ -2217,7 +2217,7 @@ public final class BlockingManager {
 
                                                                     BlockingManager var49 = this;
                                                                     byte var72 = (byte)(457628375 ^ var89);
-                                                                    var49.f796 = (boolean)var72;
+                                                                    var49.f796 = (var72 != 0);
                                                                     if (xrwijzytesdfpioq.ziwgrbydnjojekxy(var89)
                                                                         == -633940296) {
                                                                         var89 = 951139723 ^ var89;
@@ -2263,7 +2263,7 @@ public final class BlockingManager {
                                                                     break label877;
                                                                 case 190383215:
                                                                     var89 = m602(var89, 1883732350);
-                                                                    byte var32 = par1;
+                                                                    byte var32 = (byte)((par1) ? 1 : 0);
                                                                     if (var32 != (1453643715 ^ var89)) {
                                                                         if (xrwijzytesdfpioq.ziwgrbydnjojekxy(var89)
                                                                             != -1255752166) {
@@ -2286,7 +2286,7 @@ public final class BlockingManager {
 
                                                                         var89 = 750131240 ^ var89;
                                                                         BlockingManager var35 = this;
-                                                                        byte var36 = var35.isPlayerBlocking();
+                                                                        byte var36 = (byte)((var35.isPlayerBlocking()) ? 1 : 0);
                                                                         if (var36 == (2048053227 ^ var89)) {
                                                                             if (xrwijzytesdfpioq.ziwgrbydnjojekxy(var89)
                                                                                 != -795443365) {
@@ -2336,7 +2336,7 @@ public final class BlockingManager {
                                                                                     byte var68 = (byte)(
                                                                                         475822579 ^ var89
                                                                                     );
-                                                                                    var39.swap = (boolean)var68;
+                                                                                    var39.swap = (var68 != 0);
                                                                                     if (xrwijzytesdfpioq.ziwgrbydnjojekxy(
                                                                                             var89
                                                                                         )
@@ -2372,7 +2372,7 @@ public final class BlockingManager {
 
                                                                         BlockingManager var40 = this;
                                                                         byte var69 = (byte)(374979460 ^ var89);
-                                                                        var40.f797 = (boolean)var69;
+                                                                        var40.f797 = (var69 != 0);
                                                                         if (xrwijzytesdfpioq.ziwgrbydnjojekxy(var89)
                                                                             != -1295131608) {
                                                                             do {
@@ -2395,7 +2395,7 @@ public final class BlockingManager {
                                                                         var89 = 218696309 ^ var89;
                                                                         BlockingManager var41 = this;
                                                                         byte var70 = (byte)(458273264 ^ var89);
-                                                                        var41.f796 = (boolean)var70;
+                                                                        var41.f796 = (var70 != 0);
                                                                         if (xrwijzytesdfpioq.ziwgrbydnjojekxy(var89)
                                                                             != -628781184) {
                                                                             do {
@@ -2481,7 +2481,7 @@ public final class BlockingManager {
                                                                     var89 = 1132837714 ^ var89;
                                                                     BlockingManager var33 = this;
                                                                     byte var66 = (byte)(354512017 ^ var89);
-                                                                    var33.f797 = (boolean)var66;
+                                                                    var33.f797 = (var66 != 0);
                                                                     if (xrwijzytesdfpioq.ziwgrbydnjojekxy(var89)
                                                                         != -1458871160) {
                                                                         do {
@@ -2502,7 +2502,7 @@ public final class BlockingManager {
                                                                     var89 = 2138675552 ^ var89;
                                                                     BlockingManager var34 = this;
                                                                     byte var67 = (byte)(1784215025 ^ var89);
-                                                                    var34.f796 = (boolean)var67;
+                                                                    var34.f796 = (var67 != 0);
                                                                     if (xrwijzytesdfpioq.ziwgrbydnjojekxy(var89)
                                                                         != 1388818315) {
                                                                         break label849;
@@ -2616,7 +2616,7 @@ public final class BlockingManager {
 
                                                                     BlockingManager var23 = this;
                                                                     byte var63 = (byte)(1687733103 ^ var89);
-                                                                    var23.f797 = (boolean)var63;
+                                                                    var23.f797 = (var63 != 0);
                                                                     if (xrwijzytesdfpioq.ziwgrbydnjojekxy(var89)
                                                                         != 616962939) {
                                                                         break label847;
@@ -2624,15 +2624,15 @@ public final class BlockingManager {
 
                                                                     var89 ^= 1867538818;
                                                                     BlockingManager var24 = this;
-                                                                    byte var64 = par1;
-                                                                    var24.f796 = (boolean)var64;
+                                                                    byte var64 = (byte)((par1) ? 1 : 0);
+                                                                    var24.f796 = (var64 != 0);
                                                                     if (xrwijzytesdfpioq.ziwgrbydnjojekxy(var89)
                                                                         != 1581586280) {
                                                                         break label852;
                                                                     }
 
                                                                     var89 = 355950381 ^ var89;
-                                                                    byte var25 = PlayerUtils.isUsingItem();
+                                                                    byte var25 = (byte)((PlayerUtils.isUsingItem()) ? 1 : 0);
                                                                     if (var25 == (520093120 ^ var89)) {
                                                                         var89 = m602(var89, 1398034107);
                                                                         return var4;
@@ -2657,7 +2657,7 @@ public final class BlockingManager {
 
                                                                     var89 = 196169770 ^ var89;
                                                                     BlockingManager var26 = this;
-                                                                    byte var27 = var26.isPlayerBlocking();
+                                                                    byte var27 = (byte)((var26.isPlayerBlocking()) ? 1 : 0);
                                                                     if (var27 != (357477866 ^ var89)) {
                                                                         var89 = m602(var89, 1491410577);
                                                                         return var4;
@@ -2692,7 +2692,7 @@ public final class BlockingManager {
                                                                         var89 = 23089959 ^ var89;
                                                                         BlockingManager.PreResult var30 = var4;
                                                                         byte var65 = (byte)(536421544 ^ var89);
-                                                                        var30.swap = (boolean)var65;
+                                                                        var30.swap = (var65 != 0);
                                                                         if (xrwijzytesdfpioq.ziwgrbydnjojekxy(var89)
                                                                             != -3594936) {
                                                                             break label938;
@@ -3050,7 +3050,7 @@ public final class BlockingManager {
             if (xrwijzytesdfpioq.ziwgrbydnjojekxy(var19) == -1717478944) {
                 var19 = 1243710673 ^ var19;
                 BlockingManager.PreResult var6 = par0;
-                byte var10 = var6.swap;
+                byte var10 = (byte)((var6.swap) ? 1 : 0);
                 if (var10 == (1494593517 ^ var19)) {
                     var19 = m602(var19, 2021322414);
                     return;
@@ -3073,7 +3073,7 @@ public final class BlockingManager {
                 }
 
                 var19 = 1733932185 ^ var19;
-                byte var11 = par1;
+                byte var11 = (byte)((par1) ? 1 : 0);
                 if (var11 != (1045175156 ^ var19)) {
                     if (xrwijzytesdfpioq.ziwgrbydnjojekxy(var19) != -228533343) {
                         break label104;

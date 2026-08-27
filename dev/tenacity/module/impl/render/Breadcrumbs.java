@@ -36,7 +36,7 @@ public final class Breadcrumbs extends Module {
         this.addSettings(this.f1744, this.f1745, this.f1746, this.f1747, this.f1748);
     }
 
-    @Override
+
     public void onMotionEvent(Location par0) {
         if (par0.isPre()) {
             if (mc.thePlayer.lastTickPosX != mc.thePlayer.posX
@@ -51,7 +51,7 @@ public final class Breadcrumbs extends Module {
         }
     }
 
-    @Override
+
     public void onRender3DEvent(Render3DEvent par0) {
         int var2 = 0;
         Pair var3 = this.f1747.is("Custom")

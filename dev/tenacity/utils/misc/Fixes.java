@@ -71,22 +71,22 @@ public class Fixes {
             if (xrwijzytesdfpioq.ziwgrbydnjojekxy(var15) == 1867909848) {
                 var15 = 705545816 ^ var15;
                 byte var0 = (byte)(669452034 ^ var15);
-                keepShadersOnPerspectiveChange = (boolean)var0;
+                keepShadersOnPerspectiveChange = (var0 != 0);
                 if (xrwijzytesdfpioq.ziwgrbydnjojekxy(var15) != 1060648985) {
                     break label95;
                 }
 
                 var15 = 843906035 ^ var15;
                 byte var1 = (byte)(363592944 ^ var15);
-                parallaxFix = (boolean)var1;
+                parallaxFix = (var1 != 0);
                 if (xrwijzytesdfpioq.ziwgrbydnjojekxy(var15) == -1386223744) {
                     var15 ^= 1672192970;
                     byte var2 = (byte)(1979735867 ^ var15);
-                    cullingFix = (boolean)var2;
+                    cullingFix = (var2 != 0);
                     if (xrwijzytesdfpioq.ziwgrbydnjojekxy(var15) == -1341982253) {
                         var15 = 276014708 ^ var15;
                         byte var3 = (byte)(1718876495 ^ var15);
-                        resourceExploitFix = (boolean)var3;
+                        resourceExploitFix = (var3 != 0);
                         if (xrwijzytesdfpioq.ziwgrbydnjojekxy(var15) != 866110067) {
                             do {
                                 while (xrwijzytesdfpioq.ziwgrbydnjojekxy(var15) != 866110067) {
@@ -99,7 +99,7 @@ public class Fixes {
 
                         var15 = 1865868551 ^ var15;
                         byte var4 = (byte)(155524168 ^ var15);
-                        layersInTab = (boolean)var4;
+                        layersInTab = (var4 != 0);
                         if (xrwijzytesdfpioq.ziwgrbydnjojekxy(var15) != 1244193352) {
                             while (true) {
                                 while (xrwijzytesdfpioq.ziwgrbydnjojekxy(var15) != -371015742) {
@@ -118,19 +118,19 @@ public class Fixes {
 
                         var15 = 1323536564 ^ var15;
                         byte var5 = (byte)(1202097404 ^ var15);
-                        playerVoidRendering = (boolean)var5;
+                        playerVoidRendering = (var5 != 0);
                         if (xrwijzytesdfpioq.ziwgrbydnjojekxy(var15) == 1026844650) {
                             var15 = 359683898 ^ var15;
                             byte var6 = (byte)(1389812678 ^ var15);
-                            fixedAlexArms = (boolean)var6;
+                            fixedAlexArms = (var6 != 0);
                             if (xrwijzytesdfpioq.ziwgrbydnjojekxy(var15) == -1766400454) {
                                 var15 = 629167613 ^ var15;
                                 byte var7 = (byte)(2002161211 ^ var15);
-                                fixActionbarOverlap = (boolean)var7;
+                                fixActionbarOverlap = (var7 != 0);
                                 if (xrwijzytesdfpioq.ziwgrbydnjojekxy(var15) == -1162579501) {
                                     var15 = 711645634 ^ var15;
                                     byte var8 = (byte)(1564235769 ^ var15);
-                                    skipActionbarFadeInOnRefresh = (boolean)var8;
+                                    skipActionbarFadeInOnRefresh = (var8 != 0);
                                     return;
                                 }
 

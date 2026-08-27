@@ -225,7 +225,7 @@ public class HUDMod extends Module {
         }
     }
 
-    @Override
+
     public void onRender2DEvent(LockedResolution par0) {
         ScaledResolution var2 = new ScaledResolution(mc);
         Pair var3 = getClientColors();

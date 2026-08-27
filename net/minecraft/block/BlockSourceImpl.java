@@ -8,7 +8,7 @@ import net.minecraft.world.World;
 
 public class BlockSourceImpl implements IBlockSource {
     private final World worldObj;
-    private final BlockPos pos;
+    private BlockPos pos;
 
     public BlockSourceImpl(World par0, BlockPos par1) {
         this.worldObj = par0;

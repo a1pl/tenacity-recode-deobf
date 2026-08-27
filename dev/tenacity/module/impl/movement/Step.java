@@ -23,11 +23,11 @@ import net.minecraft.util.AxisAlignedBB;
 import thpirxhcgbnlbfjy.xrwijzytesdfpioq;
 
 public final class Step extends Module {
-    private final ModeSetting f1167;
-    private final NumberSetting f1168;
-    private final NumberSetting f1169;
+    private ModeSetting f1167;
+    private NumberSetting f1168;
+    private NumberSetting f1169;
     private boolean f1170;
-    private final TimerUtil f1171;
+    private TimerUtil f1171;
     public static boolean isStepping;
     private static int f1172;
     private transient int f1173;
@@ -105,7 +105,7 @@ public final class Step extends Module {
         var54 = 704163088 ^ var54;
     }
 
-    @Override
+
     public void onMotionEvent(Location par0) {
         int var47;
         label218: {
@@ -125,7 +125,7 @@ public final class Step extends Module {
                                 var47 = 977785771 ^ var47;
                                 Minecraft var4 = mc;
                                 EntityPlayerSP var5 = var4.thePlayer;
-                                byte var6 = var5.onGround;
+                                byte var6 = (byte)((var5.onGround) ? 1 : 0);
                                 if (var6 != (567445791 ^ var47)) {
                                     if (xrwijzytesdfpioq.ziwgrbydnjojekxy(var47) != 244599033) {
                                         do {
@@ -238,12 +238,12 @@ public final class Step extends Module {
                                 Step var13 = this;
                                 TimerUtil var14 = var13.f1171;
                                 long var31 = 20L;
-                                byte var15 = var14.hasTimeElapsed(var31);
+                                byte var15 = (byte)((var14.hasTimeElapsed(var31)) ? 1 : 0);
                                 if (var15 != (109983525 ^ var47)) {
                                     if (xrwijzytesdfpioq.ziwgrbydnjojekxy(var47) == 879868200) {
                                         var47 = 2017958533 ^ var47;
                                         Step var16 = this;
-                                        byte var17 = var16.f1170;
+                                        byte var17 = (byte)((var16.f1170) ? 1 : 0);
                                         if (var17 == (2127146400 ^ var47)) {
                                             while (true) {
                                                 switch (xrwijzytesdfpioq.yepwdmrfzvverunt(var47)) {
@@ -280,7 +280,7 @@ public final class Step extends Module {
                                                 var47 = 745921461 ^ var47;
                                                 Step var19 = this;
                                                 byte var33 = (byte)(688094775 ^ var47);
-                                                var19.f1170 = (boolean)var33;
+                                                var19.f1170 = (var33 != 0);
                                                 if (xrwijzytesdfpioq.ziwgrbydnjojekxy(var47) != 1209790905) {
                                                     do {
                                                         while (xrwijzytesdfpioq.ziwgrbydnjojekxy(var47) != 1209790905) {
@@ -295,7 +295,7 @@ public final class Step extends Module {
 
                                                 var47 = 919012683 ^ var47;
                                                 byte var20 = (byte)(532970364 ^ var47);
-                                                isStepping = (boolean)var20;
+                                                isStepping = (var20 != 0);
                                                 if (xrwijzytesdfpioq.ziwgrbydnjojekxy(var47) == -31204384) {
                                                     var47 = 2110209049 ^ var47;
                                                     return;
@@ -407,7 +407,7 @@ public final class Step extends Module {
         throw new IllegalAccessException("double");
     }
 
-    @Override
+
     public void onStepConfirmEvent(StepConfirmEvent par0) {
         int var161;
         label553: {
@@ -471,7 +471,7 @@ public final class Step extends Module {
                                                 var161 = 1243779608 ^ var161;
                                                 Minecraft var32 = mc;
                                                 EntityPlayerSP var33 = var32.thePlayer;
-                                                byte var34 = var33.onGround;
+                                                byte var34 = (byte)((var33.onGround) ? 1 : 0);
                                                 if (var34 == (78218889 ^ var161)) {
                                                     while (true) {
                                                         switch (xrwijzytesdfpioq.yepwdmrfzvverunt(var161)) {
@@ -525,14 +525,14 @@ public final class Step extends Module {
                                                 var161 = 621583409 ^ var161;
                                                 Step var38 = this;
                                                 byte var80 = (byte)(296506999 ^ var161);
-                                                var38.f1170 = (boolean)var80;
+                                                var38.f1170 = (var80 != 0);
                                                 if (xrwijzytesdfpioq.ziwgrbydnjojekxy(var161) != -1922911312) {
                                                     break label543;
                                                 }
 
                                                 var161 ^= 846647456;
                                                 byte var39 = (byte)(601523927 ^ var161);
-                                                isStepping = (boolean)var39;
+                                                isStepping = (var39 != 0);
                                                 if (xrwijzytesdfpioq.ziwgrbydnjojekxy(var161) != 517224113) {
                                                     break label543;
                                                 }
@@ -554,7 +554,7 @@ public final class Step extends Module {
                                                         var161 ^= 771135495;
                                                         String var46 = var13;
                                                         String var81 = tmvjoolftd(m1025(), var161);
-                                                        byte var47 = var46.equals(var81);
+                                                        byte var47 = (byte)((var46.equals(var81)) ? 1 : 0);
                                                         if (var47 != (818729483 ^ var161)) {
                                                             if (xrwijzytesdfpioq.ziwgrbydnjojekxy(var161)
                                                                 != -2040098727) {
@@ -592,7 +592,7 @@ public final class Step extends Module {
 
                                                         String var74 = var13;
                                                         String var88 = tmvjoolftd(m1026(), var161);
-                                                        byte var75 = var74.equals(var88);
+                                                        byte var75 = (byte)((var74.equals(var88)) ? 1 : 0);
                                                         if (var75 != (1952485795 ^ var161)) {
                                                             if (xrwijzytesdfpioq.ziwgrbydnjojekxy(var161)
                                                                 != -1559982821) {
@@ -802,7 +802,7 @@ public final class Step extends Module {
                                                             double var152 = var151.posZ;
                                                             byte var154 = (byte)(841232121 ^ var161);
                                                             C03PacketPlayer.C04PacketPlayerPosition var87 = new C03PacketPlayer.C04PacketPlayerPosition(
-                                                                var131, var142, var152, (boolean)var154
+                                                                var131, var142, var152, (var154 != 0)
                                                             );
                                                             var73.addToSendQueue(var87);
                                                             if (xrwijzytesdfpioq.ziwgrbydnjojekxy(var161)
@@ -1015,7 +1015,7 @@ public final class Step extends Module {
                                                                 double var146 = var145.posZ;
                                                                 byte var10 = (byte)(107238934 ^ var161);
                                                                 C03PacketPlayer.C04PacketPlayerPosition var84 = new C03PacketPlayer.C04PacketPlayerPosition(
-                                                                    var111, var136, var146, (boolean)var10
+                                                                    var111, var136, var146, (var10 != 0)
                                                                 );
                                                                 var61.addToSendQueue(var84);
                                                                 if (xrwijzytesdfpioq.ziwgrbydnjojekxy(var161)

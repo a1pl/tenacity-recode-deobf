@@ -22,7 +22,7 @@ import thpirxhcgbnlbfjy.xrwijzytesdfpioq;
 
 @Sharable
 public class C345 extends MessageToMessageEncoder<ByteBuf> {
-    private final UserConnection f2187;
+    private UserConnection f2187;
     private boolean f2188;
     private static int f2189;
     private transient int f2190;

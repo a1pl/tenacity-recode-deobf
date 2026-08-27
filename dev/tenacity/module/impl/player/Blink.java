@@ -31,8 +31,8 @@ import thpirxhcgbnlbfjy.xrwijzytesdfpioq;
 
 public final class Blink extends Module {
     private PacketUtils.BlockHandle f864;
-    private final BooleanSetting f865;
-    private final NumberSetting f866;
+    private BooleanSetting f865;
+    private NumberSetting f866;
     private EntityOtherPlayerMP f867;
     List<Vec3> path;
     private static int f868;
@@ -120,7 +120,7 @@ public final class Blink extends Module {
         var38 = 873348446 ^ var38;
     }
 
-    @Override
+
     public void onMotionEvent(Location par0) {
         int var100;
         label438: {
@@ -166,7 +166,7 @@ public final class Blink extends Module {
                                                     case 857316000:
                                                         Blink var13 = this;
                                                         BooleanSetting var14 = var13.f865;
-                                                        byte var15 = var14.isEnabled();
+                                                        byte var15 = (byte)((var14.isEnabled()) ? 1 : 0);
                                                         if (var15 != (1846377078 ^ var100)) {
                                                             if (xrwijzytesdfpioq.ziwgrbydnjojekxy(var100) != 1886114739
                                                                 )
@@ -186,7 +186,7 @@ public final class Blink extends Module {
                                                                 var100 ^= 369714024;
                                                                 Blink var18 = this;
                                                                 PacketUtils.BlockHandle var19 = var18.f864;
-                                                                byte var20 = var19.hasQueuedPackets();
+                                                                byte var20 = (byte)((var19.hasQueuedPackets()) ? 1 : 0);
                                                                 if (var20 != (483473669 ^ var100)) {
                                                                     if (xrwijzytesdfpioq.ziwgrbydnjojekxy(var100)
                                                                         != -427177944) {
@@ -419,7 +419,7 @@ public final class Blink extends Module {
 
                                                         Blink var49 = this;
                                                         BooleanSetting var50 = var49.f865;
-                                                        byte var51 = var50.isEnabled();
+                                                        byte var51 = (byte)((var50.isEnabled()) ? 1 : 0);
                                                         if (var51 == (814797350 ^ var100)) {
                                                             label313:
                                                             while (true) {
@@ -559,7 +559,7 @@ public final class Blink extends Module {
 
                                                         Blink var58 = this;
                                                         BooleanSetting var59 = var58.f865;
-                                                        byte var60 = var59.isEnabled();
+                                                        byte var60 = (byte)((var59.isEnabled()) ? 1 : 0);
                                                         if (var60 == (786600249 ^ var100)) {
                                                             var100 = 524306482 ^ var100;
                                                             return;
@@ -749,7 +749,7 @@ public final class Blink extends Module {
         }
     }
 
-    @Override
+
     public void onRender3DEvent(Render3DEvent par0) {
         int var11 = 1581871983 ^ 1766817209 ^ 564082170;
         if (xrwijzytesdfpioq.ziwgrbydnjojekxy(var11) == -1261840032) {
@@ -836,7 +836,7 @@ public final class Blink extends Module {
                             var17x = 1983486515 ^ var17x;
                             Minecraft var4x = mc;
                             EntityPlayerSP var5x = var4x.thePlayer;
-                            byte var6x = var5x.isDead;
+                            byte var6x = (byte)((var5x.isDead) ? 1 : 0);
                             if (var6x == (533644691 ^ var17x)) {
                                 if (xrwijzytesdfpioq.ziwgrbydnjojekxy(var17x) != -25809768) {
                                     break label171;
@@ -844,7 +844,7 @@ public final class Blink extends Module {
 
                                 var17x = 1306575039 ^ var17x;
                                 Minecraft var7x = mc;
-                                byte var8x = var7x.isSingleplayer();
+                                byte var8x = (byte)((var7x.isSingleplayer()) ? 1 : 0);
                                 if (var8x == (1378747692 ^ var17x)) {
                                     if (xrwijzytesdfpioq.ziwgrbydnjojekxy(var17x) != -1854920350) {
                                         do {
@@ -874,7 +874,7 @@ public final class Blink extends Module {
 
                                         var17x = 500224384 ^ var17x;
                                         Packet var12x = par0;
-                                        byte var13x = var12x instanceof C03PacketPlayer;
+                                        byte var13x = (byte)((var12x instanceof C03PacketPlayer) ? 1 : 0);
                                         if (var13x != (2050259549 ^ var17x)) {
                                             if (xrwijzytesdfpioq.ziwgrbydnjojekxy(var17x) == -777792789) {
                                                 var17x ^= 1937112116;
@@ -903,7 +903,7 @@ public final class Blink extends Module {
 
                                                     if (xrwijzytesdfpioq.ziwgrbydnjojekxy(var17x) == -598576557) {
                                                         var17x = 908729354 ^ var17x;
-                                                        return (boolean)var14x;
+                                                        return (var14x != 0);
                                                     }
                                                 }
                                             }
@@ -936,7 +936,7 @@ public final class Blink extends Module {
                         }
 
                         var17x = 1812439097 ^ var17x;
-                        return (boolean)var36;
+                        return (var36 != 0);
                     }
 
                     while (true) {

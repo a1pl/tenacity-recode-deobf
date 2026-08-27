@@ -54,7 +54,7 @@ public class Image {
     }
 
     public float[] getDimensions() {
-        final int scaleFactor = new ScaledResolution(Minecraft.getInstance()).getScaleFactor();
+        final int scaleFactor = new ScaledResolution(Minecraft.getMinecraft()).getScaleFactor();
         return new float[]{this.width / (float) scaleFactor, this.height / (float) scaleFactor};
     }
 

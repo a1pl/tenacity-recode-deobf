@@ -24,7 +24,7 @@ public class KillEffects extends Module {
         this.addSettings(killEffect);
     }
 
-    @Override
+
     public void onLivingDeathEvent(EntityData par0) {
         if (par0.getSource().getEntity() != null
             && par0.getSource().getEntity().equals(mc.thePlayer)
@@ -52,7 +52,7 @@ public class KillEffects extends Module {
         }
     }
 
-    @Override
+
     public void onRendererLivingEntityEvent(Vector3d par0) {
         if (par0.isPost() && par0.getEntity() instanceof EntityPlayer && par0.getEntity() != mc.thePlayer) {
             EntityLivingBase var2 = par0.getEntity();

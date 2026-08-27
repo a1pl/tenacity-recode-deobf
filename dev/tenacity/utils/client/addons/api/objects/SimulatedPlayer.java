@@ -41,7 +41,7 @@ import java.util.List;
  * fall", "where will I be in N ticks") without touching the real player.
  */
 public class SimulatedPlayer {
-    private static final Minecraft mc = Minecraft.getInstance();
+    private static final Minecraft mc = Minecraft.getMinecraft();
 
     private final EntityPlayerSP player;
     public AxisAlignedBB box;
@@ -144,7 +144,7 @@ public class SimulatedPlayer {
     private static final float SPEED_IN_AIR = 0.02F;
 
     public static SimulatedPlayer fromClientPlayer(MovementInput input) {
-        EntityPlayerSP player = mc.player;
+        EntityPlayerSP player = mc.thePlayer;
 
         PlayerCapabilities capabilities = createCapabilitiesCopy(player);
         FoodStats foodStats = createFoodStatsCopy(player);
@@ -212,7 +212,7 @@ public class SimulatedPlayer {
         NBTTagCompound capabilitiesNBT = new NBTTagCompound();
         PlayerCapabilities capabilities = new PlayerCapabilities();
 
-        player.abilities.writeCapabilitiesToNBT(capabilitiesNBT);
+        player.capabilities.writeCapabilitiesToNBT(capabilitiesNBT);
         capabilities.readCapabilitiesFromNBT(capabilitiesNBT);
         capabilities.setFlying(false);
         capabilities.setAllowFlying(false);
@@ -258,7 +258,7 @@ public class SimulatedPlayer {
         }
 
         int foodLevel = foodStats.getFoodLevel();
-        boolean flag3 = foodLevel > 6 || capabilities.isAllowFlying();
+        boolean flag3 = foodLevel > 6 || capabilities.allowFlying;
         boolean blind = isPotionActive(Potion.blindness);
 
         if (sprintRequested
@@ -280,11 +280,11 @@ public class SimulatedPlayer {
                 && (movementInput.getMoveForward() <= 0.0F
                 || movementInput.sneak()
                 || isCollidedHorizontally
-                || (foodLevel <= 6 && !capabilities.isAllowFlying()))) {
+                || (foodLevel <= 6 && !capabilities.allowFlying))) {
             setSprinting(false);
         }
 
-        if (capabilities.isAllowFlying()) {
+        if (capabilities.allowFlying) {
             if (mc.playerController.isSpectatorMode()) {
                 if (!capabilities.isFlying()) {
                     capabilities.setFlying(true);
@@ -1222,7 +1222,7 @@ public class SimulatedPlayer {
     }
 
     public Pair<Double, Double> checkForCollision(SimulatedPlayer simPlayer, double velocityX, double velocityZ) {
-        EntityPlayerSP player = mc.player;
+        EntityPlayerSP player = mc.thePlayer;
         World worldObj = player.worldObj;
 
         double d6;

@@ -11,11 +11,11 @@ public class Simulation {
     }
 
     public static Simulation create() {
-        Minecraft mc = Minecraft.getInstance();
-        if (mc == null || mc.player == null || mc.player.movementInput() == null) {
+        Minecraft mc = Minecraft.getMinecraft();
+        if (mc == null || mc.thePlayer == null || mc.thePlayer.movementInput == null) {
             throw new IllegalStateException("Simulation requires an initialized client player");
         }
-        MovementInput input = mc.player.movementInput();
+        MovementInput input = mc.thePlayer.movementInput;
         SimulatedPlayer sim = SimulatedPlayer.fromClientPlayer(input);
         return new Simulation(sim);
     }

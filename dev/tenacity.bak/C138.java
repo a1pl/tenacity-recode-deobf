@@ -12,8 +12,8 @@ import net.minecraft.network.play.client.C03PacketPlayer;
 import thpirxhcgbnlbfjy.xrwijzytesdfpioq;
 
 public class C138 extends C73 {
-    private final C53 f809;
-    private final C61 f810;
+    private C53 f809;
+    private C61 f810;
     private static int f811;
     private transient int f812;
     private static String f813 = ByteBuffer.wrap(m608()).asCharBuffer().toString();

@@ -75,7 +75,7 @@ public class XRay extends Module {
         this.addSettings(this.f732, opacity, bypass);
     }
 
-    @Override
+
     public void onPlayerMoveUpdateEvent(PlayerRotation par0) {
         if (bypass.isEnabled() && !mc.isSingleplayer()) {
             if (this.f734.hasTimeElapsed(2000L)) {

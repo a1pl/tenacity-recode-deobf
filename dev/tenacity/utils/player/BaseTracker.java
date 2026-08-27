@@ -175,7 +175,7 @@ public class BaseTracker {
 
                                             var144 = m887(var144, 1000773598);
                                             Packet var22 = par0;
-                                            byte var23 = var22 instanceof S14PacketEntity;
+                                            byte var23 = (byte)((var22 instanceof S14PacketEntity) ? 1 : 0);
                                             if (var23 != (186386636 ^ var144)) {
                                                 if (xrwijzytesdfpioq.ziwgrbydnjojekxy(var144) != 1491093088) {
                                                     break label409;
@@ -355,7 +355,7 @@ public class BaseTracker {
                                             }
 
                                             Packet var24 = par0;
-                                            byte var25 = var24 instanceof S18PacketEntityTeleport;
+                                            byte var25 = (byte)((var24 instanceof S18PacketEntityTeleport) ? 1 : 0);
                                             if (var25 != (1649786044 ^ var144)) {
                                                 if (xrwijzytesdfpioq.ziwgrbydnjojekxy(var144) == 313386467) {
                                                     var144 ^= 412735814;
@@ -456,7 +456,7 @@ public class BaseTracker {
                                             }
 
                                             Packet var26 = par0;
-                                            byte var27 = var26 instanceof S0FPacketSpawnMob;
+                                            byte var27 = (byte)((var26 instanceof S0FPacketSpawnMob) ? 1 : 0);
                                             if (var27 == (565741872 ^ var144)) {
                                                 while (true) {
                                                     switch (xrwijzytesdfpioq.yepwdmrfzvverunt(var144)) {

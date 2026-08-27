@@ -187,7 +187,7 @@ public class AutoBypass extends Module {
         int var4 = 660613847 ^ 582842269 ^ 66747900;
         if (xrwijzytesdfpioq.ziwgrbydnjojekxy(var4) == 825820592) {
             var4 = 2035980476 ^ var4;
-            return (boolean)((byte)(2138945547 ^ var4));
+            return (((byte)(2138945547 ^ var4)) != 0);
         }
 
         while (true) {
@@ -370,7 +370,7 @@ public class AutoBypass extends Module {
         }
     }
 
-    @Override
+
     public void onPacketReceiveEvent(ReceivePacketEvent par0) {
         int var43;
         label199: {
@@ -441,7 +441,7 @@ public class AutoBypass extends Module {
                                 var43 = m1051(var43, 2108826761);
                                 String var17 = var6;
                                 String var33 = pwiproools(m1046(), m1038(), var43);
-                                byte var18 = var17.equals(var33);
+                                byte var18 = (byte)((var17.equals(var33)) ? 1 : 0);
                                 if (var18 != (1667032825 ^ var43)) {
                                     if (xrwijzytesdfpioq.ziwgrbydnjojekxy(var43) != 451360715) {
                                         break label197;
@@ -469,7 +469,7 @@ public class AutoBypass extends Module {
                             case 85364033:
                                 var43 = 482346504 ^ var43;
                                 Packet var21 = var5;
-                                byte var22 = var21 instanceof S02PacketChat;
+                                byte var22 = (byte)((var21 instanceof S02PacketChat) ? 1 : 0);
                                 if (var22 == (430790661 ^ var43)) {
                                     while (true) {
                                         switch (xrwijzytesdfpioq.yepwdmrfzvverunt(var43)) {
@@ -528,7 +528,7 @@ public class AutoBypass extends Module {
                                         IChatComponent var28 = var27.getChatComponent();
                                         String var29 = var28.getUnformattedText();
                                         String var35 = pwiproools(m1049(), m1038(), var43);
-                                        byte var30 = var29.contains(var35);
+                                        byte var30 = (byte)((var29.contains(var35)) ? 1 : 0);
                                         if (var30 == (1371947089 ^ var43)) {
                                             var43 = m1051(var43, 794613436);
                                             return;

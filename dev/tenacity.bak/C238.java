@@ -21,10 +21,10 @@ import thpirxhcgbnlbfjy.xrwijzytesdfpioq;
 public final class C238 {
     private static final Mouse[] f1398;
     private static final long f1399 = 1L;
-    private final Object f1400;
-    private final AtomicLong f1401;
-    private final Consumer<String> f1402;
-    private final Thread f1403;
+    private Object f1400;
+    private AtomicLong f1401;
+    private Consumer<String> f1402;
+    private Thread f1403;
     private volatile Mouse[] f1404;
     private volatile boolean f1405;
     private volatile boolean f1406;

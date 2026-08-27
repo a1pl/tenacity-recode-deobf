@@ -66,12 +66,12 @@ public class BlockIn extends Module {
     private static final double f2429 = 0.05;
     private static final double f2430 = 0.2;
     private static final int f2431;
-    private final NumberSetting f2432;
-    private final NumberSetting f2433;
-    private final NumberSetting f2434;
-    private final KeybindSetting f2435;
-    private final BooleanSetting f2436;
-    private final StringSetting f2437;
+    private NumberSetting f2432;
+    private NumberSetting f2433;
+    private NumberSetting f2434;
+    private KeybindSetting f2435;
+    private BooleanSetting f2436;
+    private StringSetting f2437;
     private boolean f2438;
     private boolean f2439;
     private int f2440;
@@ -201,7 +201,7 @@ public class BlockIn extends Module {
                 var13 = 1170315349 ^ var13;
                 BlockIn var4 = this;
                 byte var2 = (byte)(1952662515 ^ var13);
-                var4.f2442 = (boolean)var2;
+                var4.f2442 = (var2 != 0);
                 if (xrwijzytesdfpioq.ziwgrbydnjojekxy(var13) == -1558569061) {
                     var13 ^= 1886901225;
                     BlockIn var5 = this;
@@ -290,7 +290,7 @@ public class BlockIn extends Module {
 
             if (xrwijzytesdfpioq.ziwgrbydnjojekxy(var11) == 5367930) {
                 var11 = 532383004 ^ var11;
-                return (boolean)((byte)(1605482514 ^ var11));
+                return (((byte)(1605482514 ^ var11)) != 0);
             }
         }
 
@@ -317,7 +317,7 @@ public class BlockIn extends Module {
         }
     }
 
-    @Override
+
     public void onMotionEvent(Location par0) {
         int var131;
         label488: {
@@ -335,7 +335,7 @@ public class BlockIn extends Module {
                                                 if (xrwijzytesdfpioq.ziwgrbydnjojekxy(var131) == 1901141594) {
                                                     var131 = 1199178212 ^ var131;
                                                     BlockIn var2 = this;
-                                                    byte var18 = var2.isEnabled();
+                                                    byte var18 = (byte)((var2.isEnabled()) ? 1 : 0);
                                                     if (var18 == (156246575 ^ var131)) {
                                                         var131 = 1041345403 ^ var131;
                                                         return;
@@ -377,7 +377,7 @@ public class BlockIn extends Module {
 
                                                     var131 = 930614278 ^ var131;
                                                     BlockIn var21 = this;
-                                                    byte var22 = var21.isInGame();
+                                                    byte var22 = (byte)((var21.isInGame()) ? 1 : 0);
                                                     if (var22 == (723137415 ^ var131)) {
                                                         if (xrwijzytesdfpioq.ziwgrbydnjojekxy(var131) == 1490132025) {
                                                             var131 = 1893747652 ^ var131;
@@ -414,7 +414,7 @@ public class BlockIn extends Module {
                                                     }
 
                                                     BlockIn var27 = this;
-                                                    byte var28 = var27.f2438;
+                                                    byte var28 = (byte)((var27.f2438) ? 1 : 0);
                                                     if (var28 != (493518335 ^ var131)) {
                                                         if (xrwijzytesdfpioq.ziwgrbydnjojekxy(var131) != -346820616) {
                                                             break label482;
@@ -432,7 +432,7 @@ public class BlockIn extends Module {
                                                         }
 
                                                         var131 ^= 946926572;
-                                                        byte var31 = FakeRotationUtil.isActived();
+                                                        byte var31 = (byte)((FakeRotationUtil.isActived()) ? 1 : 0);
                                                         float var80;
                                                         if (var31 == (1000824531 ^ var131)) {
                                                             var131 = 1331503684 ^ var131;
@@ -622,7 +622,7 @@ public class BlockIn extends Module {
                                                                 BlockPos var46 = var14;
                                                                 BlockIn var84 = this;
                                                                 BlockPos var85 = var84.f2443;
-                                                                byte var47 = var46.equals(var85);
+                                                                byte var47 = (byte)((var46.equals(var85)) ? 1 : 0);
                                                                 if (var47 != (1133920462 ^ var131)) {
                                                                     if (xrwijzytesdfpioq.ziwgrbydnjojekxy(var131)
                                                                         != 481429106) {
@@ -789,7 +789,7 @@ public class BlockIn extends Module {
                                                                                 var131 = 2121549811 ^ var131;
                                                                                 BlockIn var72 = this;
                                                                                 byte var96 = (byte)(743419372 ^ var131);
-                                                                                var72.f2442 = (boolean)var96;
+                                                                                var72.f2442 = (var96 != 0);
                                                                                 if (xrwijzytesdfpioq.ziwgrbydnjojekxy(
                                                                                         var131
                                                                                     )
@@ -1103,7 +1103,7 @@ public class BlockIn extends Module {
         }
     }
 
-    @Override
+
     public void onMoveEvent(SmoothVector3f par0) {
         int var11;
         label116: {
@@ -1111,7 +1111,7 @@ public class BlockIn extends Module {
             if (xrwijzytesdfpioq.ziwgrbydnjojekxy(var11) == -1375352342) {
                 var11 ^= 319383837;
                 BlockIn var2 = this;
-                byte var3 = var2.isEnabled();
+                byte var3 = (byte)((var2.isEnabled()) ? 1 : 0);
                 if (var3 == (1187631136 ^ var11)) {
                     while (true) {
                         switch (xrwijzytesdfpioq.yepwdmrfzvverunt(var11)) {
@@ -1132,7 +1132,7 @@ public class BlockIn extends Module {
                 if (xrwijzytesdfpioq.ziwgrbydnjojekxy(var11) == 911114498) {
                     var11 ^= 660448907;
                     BlockIn var4 = this;
-                    byte var5 = var4.f2438;
+                    byte var5 = (byte)((var4.f2438) ? 1 : 0);
                     if (var5 == (1637119659 ^ var11)) {
                         if (xrwijzytesdfpioq.ziwgrbydnjojekxy(var11) == 212055387) {
                             var11 = 965768162 ^ var11;
@@ -1142,7 +1142,7 @@ public class BlockIn extends Module {
                     }
 
                     var11 ^= 1524584422;
-                    byte var6 = FakeRotationUtil.isActived();
+                    byte var6 = (byte)((FakeRotationUtil.isActived()) ? 1 : 0);
                     if (var6 != (994785613 ^ var11)) {
                         if (xrwijzytesdfpioq.ziwgrbydnjojekxy(var11) != -631649687) {
                             break label116;
@@ -1255,7 +1255,7 @@ public class BlockIn extends Module {
 
                                                             var64 = 2114034770 ^ var64;
                                                             BlockIn var6 = this;
-                                                            byte var7 = var6.m2444();
+                                                            byte var7 = (byte)((var6.m2444()) ? 1 : 0);
                                                             if (var7 != (985238799 ^ var64)) {
                                                                 if (xrwijzytesdfpioq.ziwgrbydnjojekxy(var64)
                                                                     != -708024199) {
@@ -1299,7 +1299,7 @@ public class BlockIn extends Module {
 
                                                                     BlockIn var10 = this;
                                                                     byte var2 = (byte)(1210802917 ^ var64);
-                                                                    int var11 = var10.m2451((boolean)var2);
+                                                                    int var11 = var10.m2451((var2 != 0));
                                                                     int var4 = var11;
                                                                     if (xrwijzytesdfpioq.ziwgrbydnjojekxy(var64)
                                                                         != 1096488738) {
@@ -1309,7 +1309,7 @@ public class BlockIn extends Module {
                                                                     var64 ^= 1796920855;
                                                                     BlockIn var12 = this;
                                                                     byte var48 = (byte)(590460147 ^ var64);
-                                                                    int var13 = var12.m2451((boolean)var48);
+                                                                    int var13 = var12.m2451((var48 != 0));
                                                                     int var5 = var13;
                                                                     if (xrwijzytesdfpioq.ziwgrbydnjojekxy(var64)
                                                                         != 428713881) {
@@ -1465,7 +1465,7 @@ public class BlockIn extends Module {
 
                                                                     var64 ^= 729849480;
                                                                     BlockIn var18 = this;
-                                                                    byte var19 = var18.m2453();
+                                                                    byte var19 = (byte)((var18.m2453()) ? 1 : 0);
                                                                     if (var19 == (1042902995 ^ var64)) {
                                                                         if (xrwijzytesdfpioq.ziwgrbydnjojekxy(var64)
                                                                             == -246710631) {
@@ -1484,7 +1484,7 @@ public class BlockIn extends Module {
 
                                                                     var64 = m2472(var64, 233047511);
                                                                     BlockIn var20 = this;
-                                                                    byte var21 = var20.f2456;
+                                                                    byte var21 = (byte)((var20.f2456) ? 1 : 0);
                                                                     if (var21 != (869100036 ^ var64)) {
                                                                         if (xrwijzytesdfpioq.ziwgrbydnjojekxy(var64)
                                                                             != -1637134303) {
@@ -1777,7 +1777,7 @@ public class BlockIn extends Module {
                                                                     }
 
                                                                     BlockIn var23 = this;
-                                                                    byte var24 = var23.f2438;
+                                                                    byte var24 = (byte)((var23.f2438) ? 1 : 0);
                                                                     if (var24 == (547107044 ^ var64)) {
                                                                         if (xrwijzytesdfpioq.ziwgrbydnjojekxy(var64)
                                                                             != 81889057) {
@@ -1815,7 +1815,7 @@ public class BlockIn extends Module {
                                                                         Minecraft var26 = mc;
                                                                         GameSettings var27 = var26.gameSettings;
                                                                         KeyBinding var28 = var27.keyBindAttack;
-                                                                        byte var29 = var28.isKeyDown();
+                                                                        byte var29 = (byte)((var28.isKeyDown()) ? 1 : 0);
                                                                         if (var29 == (281523657 ^ var64)) {
                                                                             if (xrwijzytesdfpioq.ziwgrbydnjojekxy(var64)
                                                                                 != -2042778040) {
@@ -1826,7 +1826,7 @@ public class BlockIn extends Module {
                                                                             Minecraft var30 = mc;
                                                                             GameSettings var31 = var30.gameSettings;
                                                                             KeyBinding var32 = var31.keyBindUseItem;
-                                                                            byte var33 = var32.isKeyDown();
+                                                                            byte var33 = (byte)((var32.isKeyDown()) ? 1 : 0);
                                                                             if (var33 == (1459448521 ^ var64)) {
                                                                                 while (true) {
                                                                                     switch (xrwijzytesdfpioq.yepwdmrfzvverunt(
@@ -1887,7 +1887,7 @@ public class BlockIn extends Module {
                                                                     KeyBinding var37 = var36.keyBindAttack;
                                                                     int var38 = var37.getKeyCode();
                                                                     byte var53 = (byte)(1151699190 ^ var64);
-                                                                    KeyBinding.setKeyBindState(var38, (boolean)var53);
+                                                                    KeyBinding.setKeyBindState(var38, (var53 != 0));
                                                                     if (xrwijzytesdfpioq.ziwgrbydnjojekxy(var64)
                                                                         != 623658930) {
                                                                         do {
@@ -1911,7 +1911,7 @@ public class BlockIn extends Module {
                                                                     KeyBinding var41 = var40.keyBindUseItem;
                                                                     int var42 = var41.getKeyCode();
                                                                     byte var54 = (byte)(1676827478 ^ var64);
-                                                                    KeyBinding.setKeyBindState(var42, (boolean)var54);
+                                                                    KeyBinding.setKeyBindState(var42, (var54 != 0));
                                                                     if (xrwijzytesdfpioq.ziwgrbydnjojekxy(var64)
                                                                         != 529717939) {
                                                                         break label666;
@@ -2273,7 +2273,7 @@ public class BlockIn extends Module {
                                                 if (xrwijzytesdfpioq.ziwgrbydnjojekxy(var121) == -378320637) {
                                                     var121 = 1319426676 ^ var121;
                                                     BlockIn var2 = this;
-                                                    byte var15 = var2.isInGame();
+                                                    byte var15 = (byte)((var2.isInGame()) ? 1 : 0);
                                                     if (var15 == (864727892 ^ var121)) {
                                                         if (xrwijzytesdfpioq.ziwgrbydnjojekxy(var121) == -1672111455) {
                                                             var121 = 692523780 ^ var121;
@@ -2284,7 +2284,7 @@ public class BlockIn extends Module {
 
                                                     var121 = 387148328 ^ var121;
                                                     BlockIn var16 = this;
-                                                    byte var17 = var16.f2442;
+                                                    byte var17 = (byte)((var16.f2442) ? 1 : 0);
                                                     if (var17 != (614062460 ^ var121)) {
                                                         if (xrwijzytesdfpioq.ziwgrbydnjojekxy(var121) != 617532385) {
                                                             break label502;
@@ -2293,7 +2293,7 @@ public class BlockIn extends Module {
                                                         var121 = 1719045522 ^ var121;
                                                         BlockIn var18 = this;
                                                         byte var3 = (byte)(1122981102 ^ var121);
-                                                        var18.f2442 = (boolean)var3;
+                                                        var18.f2442 = (var3 != 0);
                                                         if (xrwijzytesdfpioq.ziwgrbydnjojekxy(var121) != 393914226) {
                                                             break label492;
                                                         }
@@ -2367,9 +2367,11 @@ public class BlockIn extends Module {
                                                                     }
 
                                                                     var121 = 1390113772 ^ var121;
-                                                                    byte var27 = var26.onPlayerRightClick(
+                                                                    byte var27 = (byte)((var26.onPlayerRightClick(
                                                                         var65, var86, var98, var107, var114, var115
-                                                                    );
+                                                                    )) ? 1 : 0);
+
+
                                                                     if (var27 != (162904407 ^ var121)) {
                                                                         if (xrwijzytesdfpioq.ziwgrbydnjojekxy(var121)
                                                                             != 1303235256) {
@@ -2465,7 +2467,7 @@ public class BlockIn extends Module {
                                                     if (xrwijzytesdfpioq.ziwgrbydnjojekxy(var121) == -1276491157) {
                                                         var121 = 1826735104 ^ var121;
                                                         BlockIn var31 = this;
-                                                        byte var32 = var31.m2444();
+                                                        byte var32 = (byte)((var31.m2444()) ? 1 : 0);
                                                         if (var32 == (446467405 ^ var121)) {
                                                             var121 = 131842278 ^ var121;
                                                             return;
@@ -3073,7 +3075,7 @@ public class BlockIn extends Module {
         throw new RuntimeException("double");
     }
 
-    @Override
+
     public void onRenderTickEvent(RenderTickEvent par0) {
         int var141 = 2016080750 ^ 1937833120 ^ 1904672323;
         if (xrwijzytesdfpioq.ziwgrbydnjojekxy(var141) == -781742997) {
@@ -3083,7 +3085,7 @@ public class BlockIn extends Module {
                         label384: {
                             var141 = 537440146 ^ var141;
                             RenderTickEvent var2 = par0;
-                            byte var22 = var2.isPost();
+                            byte var22 = (byte)((var2.isPost()) ? 1 : 0);
                             if (var22 != (1512332831 ^ var141)) {
                                 if (xrwijzytesdfpioq.ziwgrbydnjojekxy(var141) != -786239238) {
                                     break label384;
@@ -3091,7 +3093,7 @@ public class BlockIn extends Module {
 
                                 var141 ^= 2105637878;
                                 BlockIn var23 = this;
-                                byte var24 = var23.isInGame();
+                                byte var24 = (byte)((var23.isInGame()) ? 1 : 0);
                                 if (var24 == (665134569 ^ var141)) {
                                     if (xrwijzytesdfpioq.ziwgrbydnjojekxy(var141) == 1026109257) {
                                         var141 = 781179953 ^ var141;
@@ -3922,13 +3924,13 @@ public class BlockIn extends Module {
         }
     }
 
-    @Override
+
     public void onClickEvent(ClickEvent par0) {
         int var7 = 1711810815 ^ 192851855 ^ 1904672323;
         if (xrwijzytesdfpioq.ziwgrbydnjojekxy(var7) == -410793576) {
             var7 ^= 1744071899;
             BlockIn var2 = this;
-            byte var3 = var2.f2438;
+            byte var3 = (byte)((var2.f2438) ? 1 : 0);
             if (var3 == (2063865320 ^ var7)) {
                 var7 = 415271027 ^ var7;
                 return;
@@ -3968,13 +3970,13 @@ public class BlockIn extends Module {
         }
     }
 
-    @Override
+
     public void onClickEventRight(ClickEventRight par0) {
         int var7 = 1784612429 ^ 863668163 ^ 1904672323;
         if (xrwijzytesdfpioq.ziwgrbydnjojekxy(var7) == 1159462505) {
             var7 = 142614193 ^ var7;
             BlockIn var2 = this;
-            byte var3 = var2.f2438;
+            byte var3 = (byte)((var2.f2438) ? 1 : 0);
             if (var3 != (539189628 ^ var7)) {
                 if (xrwijzytesdfpioq.ziwgrbydnjojekxy(var7) == 18549729) {
                     var7 ^= 1646744365;
@@ -4059,7 +4061,7 @@ public class BlockIn extends Module {
         if (xrwijzytesdfpioq.ziwgrbydnjojekxy(var14) == -1031474486) {
             var14 = 171394456 ^ var14;
             BlockIn var1 = this;
-            byte var3 = var1.f2438;
+            byte var3 = (byte)((var1.f2438) ? 1 : 0);
             if (var3 != (1382538177 ^ var14)) {
                 if (xrwijzytesdfpioq.ziwgrbydnjojekxy(var14) == -1824596470) {
                     var14 = 1021816744 ^ var14;
@@ -4084,7 +4086,7 @@ public class BlockIn extends Module {
             var14 = 1693250162 ^ var14;
             BlockIn var4 = this;
             byte var2 = (byte)(915089842 ^ var14);
-            var4.f2438 = (boolean)var2;
+            var4.f2438 = (var2 != 0);
             if (xrwijzytesdfpioq.ziwgrbydnjojekxy(var14) != -1269215847) {
                 do {
                     while (xrwijzytesdfpioq.ziwgrbydnjojekxy(var14) != -1269215847) {
@@ -4098,7 +4100,7 @@ public class BlockIn extends Module {
             var14 = 652406593 ^ var14;
             BlockIn var5 = this;
             byte var7 = (byte)(275367666 ^ var14);
-            var5.f2439 = (boolean)var7;
+            var5.f2439 = (var7 != 0);
             if (xrwijzytesdfpioq.ziwgrbydnjojekxy(var14) == -2092025968) {
                 var14 ^= 1409186792;
                 BlockIn var6 = this;
@@ -4145,7 +4147,7 @@ public class BlockIn extends Module {
                 if (xrwijzytesdfpioq.ziwgrbydnjojekxy(var32) == 1813862000) {
                     var32 ^= 196769377;
                     BlockIn var1 = this;
-                    byte var3 = var1.f2438;
+                    byte var3 = (byte)((var1.f2438) ? 1 : 0);
                     if (var3 == (104455343 ^ var32)) {
                         if (xrwijzytesdfpioq.ziwgrbydnjojekxy(var32) == 835642744) {
                             var32 = 960890184 ^ var32;
@@ -4162,7 +4164,7 @@ public class BlockIn extends Module {
                         var32 = 499658708 ^ var32;
                         BlockIn var5 = this;
                         byte var2 = (byte)(1484672704 ^ var32);
-                        var5.f2438 = (boolean)var2;
+                        var5.f2438 = (var2 != 0);
                         if (xrwijzytesdfpioq.ziwgrbydnjojekxy(var32) != -1007520254) {
                             while (true) {
                                 while (xrwijzytesdfpioq.ziwgrbydnjojekxy(var32) != -1432174831) {
@@ -4182,7 +4184,7 @@ public class BlockIn extends Module {
                         var32 = 1846184932 ^ var32;
                         BlockIn var6 = this;
                         byte var19 = (byte)(913622308 ^ var32);
-                        var6.f2439 = (boolean)var19;
+                        var6.f2439 = (var19 != 0);
                         if (xrwijzytesdfpioq.ziwgrbydnjojekxy(var32) != -1280956127) {
                             break label116;
                         }
@@ -4401,7 +4403,7 @@ public class BlockIn extends Module {
                             var21 = 1665498342 ^ var21;
                             BlockIn var14 = this;
                             byte var18 = (byte)(1677260225 ^ var21);
-                            var14.f2439 = (boolean)var18;
+                            var14.f2439 = (var18 != 0);
                             if (xrwijzytesdfpioq.ziwgrbydnjojekxy(var21) != 533179907) {
                                 do {
                                     while (xrwijzytesdfpioq.ziwgrbydnjojekxy(var21) != 533179907) {
@@ -4489,7 +4491,7 @@ public class BlockIn extends Module {
                                                         }
 
                                                         var57 = 1202057287 ^ var57;
-                                                        byte var10 = par0;
+                                                        byte var10 = (byte)((par0) ? 1 : 0);
                                                         float var43;
                                                         if (var10 != (862945158 ^ var57)) {
                                                             if (xrwijzytesdfpioq.ziwgrbydnjojekxy(var57) != -1686373327
@@ -4703,7 +4705,7 @@ public class BlockIn extends Module {
                                                                     var57 = m2472(var57, 956595301);
                                                                     ItemStack var22 = var7;
                                                                     Item var23 = var22.getItem();
-                                                                    byte var24 = var23 instanceof ItemBlock;
+                                                                    byte var24 = (byte)((var23 instanceof ItemBlock) ? 1 : 0);
                                                                     if (var24 == (834905422 ^ var57)) {
                                                                         if (xrwijzytesdfpioq.ziwgrbydnjojekxy(var57)
                                                                             != -1910691215) {
@@ -4753,7 +4755,7 @@ public class BlockIn extends Module {
                                                                             var57 ^= 957329898;
                                                                             BlockIn var25 = this;
                                                                             BooleanSetting var26 = var25.f2436;
-                                                                            byte var27 = var26.isEnabled();
+                                                                            byte var27 = (byte)((var26.isEnabled()) ? 1 : 0);
                                                                             if (var27 != (147592356 ^ var57)) {
                                                                                 if (xrwijzytesdfpioq.ziwgrbydnjojekxy(
                                                                                         var57
@@ -4765,7 +4767,7 @@ public class BlockIn extends Module {
                                                                                 var57 ^= 166498876;
                                                                                 BlockIn var28 = this;
                                                                                 ItemStack var44 = var7;
-                                                                                byte var29 = var28.m2452(var44);
+                                                                                byte var29 = (byte)((var28.m2452(var44)) ? 1 : 0);
                                                                                 if (var29 != (18908824 ^ var57)) {
                                                                                     if (xrwijzytesdfpioq.ziwgrbydnjojekxy(
                                                                                             var57
@@ -4921,7 +4923,7 @@ public class BlockIn extends Module {
                                                                             }
 
                                                                             var57 = 1312448708 ^ var57;
-                                                                            byte var36 = par0;
+                                                                            byte var36 = (byte)((par0) ? 1 : 0);
                                                                             if (var36 != (1346003834 ^ var57)) {
                                                                                 if (xrwijzytesdfpioq.ziwgrbydnjojekxy(
                                                                                         var57
@@ -5420,7 +5422,7 @@ public class BlockIn extends Module {
                                 String var13 = var4;
                                 if (var13 == null) {
                                     var48 = m2472(var48, 868850493);
-                                    return (boolean)((byte)(2055318829 ^ var48));
+                                    return (((byte)(2055318829 ^ var48)) != 0);
                                 }
 
                                 if (xrwijzytesdfpioq.ziwgrbydnjojekxy(var48) != 1245819010) {
@@ -5436,11 +5438,11 @@ public class BlockIn extends Module {
                                 var48 = 1046037512 ^ var48;
                                 String var14 = var4;
                                 String var15 = var14.trim();
-                                byte var16 = var15.isEmpty();
+                                byte var16 = (byte)((var15.isEmpty()) ? 1 : 0);
                                 if (var16 != (1997632024 ^ var48)) {
                                     if (xrwijzytesdfpioq.ziwgrbydnjojekxy(var48) == -1198812989) {
                                         var48 = 227598133 ^ var48;
-                                        return (boolean)((byte)(2055318829 ^ var48));
+                                        return (((byte)(2055318829 ^ var48)) != 0);
                                     }
                                     break label293;
                                 }
@@ -5475,7 +5477,7 @@ public class BlockIn extends Module {
                                     int var38 = var7;
                                     if (var24 >= var38) {
                                         var48 = m2472(var48, 1022701680);
-                                        return (boolean)((byte)(1364129528 ^ var48));
+                                        return (((byte)(1364129528 ^ var48)) != 0);
                                     }
 
                                     if (xrwijzytesdfpioq.ziwgrbydnjojekxy(var48) != 1843278915) {
@@ -5528,7 +5530,7 @@ public class BlockIn extends Module {
 
                                     var48 = 1760577716 ^ var48;
                                     String var31 = var10;
-                                    byte var32 = var31.isEmpty();
+                                    byte var32 = (byte)((var31.isEmpty()) ? 1 : 0);
                                     if (var32 != (908648206 ^ var48)) {
                                         if (xrwijzytesdfpioq.ziwgrbydnjojekxy(var48) != -1320748943) {
                                             break label321;
@@ -5583,11 +5585,11 @@ public class BlockIn extends Module {
                                         String var33 = var5;
                                         String var34 = var33.toLowerCase();
                                         String var40 = var10;
-                                        byte var35 = var34.contains(var40);
+                                        byte var35 = (byte)((var34.contains(var40)) ? 1 : 0);
                                         if (var35 != (1286755282 ^ var48)) {
                                             if (xrwijzytesdfpioq.ziwgrbydnjojekxy(var48) == 1704107666) {
                                                 var48 = 2026020585 ^ var48;
-                                                return (boolean)((byte)(879807802 ^ var48));
+                                                return (((byte)(879807802 ^ var48)) != 0);
                                             }
                                             break label290;
                                         }
@@ -5801,7 +5803,7 @@ public class BlockIn extends Module {
                             if (var10 == null) {
                                 if (xrwijzytesdfpioq.ziwgrbydnjojekxy(var35) == -1369927079) {
                                     var35 = 194613313 ^ var35;
-                                    return (boolean)((byte)(1045594634 ^ var35));
+                                    return (((byte)(1045594634 ^ var35)) != 0);
                                 }
                                 break label144;
                             }
@@ -5859,7 +5861,7 @@ public class BlockIn extends Module {
                                                     var18.f2446 = var31;
                                                     if (xrwijzytesdfpioq.ziwgrbydnjojekxy(var35) == 1522317803) {
                                                         var35 = 552911027 ^ var35;
-                                                        return (boolean)((byte)(1268995983 ^ var35));
+                                                        return (((byte)(1268995983 ^ var35)) != 0);
                                                     }
                                                     break label157;
                                                 }
@@ -6500,7 +6502,7 @@ public class BlockIn extends Module {
                                                                                                     label855:
                                                                                                     while (true) {
                                                                                                         Iterator var159 = var284;
-                                                                                                        byte var160 = var159.hasNext();
+                                                                                                        byte var160 = (byte)((var159.hasNext()) ? 1 : 0);
                                                                                                         if (var160
                                                                                                             == (
                                                                                                                 694535861
@@ -7542,7 +7544,7 @@ public class BlockIn extends Module {
 
                                                                                                                     var300 ^= 731157680;
                                                                                                                     Block var144 = var34;
-                                                                                                                    byte var145 = var144 instanceof BlockFence;
+                                                                                                                    byte var145 = (byte)((var144 instanceof BlockFence) ? 1 : 0);
                                                                                                                     if (var145
                                                                                                                         == (
                                                                                                                             411197351
@@ -7562,7 +7564,7 @@ public class BlockIn extends Module {
                                                                                                                         var300 = 1931429588
                                                                                                                             ^ var300;
                                                                                                                         Block var146 = var34;
-                                                                                                                        byte var147 = var146 instanceof BlockWall;
+                                                                                                                        byte var147 = (byte)((var146 instanceof BlockWall) ? 1 : 0);
                                                                                                                         if (var147
                                                                                                                             != (
                                                                                                                                 1805457779
@@ -8504,7 +8506,7 @@ public class BlockIn extends Module {
             label151: {
                 label160: {
                     var39 = 1033021752 ^ var39;
-                    byte var7 = FakeRotationUtil.isActived();
+                    byte var7 = (byte)((FakeRotationUtil.isActived()) ? 1 : 0);
                     float var29;
                     if (var7 != (1735876938 ^ var39)) {
                         if (xrwijzytesdfpioq.ziwgrbydnjojekxy(var39) != 1002113619) {
@@ -8608,7 +8610,7 @@ public class BlockIn extends Module {
                         byte var16 = (byte)(103048511 ^ var39);
                         int var17 = par4;
                         AimSearchUtil.AimResult var23 = AimSearchUtil.searchRotation(
-                            var22, var8, var9, var10, var13, var14, (boolean)var15, (boolean)var16, var17
+                            var22, var8, var9, var10, var13, var14, (var15 != 0), (var16 != 0), var17
                         );
                         AimSearchUtil.AimResult var20 = var23;
                         if (xrwijzytesdfpioq.ziwgrbydnjojekxy(var39) != 824388080) {
@@ -9019,7 +9021,7 @@ public class BlockIn extends Module {
                                                                                                                                 label1612:
                                                                                                                                 while (true) {
                                                                                                                                     Iterator var47 = var210;
-                                                                                                                                    byte var48 = var47.hasNext();
+                                                                                                                                    byte var48 = (byte)((var47.hasNext()) ? 1 : 0);
                                                                                                                                     if (var48
                                                                                                                                         == (
                                                                                                                                             448338487
@@ -9030,7 +9032,7 @@ public class BlockIn extends Module {
                                                                                                                                         var224 = 1040572983
                                                                                                                                             ^ var224;
                                                                                                                                         ArrayList var58 = var209;
-                                                                                                                                        byte var59 = var58.isEmpty();
+                                                                                                                                        byte var59 = (byte)((var58.isEmpty()) ? 1 : 0);
                                                                                                                                         if (var59
                                                                                                                                             != (
                                                                                                                                                 616364032
@@ -10235,7 +10237,7 @@ public class BlockIn extends Module {
 
                                                                                                                                         while (true) {
                                                                                                                                             Iterator var88 = var218;
-                                                                                                                                            byte var89 = var88.hasNext();
+                                                                                                                                            byte var89 = (byte)((var88.hasNext()) ? 1 : 0);
                                                                                                                                             if (var89
                                                                                                                                                 == (
                                                                                                                                                     1905384545
@@ -10303,7 +10305,7 @@ public class BlockIn extends Module {
                                                                                                                                                     var224 = 601259278
                                                                                                                                                         ^ var224;
                                                                                                                                                     ArrayList var97 = var216;
-                                                                                                                                                    byte var98 = var97.isEmpty();
+                                                                                                                                                    byte var98 = (byte)((var97.isEmpty()) ? 1 : 0);
                                                                                                                                                     if (var98
                                                                                                                                                         != (
                                                                                                                                                             1638095070
@@ -10520,7 +10522,7 @@ public class BlockIn extends Module {
 
                                                                                                                                                     while (true) {
                                                                                                                                                         Iterator var103 = var18;
-                                                                                                                                                        byte var104 = var103.hasNext();
+                                                                                                                                                        byte var104 = (byte)((var103.hasNext()) ? 1 : 0);
                                                                                                                                                         if (var104
                                                                                                                                                             == (
                                                                                                                                                                 1551035477
@@ -10531,7 +10533,7 @@ public class BlockIn extends Module {
                                                                                                                                                             var224 = 1183843055
                                                                                                                                                                 ^ var224;
                                                                                                                                                             ArrayList var105 = var220;
-                                                                                                                                                            byte var106 = var105.isEmpty();
+                                                                                                                                                            byte var106 = (byte)((var105.isEmpty()) ? 1 : 0);
                                                                                                                                                             if (var106
                                                                                                                                                                 == (
                                                                                                                                                                     451079866
@@ -11168,9 +11170,11 @@ public class BlockIn extends Module {
                                                                                                                                                                 BlockPos var161 = var24;
                                                                                                                                                                 long var162 = var161.toLong();
                                                                                                                                                                 Long var164 = var162;
-                                                                                                                                                                byte var127 = var126.add(
+                                                                                                                                                                byte var127 = (byte)((var126.add(
                                                                                                                                                                     var164
-                                                                                                                                                                );
+                                                                                                                                                                )) ? 1 : 0);
+
+
                                                                                                                                                                 if (var127
                                                                                                                                                                     != (
                                                                                                                                                                         283533225
@@ -13190,7 +13194,7 @@ public class BlockIn extends Module {
 
                                                                                                                                                                     var386 ^= 1176552313;
                                                                                                                                                                     List var52 = par0;
-                                                                                                                                                                    byte var53 = var52.isEmpty();
+                                                                                                                                                                    byte var53 = (byte)((var52.isEmpty()) ? 1 : 0);
                                                                                                                                                                     if (var53
                                                                                                                                                                         != (
                                                                                                                                                                             522062657
@@ -13286,7 +13290,7 @@ public class BlockIn extends Module {
 
                                                                                                                                                                     var386 = 1991792644
                                                                                                                                                                         ^ var386;
-                                                                                                                                                                    byte var63 = FakeRotationUtil.isActived();
+                                                                                                                                                                    byte var63 = (byte)((FakeRotationUtil.isActived()) ? 1 : 0);
                                                                                                                                                                     float var64;
                                                                                                                                                                     if (var63
                                                                                                                                                                         != (
@@ -13626,7 +13630,7 @@ public class BlockIn extends Module {
 
                                                                                                                                                                                 while (true) {
                                                                                                                                                                                     Iterator var79 = var22;
-                                                                                                                                                                                    byte var80 = var79.hasNext();
+                                                                                                                                                                                    byte var80 = (byte)((var79.hasNext()) ? 1 : 0);
                                                                                                                                                                                     if (var80
                                                                                                                                                                                         == (
                                                                                                                                                                                             1511469001
@@ -13913,7 +13917,7 @@ public class BlockIn extends Module {
 
                                                                                                                                                                     while (true) {
                                                                                                                                                                         Iterator var90 = var27;
-                                                                                                                                                                        byte var91 = var90.hasNext();
+                                                                                                                                                                        byte var91 = (byte)((var90.hasNext()) ? 1 : 0);
                                                                                                                                                                         if (var91
                                                                                                                                                                             == (
                                                                                                                                                                                 854497619
@@ -13926,7 +13930,7 @@ public class BlockIn extends Module {
                                                                                                                                                                                 522022113
                                                                                                                                                                             );
                                                                                                                                                                             ArrayList var92 = var26;
-                                                                                                                                                                            byte var93 = var92.isEmpty();
+                                                                                                                                                                            byte var93 = (byte)((var92.isEmpty()) ? 1 : 0);
                                                                                                                                                                             if (var93
                                                                                                                                                                                 != (
                                                                                                                                                                                     770962866
@@ -14101,7 +14105,7 @@ public class BlockIn extends Module {
 
                                                                                                                                                                             while (true) {
                                                                                                                                                                                 Iterator var97 = var356;
-                                                                                                                                                                                byte var98 = var97.hasNext();
+                                                                                                                                                                                byte var98 = (byte)((var97.hasNext()) ? 1 : 0);
                                                                                                                                                                                 if (var98
                                                                                                                                                                                     == (
                                                                                                                                                                                         988170925
@@ -18354,7 +18358,7 @@ public class BlockIn extends Module {
                         var44 = 147464843 ^ var44;
                         BlockPos var25 = var16;
                         BlockPos var37 = par4;
-                        byte var26 = var25.equals(var37);
+                        byte var26 = (byte)((var25.equals(var37)) ? 1 : 0);
                         if (var26 == (1506421352 ^ var44)) {
                             if (xrwijzytesdfpioq.ziwgrbydnjojekxy(var44) == -833531070) {
                                 var44 = 1160292594 ^ var44;
@@ -18389,7 +18393,7 @@ public class BlockIn extends Module {
                                 var44 = 700446701 ^ var44;
                                 BlockPos var31 = var18;
                                 BlockPos var40 = par5;
-                                byte var32 = var31.equals(var40);
+                                byte var32 = (byte)((var31.equals(var40)) ? 1 : 0);
                                 if (var32 != (803588102 ^ var44)) {
                                     var44 = 1271636732 ^ var44;
                                     BlockPos var41 = var16;
@@ -18589,7 +18593,7 @@ public class BlockIn extends Module {
                                                         if (var21 == var38) {
                                                             if (xrwijzytesdfpioq.ziwgrbydnjojekxy(var56) == 2005202568) {
                                                                 var56 = 47493852 ^ var56;
-                                                                return (boolean)((byte)(203697164 ^ var56));
+                                                                return (((byte)(203697164 ^ var56)) != 0);
                                                             }
                                                             break label347;
                                                         }
@@ -18772,9 +18776,9 @@ public class BlockIn extends Module {
                                                                 switch (xrwijzytesdfpioq.yepwdmrfzvverunt(var56)) {
                                                                     case 43877693:
                                                                         var56 = 457094532 ^ var56;
-                                                                        return (boolean)var31;
+                                                                        return (var31 != 0);
                                                                     case 299959856:
-                                                                        return (boolean)var31;
+                                                                        return (var31 != 0);
                                                                     case 819322667:
                                                                     default:
                                                                         break label349;
@@ -18790,7 +18794,7 @@ public class BlockIn extends Module {
                                                 byte var87 = (byte)(21960984 ^ var56);
                                                 if (xrwijzytesdfpioq.ziwgrbydnjojekxy(var56) == 175687872) {
                                                     var56 = 414942782 ^ var56;
-                                                    return (boolean)var87;
+                                                    return (var87 != 0);
                                                 }
                                                 break label377;
                                             }
@@ -20124,10 +20128,10 @@ public class BlockIn extends Module {
     }
 
     private static final class AimResult {
-        final BlockPos supportBlock;
-        final EnumFacing face;
-        final float yaw;
-        final float pitch;
+        BlockPos supportBlock;
+        EnumFacing face;
+        float yaw;
+        float pitch;
         private static int f50;
         private transient int f51;
         private static String[] f52 = new String[19];
@@ -20213,8 +20217,8 @@ public class BlockIn extends Module {
     }
 
     private static final class BlockCandidate {
-        final double dist;
-        final BlockPos pos;
+        double dist;
+        BlockPos pos;
         private static int f2116;
         private transient int f2117;
         private static String[] f2118 = new String[15];
@@ -20265,12 +20269,12 @@ public class BlockIn extends Module {
     }
 
     private static final class PlacementCandidate {
-        final double cost;
-        final float yaw;
-        final float pitch;
-        final BlockPos support;
-        final BlockPos goal;
-        final EnumFacing face;
+        double cost;
+        float yaw;
+        float pitch;
+        BlockPos support;
+        BlockPos goal;
+        EnumFacing face;
         private static int f702;
         private transient int f703;
         private static String[] f704 = new String[19];
@@ -20363,10 +20367,10 @@ public class BlockIn extends Module {
     }
 
     private static final class SupportOffset {
-        final int dx;
-        final int dy;
-        final int dz;
-        final EnumFacing face;
+        int dx;
+        int dy;
+        int dz;
+        EnumFacing face;
         private static int f2802;
         private transient int f2803;
         private static String[] f2804 = new String[15];

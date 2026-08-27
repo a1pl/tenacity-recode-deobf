@@ -52,16 +52,16 @@ import thpirxhcgbnlbfjy.xrwijzytesdfpioq;
 
 public final class LongJump extends Module {
     private static final int f1438 = 4;
-    private final ModeSetting f1439;
-    private final ModeSetting f1440;
-    private final BooleanSetting f1441;
+    private ModeSetting f1439;
+    private ModeSetting f1440;
+    private BooleanSetting f1441;
     private int f1442;
     private double f1443;
     private float f1444;
     private int f1445;
     private int f1446;
     private boolean f1447;
-    private final TimerUtil f1448;
+    private TimerUtil f1448;
     private boolean f1449;
     private boolean f1450;
     private boolean f1451;
@@ -74,7 +74,7 @@ public final class LongJump extends Module {
     private transient int f1458;
     private static String[] f1459 = new String[15];
 
-    @Override
+
     public void onMotionEvent(Location par0) {
         int var204;
         label1304: {
@@ -121,9 +121,11 @@ public final class LongJump extends Module {
                                                                                                                 m1228(),
                                                                                                                 var204
                                                                                                             );
-                                                                                                            byte var109 = var108.is(
+                                                                                                            byte var109 = (byte)((var108.is(
                                                                                                                 var4
-                                                                                                            );
+                                                                                                            )) ? 1 : 0);
+
+
                                                                                                             String var145;
                                                                                                             if (var109
                                                                                                                 != (
@@ -308,9 +310,11 @@ public final class LongJump extends Module {
                                                                                                                 m1228(),
                                                                                                                 var204
                                                                                                             );
-                                                                                                            byte var18 = var17.is(
+                                                                                                            byte var18 = (byte)((var17.is(
                                                                                                                 var113
-                                                                                                            );
+                                                                                                            )) ? 1 : 0);
+
+
                                                                                                             if (var18
                                                                                                                 != (
                                                                                                                     1042857931
@@ -404,9 +408,11 @@ public final class LongJump extends Module {
                                                                                                                         m1228(),
                                                                                                                         var204
                                                                                                                     );
-                                                                                                                    byte var103 = var102.equals(
+                                                                                                                    byte var103 = (byte)((var102.equals(
                                                                                                                         var141
-                                                                                                                    );
+                                                                                                                    )) ? 1 : 0);
+
+
                                                                                                                     if (var103
                                                                                                                         != (
                                                                                                                             689281044
@@ -531,9 +537,11 @@ public final class LongJump extends Module {
                                                                                                                         m1228(),
                                                                                                                         var204
                                                                                                                     );
-                                                                                                                    byte var27 = var26.equals(
+                                                                                                                    byte var27 = (byte)((var26.equals(
                                                                                                                         var115
-                                                                                                                    );
+                                                                                                                    )) ? 1 : 0);
+
+
                                                                                                                     if (var27
                                                                                                                         != (
                                                                                                                             1504989355
@@ -595,9 +603,11 @@ public final class LongJump extends Module {
                                                                                                                         m1228(),
                                                                                                                         var204
                                                                                                                     );
-                                                                                                                    byte var106 = var105.equals(
+                                                                                                                    byte var106 = (byte)((var105.equals(
                                                                                                                         var142
-                                                                                                                    );
+                                                                                                                    )) ? 1 : 0);
+
+
                                                                                                                     if (var106
                                                                                                                         != (
                                                                                                                             1056301840
@@ -737,7 +747,7 @@ public final class LongJump extends Module {
 
                                                                                                                     var204 ^= 1170582904;
                                                                                                                     LongJump var32 = this;
-                                                                                                                    byte var33 = var32.f1447;
+                                                                                                                    byte var33 = (byte)((var32.f1447) ? 1 : 0);
                                                                                                                     label1045:
                                                                                                                     if (var33
                                                                                                                         != (
@@ -758,7 +768,7 @@ public final class LongJump extends Module {
                                                                                                                         var204 ^= 640304372;
                                                                                                                         Minecraft var34 = mc;
                                                                                                                         EntityPlayerSP var35 = var34.thePlayer;
-                                                                                                                        byte var36 = var35.onGround;
+                                                                                                                        byte var36 = (byte)((var35.onGround) ? 1 : 0);
                                                                                                                         if (var36
                                                                                                                             != (
                                                                                                                                 1980761226
@@ -780,9 +790,11 @@ public final class LongJump extends Module {
                                                                                                                             LongJump var37 = this;
                                                                                                                             TimerUtil var38 = var37.f1448;
                                                                                                                             long var116 = 1000L;
-                                                                                                                            byte var39 = var38.hasTimeElapsed(
+                                                                                                                            byte var39 = (byte)((var38.hasTimeElapsed(
                                                                                                                                 var116
-                                                                                                                            );
+                                                                                                                            )) ? 1 : 0);
+
+
                                                                                                                             if (var39
                                                                                                                                 != (
                                                                                                                                     1798462525
@@ -848,7 +860,7 @@ public final class LongJump extends Module {
 
                                                                                                                         Minecraft var41 = mc;
                                                                                                                         EntityPlayerSP var42 = var41.thePlayer;
-                                                                                                                        byte var43 = var42.onGround;
+                                                                                                                        byte var43 = (byte)((var42.onGround) ? 1 : 0);
                                                                                                                         if (var43
                                                                                                                             != (
                                                                                                                                 1229542213
@@ -1091,7 +1103,7 @@ public final class LongJump extends Module {
                                                                                                                     }
 
                                                                                                                     LongJump var51 = this;
-                                                                                                                    byte var52 = var51.f1447;
+                                                                                                                    byte var52 = (byte)((var51.f1447) ? 1 : 0);
                                                                                                                     if (var52
                                                                                                                         == (
                                                                                                                             498570112
@@ -1507,7 +1519,7 @@ public final class LongJump extends Module {
                                                                                                                                 1394671717
                                                                                                                                     ^ var204
                                                                                                                             );
-                                                                                                                            var63.f1447 = (boolean)var122;
+                                                                                                                            var63.f1447 = (var122 != 0);
                                                                                                                             if (xrwijzytesdfpioq.ziwgrbydnjojekxy(
                                                                                                                                     var204
                                                                                                                                 )
@@ -1528,7 +1540,7 @@ public final class LongJump extends Module {
                                                                                                                 case 185851388:
                                                                                                                     var204 = 261136424
                                                                                                                         ^ var204;
-                                                                                                                    byte var92 = MovementUtils.isMoving();
+                                                                                                                    byte var92 = (byte)((MovementUtils.isMoving()) ? 1 : 0);
                                                                                                                     if (var92
                                                                                                                         != (
                                                                                                                             1474069456
@@ -1549,7 +1561,7 @@ public final class LongJump extends Module {
                                                                                                                             ^ var204;
                                                                                                                         Minecraft var93 = mc;
                                                                                                                         EntityPlayerSP var94 = var93.thePlayer;
-                                                                                                                        byte var95 = var94.onGround;
+                                                                                                                        byte var95 = (byte)((var94.onGround) ? 1 : 0);
                                                                                                                         if (var95
                                                                                                                             != (
                                                                                                                                 981783560
@@ -1728,7 +1740,7 @@ public final class LongJump extends Module {
                                                                                                                     break;
                                                                                                                 case 185851390:
                                                                                                                     var204 ^= 1721834789;
-                                                                                                                    byte var75 = MovementUtils.isMoving();
+                                                                                                                    byte var75 = (byte)((MovementUtils.isMoving()) ? 1 : 0);
                                                                                                                     if (var75
                                                                                                                         != (
                                                                                                                             1055735517
@@ -1747,9 +1759,11 @@ public final class LongJump extends Module {
 
                                                                                                                         var204 ^= 1700438185;
                                                                                                                         double var76 = 2.3E-4;
-                                                                                                                        byte var78 = MovementUtils.isOnGround(
+                                                                                                                        byte var78 = (byte)((MovementUtils.isOnGround(
                                                                                                                             var76
-                                                                                                                        );
+                                                                                                                        )) ? 1 : 0);
+
+
                                                                                                                         if (var78
                                                                                                                             != (
                                                                                                                                 1538760308
@@ -2978,7 +2992,7 @@ public final class LongJump extends Module {
                                                                                 if (var7 == (1604442527 ^ var125)) {
                                                                                     var125 = 1271321383 ^ var125;
                                                                                     LongJump var70 = this;
-                                                                                    byte var71 = var70.f1449;
+                                                                                    byte var71 = (byte)((var70.f1449) ? 1 : 0);
                                                                                     if (var71 == (342297272 ^ var125)) {
                                                                                         var125 = m1246(
                                                                                             var125, 1757202718
@@ -3070,7 +3084,7 @@ public final class LongJump extends Module {
 
                                                                                         var125 ^= 1821066328;
                                                                                         LongJump var13 = this;
-                                                                                        byte var14 = var13.f1451;
+                                                                                        byte var14 = (byte)((var13.f1451) ? 1 : 0);
                                                                                         if (var14
                                                                                             == (1240968060 ^ var125)) {
                                                                                             while (true) {
@@ -3104,7 +3118,7 @@ public final class LongJump extends Module {
 
                                                                                     LongJump var15 = this;
                                                                                     BooleanSetting var16 = var15.f1441;
-                                                                                    byte var17 = var16.isEnabled();
+                                                                                    byte var17 = (byte)((var16.isEnabled()) ? 1 : 0);
                                                                                     if (var17 != (161271900 ^ var125)) {
                                                                                         if (xrwijzytesdfpioq.ziwgrbydnjojekxy(
                                                                                                 var125
@@ -3337,7 +3351,7 @@ public final class LongJump extends Module {
                                                                                         var125 = 1783304478 ^ var125;
                                                                                         Minecraft var32 = mc;
                                                                                         EntityPlayerSP var33 = var32.thePlayer;
-                                                                                        byte var34 = var33.onGround;
+                                                                                        byte var34 = (byte)((var33.onGround) ? 1 : 0);
                                                                                         if (var34
                                                                                             != (1180611963 ^ var125)) {
                                                                                             if (xrwijzytesdfpioq.ziwgrbydnjojekxy(
@@ -3386,7 +3400,7 @@ public final class LongJump extends Module {
 
                                                                                                 var125 ^= 276576028;
                                                                                                 LongJump var37 = this;
-                                                                                                byte var38 = var37.f1449;
+                                                                                                byte var38 = (byte)((var37.f1449) ? 1 : 0);
                                                                                                 if (var38
                                                                                                     == (
                                                                                                         720789626
@@ -3500,9 +3514,11 @@ public final class LongJump extends Module {
                                                                                                             m1228(),
                                                                                                             var125
                                                                                                         );
-                                                                                                        byte var48 = var47.is(
+                                                                                                        byte var48 = (byte)((var47.is(
                                                                                                             var97
-                                                                                                        );
+                                                                                                        )) ? 1 : 0);
+
+
                                                                                                         if (var48
                                                                                                             == (
                                                                                                                 2139055605
@@ -3524,7 +3540,7 @@ public final class LongJump extends Module {
                                                                                                                 1255850756
                                                                                                                     ^ var125
                                                                                                             );
-                                                                                                            var49.f1451 = (boolean)var98;
+                                                                                                            var49.f1451 = (var98 != 0);
                                                                                                             if (xrwijzytesdfpioq.ziwgrbydnjojekxy(
                                                                                                                     var125
                                                                                                                 )
@@ -3581,7 +3597,7 @@ public final class LongJump extends Module {
                                                                                                             1559754230
                                                                                                                 ^ var125
                                                                                                         );
-                                                                                                        var52.f1450 = (boolean)var99;
+                                                                                                        var52.f1450 = (var99 != 0);
                                                                                                         if (xrwijzytesdfpioq.ziwgrbydnjojekxy(
                                                                                                                 var125
                                                                                                             )
@@ -3761,7 +3777,7 @@ public final class LongJump extends Module {
                                                                                                 var125 = 2090956738
                                                                                                     ^ var125;
                                                                                                 LongJump var60 = this;
-                                                                                                byte var61 = var60.f1449;
+                                                                                                byte var61 = (byte)((var60.f1449) ? 1 : 0);
                                                                                                 if (var61
                                                                                                     == (
                                                                                                         909046364
@@ -3786,7 +3802,7 @@ public final class LongJump extends Module {
                                                                                                         var125
                                                                                                     );
                                                                                                     ChatUtil.print(
-                                                                                                        (boolean)var62,
+                                                                                                        (var62 != 0),
                                                                                                         var103
                                                                                                     );
                                                                                                     if (xrwijzytesdfpioq.ziwgrbydnjojekxy(
@@ -3867,7 +3883,7 @@ public final class LongJump extends Module {
                                                                                         var125 ^= 1044487831;
                                                                                         Minecraft var66 = mc;
                                                                                         EntityPlayerSP var67 = var66.thePlayer;
-                                                                                        byte var68 = var67.onGround;
+                                                                                        byte var68 = (byte)((var67.onGround) ? 1 : 0);
                                                                                         if (var68
                                                                                             != (1938027073 ^ var125)) {
                                                                                             if (xrwijzytesdfpioq.ziwgrbydnjojekxy(
@@ -4393,7 +4409,7 @@ public final class LongJump extends Module {
         }
     }
 
-    @Override
+
     public void onMoveInputEvent(MoveInputEvent par0) {
         int var19;
         label92: {
@@ -4404,7 +4420,7 @@ public final class LongJump extends Module {
                 LongJump var2 = this;
                 ModeSetting var4 = var2.f1439;
                 String var3 = osgasowlhn(m1239(), m1228(), var19);
-                byte var5 = var4.is(var3);
+                byte var5 = (byte)((var4.is(var3)) ? 1 : 0);
                 if (var5 == (2008222280 ^ var19)) {
                     if (xrwijzytesdfpioq.ziwgrbydnjojekxy(var19) == -1114090941) {
                         var19 = 1404917731 ^ var19;
@@ -4456,7 +4472,7 @@ public final class LongJump extends Module {
                 EntityPlayerSP var12 = var11.thePlayer;
                 MovementInput var13 = var12.movementInput;
                 byte var15 = (byte)(1080004485 ^ var19);
-                var13.jump = (boolean)var15;
+                var13.jump = (var15 != 0);
                 if (xrwijzytesdfpioq.ziwgrbydnjojekxy(var19) == 50101282) {
                     var19 = 1115715124 ^ var19;
                     return;
@@ -4502,7 +4518,7 @@ public final class LongJump extends Module {
         }
     }
 
-    @Override
+
     public void onPacketReceiveEvent(ReceivePacketEvent par0) {
         int var35;
         label221: {
@@ -4514,7 +4530,7 @@ public final class LongJump extends Module {
                     LongJump var2 = this;
                     ModeSetting var5 = var2.f1439;
                     String var3 = osgasowlhn(m1241(), m1228(), var35);
-                    byte var6 = var5.is(var3);
+                    byte var6 = (byte)((var5.is(var3)) ? 1 : 0);
                     if (var6 == (412813069 ^ var35)) {
                         var35 = 1680887668 ^ var35;
                         return;
@@ -4526,7 +4542,7 @@ public final class LongJump extends Module {
 
                     var35 = 924954493 ^ var35;
                     ReceivePacketEvent var7 = par0;
-                    byte var8 = var7.isCancelled();
+                    byte var8 = (byte)((var7.isCancelled()) ? 1 : 0);
                     if (var8 != (800761968 ^ var35)) {
                         if (xrwijzytesdfpioq.ziwgrbydnjojekxy(var35) == 2111128449) {
                             var35 = 1393680393 ^ var35;
@@ -4545,7 +4561,7 @@ public final class LongJump extends Module {
 
                     var35 = 31308022 ^ var35;
                     Packet var11 = var4;
-                    byte var12 = var11 instanceof S12PacketEntityVelocity;
+                    byte var12 = (byte)((var11 instanceof S12PacketEntityVelocity) ? 1 : 0);
                     if (var12 != (2074969420 ^ var35)) {
                         if (xrwijzytesdfpioq.ziwgrbydnjojekxy(var35) != -580113821) {
                             break label230;
@@ -4553,7 +4569,7 @@ public final class LongJump extends Module {
 
                         var35 = 169916391 ^ var35;
                         LongJump var13 = this;
-                        byte var14 = var13.f1450;
+                        byte var14 = (byte)((var13.f1450) ? 1 : 0);
                         if (var14 != (1905078955 ^ var35)) {
                             if (xrwijzytesdfpioq.ziwgrbydnjojekxy(var35) != -1939237541) {
                                 do {
@@ -4568,7 +4584,7 @@ public final class LongJump extends Module {
                             var35 = 1298916394 ^ var35;
                             LongJump var15 = this;
                             byte var26 = (byte)(1021761152 ^ var35);
-                            var15.f1449 = (boolean)var26;
+                            var15.f1449 = (var26 != 0);
                             if (xrwijzytesdfpioq.ziwgrbydnjojekxy(var35) != -415845367) {
                                 do {
                                     while (xrwijzytesdfpioq.ziwgrbydnjojekxy(var35) != -415845367) {
@@ -4582,7 +4598,7 @@ public final class LongJump extends Module {
                             var35 = 1262439157 ^ var35;
                             LongJump var16 = this;
                             byte var27 = (byte)(2010750068 ^ var35);
-                            var16.f1450 = (boolean)var27;
+                            var16.f1450 = (var27 != 0);
                             if (xrwijzytesdfpioq.ziwgrbydnjojekxy(var35) != -1093868637) {
                                 break label199;
                             }
@@ -4591,7 +4607,7 @@ public final class LongJump extends Module {
                             LongJump var17 = this;
                             ModeSetting var18 = var17.f1440;
                             String var28 = osgasowlhn(m1240(), m1228(), var35);
-                            byte var19 = var18.is(var28);
+                            byte var19 = (byte)((var18.is(var28)) ? 1 : 0);
                             if (var19 == (678820363 ^ var35)) {
                                 if (xrwijzytesdfpioq.ziwgrbydnjojekxy(var35) != 1135595609) {
                                     do {
@@ -4606,7 +4622,7 @@ public final class LongJump extends Module {
                                 var35 = 94621984 ^ var35;
                                 LongJump var20 = this;
                                 byte var29 = (byte)(769010474 ^ var35);
-                                var20.f1451 = (boolean)var29;
+                                var20.f1451 = (var29 != 0);
                                 if (xrwijzytesdfpioq.ziwgrbydnjojekxy(var35) != 1857116505) {
                                     do {
                                         while (xrwijzytesdfpioq.ziwgrbydnjojekxy(var35) != 1857116505) {
@@ -4674,7 +4690,7 @@ public final class LongJump extends Module {
                     }
 
                     LongJump var21 = this;
-                    byte var22 = var21.f1451;
+                    byte var22 = (byte)((var21.f1451) ? 1 : 0);
                     if (var22 == (549755468 ^ var35)) {
                         var35 = 1570511579 ^ var35;
                         return;
@@ -4771,13 +4787,13 @@ public final class LongJump extends Module {
         }
     }
 
-    @Override
+
     public void onMoveEvent(SmoothVector3f par0) {
         int var15 = 376983552 ^ 880758683 ^ 705372952;
         if (xrwijzytesdfpioq.ziwgrbydnjojekxy(var15) == 1080157208) {
             var15 ^= 1862672502;
             LongJump var2 = this;
-            byte var4 = var2.f1447;
+            byte var4 = (byte)((var2.f1447) ? 1 : 0);
             if (var4 != (1728716021 ^ var15)) {
                 var15 = m1246(var15, 1913186723);
                 return;
@@ -4788,7 +4804,7 @@ public final class LongJump extends Module {
                 LongJump var5 = this;
                 ModeSetting var6 = var5.f1439;
                 String var3 = osgasowlhn(m1242(), m1228(), var15);
-                byte var7 = var6.is(var3);
+                byte var7 = (byte)((var6.is(var3)) ? 1 : 0);
                 if (var7 == (1664910694 ^ var15)) {
                     while (true) {
                         switch (xrwijzytesdfpioq.yepwdmrfzvverunt(var15)) {
@@ -5289,7 +5305,7 @@ public final class LongJump extends Module {
                                                 var67 = 374813475 ^ var67;
                                                 LongJump var6 = this;
                                                 byte var37 = (byte)(1840735042 ^ var67);
-                                                var6.f1447 = (boolean)var37;
+                                                var6.f1447 = (var37 != 0);
                                                 if (xrwijzytesdfpioq.ziwgrbydnjojekxy(var67) != 1840978451) {
                                                     do {
                                                         while (xrwijzytesdfpioq.ziwgrbydnjojekxy(var67) != 1840978451) {
@@ -5318,7 +5334,7 @@ public final class LongJump extends Module {
                                                     var67 = 428819248 ^ var67;
                                                     LongJump var10 = this;
                                                     byte var40 = (byte)(917688332 ^ var67);
-                                                    var10.f1449 = (boolean)var40;
+                                                    var10.f1449 = (var40 != 0);
                                                     if (xrwijzytesdfpioq.ziwgrbydnjojekxy(var67) != -1248427935) {
                                                         do {
                                                             while (
@@ -5337,7 +5353,7 @@ public final class LongJump extends Module {
                                                     var67 = 1896098738 ^ var67;
                                                     LongJump var11 = this;
                                                     byte var41 = (byte)(1203174334 ^ var67);
-                                                    var11.f1450 = (boolean)var41;
+                                                    var11.f1450 = (var41 != 0);
                                                     if (xrwijzytesdfpioq.ziwgrbydnjojekxy(var67) != 1035460082) {
                                                         break label327;
                                                     }
@@ -5345,7 +5361,7 @@ public final class LongJump extends Module {
                                                     var67 ^= 260086423;
                                                     LongJump var12 = this;
                                                     byte var42 = (byte)(1211523369 ^ var67);
-                                                    var12.f1451 = (boolean)var42;
+                                                    var12.f1451 = (var42 != 0);
                                                     if (xrwijzytesdfpioq.ziwgrbydnjojekxy(var67) != 1102252362) {
                                                         break label327;
                                                     }
@@ -5389,7 +5405,7 @@ public final class LongJump extends Module {
                                                         LongJump var17 = this;
                                                         ModeSetting var18 = var17.f1439;
                                                         String var53 = osgasowlhn(m1244(), m1228(), var67);
-                                                        byte var19 = var18.is(var53);
+                                                        byte var19 = (byte)((var18.is(var53)) ? 1 : 0);
                                                         if (var19 != (1045913718 ^ var67)) {
                                                             if (xrwijzytesdfpioq.ziwgrbydnjojekxy(var67) != -222624847) {
                                                                 break label332;
@@ -5405,7 +5421,7 @@ public final class LongJump extends Module {
                                                                     var67 = 1514626668 ^ var67;
                                                                     byte var22 = (byte)(1257703431 ^ var67);
                                                                     String var55 = osgasowlhn(m1245(), m1228(), var67);
-                                                                    ChatUtil.print((boolean)var22, var55);
+                                                                    ChatUtil.print((var22 != 0), var55);
                                                                     if (xrwijzytesdfpioq.ziwgrbydnjojekxy(var67)
                                                                         == 1471692850) {
                                                                         var67 = 675164353 ^ var67;
@@ -5471,7 +5487,7 @@ public final class LongJump extends Module {
                                                         LongJump var24 = this;
                                                         ModeSetting var25 = var24.f1439;
                                                         String var56 = osgasowlhn(m1243(), m1228(), var67);
-                                                        byte var26 = var25.is(var56);
+                                                        byte var26 = (byte)((var25.is(var56)) ? 1 : 0);
                                                         if (var26 != (1741726805 ^ var67)) {
                                                             if (xrwijzytesdfpioq.ziwgrbydnjojekxy(var67) != 1048912555) {
                                                                 break label373;
@@ -5812,17 +5828,17 @@ public final class LongJump extends Module {
                     var23 = 1169919085 ^ var23;
                     LongJump var10 = this;
                     byte var16 = (byte)(143521618 ^ var23);
-                    var10.f1449 = (boolean)var16;
+                    var10.f1449 = (var16 != 0);
                     if (xrwijzytesdfpioq.ziwgrbydnjojekxy(var23) == 1148172944) {
                         var23 = 1113053886 ^ var23;
                         LongJump var11 = this;
                         byte var17 = (byte)(1255812588 ^ var23);
-                        var11.f1450 = (boolean)var17;
+                        var11.f1450 = (var17 != 0);
                         if (xrwijzytesdfpioq.ziwgrbydnjojekxy(var23) == 1456566114) {
                             var23 = 1588470362 ^ var23;
                             LongJump var12 = this;
                             byte var18 = (byte)(343150518 ^ var23);
-                            var12.f1451 = (boolean)var18;
+                            var12.f1451 = (var18 != 0);
                             if (xrwijzytesdfpioq.ziwgrbydnjojekxy(var23) != -1549763152) {
                                 do {
                                     while (xrwijzytesdfpioq.ziwgrbydnjojekxy(var23) != -1549763152) {
@@ -6145,7 +6161,7 @@ public final class LongJump extends Module {
                             var22 ^= 1922925951;
                             ItemStack var14 = var4;
                             Item var15 = var14.getItem();
-                            byte var16 = var15 instanceof ItemFireball;
+                            byte var16 = (byte)((var15 instanceof ItemFireball) ? 1 : 0);
                             if (var16 != (352633093 ^ var22)) {
                                 if (xrwijzytesdfpioq.ziwgrbydnjojekxy(var22) != -1473902552) {
                                     do {
@@ -6319,7 +6335,7 @@ public final class LongJump extends Module {
                                         Minecraft var5 = mc;
                                         GameSettings var6 = var5.gameSettings;
                                         KeyBinding var7 = var6.keyBindBack;
-                                        byte var8 = var7.isKeyDown();
+                                        byte var8 = (byte)((var7.isKeyDown()) ? 1 : 0);
                                         if (var8 != (1064450780 ^ var70)) {
                                             if (xrwijzytesdfpioq.ziwgrbydnjojekxy(var70) != -74328351) {
                                                 break label363;
@@ -6336,7 +6352,7 @@ public final class LongJump extends Module {
                                                 Minecraft var11 = mc;
                                                 GameSettings var12 = var11.gameSettings;
                                                 KeyBinding var13 = var12.keyBindRight;
-                                                byte var14 = var13.isKeyDown();
+                                                byte var14 = (byte)((var13.isKeyDown()) ? 1 : 0);
                                                 if (var14 != (2019558999 ^ var70)) {
                                                     if (xrwijzytesdfpioq.ziwgrbydnjojekxy(var70) != -1023397189) {
                                                         break label316;
@@ -6359,7 +6375,7 @@ public final class LongJump extends Module {
                                                 Minecraft var17 = mc;
                                                 GameSettings var18 = var17.gameSettings;
                                                 KeyBinding var19 = var18.keyBindLeft;
-                                                byte var20 = var19.isKeyDown();
+                                                byte var20 = (byte)((var19.isKeyDown()) ? 1 : 0);
                                                 if (var20 == (695492104 ^ var70)) {
                                                     var70 = 240540903 ^ var70;
                                                     break label378;
@@ -6421,7 +6437,7 @@ public final class LongJump extends Module {
                                             Minecraft var30 = mc;
                                             GameSettings var31 = var30.gameSettings;
                                             KeyBinding var32 = var31.keyBindForward;
-                                            byte var33 = var32.isKeyDown();
+                                            byte var33 = (byte)((var32.isKeyDown()) ? 1 : 0);
                                             label337:
                                             if (var33 != (445773743 ^ var70)) {
                                                 if (xrwijzytesdfpioq.ziwgrbydnjojekxy(var70) != -728777352) {
@@ -6432,7 +6448,7 @@ public final class LongJump extends Module {
                                                 Minecraft var46 = mc;
                                                 GameSettings var47 = var46.gameSettings;
                                                 KeyBinding var48 = var47.keyBindRight;
-                                                byte var49 = var48.isKeyDown();
+                                                byte var49 = (byte)((var48.isKeyDown()) ? 1 : 0);
                                                 if (var49 != (1758500873 ^ var70)) {
                                                     if (xrwijzytesdfpioq.ziwgrbydnjojekxy(var70) != 1183105099) {
                                                         break label337;
@@ -6469,7 +6485,7 @@ public final class LongJump extends Module {
                                                 Minecraft var52 = mc;
                                                 GameSettings var53 = var52.gameSettings;
                                                 KeyBinding var54 = var53.keyBindLeft;
-                                                byte var55 = var54.isKeyDown();
+                                                byte var55 = (byte)((var54.isKeyDown()) ? 1 : 0);
                                                 if (var55 == (772855811 ^ var70)) {
                                                     var70 = m1246(var70, 154327788);
                                                     break label378;
@@ -6592,7 +6608,7 @@ public final class LongJump extends Module {
                                                     Minecraft var34 = mc;
                                                     GameSettings var35 = var34.gameSettings;
                                                     KeyBinding var36 = var35.keyBindRight;
-                                                    byte var37 = var36.isKeyDown();
+                                                    byte var37 = (byte)((var36.isKeyDown()) ? 1 : 0);
                                                     if (var37 != (1046753745 ^ var70)) {
                                                         if (xrwijzytesdfpioq.ziwgrbydnjojekxy(var70) != -215904631) {
                                                             do {
@@ -6641,7 +6657,7 @@ public final class LongJump extends Module {
                                                     Minecraft var40 = mc;
                                                     GameSettings var41 = var40.gameSettings;
                                                     KeyBinding var42 = var41.keyBindLeft;
-                                                    byte var43 = var42.isKeyDown();
+                                                    byte var43 = (byte)((var42.isKeyDown()) ? 1 : 0);
                                                     if (var43 != (2097195429 ^ var70)) {
                                                         if (xrwijzytesdfpioq.ziwgrbydnjojekxy(var70) == -402305749) {
                                                             var70 ^= 1255798253;
@@ -6829,11 +6845,11 @@ public final class LongJump extends Module {
             var16 = 957556858 ^ var16;
             LongJump var1 = this;
             byte var2 = (byte)(1892451871 ^ var16);
-            var1.f1451 = (boolean)var2;
+            var1.f1451 = (var2 != 0);
             if (xrwijzytesdfpioq.ziwgrbydnjojekxy(var16) == -2040254213) {
                 var16 ^= 1415168515;
                 Minecraft var3 = mc;
-                byte var4 = var3.isCallingFromMinecraftThread();
+                byte var4 = (byte)((var3.isCallingFromMinecraftThread()) ? 1 : 0);
                 if (var4 == (613762076 ^ var16)) {
                     if (xrwijzytesdfpioq.ziwgrbydnjojekxy(var16) == 615129313) {
                         var16 ^= 360531973;
@@ -6933,7 +6949,7 @@ public final class LongJump extends Module {
                     var14 ^= 547804993;
                     LongJump var6 = this;
                     PacketUtils.BlockHandle var7 = var6.f1456;
-                    byte var8 = var7.isActive();
+                    byte var8 = (byte)((var7.isActive()) ? 1 : 0);
                     if (var8 != (710340642 ^ var14)) {
                         var14 = m1246(var14, 1281403010);
                         return;

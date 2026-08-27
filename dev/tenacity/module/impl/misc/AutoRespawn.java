@@ -32,7 +32,7 @@ public final class AutoRespawn extends Module {
                     var11 ^= 268723452;
                     Minecraft var5 = mc;
                     EntityPlayerSP var6 = var5.thePlayer;
-                    byte var7 = var6.isDead;
+                    byte var7 = (byte)((var6.isDead) ? 1 : 0);
                     if (var7 == (642489870 ^ var11)) {
                         var11 = 1078561134 ^ var11;
                         return;

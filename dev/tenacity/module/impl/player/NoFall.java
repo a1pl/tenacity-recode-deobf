@@ -26,13 +26,13 @@ import net.minecraft.util.BlockPos;
 import thpirxhcgbnlbfjy.xrwijzytesdfpioq;
 
 public final class NoFall extends Module {
-    private final ModeSetting f2640;
+    private ModeSetting f2640;
     private double f2641;
     private boolean f2642;
     private double f2643;
     private boolean f2644;
     private boolean f2645;
-    private final TimerUtil f2646;
+    private TimerUtil f2646;
     private static int f2647;
     private transient int f2648;
     private static byte[] f2649 = m2723();
@@ -103,7 +103,7 @@ public final class NoFall extends Module {
         }
     }
 
-    @Override
+
     public void onGroundEvent(Vec3 par0) {
         int var99 = 1179423682 ^ 1581147579 ^ 2140615167;
         if (xrwijzytesdfpioq.ziwgrbydnjojekxy(var99) == 1059994675) {
@@ -174,7 +174,7 @@ public final class NoFall extends Module {
 
                                                                             var99 = 681592932 ^ var99;
                                                                             NoFall var21 = this;
-                                                                            byte var22 = var21.m2722();
+                                                                            byte var22 = (byte)((var21.m2722()) ? 1 : 0);
                                                                             if (var22 == (593598271 ^ var99)) {
                                                                                 var99 = 316109186 ^ var99;
                                                                                 return;
@@ -224,7 +224,7 @@ public final class NoFall extends Module {
                                                                                     String var89 = deqzugwyqs(
                                                                                         m2727(), var99
                                                                                     );
-                                                                                    byte var67 = var66.equals(var89);
+                                                                                    byte var67 = (byte)((var66.equals(var89)) ? 1 : 0);
                                                                                     if (var67 != (1249900020 ^ var99)) {
                                                                                         if (xrwijzytesdfpioq.ziwgrbydnjojekxy(
                                                                                                 var99
@@ -375,7 +375,7 @@ public final class NoFall extends Module {
                                                                                     String var91 = deqzugwyqs(
                                                                                         m2725(), var99
                                                                                     );
-                                                                                    byte var73 = var72.equals(var91);
+                                                                                    byte var73 = (byte)((var72.equals(var91)) ? 1 : 0);
                                                                                     if (var73 != (1332135986 ^ var99)) {
                                                                                         if (xrwijzytesdfpioq.ziwgrbydnjojekxy(
                                                                                                 var99
@@ -477,7 +477,7 @@ public final class NoFall extends Module {
                                                                                     String var90 = deqzugwyqs(
                                                                                         m2726(), var99
                                                                                     );
-                                                                                    byte var70 = var69.equals(var90);
+                                                                                    byte var70 = (byte)((var69.equals(var90)) ? 1 : 0);
                                                                                     if (var70 != (823104899 ^ var99)) {
                                                                                         if (xrwijzytesdfpioq.ziwgrbydnjojekxy(
                                                                                                 var99
@@ -570,7 +570,7 @@ public final class NoFall extends Module {
                                                                                     String var77 = deqzugwyqs(
                                                                                         m2724(), var99
                                                                                     );
-                                                                                    byte var30 = var29.equals(var77);
+                                                                                    byte var30 = (byte)((var29.equals(var77)) ? 1 : 0);
                                                                                     if (var30 != (1331809084 ^ var99)) {
                                                                                         if (xrwijzytesdfpioq.ziwgrbydnjojekxy(
                                                                                                 var99
@@ -642,7 +642,7 @@ public final class NoFall extends Module {
                                                                                     byte var88 = (byte)(
                                                                                         2140916295 ^ var99
                                                                                     );
-                                                                                    var64.setOnGround((boolean)var88);
+                                                                                    var64.setOnGround((var88 != 0));
                                                                                     if (xrwijzytesdfpioq.ziwgrbydnjojekxy(
                                                                                             var99
                                                                                         )
@@ -722,7 +722,7 @@ public final class NoFall extends Module {
                                                                                             270404574 ^ var99
                                                                                         );
                                                                                         var61.setOnGround(
-                                                                                            (boolean)var86
+                                                                                            (var86 != 0)
                                                                                         );
                                                                                         if (xrwijzytesdfpioq.ziwgrbydnjojekxy(
                                                                                                 var99
@@ -771,7 +771,7 @@ public final class NoFall extends Module {
                                                                                         1836209524 ^ var99
                                                                                     );
                                                                                     C03PacketPlayer var65 = new C03PacketPlayer(
-                                                                                        (boolean)var96
+                                                                                        (var96 != 0)
                                                                                     );
                                                                                     PacketUtils.sendPacket(var65);
                                                                                     if (xrwijzytesdfpioq.ziwgrbydnjojekxy(
@@ -892,7 +892,7 @@ public final class NoFall extends Module {
                                                                                     }
 
                                                                                     NoFall var33 = this;
-                                                                                    byte var34 = var33.f2645;
+                                                                                    byte var34 = (byte)((var33.f2645) ? 1 : 0);
                                                                                     if (var34 != (51276723 ^ var99)) {
                                                                                         if (xrwijzytesdfpioq.ziwgrbydnjojekxy(
                                                                                                 var99
@@ -951,7 +951,7 @@ public final class NoFall extends Module {
                                                                                             byte var83 = (byte)(
                                                                                                 1244718881 ^ var99
                                                                                             );
-                                                                                            var55.f2645 = (boolean)var83;
+                                                                                            var55.f2645 = (var83 != 0);
                                                                                             if (xrwijzytesdfpioq.ziwgrbydnjojekxy(
                                                                                                     var99
                                                                                                 )
@@ -1109,9 +1109,11 @@ public final class NoFall extends Module {
 
                                                                                         var99 = 2121630902 ^ var99;
                                                                                         AxisAlignedBB var47 = var12;
-                                                                                        byte var48 = PlayerUtils.checkInWater(
+                                                                                        byte var48 = (byte)((PlayerUtils.checkInWater(
                                                                                             var47
-                                                                                        );
+                                                                                        )) ? 1 : 0);
+
+
                                                                                         if (var48
                                                                                             == (1433463762 ^ var99)) {
                                                                                             if (xrwijzytesdfpioq.ziwgrbydnjojekxy(
@@ -1137,7 +1139,7 @@ public final class NoFall extends Module {
                                                                                             byte var80 = (byte)(
                                                                                                 1267848953 ^ var99
                                                                                             );
-                                                                                            var51.f2645 = (boolean)var80;
+                                                                                            var51.f2645 = (var80 != 0);
                                                                                             if (xrwijzytesdfpioq.ziwgrbydnjojekxy(
                                                                                                     var99
                                                                                                 )
@@ -1610,7 +1612,7 @@ public final class NoFall extends Module {
         }
     }
 
-    @Override
+
     public void onBoundingBoxEvent(BoundingBoxEvent par0) {
         int var44;
         label75: {
@@ -1620,7 +1622,7 @@ public final class NoFall extends Module {
                 NoFall var2 = this;
                 ModeSetting var17 = var2.f2640;
                 String var3 = deqzugwyqs(m2728(), var44);
-                byte var18 = var17.is(var3);
+                byte var18 = (byte)((var17.is(var3)) ? 1 : 0);
                 if (var18 == (1361186361 ^ var44)) {
                     var44 = m2730(var44, 426422484);
                     return;
@@ -1736,7 +1738,7 @@ public final class NoFall extends Module {
         if (xrwijzytesdfpioq.ziwgrbydnjojekxy(var18) == 1265327171) {
             var18 = 804264115 ^ var18;
             TickEvent var2 = par0;
-            byte var5 = var2.isPre();
+            byte var5 = (byte)((var2.isPre()) ? 1 : 0);
             if (var5 == (1184723771 ^ var18)) {
                 var18 = 1289303742 ^ var18;
             } else {
@@ -1747,7 +1749,7 @@ public final class NoFall extends Module {
                             NoFall var6 = this;
                             ModeSetting var7 = var6.f2640;
                             String var3 = deqzugwyqs(m2729(), var18);
-                            byte var8 = var7.is(var3);
+                            byte var8 = (byte)((var7.is(var3)) ? 1 : 0);
                             if (var8 == (2130967250 ^ var18)) {
                                 var18 = 1967636311 ^ var18;
                                 return;
@@ -1765,7 +1767,7 @@ public final class NoFall extends Module {
 
                             var18 = 300242394 ^ var18;
                             NoFall var9 = this;
-                            byte var10 = var9.f2645;
+                            byte var10 = (byte)((var9.f2645) ? 1 : 0);
                             if (var10 == (1860611848 ^ var18)) {
                                 while (true) {
                                     switch (xrwijzytesdfpioq.yepwdmrfzvverunt(var18)) {
@@ -1789,7 +1791,7 @@ public final class NoFall extends Module {
 
                             var18 ^= 391102467;
                             byte var4 = (byte)(2041147146 ^ var18);
-                            C03PacketPlayer var11 = new C03PacketPlayer((boolean)var4);
+                            C03PacketPlayer var11 = new C03PacketPlayer((var4 != 0));
                             PacketUtils.sendPacketNoEvent(var11);
                             if (xrwijzytesdfpioq.ziwgrbydnjojekxy(var18) != -850692005) {
                                 break label128;
@@ -1879,7 +1881,7 @@ public final class NoFall extends Module {
             if (var13 < (1908214716 ^ var42)) {
                 if (xrwijzytesdfpioq.ziwgrbydnjojekxy(var42) == -1914151453) {
                     var42 = 1745333862 ^ var42;
-                    return (boolean)((byte)(431662554 ^ var42));
+                    return (((byte)(431662554 ^ var42)) != 0);
                 }
 
                 while (true) {
@@ -1928,7 +1930,7 @@ public final class NoFall extends Module {
                                     int var31 = var30 + var36;
                                     if (var15 >= var31) {
                                         var42 = m2730(var42, 239010949);
-                                        return (boolean)((byte)(1784909965 ^ var42));
+                                        return (((byte)(1784909965 ^ var42)) != 0);
                                     }
 
                                     if (xrwijzytesdfpioq.ziwgrbydnjojekxy(var42) != 585408579) {
@@ -1957,11 +1959,11 @@ public final class NoFall extends Module {
                                     EntityPlayerSP var35 = var34.thePlayer;
                                     AxisAlignedBB var37 = var9;
                                     List var23 = var22.getCollidingBoundingBoxes(var35, var37);
-                                    byte var24 = var23.isEmpty();
+                                    byte var24 = (byte)((var23.isEmpty()) ? 1 : 0);
                                     if (var24 == (1062863535 ^ var42)) {
                                         if (xrwijzytesdfpioq.ziwgrbydnjojekxy(var42) == -87026311) {
                                             var42 = 1470874078 ^ var42;
-                                            return (boolean)((byte)(1760674672 ^ var42));
+                                            return (((byte)(1760674672 ^ var42)) != 0);
                                         }
 
                                         do {

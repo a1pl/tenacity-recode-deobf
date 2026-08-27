@@ -24,7 +24,7 @@ import thpirxhcgbnlbfjy.xrwijzytesdfpioq;
 
 public final class C448 extends C73 {
     private static final int f2814 = -8008;
-    private final C61 f2815;
+    private C61 f2815;
     private EntityOtherPlayerMP f2816;
     private static int f2817;
     private transient int f2818;

@@ -54,7 +54,7 @@ public class TeamUtils {
             Entity var1 = par0;
             if (var1 == null) {
                 var12 = m1609(var12, 1927089723);
-                return (boolean)((byte)(1159074860 ^ var12));
+                return (((byte)(1159074860 ^ var12)) != 0);
             }
 
             if (xrwijzytesdfpioq.ziwgrbydnjojekxy(var12) == -1101475655) {
@@ -72,7 +72,7 @@ public class TeamUtils {
 
                 if (xrwijzytesdfpioq.ziwgrbydnjojekxy(var12) == 1301980785) {
                     var12 = 1822769378 ^ var12;
-                    return (boolean)((byte)(1159074860 ^ var12));
+                    return (((byte)(1159074860 ^ var12)) != 0);
                 }
             }
         }
@@ -792,7 +792,7 @@ public class TeamUtils {
                             }
 
                             var26 ^= 1224031673;
-                            byte var16 = var15.equals(var23);
+                            byte var16 = (byte)((var15.equals(var23)) ? 1 : 0);
                             if (var16 != (1742790372 ^ var26)) {
                                 if (xrwijzytesdfpioq.ziwgrbydnjojekxy(var26) == 1057421091) {
                                     var26 ^= 145412493;
@@ -831,7 +831,7 @@ public class TeamUtils {
                                             }
 
                                             var26 = m1609(var26, 1370395249);
-                                            return (boolean)var17;
+                                            return (var17 != 0);
                                         }
                                     }
                                 }
@@ -874,7 +874,7 @@ public class TeamUtils {
                     byte var43 = (byte)(1045985928 ^ var26);
                     if (xrwijzytesdfpioq.ziwgrbydnjojekxy(var26) == -222047167) {
                         var26 = 1268051926 ^ var26;
-                        return (boolean)var43;
+                        return (var43 != 0);
                     }
                 }
 
@@ -950,7 +950,7 @@ public class TeamUtils {
                         if (var1 == var94) {
                             if (xrwijzytesdfpioq.ziwgrbydnjojekxy(var109) == 870238090) {
                                 var109 = 135442031 ^ var109;
-                                return (boolean)((byte)(1315534495 ^ var109));
+                                return (((byte)(1315534495 ^ var109)) != 0);
                             }
                         } else {
                             label600: {
@@ -969,7 +969,7 @@ public class TeamUtils {
                                                                 NetHandlerPlayClient var17 = var16.getNetHandler();
                                                                 if (var17 == null) {
                                                                     var109 = m1609(var109, 206979090);
-                                                                    return (boolean)((byte)(1771905564 ^ var109));
+                                                                    return (((byte)(1771905564 ^ var109)) != 0);
                                                                 }
 
                                                                 if (xrwijzytesdfpioq.ziwgrbydnjojekxy(var109)
@@ -1001,7 +1001,7 @@ public class TeamUtils {
                                                                     }
 
                                                                     var109 = 1397979856 ^ var109;
-                                                                    return (boolean)((byte)(1771905564 ^ var109));
+                                                                    return (((byte)(1771905564 ^ var109)) != 0);
                                                                 }
 
                                                                 var109 = 724668451 ^ var109;
@@ -1124,7 +1124,7 @@ public class TeamUtils {
                                                                         Minecraft var35 = f1797;
                                                                         EntityPlayerSP var36 = var35.thePlayer;
                                                                         Team var37 = var36.getTeam();
-                                                                        byte var38 = var37 instanceof ScorePlayerTeam;
+                                                                        byte var38 = (byte)((var37 instanceof ScorePlayerTeam) ? 1 : 0);
                                                                         if (var38 != (914417333 ^ var109)) {
                                                                             if (xrwijzytesdfpioq.ziwgrbydnjojekxy(
                                                                                     var109
@@ -1164,7 +1164,7 @@ public class TeamUtils {
                                                                         var109 ^= 10016898;
                                                                         EntityPlayer var44 = par0;
                                                                         Team var45 = var44.getTeam();
-                                                                        byte var46 = var45 instanceof ScorePlayerTeam;
+                                                                        byte var46 = (byte)((var45 instanceof ScorePlayerTeam) ? 1 : 0);
                                                                         if (var46 != (2095573504 ^ var109)) {
                                                                             if (xrwijzytesdfpioq.ziwgrbydnjojekxy(
                                                                                     var109
@@ -1245,7 +1245,7 @@ public class TeamUtils {
                                                                             var109 ^= 55831230;
                                                                             ScorePlayerTeam var81 = var3;
                                                                             ScorePlayerTeam var102 = var4;
-                                                                            byte var82 = var81.isSameTeam(var102);
+                                                                            byte var82 = (byte)((var81.isSameTeam(var102)) ? 1 : 0);
                                                                             if (var82 == (790648161 ^ var109)) {
                                                                                 while (true) {
                                                                                     switch (xrwijzytesdfpioq.yepwdmrfzvverunt(
@@ -1258,9 +1258,11 @@ public class TeamUtils {
                                                                                             String var84 = var83.getRegisteredName();
                                                                                             ScorePlayerTeam var103 = var4;
                                                                                             String var104 = var103.getRegisteredName();
-                                                                                            byte var85 = var84.equals(
+                                                                                            byte var85 = (byte)((var84.equals(
                                                                                                 var104
-                                                                                            );
+                                                                                            )) ? 1 : 0);
+
+
                                                                                             if (var85
                                                                                                 == (1049224657 ^ var109)
                                                                                                 )
@@ -1271,9 +1273,11 @@ public class TeamUtils {
                                                                                                 String var87 = var86.getColorPrefix();
                                                                                                 ScorePlayerTeam var105 = var4;
                                                                                                 String var106 = var105.getColorPrefix();
-                                                                                                byte var88 = var87.equals(
+                                                                                                byte var88 = (byte)((var87.equals(
                                                                                                     var106
-                                                                                                );
+                                                                                                )) ? 1 : 0);
+
+
                                                                                                 if (var88
                                                                                                     != (
                                                                                                         1120436384
@@ -1285,10 +1289,13 @@ public class TeamUtils {
                                                                                                         == 373556482) {
                                                                                                         var109 = 460748806
                                                                                                             ^ var109;
-                                                                                                        return (boolean)((byte)(
+                                                                                                        return (((byte)(
                                                                                                             1505687719
                                                                                                                 ^ var109
-                                                                                                        ));
+                                                                                                        )) != 0);
+
+
+
                                                                                                     }
 
                                                                                                     while (true) {
@@ -1336,20 +1343,26 @@ public class TeamUtils {
                                                                                                     )) {
                                                                                                         case 23346174:
                                                                                                             var109 ^= 885966056;
-                                                                                                            return (boolean)((byte)(
+                                                                                                            return (((byte)(
                                                                                                                 1980122184
                                                                                                                     ^ var109
-                                                                                                            ));
+                                                                                                            )) != 0);
+
+
+
                                                                                                         case 557836008:
                                                                                                             break;
                                                                                                         case 1131330736:
                                                                                                         default:
                                                                                                             break label574;
                                                                                                         case 1820892925:
-                                                                                                            return (boolean)((byte)(
+                                                                                                            return (((byte)(
                                                                                                                 1980122184
                                                                                                                     ^ var109
-                                                                                                            ));
+                                                                                                            )) != 0);
+
+
+
                                                                                                     }
                                                                                                 }
                                                                                             }
@@ -1360,9 +1373,11 @@ public class TeamUtils {
                                                                                                 == -196137335) {
                                                                                                 var109 = 1449502478
                                                                                                     ^ var109;
-                                                                                                return (boolean)((byte)(
+                                                                                                return (((byte)(
                                                                                                     1760314078 ^ var109
-                                                                                                ));
+                                                                                                )) != 0);
+
+
                                                                                             }
                                                                                             break label601;
                                                                                         case 932947511:
@@ -1379,9 +1394,11 @@ public class TeamUtils {
                                                                                 )
                                                                                 == 2030217993) {
                                                                                 var109 = 257303191 ^ var109;
-                                                                                return (boolean)((byte)(
+                                                                                return (((byte)(
                                                                                     544634871 ^ var109
-                                                                                ));
+                                                                                )) != 0);
+
+
                                                                             }
                                                                             break label569;
                                                                         }
@@ -1449,18 +1466,22 @@ public class TeamUtils {
                                                                             )) {
                                                                                 case 133269160:
                                                                                     var109 ^= 2129958599;
-                                                                                    return (boolean)((byte)(
+                                                                                    return (((byte)(
                                                                                         815321168 ^ var109
-                                                                                    ));
+                                                                                    )) != 0);
+
+
                                                                                 case 318091139:
                                                                                 default:
                                                                                     break label568;
                                                                                 case 688594874:
                                                                                     break;
                                                                                 case 1307628041:
-                                                                                    return (boolean)((byte)(
+                                                                                    return (((byte)(
                                                                                         815321168 ^ var109
-                                                                                    ));
+                                                                                    )) != 0);
+
+
                                                                             }
                                                                         }
                                                                     }
@@ -1479,15 +1500,19 @@ public class TeamUtils {
                                                                             )) {
                                                                                 case 146049249:
                                                                                     var109 ^= 1875756078;
-                                                                                    return (boolean)((byte)(
+                                                                                    return (((byte)(
                                                                                         815321168 ^ var109
-                                                                                    ));
+                                                                                    )) != 0);
+
+
                                                                                 case 197969794:
                                                                                     break;
                                                                                 case 704094784:
-                                                                                    return (boolean)((byte)(
+                                                                                    return (((byte)(
                                                                                         815321168 ^ var109
-                                                                                    ));
+                                                                                    )) != 0);
+
+
                                                                                 case 1217899920:
                                                                                 default:
                                                                                     break label570;
@@ -1522,7 +1547,7 @@ public class TeamUtils {
                                                                     String var63 = var9;
                                                                     if (var63 == null) {
                                                                         var109 = m1609(var109, 855454583);
-                                                                        return (boolean)((byte)(815321168 ^ var109));
+                                                                        return (((byte)(815321168 ^ var109)) != 0);
                                                                     }
 
                                                                     if (xrwijzytesdfpioq.ziwgrbydnjojekxy(var109)
@@ -1531,7 +1556,7 @@ public class TeamUtils {
                                                                         String var64 = var10;
                                                                         if (var64 == null) {
                                                                             var109 = m1609(var109, 1114198322);
-                                                                            return (boolean)((byte)(815321168 ^ var109));
+                                                                            return (((byte)(815321168 ^ var109)) != 0);
                                                                         }
 
                                                                         if (xrwijzytesdfpioq.ziwgrbydnjojekxy(var109)
@@ -1604,9 +1629,11 @@ public class TeamUtils {
                                                                                         )
                                                                                         == 580955859) {
                                                                                         var109 = 1597119391 ^ var109;
-                                                                                        return (boolean)((byte)(
+                                                                                        return (((byte)(
                                                                                             996544068 ^ var109
-                                                                                        ));
+                                                                                        )) != 0);
+
+
                                                                                     }
                                                                                     break label570;
                                                                                 }
@@ -1659,16 +1686,16 @@ public class TeamUtils {
                                                                         var109 = 1138250607 ^ var109;
                                                                         String var77 = var13;
                                                                         String var101 = var14;
-                                                                        byte var78 = m1603(var77, var101);
+                                                                        byte var78 = (byte)((m1603(var77, var101)) ? 1 : 0);
                                                                         if (var78 == (888338714 ^ var109)) {
                                                                             var109 = m1609(var109, 74066250);
-                                                                            return (boolean)((byte)(815321168 ^ var109));
+                                                                            return (((byte)(815321168 ^ var109)) != 0);
                                                                         }
 
                                                                         if (xrwijzytesdfpioq.ziwgrbydnjojekxy(var109)
                                                                             == -1483224879) {
                                                                             var109 = 655438610 ^ var109;
-                                                                            return (boolean)((byte)(333695497 ^ var109));
+                                                                            return (((byte)(333695497 ^ var109)) != 0);
                                                                         }
                                                                         break label568;
                                                                     }
@@ -1962,7 +1989,7 @@ public class TeamUtils {
                         if (var1 == var33) {
                             if (xrwijzytesdfpioq.ziwgrbydnjojekxy(var50) == 104251345) {
                                 var50 = 131403153 ^ var50;
-                                return (boolean)((byte)(655612522 ^ var50));
+                                return (((byte)(655612522 ^ var50)) != 0);
                             }
                             break label175;
                         }
@@ -1973,7 +2000,7 @@ public class TeamUtils {
                         if (var10 == null) {
                             if (xrwijzytesdfpioq.ziwgrbydnjojekxy(var50) == -1818086576) {
                                 var50 = 455286363 ^ var50;
-                                return (boolean)((byte)(156719153 ^ var50));
+                                return (((byte)(156719153 ^ var50)) != 0);
                             }
                         } else {
                             var50 = 1648755376 ^ var50;
@@ -1993,7 +2020,7 @@ public class TeamUtils {
                             if (var15 == null) {
                                 if (xrwijzytesdfpioq.ziwgrbydnjojekxy(var50) == -643823192) {
                                     var50 = 1469366477 ^ var50;
-                                    return (boolean)((byte)(1285603832 ^ var50));
+                                    return (((byte)(1285603832 ^ var50)) != 0);
                                 }
                                 break label176;
                             }
@@ -2027,10 +2054,10 @@ public class TeamUtils {
                                         default:
                                             break label176;
                                         case 201410842:
-                                            return (boolean)((byte)(186892741 ^ var50));
+                                            return (((byte)(186892741 ^ var50)) != 0);
                                         case 219611899:
                                             var50 ^= 1904046119;
-                                            return (boolean)((byte)(186892741 ^ var50));
+                                            return (((byte)(186892741 ^ var50)) != 0);
                                         case 1510283420:
                                     }
                                 }
@@ -2048,7 +2075,7 @@ public class TeamUtils {
                             if (var21 < var37) {
                                 if (xrwijzytesdfpioq.ziwgrbydnjojekxy(var50) == -1539072536) {
                                     var50 ^= 531346040;
-                                    return (boolean)((byte)(186892741 ^ var50));
+                                    return (((byte)(186892741 ^ var50)) != 0);
                                 }
                                 break label176;
                             }
@@ -2081,7 +2108,7 @@ public class TeamUtils {
                                     EntityLivingBase var26 = var7;
                                     if (var26 == null) {
                                         var50 = m1609(var50, 1196467173);
-                                        return (boolean)((byte)(1031186442 ^ var50));
+                                        return (((byte)(1031186442 ^ var50)) != 0);
                                     }
 
                                     if (xrwijzytesdfpioq.ziwgrbydnjojekxy(var50) == -785358981) {
@@ -2214,7 +2241,7 @@ public class TeamUtils {
         int var4 = 228182247 ^ 1548533496 ^ 799260527;
         if (xrwijzytesdfpioq.ziwgrbydnjojekxy(var4) == -206156925) {
             var4 = 566396572 ^ var4;
-            return (boolean)((byte)(1605652460 ^ var4));
+            return (((byte)(1605652460 ^ var4)) != 0);
         }
 
         while (true) {

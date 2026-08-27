@@ -28,9 +28,9 @@ import net.minecraft.util.EnumChatFormatting;
 import thpirxhcgbnlbfjy.xrwijzytesdfpioq;
 
 public class HackerDetector extends Module {
-    private final DetectionManager f1072;
-    private final TimerUtil f1073;
-    private final MultipleBoolSetting f1074;
+    private DetectionManager f1072;
+    private TimerUtil f1073;
+    private MultipleBoolSetting f1074;
     private static int f1075;
     private transient int f1076;
     private static String[] f1077 = new String[19];
@@ -144,7 +144,7 @@ public class HackerDetector extends Module {
                                                     label403:
                                                     while (true) {
                                                         Iterator var19 = var7;
-                                                        byte var20 = var19.hasNext();
+                                                        byte var20 = (byte)((var19.hasNext()) ? 1 : 0);
                                                         if (var20 == (1109722528 ^ var81)) {
                                                             while (true) {
                                                                 switch (xrwijzytesdfpioq.yepwdmrfzvverunt(var81)) {
@@ -200,7 +200,7 @@ public class HackerDetector extends Module {
 
                                                         var81 = 1868945439 ^ var81;
                                                         Entity var24 = var8;
-                                                        byte var25 = var24 instanceof EntityPlayer;
+                                                        byte var25 = (byte)((var24 instanceof EntityPlayer) ? 1 : 0);
                                                         if (var25 == (1939743152 ^ var81)) {
                                                             label380:
                                                             while (true) {
@@ -271,7 +271,7 @@ public class HackerDetector extends Module {
                                                                 label397:
                                                                 while (true) {
                                                                     Iterator var33 = var10;
-                                                                    byte var34 = var33.hasNext();
+                                                                    byte var34 = (byte)((var33.hasNext()) ? 1 : 0);
                                                                     if (var34 == (1595996283 ^ var81)) {
                                                                         while (true) {
                                                                             switch (xrwijzytesdfpioq.yepwdmrfzvverunt(
@@ -312,7 +312,7 @@ public class HackerDetector extends Module {
                                                                     Detection var51 = var11;
                                                                     String var52 = var51.getName();
                                                                     BooleanSetting var40 = var39.getSetting(var52);
-                                                                    byte var41 = var40.isEnabled();
+                                                                    byte var41 = (byte)((var40.isEnabled()) ? 1 : 0);
                                                                     if (var41 != (1927090478 ^ var81)) {
                                                                         if (xrwijzytesdfpioq.ziwgrbydnjojekxy(var81)
                                                                             != -1763145357) {
@@ -336,7 +336,7 @@ public class HackerDetector extends Module {
                                                                         var81 ^= 501985454;
                                                                         Detection var42 = var11;
                                                                         EntityPlayer var53 = var9;
-                                                                        byte var43 = var42.runCheck(var53);
+                                                                        byte var43 = (byte)((var42.runCheck(var53)) ? 1 : 0);
                                                                         if (var43 != (1865851264 ^ var81)) {
                                                                             if (xrwijzytesdfpioq.ziwgrbydnjojekxy(var81)
                                                                                 != 2041908227) {

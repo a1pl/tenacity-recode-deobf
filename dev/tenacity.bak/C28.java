@@ -27,8 +27,8 @@ import thpirxhcgbnlbfjy.xrwijzytesdfpioq;
 public class C28 {
     public static final int PROTOCOL_VERSION = 47;
     private static final C28 f116;
-    private final Logger f117;
-    private final CompletableFuture<Void> f118;
+    private Logger f117;
+    private CompletableFuture<Void> f118;
     private ExecutorService f119;
     private EventLoop f120;
     private File f121;

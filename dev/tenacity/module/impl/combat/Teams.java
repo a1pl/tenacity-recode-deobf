@@ -49,7 +49,7 @@ public final class Teams extends Module {
                         EntityPlayer var1 = par0;
                         if (var1 == null) {
                             var17 ^= 1852616647;
-                            return (boolean)((byte)(1086635680 ^ var17));
+                            return (((byte)(1086635680 ^ var17)) != 0);
                         }
 
                         if (xrwijzytesdfpioq.ziwgrbydnjojekxy(var17) == 1967164217) {
@@ -89,7 +89,7 @@ public final class Teams extends Module {
                                     Teams var8 = var2;
                                     if (var8 == null) {
                                         var17 = m1254(var17, 1909103067);
-                                        return (boolean)((byte)(719292136 ^ var17));
+                                        return (((byte)(719292136 ^ var17)) != 0);
                                     }
 
                                     if (xrwijzytesdfpioq.ziwgrbydnjojekxy(var17) != -660014694) {
@@ -110,11 +110,11 @@ public final class Teams extends Module {
 
                                     var17 = 1622693380 ^ var17;
                                     Teams var9 = var2;
-                                    byte var10 = var9.isEnabled();
+                                    byte var10 = (byte)((var9.isEnabled()) ? 1 : 0);
                                     if (var10 == (1001212215 ^ var17)) {
                                         if (xrwijzytesdfpioq.ziwgrbydnjojekxy(var17) == -580236871) {
                                             var17 = 292736991 ^ var17;
-                                            return (boolean)((byte)(719292136 ^ var17));
+                                            return (((byte)(719292136 ^ var17)) != 0);
                                         }
                                         break label160;
                                     }
@@ -136,7 +136,7 @@ public final class Teams extends Module {
 
                                 if (xrwijzytesdfpioq.ziwgrbydnjojekxy(var17) == -894092223) {
                                     var17 ^= 2039617832;
-                                    return (boolean)((byte)(1086635680 ^ var17));
+                                    return (((byte)(1086635680 ^ var17)) != 0);
                                 }
                             } else {
                                 label138:
@@ -146,12 +146,12 @@ public final class Teams extends Module {
                                             break;
                                         case 222426509:
                                             var17 ^= 6468685;
-                                            return (boolean)((byte)(1086635680 ^ var17));
+                                            return (((byte)(1086635680 ^ var17)) != 0);
                                         case 1615141080:
                                         default:
                                             break label138;
                                         case 1854813079:
-                                            return (boolean)((byte)(1086635680 ^ var17));
+                                            return (((byte)(1086635680 ^ var17)) != 0);
                                     }
                                 }
                             }
@@ -216,7 +216,7 @@ public final class Teams extends Module {
             EntityLivingBase var1 = par0;
             if (var1 == null) {
                 var17 = 1268230986 ^ var17;
-                return (boolean)((byte)(1898992472 ^ var17));
+                return (((byte)(1898992472 ^ var17)) != 0);
             }
 
             label121: {
@@ -226,7 +226,7 @@ public final class Teams extends Module {
                     EntityPlayerSP var4 = var3.thePlayer;
                     if (var4 == null) {
                         var17 = m1254(var17, 1908749595);
-                        return (boolean)((byte)(1898992472 ^ var17));
+                        return (((byte)(1898992472 ^ var17)) != 0);
                     }
 
                     if (xrwijzytesdfpioq.ziwgrbydnjojekxy(var17) != 128659992) {
@@ -245,7 +245,7 @@ public final class Teams extends Module {
                     if (var6 == null) {
                         if (xrwijzytesdfpioq.ziwgrbydnjojekxy(var17) == 1849608680) {
                             var17 = 2096597605 ^ var17;
-                            return (boolean)((byte)(1898992472 ^ var17));
+                            return (((byte)(1898992472 ^ var17)) != 0);
                         }
                         break label121;
                     }
@@ -274,7 +274,7 @@ public final class Teams extends Module {
                             if (xrwijzytesdfpioq.ziwgrbydnjojekxy(var17) == -1694159046) {
                                 var17 ^= 198521329;
                                 Teams var9 = var2;
-                                byte var10 = var9.isEnabled();
+                                byte var10 = (byte)((var9.isEnabled()) ? 1 : 0);
                                 if (var10 != (1488294934 ^ var17)) {
                                     var17 = m1254(var17, 1047846547);
                                     EntityLivingBase var12 = par0;
@@ -283,7 +283,7 @@ public final class Teams extends Module {
 
                                 if (xrwijzytesdfpioq.ziwgrbydnjojekxy(var17) == -978542414) {
                                     var17 = 921445091 ^ var17;
-                                    return (boolean)((byte)(1851373301 ^ var17));
+                                    return (((byte)(1851373301 ^ var17)) != 0);
                                 }
                             }
 
@@ -302,7 +302,7 @@ public final class Teams extends Module {
                             }
                         } else {
                             var17 = m1254(var17, 1027150610);
-                            return (boolean)((byte)(1851373301 ^ var17));
+                            return (((byte)(1851373301 ^ var17)) != 0);
                         }
                     }
                 }

@@ -41,11 +41,11 @@ public final class C248 extends C73 {
     private static final C61 f1483;
     public static final C297 space;
     public static final C297 auto3rdPerson;
-    private final C297 f1484;
-    private final C97 f1485;
+    private C297 f1484;
+    private C97 f1485;
     private static int f1486;
     private static int f1487;
-    private final C326 f1488;
+    private C326 f1488;
     private boolean f1489;
     private static int f1490;
     private transient int f1491;
@@ -6244,9 +6244,9 @@ public final class C248 extends C73 {
     }
 
     private static class Point {
-        private final double f2413;
-        private final double f2414;
-        private final int f2415;
+        private double f2413;
+        private double f2414;
+        private int f2415;
         private static int f2416;
         private transient int f2417;
         private static String f2418 = ByteBuffer.wrap(m2438()).asCharBuffer().toString();

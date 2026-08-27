@@ -1,9 +1,9 @@
 package net.minecraft.dispenser;
 
 public class PositionImpl implements IPosition {
-    protected final double x;
-    protected final double y;
-    protected final double z;
+    protected double x;
+    protected double y;
+    protected double z;
 
     public PositionImpl(double par0, double par1, double par2) {
         this.x = par0;

@@ -44,12 +44,12 @@ public class C9 extends C73 {
     private static final double f2429 = 0.05;
     private static final double f2430 = 0.2;
     private static final int f2431;
-    private final C61 f2432;
-    private final C61 f2433;
-    private final C61 f2434;
-    private final C371 f2435;
-    private final C297 f2436;
-    private final C469 f2437;
+    private C61 f2432;
+    private C61 f2433;
+    private C61 f2434;
+    private C371 f2435;
+    private C297 f2436;
+    private C469 f2437;
     private boolean f2438;
     private boolean f2439;
     private int f2440;
@@ -20102,10 +20102,10 @@ public class C9 extends C73 {
     }
 
     private static final class AimResult {
-        final BlockPos supportBlock;
-        final EnumFacing face;
-        final float yaw;
-        final float pitch;
+        BlockPos supportBlock;
+        EnumFacing face;
+        float yaw;
+        float pitch;
         private static int f50;
         private transient int f51;
         private static String[] f52 = new String[19];
@@ -20191,8 +20191,8 @@ public class C9 extends C73 {
     }
 
     private static final class BlockCandidate {
-        final double dist;
-        final BlockPos pos;
+        double dist;
+        BlockPos pos;
         private static int f2116;
         private transient int f2117;
         private static String[] f2118 = new String[15];
@@ -20243,12 +20243,12 @@ public class C9 extends C73 {
     }
 
     private static final class PlacementCandidate {
-        final double cost;
-        final float yaw;
-        final float pitch;
-        final BlockPos support;
-        final BlockPos goal;
-        final EnumFacing face;
+        double cost;
+        float yaw;
+        float pitch;
+        BlockPos support;
+        BlockPos goal;
+        EnumFacing face;
         private static int f702;
         private transient int f703;
         private static String[] f704 = new String[19];
@@ -20341,10 +20341,10 @@ public class C9 extends C73 {
     }
 
     private static final class SupportOffset {
-        final int dx;
-        final int dy;
-        final int dz;
-        final EnumFacing face;
+        int dx;
+        int dy;
+        int dz;
+        EnumFacing face;
         private static int f2802;
         private transient int f2803;
         private static String[] f2804 = new String[15];

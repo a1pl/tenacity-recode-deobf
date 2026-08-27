@@ -37,8 +37,8 @@ import net.minecraft.util.StringUtils;
 import thpirxhcgbnlbfjy.xrwijzytesdfpioq;
 
 public class AutoTool extends Module {
-    private final BooleanSetting f2205;
-    private final BooleanSetting f2206;
+    private BooleanSetting f2205;
+    private BooleanSetting f2206;
     private static int f2207;
     private transient int f2208;
     private static String[] f2209 = new String[15];
@@ -96,7 +96,7 @@ public class AutoTool extends Module {
         }
     }
 
-    @Override
+
     public void onMotionEvent(Location par0) {
         int var51;
         label368: {
@@ -148,7 +148,7 @@ public class AutoTool extends Module {
                                     Minecraft var11 = mc;
                                     GameSettings var12 = var11.gameSettings;
                                     KeyBinding var13 = var12.keyBindAttack;
-                                    byte var14 = var13.isKeyDown();
+                                    byte var14 = (byte)((var13.isKeyDown()) ? 1 : 0);
                                     if (var14 != (327845953 ^ var51)) {
                                         if (xrwijzytesdfpioq.ziwgrbydnjojekxy(var51) != -1672199672) {
                                             do {
@@ -263,7 +263,7 @@ public class AutoTool extends Module {
                                                     AutoTool var27 = this;
                                                     Block var34 = var7;
                                                     BlockPos var4 = var6;
-                                                    byte var28 = var27.m2244(var34, var4);
+                                                    byte var28 = (byte)((var27.m2244(var34, var4)) ? 1 : 0);
                                                     if (var28 != (1660243466 ^ var51)) {
                                                         if (xrwijzytesdfpioq.ziwgrbydnjojekxy(var51) == 397045843) {
                                                             var51 = 352069900 ^ var51;
@@ -593,10 +593,10 @@ public class AutoTool extends Module {
                         var55 = 215571204 ^ var55;
                         AutoTool var3 = this;
                         BooleanSetting var12 = var3.f2206;
-                        byte var13 = var12.isEnabled();
+                        byte var13 = (byte)((var12.isEnabled()) ? 1 : 0);
                         if (var13 == (630234235 ^ var55)) {
                             var55 = m2249(var55, 256556043);
-                            return (boolean)((byte)(718938224 ^ var55));
+                            return (((byte)(718938224 ^ var55)) != 0);
                         }
 
                         if (xrwijzytesdfpioq.ziwgrbydnjojekxy(var55) != 746906585) {
@@ -605,7 +605,7 @@ public class AutoTool extends Module {
 
                         var55 = 1501243291 ^ var55;
                         Block var14 = par0;
-                        byte var15 = var14 instanceof BlockChest;
+                        byte var15 = (byte)((var14 instanceof BlockChest) ? 1 : 0);
                         if (var15 == (2095823840 ^ var55)) {
                             if (xrwijzytesdfpioq.ziwgrbydnjojekxy(var55) != -413278461) {
                                 break label188;
@@ -613,7 +613,7 @@ public class AutoTool extends Module {
 
                             var55 = 558124062 ^ var55;
                             Block var16 = par0;
-                            byte var17 = var16 instanceof BlockEnderChest;
+                            byte var17 = (byte)((var16 instanceof BlockEnderChest) ? 1 : 0);
                             if (var17 == (1571813374 ^ var55)) {
                                 if (xrwijzytesdfpioq.ziwgrbydnjojekxy(var55) != -310394894) {
                                     do {
@@ -626,7 +626,7 @@ public class AutoTool extends Module {
                                 }
 
                                 var55 = 2004211598 ^ var55;
-                                return (boolean)((byte)(718938224 ^ var55));
+                                return (((byte)(718938224 ^ var55)) != 0);
                             }
 
                             var55 = m2249(var55, 736541561);
@@ -669,10 +669,10 @@ public class AutoTool extends Module {
 
                             while (true) {
                                 Iterator var24 = var10;
-                                byte var25 = var24.hasNext();
+                                byte var25 = (byte)((var24.hasNext()) ? 1 : 0);
                                 if (var25 == (2041195447 ^ var55)) {
                                     var55 = m2249(var55, 541673955);
-                                    return (boolean)((byte)(1508074068 ^ var55));
+                                    return (((byte)(1508074068 ^ var55)) != 0);
                                 }
 
                                 if (xrwijzytesdfpioq.ziwgrbydnjojekxy(var55) != -850305605) {
@@ -705,11 +705,11 @@ public class AutoTool extends Module {
                                 String var30 = var29.getName();
                                 String var31 = StringUtils.stripControlCodes(var30);
                                 String var39 = wagxgwrgcd(m2248(), m2247(), var55);
-                                byte var32 = var31.contains(var39);
+                                byte var32 = (byte)((var31.contains(var39)) ? 1 : 0);
                                 if (var32 != (1809035579 ^ var55)) {
                                     if (xrwijzytesdfpioq.ziwgrbydnjojekxy(var55) == 1587382747) {
                                         var55 = 1887916532 ^ var55;
-                                        return (boolean)((byte)(458547406 ^ var55));
+                                        return (((byte)(458547406 ^ var55)) != 0);
                                     }
                                     break label189;
                                 }
@@ -1159,7 +1159,7 @@ public class AutoTool extends Module {
             var38 = 1874686411 ^ var38;
             AutoTool var1 = this;
             BooleanSetting var8 = var1.f2205;
-            byte var9 = var8.isEnabled();
+            byte var9 = (byte)((var8.isEnabled()) ? 1 : 0);
             if (var9 == (1069585994 ^ var38)) {
                 if (xrwijzytesdfpioq.ziwgrbydnjojekxy(var38) == -33246639) {
                     var38 = 1861223954 ^ var38;
@@ -1270,7 +1270,7 @@ public class AutoTool extends Module {
                                             var38 = 1581516976 ^ var38;
                                             ItemStack var20 = var7;
                                             Item var21 = var20.getItem();
-                                            byte var22 = var21 instanceof ItemSword;
+                                            byte var22 = (byte)((var21 instanceof ItemSword) ? 1 : 0);
                                             if (var22 != (1355477314 ^ var38)) {
                                                 if (xrwijzytesdfpioq.ziwgrbydnjojekxy(var38) != -2041083374) {
                                                     break label266;

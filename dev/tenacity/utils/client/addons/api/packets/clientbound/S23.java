@@ -7,7 +7,7 @@ import net.minecraft.network.play.server.S23PacketBlockChange;
 
 public class S23 extends SPacket {
 
-    private static final Minecraft mc = Minecraft.getInstance();
+    private static final Minecraft mc = Minecraft.getMinecraft();
 
     public Vec3 position;
     public Block block;
@@ -19,7 +19,7 @@ public class S23 extends SPacket {
     }
 
     public S23(Vec3 position) {
-        super(new S23PacketBlockChange(mc.world, Vec3.getBlockPos(position)));
+        super(new S23PacketBlockChange(mc.theWorld, Vec3.getBlockPos(position)));
         this.position = position;
         this.block = new Block(position);
     }

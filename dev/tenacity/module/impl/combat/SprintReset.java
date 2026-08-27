@@ -25,8 +25,8 @@ import net.minecraft.entity.EntityLivingBase;
 import thpirxhcgbnlbfjy.xrwijzytesdfpioq;
 
 public final class SprintReset extends Module {
-    private final ModeSetting f994;
-    private final NumberSetting f995;
+    private ModeSetting f994;
+    private NumberSetting f995;
     private int f996;
     private int f997;
     private static int f998;
@@ -98,7 +98,7 @@ public final class SprintReset extends Module {
         }
     }
 
-    @Override
+
     public void onAttackEvent(AttackEvent par0) {
         int var22 = 1851991007 ^ 2085046608 ^ 2131718865;
         if (xrwijzytesdfpioq.ziwgrbydnjojekxy(var22) == 1767424755) {
@@ -113,7 +113,7 @@ public final class SprintReset extends Module {
             } else {
                 var22 = m901(var22, 701163266);
                 SprintReset var5 = this;
-                byte var6 = var5.m898();
+                byte var6 = (byte)((var5.m898()) ? 1 : 0);
                 if (var6 != (888830580 ^ var22)) {
                     if (xrwijzytesdfpioq.ziwgrbydnjojekxy(var22) == -1479289951) {
                         var22 = 1845469653 ^ var22;
@@ -240,7 +240,7 @@ public final class SprintReset extends Module {
         }
     }
 
-    @Override
+
     public void onMotionEvent(Location par0) {
         int var53;
         label432: {
@@ -326,7 +326,7 @@ public final class SprintReset extends Module {
                                     SprintReset var11 = this;
                                     ModeSetting var12 = var11.f994;
                                     String var32 = pqplxljlqp(m899(), var53);
-                                    byte var13 = var12.is(var32);
+                                    byte var13 = (byte)((var12.is(var32)) ? 1 : 0);
                                     if (var13 != (1793874614 ^ var53)) {
                                         if (xrwijzytesdfpioq.ziwgrbydnjojekxy(var53) != 1466095027) {
                                             break label398;
@@ -357,7 +357,7 @@ public final class SprintReset extends Module {
                                                 GameSettings var21 = var20.gameSettings;
                                                 KeyBinding var22 = var21.keyBindForward;
                                                 byte var38 = (byte)(744010500 ^ var53);
-                                                var22.pressed = (boolean)var38;
+                                                var22.pressed = (var38 != 0);
                                                 if (xrwijzytesdfpioq.ziwgrbydnjojekxy(var53) != 1657116705) {
                                                     while (true) {
                                                         while (xrwijzytesdfpioq.ziwgrbydnjojekxy(var53) != 1657116705) {
@@ -548,7 +548,7 @@ public final class SprintReset extends Module {
                                             Minecraft var27 = mc;
                                             EntityPlayerSP var28 = var27.thePlayer;
                                             byte var42 = (byte)(298792247 ^ var53);
-                                            var28.setSprinting((boolean)var42);
+                                            var28.setSprinting((var42 != 0));
                                             if (xrwijzytesdfpioq.ziwgrbydnjojekxy(var53) != -1904629320) {
                                                 break label397;
                                             }
@@ -779,13 +779,13 @@ public final class SprintReset extends Module {
                 KillAura var7 = var3;
                 if (var7 == null) {
                     var16 = m901(var16, 1578552266);
-                    return (boolean)((byte)(1959646198 ^ var16));
+                    return (((byte)(1959646198 ^ var16)) != 0);
                 }
 
                 if (xrwijzytesdfpioq.ziwgrbydnjojekxy(var16) == 1457045985) {
                     var16 ^= 2007374026;
                     KillAura var8 = var3;
-                    byte var9 = var8.isEnabled();
+                    byte var9 = (byte)((var8.isEnabled()) ? 1 : 0);
                     if (var9 != (1568473334 ^ var16)) {
                         var16 = 914200018 ^ var16;
                         KillAura var10 = var3;
@@ -795,7 +795,7 @@ public final class SprintReset extends Module {
 
                     if (xrwijzytesdfpioq.ziwgrbydnjojekxy(var16) == -337115214) {
                         var16 = 699454208 ^ var16;
-                        return (boolean)((byte)(1959646198 ^ var16));
+                        return (((byte)(1959646198 ^ var16)) != 0);
                     }
                 }
             }
@@ -857,7 +857,7 @@ public final class SprintReset extends Module {
                     GameSettings var5 = var4.gameSettings;
                     KeyBinding var6 = var5.keyBindForward;
                     byte var9 = (byte)(1787770878 ^ var12);
-                    var6.pressed = (boolean)var9;
+                    var6.pressed = (var9 != 0);
                     if (xrwijzytesdfpioq.ziwgrbydnjojekxy(var12) == 1417265139) {
                         var12 = 528879888 ^ var12;
                         SprintReset var7 = this;

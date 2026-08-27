@@ -33,7 +33,7 @@ import thpirxhcgbnlbfjy.xrwijzytesdfpioq;
 
 public final class Freecam extends Module {
     private static final int f2814 = -8008;
-    private final NumberSetting f2815;
+    private NumberSetting f2815;
     private EntityOtherPlayerMP f2816;
     private static int f2817;
     private transient int f2818;
@@ -79,13 +79,13 @@ public final class Freecam extends Module {
         if (xrwijzytesdfpioq.ziwgrbydnjojekxy(var46) == -480202288) {
             var46 = 2005366404 ^ var46;
             Freecam var1 = this;
-            byte var7 = var1.isInGame();
+            byte var7 = (byte)((var1.isInGame()) ? 1 : 0);
             if (var7 == (1810587838 ^ var46)) {
                 if (xrwijzytesdfpioq.ziwgrbydnjojekxy(var46) == 1599800819) {
                     var46 ^= 455037492;
                     Freecam var23 = this;
                     byte var36 = (byte)(1895051914 ^ var46);
-                    var23.toggleSilent((boolean)var36);
+                    var23.toggleSilent((var36 != 0));
                     if (xrwijzytesdfpioq.ziwgrbydnjojekxy(var46) == -2019453869) {
                         var46 = 629673783 ^ var46;
                         return;
@@ -151,7 +151,7 @@ public final class Freecam extends Module {
                         Freecam var15 = this;
                         EntityOtherPlayerMP var16 = var15.f2816;
                         byte var31 = (byte)(869523818 ^ var46);
-                        var16.noClip = (boolean)var31;
+                        var16.noClip = (var31 != 0);
                         if (xrwijzytesdfpioq.ziwgrbydnjojekxy(var46) != -1633744039) {
                             do {
                                 while (xrwijzytesdfpioq.ziwgrbydnjojekxy(var46) != -1633744039) {
@@ -166,7 +166,7 @@ public final class Freecam extends Module {
                         Freecam var17 = this;
                         EntityOtherPlayerMP var18 = var17.f2816;
                         byte var32 = (byte)(236629625 ^ var46);
-                        var18.setInvisible((boolean)var32);
+                        var18.setInvisible((var32 != 0));
                         if (xrwijzytesdfpioq.ziwgrbydnjojekxy(var46) != 1893036992) {
                             break label146;
                         }
@@ -273,7 +273,7 @@ public final class Freecam extends Module {
                 if (xrwijzytesdfpioq.ziwgrbydnjojekxy(var17) == 1700483915) {
                     var17 ^= 1301042827;
                     Freecam var1 = this;
-                    byte var3 = var1.isInGame();
+                    byte var3 = (byte)((var1.isInGame()) ? 1 : 0);
                     if (var3 == (556219618 ^ var17)) {
                         var17 ^= 1252419734;
                         break label105;
@@ -409,7 +409,7 @@ public final class Freecam extends Module {
                 if (xrwijzytesdfpioq.ziwgrbydnjojekxy(var13) == -719699414) {
                     var13 ^= 757381389;
                     Freecam var2 = this;
-                    byte var4 = var2.isInGame();
+                    byte var4 = (byte)((var2.isInGame()) ? 1 : 0);
                     if (var4 != (2005397832 ^ var13)) {
                         if (xrwijzytesdfpioq.ziwgrbydnjojekxy(var13) != -1136686525) {
                             break label103;
@@ -478,7 +478,7 @@ public final class Freecam extends Module {
 
                     Freecam var10 = this;
                     byte var3 = (byte)(791531925 ^ var13);
-                    var10.toggleSilent((boolean)var3);
+                    var10.toggleSilent((var3 != 0));
                     if (xrwijzytesdfpioq.ziwgrbydnjojekxy(var13) == 2037288105) {
                         var13 = 1266000884 ^ var13;
                         return;
@@ -537,7 +537,7 @@ public final class Freecam extends Module {
         }
     }
 
-    @Override
+
     public void onMoveInputEvent(MoveInputEvent par0) {
         int var5 = 26302823 ^ 2056183427 ^ 496293199;
         if (xrwijzytesdfpioq.ziwgrbydnjojekxy(var5) == 878351707) {
@@ -569,7 +569,7 @@ public final class Freecam extends Module {
         }
     }
 
-    @Override
+
     public void onPacketSendEvent(SendPacketEvent par0) {
         int var16 = 52194846 ^ 854786476 ^ 496293199;
         if (xrwijzytesdfpioq.ziwgrbydnjojekxy(var16) == 1675483113) {
@@ -583,7 +583,7 @@ public final class Freecam extends Module {
                         label96: {
                             var16 = 201826174 ^ var16;
                             Packet var5 = var3;
-                            byte var6 = var5 instanceof C0APacketAnimation;
+                            byte var6 = (byte)((var5 instanceof C0APacketAnimation) ? 1 : 0);
                             if (var6 == (550495145 ^ var16)) {
                                 if (xrwijzytesdfpioq.ziwgrbydnjojekxy(var16) != 108993865) {
                                     break label96;
@@ -591,7 +591,7 @@ public final class Freecam extends Module {
 
                                 var16 = 2106331837 ^ var16;
                                 Packet var7 = var3;
-                                byte var8 = var7 instanceof C02PacketUseEntity;
+                                byte var8 = (byte)((var7 instanceof C02PacketUseEntity) ? 1 : 0);
                                 if (var8 == (1564733716 ^ var16)) {
                                     if (xrwijzytesdfpioq.ziwgrbydnjojekxy(var16) != -367032158) {
                                         break label97;
@@ -599,7 +599,7 @@ public final class Freecam extends Module {
 
                                     var16 ^= 1691005429;
                                     Packet var9 = var3;
-                                    byte var10 = var9 instanceof C07PacketPlayerDigging;
+                                    byte var10 = (byte)((var9 instanceof C07PacketPlayerDigging) ? 1 : 0);
                                     if (var10 == (965296353 ^ var16)) {
                                         if (xrwijzytesdfpioq.ziwgrbydnjojekxy(var16) != -867563767) {
                                             break label98;
@@ -607,7 +607,7 @@ public final class Freecam extends Module {
 
                                         var16 ^= 1495068067;
                                         Packet var11 = var3;
-                                        byte var12 = var11 instanceof C08PacketPlayerBlockPlacement;
+                                        byte var12 = (byte)((var11 instanceof C08PacketPlayerBlockPlacement) ? 1 : 0);
                                         if (var12 == (1620421954 ^ var16)) {
                                             while (true) {
                                                 switch (xrwijzytesdfpioq.yepwdmrfzvverunt(var16)) {
@@ -838,7 +838,7 @@ public final class Freecam extends Module {
                             EntityPlayerSP var14 = var13.thePlayer;
                             MovementInput var15 = var14.movementInput;
                             byte var26 = (byte)(1263304910 ^ var36);
-                            var15.jump = (boolean)var26;
+                            var15.jump = (var26 != 0);
                             if (xrwijzytesdfpioq.ziwgrbydnjojekxy(var36) != 1516504690) {
                                 break label143;
                             }
@@ -848,7 +848,7 @@ public final class Freecam extends Module {
                             EntityPlayerSP var17 = var16.thePlayer;
                             MovementInput var18 = var17.movementInput;
                             byte var27 = (byte)(886529891 ^ var36);
-                            var18.sneak = (boolean)var27;
+                            var18.sneak = (var27 != 0);
                             if (xrwijzytesdfpioq.ziwgrbydnjojekxy(var36) != -1497695463) {
                                 do {
                                     while (xrwijzytesdfpioq.ziwgrbydnjojekxy(var36) != -1497695463) {
@@ -887,7 +887,7 @@ public final class Freecam extends Module {
                             Minecraft var23 = mc;
                             EntityPlayerSP var24 = var23.thePlayer;
                             byte var30 = (byte)(1152282370 ^ var36);
-                            var24.setSprinting((boolean)var30);
+                            var24.setSprinting((var30 != 0));
                             if (xrwijzytesdfpioq.ziwgrbydnjojekxy(var36) == 628324370) {
                                 var36 = 620391165 ^ var36;
                                 return;
@@ -1078,7 +1078,7 @@ public final class Freecam extends Module {
                                                     Minecraft var43 = mc;
                                                     GameSettings var44 = var43.gameSettings;
                                                     KeyBinding var45 = var44.keyBindForward;
-                                                    byte var46 = var45.isKeyDown();
+                                                    byte var46 = (byte)((var45.isKeyDown()) ? 1 : 0);
                                                     if (var46 != (1424650958 ^ var234)) {
                                                         if (xrwijzytesdfpioq.ziwgrbydnjojekxy(var234) != -1487694222) {
                                                             do {
@@ -1175,7 +1175,7 @@ public final class Freecam extends Module {
                                                     Minecraft var57 = mc;
                                                     GameSettings var58 = var57.gameSettings;
                                                     KeyBinding var59 = var58.keyBindBack;
-                                                    byte var60 = var59.isKeyDown();
+                                                    byte var60 = (byte)((var59.isKeyDown()) ? 1 : 0);
                                                     if (var60 != (1458966547 ^ var234)) {
                                                         if (xrwijzytesdfpioq.ziwgrbydnjojekxy(var234) != -1213169510) {
                                                             break label484;
@@ -1236,7 +1236,7 @@ public final class Freecam extends Module {
                                                     Minecraft var71 = mc;
                                                     GameSettings var72 = var71.gameSettings;
                                                     KeyBinding var73 = var72.keyBindLeft;
-                                                    byte var74 = var73.isKeyDown();
+                                                    byte var74 = (byte)((var73.isKeyDown()) ? 1 : 0);
                                                     if (var74 != (283299151 ^ var234)) {
                                                         if (xrwijzytesdfpioq.ziwgrbydnjojekxy(var234) != -2028574088) {
                                                             do {
@@ -1322,7 +1322,7 @@ public final class Freecam extends Module {
                                                     Minecraft var85 = mc;
                                                     GameSettings var86 = var85.gameSettings;
                                                     KeyBinding var87 = var86.keyBindRight;
-                                                    byte var88 = var87.isKeyDown();
+                                                    byte var88 = (byte)((var87.isKeyDown()) ? 1 : 0);
                                                     if (var88 != (1606601966 ^ var234)) {
                                                         if (xrwijzytesdfpioq.ziwgrbydnjojekxy(var234) != -32086158) {
                                                             break label484;
@@ -1409,7 +1409,7 @@ public final class Freecam extends Module {
                                                     Minecraft var99 = mc;
                                                     GameSettings var100 = var99.gameSettings;
                                                     KeyBinding var101 = var100.keyBindJump;
-                                                    byte var102 = var101.isKeyDown();
+                                                    byte var102 = (byte)((var101.isKeyDown()) ? 1 : 0);
                                                     if (var102 != (350625002 ^ var234)) {
                                                         if (xrwijzytesdfpioq.ziwgrbydnjojekxy(var234) != -1489967280) {
                                                             do {
@@ -1444,7 +1444,7 @@ public final class Freecam extends Module {
                                                     Minecraft var107 = mc;
                                                     GameSettings var108 = var107.gameSettings;
                                                     KeyBinding var109 = var108.keyBindSneak;
-                                                    byte var110 = var109.isKeyDown();
+                                                    byte var110 = (byte)((var109.isKeyDown()) ? 1 : 0);
                                                     if (var110 != (1465106473 ^ var234)) {
                                                         if (xrwijzytesdfpioq.ziwgrbydnjojekxy(var234) != -1164050102) {
                                                             do {

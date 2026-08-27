@@ -20,8 +20,8 @@ import net.minecraft.network.play.client.C03PacketPlayer;
 import thpirxhcgbnlbfjy.xrwijzytesdfpioq;
 
 public class FastLadder extends Module {
-    private final ModeSetting f809;
-    private final NumberSetting f810;
+    private ModeSetting f809;
+    private NumberSetting f810;
     private static int f811;
     private transient int f812;
     private static String f813 = ByteBuffer.wrap(m608()).asCharBuffer().toString();
@@ -81,7 +81,7 @@ public class FastLadder extends Module {
         var38 = 2144293788 ^ var38;
     }
 
-    @Override
+
     public void onMotionEvent(Location par0) {
         int var97;
         label619: {
@@ -110,7 +110,7 @@ public class FastLadder extends Module {
                                                     var97 = 1435579169 ^ var97;
                                                     Minecraft var12 = mc;
                                                     EntityPlayerSP var13 = var12.thePlayer;
-                                                    byte var14 = var13.isOnLadder();
+                                                    byte var14 = (byte)((var13.isOnLadder()) ? 1 : 0);
                                                     if (var14 != (1212846754 ^ var97)) {
                                                         if (xrwijzytesdfpioq.ziwgrbydnjojekxy(var97) != 1112839442) {
                                                             break label558;
@@ -147,7 +147,7 @@ public class FastLadder extends Module {
 
                                                                 String var37 = var10;
                                                                 String var58 = mokuttwlyl(m606(), var97);
-                                                                byte var38 = var37.equals(var58);
+                                                                byte var38 = (byte)((var37.equals(var58)) ? 1 : 0);
                                                                 if (var38 != (1054363982 ^ var97)) {
                                                                     if (xrwijzytesdfpioq.ziwgrbydnjojekxy(var97)
                                                                         != -155022735) {
@@ -281,7 +281,7 @@ public class FastLadder extends Module {
 
                                                                 String var34 = var10;
                                                                 String var57 = mokuttwlyl(m605(), var97);
-                                                                byte var35 = var34.equals(var57);
+                                                                byte var35 = (byte)((var34.equals(var57)) ? 1 : 0);
                                                                 if (var35 != (1468605671 ^ var97)) {
                                                                     if (xrwijzytesdfpioq.ziwgrbydnjojekxy(var97)
                                                                         != -1136056518) {
@@ -379,7 +379,7 @@ public class FastLadder extends Module {
                                                                         case 1478722132:
                                                                             String var22 = var10;
                                                                             String var42 = mokuttwlyl(m607(), var97);
-                                                                            byte var23 = var22.equals(var42);
+                                                                            byte var23 = (byte)((var22.equals(var42)) ? 1 : 0);
                                                                             if (var23 != (1455263728 ^ var97)) {
                                                                                 if (xrwijzytesdfpioq.ziwgrbydnjojekxy(
                                                                                         var97

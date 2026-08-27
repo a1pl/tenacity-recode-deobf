@@ -8,8 +8,8 @@ import thpirxhcgbnlbfjy.xrwijzytesdfpioq;
 
 public class C40 extends C41 {
     private int f198;
-    private final int f199;
-    private final int f200;
+    private int f199;
+    private int f200;
     private static int f201;
     private transient int f202;
     private static byte[] f203 = m159();

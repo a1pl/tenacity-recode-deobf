@@ -124,8 +124,8 @@ public class ChunkLoader {
         public NBTTagList entities;
         public NBTTagList tileEntities;
         public NBTTagList tileTicks;
-        public final int x;
-        public final int z;
+        public int x;
+        public int z;
 
         public AnvilConverterData(int par0, int par1) {
             this.x = par0;

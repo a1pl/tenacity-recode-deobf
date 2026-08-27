@@ -29,8 +29,8 @@ import thpirxhcgbnlbfjy.xrwijzytesdfpioq;
 public class TenacityViaManager {
     public static final int PROTOCOL_VERSION = 47;
     private static final TenacityViaManager f116;
-    private final Logger f117;
-    private final CompletableFuture<Void> f118;
+    private Logger f117;
+    private CompletableFuture<Void> f118;
     private ExecutorService f119;
     private EventLoop f120;
     private File f121;
@@ -93,7 +93,7 @@ public class TenacityViaManager {
                                 var65 ^= 573203993;
                                 ThreadFactoryBuilder var1 = new ThreadFactoryBuilder();
                                 byte var33 = (byte)(1664590885 ^ var65);
-                                ThreadFactoryBuilder var6 = var1.setDaemon((boolean)var33);
+                                ThreadFactoryBuilder var6 = var1.setDaemon((var33 != 0));
                                 String var34 = mfqteckijl(m125(), var65);
                                 ThreadFactoryBuilder var7 = var6.setNameFormat(var34);
                                 ThreadFactory var8 = var7.build();
@@ -152,7 +152,7 @@ public class TenacityViaManager {
                                     var65 = 1244112503 ^ var65;
                                     TenacityViaManager var16 = this;
                                     File var17 = var16.f121;
-                                    byte var18 = var17.mkdir();
+                                    byte var18 = (byte)((var17.mkdir()) ? 1 : 0);
                                     if (var18 != (337069266 ^ var65)) {
                                         if (xrwijzytesdfpioq.ziwgrbydnjojekxy(var65) != -1598413168) {
                                             break label158;

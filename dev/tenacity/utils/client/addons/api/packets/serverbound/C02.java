@@ -7,7 +7,7 @@ import net.minecraft.network.play.client.C02PacketUseEntity;
 
 public class C02 extends CPacket {
 
-    private static final Minecraft mc = Minecraft.getInstance();
+    private static final Minecraft mc = Minecraft.getMinecraft();
 
     public Entity entity;
     public String action;
@@ -22,7 +22,7 @@ public class C02 extends CPacket {
 
     public C02(C02PacketUseEntity packet) {
         super(packet);
-        net.minecraft.entity.Entity target = packet.getEntityFromWorld(mc.world);
+        net.minecraft.entity.Entity target = packet.getEntityFromWorld(mc.theWorld);
         this.entity = target == null ? null : Entity.convert(target);
         this.action = packet.getAction().name();
         if (packet.getHitVec() != null) {

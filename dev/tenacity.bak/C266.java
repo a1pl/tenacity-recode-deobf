@@ -10,7 +10,7 @@ import net.minecraft.client.entity.EntityPlayerSP;
 import thpirxhcgbnlbfjy.xrwijzytesdfpioq;
 
 public final class C266 extends C73 {
-    private final C53 f1593;
+    private C53 f1593;
     private static int f1594;
     private transient int f1595;
     private static String f1596 = ByteBuffer.wrap(m1384()).asCharBuffer().toString();

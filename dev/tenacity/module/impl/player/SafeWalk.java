@@ -18,7 +18,7 @@ public final class SafeWalk extends Module {
     private static byte[] f1476 = m1251();
     private static String[] f1477 = new String[18];
 
-    @Override
+
     public void onSafeWalkEvent(SafeWalkEvent par0) {
         int var8 = 1755296979 ^ 1854125295 ^ 15218652;
         if (xrwijzytesdfpioq.ziwgrbydnjojekxy(var8) == 933347072) {
@@ -41,7 +41,7 @@ public final class SafeWalk extends Module {
                 var8 = 1761433377 ^ var8;
                 SafeWalkEvent var5 = par0;
                 byte var3 = (byte)(1484721535 ^ var8);
-                var5.setSafe((boolean)var3);
+                var5.setSafe((var3 != 0));
                 if (xrwijzytesdfpioq.ziwgrbydnjojekxy(var8) == -1007129614) {
                     var8 = 1308097781 ^ var8;
                 } else {

@@ -10,7 +10,7 @@ import thpirxhcgbnlbfjy.xrwijzytesdfpioq;
 
 public class C223 extends C41 {
     private boolean f1316;
-    private final Supplier<Boolean> f1317;
+    private Supplier<Boolean> f1317;
     private static int f1318;
     private transient int f1319;
     private static String f1320 = ByteBuffer.wrap(m1102()).asCharBuffer().toString();

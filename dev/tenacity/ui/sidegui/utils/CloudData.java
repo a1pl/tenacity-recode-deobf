@@ -7,13 +7,13 @@ import java.util.Random;
 import thpirxhcgbnlbfjy.xrwijzytesdfpioq;
 
 public abstract class CloudData extends VoteState {
-    private final String f179;
-    private final String f180;
-    private final String f181;
-    private final String f182;
-    private final String f183;
-    private final String f184;
-    private final boolean f185;
+    private String f179;
+    private String f180;
+    private String f181;
+    private String f182;
+    private String f183;
+    private String f184;
+    private boolean f185;
     private boolean f186;
     private Votes f187;
     private static int f188;

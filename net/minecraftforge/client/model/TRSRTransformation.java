@@ -30,7 +30,7 @@ public class TRSRTransformation {
         int var4 = 1194994085 ^ 271447248 ^ 1309521357;
         if (xrwijzytesdfpioq.ziwgrbydnjojekxy(var4) == -925678144) {
             var4 = 1234194418 ^ var4;
-            return (boolean)((byte)(1351231306 ^ var4));
+            return (((byte)(1351231306 ^ var4)) != 0);
         }
 
         while (true) {

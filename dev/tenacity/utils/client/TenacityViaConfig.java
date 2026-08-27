@@ -121,7 +121,7 @@ public class TenacityViaConfig extends AbstractViaConfig {
         int var4 = 1007181149 ^ 2117123490 ^ 876264895;
         if (xrwijzytesdfpioq.ziwgrbydnjojekxy(var4) == -1340937725) {
             var4 = 1628535453 ^ var4;
-            return (boolean)((byte)(387131357 ^ var4));
+            return (((byte)(387131357 ^ var4)) != 0);
         }
 
         while (true) {
@@ -143,7 +143,7 @@ public class TenacityViaConfig extends AbstractViaConfig {
         int var4 = 1111533066 ^ 928866776 ^ 876264895;
         if (xrwijzytesdfpioq.ziwgrbydnjojekxy(var4) == 154915690) {
             var4 = 1749694928 ^ var4;
-            return (boolean)((byte)(695026621 ^ var4));
+            return (((byte)(695026621 ^ var4)) != 0);
         }
 
         while (true) {
@@ -165,7 +165,7 @@ public class TenacityViaConfig extends AbstractViaConfig {
         int var4 = 1770115314 ^ 430558799 ^ 876264895;
         if (xrwijzytesdfpioq.ziwgrbydnjojekxy(var4) == 546641938) {
             var4 = 847831324 ^ var4;
-            return (boolean)((byte)(1989820958 ^ var4));
+            return (((byte)(1989820958 ^ var4)) != 0);
         }
 
         while (true) {
@@ -209,7 +209,7 @@ public class TenacityViaConfig extends AbstractViaConfig {
         int var4 = 1917431023 ^ 474368410 ^ 876264895;
         if (xrwijzytesdfpioq.ziwgrbydnjojekxy(var4) == -777337262) {
             var4 = 803274095 ^ var4;
-            return (boolean)((byte)(1976935845 ^ var4));
+            return (((byte)(1976935845 ^ var4)) != 0);
         }
 
         while (true) {
@@ -231,7 +231,7 @@ public class TenacityViaConfig extends AbstractViaConfig {
         int var4 = 1909322047 ^ 909986786 ^ 876264895;
         if (xrwijzytesdfpioq.ziwgrbydnjojekxy(var4) == -1638909165) {
             var4 = 1294546361 ^ var4;
-            return (boolean)((byte)(1055077083 ^ var4));
+            return (((byte)(1055077083 ^ var4)) != 0);
         }
 
         while (true) {

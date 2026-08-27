@@ -24,14 +24,14 @@ import org.lwjglx.input.Mouse;
 import thpirxhcgbnlbfjy.xrwijzytesdfpioq;
 
 public final class FastBow extends Module {
-    private final ModeSetting f542;
-    private final NumberSetting f543;
-    private final TimerUtil f544;
+    private ModeSetting f542;
+    private NumberSetting f543;
+    private TimerUtil f544;
     private static int f545;
     private transient int f546;
     private static String[] f547 = new String[13];
 
-    @Override
+
     public void onMotionEvent(Location par0) {
         int var90;
         label629: {
@@ -68,7 +68,7 @@ public final class FastBow extends Module {
                                                     long var61 = var60.longValue();
                                                     long var5 = 250L;
                                                     long var63 = var61 * var5;
-                                                    byte var17 = var16.hasTimeElapsed(var63);
+                                                    byte var17 = (byte)((var16.hasTimeElapsed(var63)) ? 1 : 0);
                                                     if (var17 != (457319193 ^ var90)) {
                                                         if (xrwijzytesdfpioq.ziwgrbydnjojekxy(var90) != -636413752) {
                                                             do {
@@ -115,7 +115,7 @@ public final class FastBow extends Module {
 
                                                                 String var56 = var10;
                                                                 String var74 = gwqxyjhqvu(m378(), m377(), var90);
-                                                                byte var57 = var56.equals(var74);
+                                                                byte var57 = (byte)((var56.equals(var74)) ? 1 : 0);
                                                                 if (var57 != (986316099 ^ var90)) {
                                                                     if (xrwijzytesdfpioq.ziwgrbydnjojekxy(var90)
                                                                         != -699405799) {
@@ -181,7 +181,7 @@ public final class FastBow extends Module {
                                                                 var90 = m380(var90, 438356411);
                                                                 String var24 = var10;
                                                                 String var65 = gwqxyjhqvu(m379(), m377(), var90);
-                                                                byte var25 = var24.equals(var65);
+                                                                byte var25 = (byte)((var24.equals(var65)) ? 1 : 0);
                                                                 if (var25 != (66456130 ^ var90)) {
                                                                     if (xrwijzytesdfpioq.ziwgrbydnjojekxy(var90)
                                                                         != 531649040) {
@@ -212,7 +212,7 @@ public final class FastBow extends Module {
                                                             case 44443032:
                                                                 var90 = m380(var90, 1602673134);
                                                                 byte var28 = (byte)(1315238516 ^ var90);
-                                                                byte var29 = Mouse.isButtonDown(var28);
+                                                                byte var29 = (byte)((Mouse.isButtonDown(var28)) ? 1 : 0);
                                                                 if (var29 == (1315238517 ^ var90)) {
                                                                     while (true) {
                                                                         switch (xrwijzytesdfpioq.yepwdmrfzvverunt(var90)) {
@@ -261,7 +261,7 @@ public final class FastBow extends Module {
                                                                     EntityPlayerSP var31 = var30.thePlayer;
                                                                     ItemStack var32 = var31.getCurrentEquippedItem();
                                                                     Item var33 = var32.getItem();
-                                                                    byte var34 = var33 instanceof ItemBow;
+                                                                    byte var34 = (byte)((var33 instanceof ItemBow) ? 1 : 0);
                                                                     if (var34 == (2047003976 ^ var90)) {
                                                                         var90 = m380(var90, 997916442);
                                                                         break;
@@ -451,7 +451,7 @@ public final class FastBow extends Module {
                                                                 }
 
                                                                 byte var43 = (byte)(1045187871 ^ var90);
-                                                                byte var44 = Mouse.isButtonDown(var43);
+                                                                byte var44 = (byte)((Mouse.isButtonDown(var43)) ? 1 : 0);
                                                                 if (var44 == (1045187870 ^ var90)) {
                                                                     var90 = m380(var90, 2134146892);
                                                                     break;
@@ -466,7 +466,7 @@ public final class FastBow extends Module {
                                                                     EntityPlayerSP var46 = var45.thePlayer;
                                                                     ItemStack var47 = var46.getCurrentEquippedItem();
                                                                     Item var48 = var47.getItem();
-                                                                    byte var49 = var48 instanceof ItemBow;
+                                                                    byte var49 = (byte)((var48 instanceof ItemBow) ? 1 : 0);
                                                                     if (var49 == (1232154544 ^ var90)) {
                                                                         while (true) {
                                                                             switch (xrwijzytesdfpioq.yepwdmrfzvverunt(
@@ -626,7 +626,7 @@ public final class FastBow extends Module {
                                                                             var90 ^= 1023042568;
                                                                             byte var78 = (byte)(1870312578 ^ var90);
                                                                             C03PacketPlayer var55 = new C03PacketPlayer(
-                                                                                (boolean)var78
+                                                                                (var78 != 0)
                                                                             );
                                                                             PacketUtils.sendPacketNoEvent(var55);
                                                                             if (xrwijzytesdfpioq.ziwgrbydnjojekxy(var90)

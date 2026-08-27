@@ -58,20 +58,20 @@ import net.minecraft.util.Vec3;
 import thpirxhcgbnlbfjy.xrwijzytesdfpioq;
 
 public class ChestStealer extends Module {
-    private final NumberSetting f1327;
-    private final NumberSetting f1328;
-    private final NumberSetting f1329;
-    private final NumberSetting f1330;
-    private final BooleanSetting f1331;
-    private final BooleanSetting f1332;
-    private final BooleanSetting f1333;
-    private final NumberSetting f1334;
+    private NumberSetting f1327;
+    private NumberSetting f1328;
+    private NumberSetting f1329;
+    private NumberSetting f1330;
+    private BooleanSetting f1331;
+    private BooleanSetting f1332;
+    private BooleanSetting f1333;
+    private NumberSetting f1334;
     public static final BooleanSetting silent;
     public static BooleanSetting stealingIndicator;
     public static BooleanSetting titleCheck;
     public static BooleanSetting freeLook;
-    private final List<BlockPos> f1335;
-    private final TimerUtil f1336;
+    private List<BlockPos> f1335;
+    private TimerUtil f1336;
     public static boolean stealing;
     private boolean f1337;
     private long f1338;
@@ -235,7 +235,7 @@ public class ChestStealer extends Module {
         var125 = 767690595 ^ var125;
     }
 
-    @Override
+
     public void onMotionEvent(Location par0) {
         int var388;
         label1928: {
@@ -388,7 +388,7 @@ public class ChestStealer extends Module {
                                                                                                                                             ChestStealer var23 = this;
                                                                                                                                             ChestStealer var3 = this;
                                                                                                                                             BooleanSetting var202 = var3.f1332;
-                                                                                                                                            byte var203 = var202.isEnabled();
+                                                                                                                                            byte var203 = (byte)((var202.isEnabled()) ? 1 : 0);
                                                                                                                                             String var204;
                                                                                                                                             if (var203
                                                                                                                                                 != (
@@ -557,7 +557,7 @@ public class ChestStealer extends Module {
                                                                                                                                                 ^ var388;
                                                                                                                                             ChestStealer var24 = this;
                                                                                                                                             BooleanSetting var25 = var24.f1333;
-                                                                                                                                            byte var26 = var25.isEnabled();
+                                                                                                                                            byte var26 = (byte)((var25.isEnabled()) ? 1 : 0);
                                                                                                                                             if (var26
                                                                                                                                                 == (
                                                                                                                                                     617528574
@@ -993,9 +993,11 @@ public class ChestStealer extends Module {
                                                                                                                                                                 ChestStealer var43 = this;
                                                                                                                                                                 List var44 = var43.f1335;
                                                                                                                                                                 BlockPos var209 = var14;
-                                                                                                                                                                byte var45 = var44.contains(
+                                                                                                                                                                byte var45 = (byte)((var44.contains(
                                                                                                                                                                     var209
-                                                                                                                                                                );
+                                                                                                                                                                )) ? 1 : 0);
+
+
                                                                                                                                                                 if (var45
                                                                                                                                                                     == (
                                                                                                                                                                         532991787
@@ -1051,14 +1053,21 @@ public class ChestStealer extends Module {
                                                                                                                                                                     Vec3 var330 = new Vec3(
                                                                                                                                                                         var350
                                                                                                                                                                     );
-                                                                                                                                                                    byte var48 = var47.onPlayerRightClick(
+                                                                                                                                                                    byte var48 = (byte)((var47.onPlayerRightClick(
                                                                                                                                                                         var211,
                                                                                                                                                                         var253,
                                                                                                                                                                         var284,
                                                                                                                                                                         var299,
                                                                                                                                                                         var7,
                                                                                                                                                                         var330
-                                                                                                                                                                    );
+                                                                                                                                                                    )) ? 1 : 0);
+
+
+
+
+
+
+
                                                                                                                                                                     if (var48
                                                                                                                                                                         != (
                                                                                                                                                                             613839042
@@ -1427,7 +1436,7 @@ public class ChestStealer extends Module {
                                                                                                                                             Minecraft var68 = mc;
                                                                                                                                             EntityPlayerSP var69 = var68.thePlayer;
                                                                                                                                             Container var70 = var69.openContainer;
-                                                                                                                                            byte var71 = var70 instanceof ContainerChest;
+                                                                                                                                            byte var71 = (byte)((var70 instanceof ContainerChest) ? 1 : 0);
                                                                                                                                             if (var71
                                                                                                                                                 == (
                                                                                                                                                     91806862
@@ -1444,7 +1453,7 @@ public class ChestStealer extends Module {
                                                                                                                                                     var388 = 1109579743
                                                                                                                                                         ^ var388;
                                                                                                                                                     ChestStealer var72 = this;
-                                                                                                                                                    byte var73 = var72.f1337;
+                                                                                                                                                    byte var73 = (byte)((var72.f1337) ? 1 : 0);
                                                                                                                                                     if (var73
                                                                                                                                                         == (
                                                                                                                                                             1197083473
@@ -1461,7 +1470,7 @@ public class ChestStealer extends Module {
                                                                                                                                                             2022422060
                                                                                                                                                                 ^ var388
                                                                                                                                                         );
-                                                                                                                                                        var74.f1337 = (boolean)var219;
+                                                                                                                                                        var74.f1337 = (var219 != 0);
                                                                                                                                                         if (xrwijzytesdfpioq.ziwgrbydnjojekxy(
                                                                                                                                                                 var388
                                                                                                                                                             )
@@ -1599,7 +1608,7 @@ public class ChestStealer extends Module {
                                                                                                                                             var388 = 1850099459
                                                                                                                                                 ^ var388;
                                                                                                                                             BooleanSetting var82 = titleCheck;
-                                                                                                                                            byte var83 = var82.isEnabled();
+                                                                                                                                            byte var83 = (byte)((var82.isEnabled()) ? 1 : 0);
                                                                                                                                             if (var83
                                                                                                                                                 != (
                                                                                                                                                     1241943796
@@ -1619,7 +1628,7 @@ public class ChestStealer extends Module {
                                                                                                                                                 var388 = 113312584
                                                                                                                                                     ^ var388;
                                                                                                                                                 IInventory var84 = var352;
-                                                                                                                                                byte var85 = var84 instanceof ContainerLocalMenu;
+                                                                                                                                                byte var85 = (byte)((var84 instanceof ContainerLocalMenu) ? 1 : 0);
                                                                                                                                                 if (var85
                                                                                                                                                     == (
                                                                                                                                                         1288146364
@@ -1647,7 +1656,7 @@ public class ChestStealer extends Module {
                                                                                                                                                     ^ var388;
                                                                                                                                                 IInventory var86 = var352;
                                                                                                                                                 ContainerLocalMenu var87 = (ContainerLocalMenu)var86;
-                                                                                                                                                byte var88 = var87.realChest;
+                                                                                                                                                byte var88 = (byte)((var87.realChest) ? 1 : 0);
                                                                                                                                                 if (var88
                                                                                                                                                     == (
                                                                                                                                                         426667369
@@ -1741,7 +1750,7 @@ public class ChestStealer extends Module {
                                                                                                                                                  {
                                                                                                                                                     var388 ^= 826499773;
                                                                                                                                                     ChestStealer var97 = this;
-                                                                                                                                                    byte var98 = var97.f1337;
+                                                                                                                                                    byte var98 = (byte)((var97.f1337) ? 1 : 0);
                                                                                                                                                     long var355;
                                                                                                                                                     if (var98
                                                                                                                                                         != (
@@ -1933,7 +1942,7 @@ public class ChestStealer extends Module {
                                                                                                                                                             798466860
                                                                                                                                                         );
                                                                                                                                                         ArrayList var185 = var353;
-                                                                                                                                                        byte var186 = var185.isEmpty();
+                                                                                                                                                        byte var186 = (byte)((var185.isEmpty()) ? 1 : 0);
                                                                                                                                                         if (var186
                                                                                                                                                             != (
                                                                                                                                                                 118400406
@@ -2162,9 +2171,11 @@ public class ChestStealer extends Module {
                                                                                                                                                     ChestStealer var104 = this;
                                                                                                                                                     TimerUtil var105 = var104.f1336;
                                                                                                                                                     long var227 = var355;
-                                                                                                                                                    byte var106 = var105.hasTimeElapsed(
+                                                                                                                                                    byte var106 = (byte)((var105.hasTimeElapsed(
                                                                                                                                                         var227
-                                                                                                                                                    );
+                                                                                                                                                    )) ? 1 : 0);
+
+
                                                                                                                                                     if (var106
                                                                                                                                                         == (
                                                                                                                                                             429172109
@@ -2257,7 +2268,7 @@ public class ChestStealer extends Module {
                                                                                                                                                     var388 = 2007048096
                                                                                                                                                         ^ var388;
                                                                                                                                                     ArrayList var109 = var353;
-                                                                                                                                                    byte var110 = var109.isEmpty();
+                                                                                                                                                    byte var110 = (byte)((var109.isEmpty()) ? 1 : 0);
                                                                                                                                                     if (var110
                                                                                                                                                         != (
                                                                                                                                                             873959883
@@ -2300,7 +2311,7 @@ public class ChestStealer extends Module {
                                                                                                                                                             ^ var388;
                                                                                                                                                         ChestStealer var177 = this;
                                                                                                                                                         BooleanSetting var178 = var177.f1331;
-                                                                                                                                                        byte var179 = var178.isEnabled();
+                                                                                                                                                        byte var179 = (byte)((var178.isEnabled()) ? 1 : 0);
                                                                                                                                                         if (var179
                                                                                                                                                             != (
                                                                                                                                                                 1369945317
@@ -2345,7 +2356,7 @@ public class ChestStealer extends Module {
                                                                                                                                                                 1544315918
                                                                                                                                                                     ^ var388
                                                                                                                                                             );
-                                                                                                                                                            stealing = (boolean)var180;
+                                                                                                                                                            stealing = (var180 != 0);
                                                                                                                                                             if (xrwijzytesdfpioq.ziwgrbydnjojekxy(
                                                                                                                                                                     var388
                                                                                                                                                                 )
@@ -2383,7 +2394,7 @@ public class ChestStealer extends Module {
                                                                                                                                                             1284810471
                                                                                                                                                                 ^ var388
                                                                                                                                                         );
-                                                                                                                                                        var183.f1337 = (boolean)var244;
+                                                                                                                                                        var183.f1337 = (var244 != 0);
                                                                                                                                                         if (xrwijzytesdfpioq.ziwgrbydnjojekxy(
                                                                                                                                                                 var388
                                                                                                                                                             )
@@ -2417,7 +2428,7 @@ public class ChestStealer extends Module {
                                                                                                                                                         120884236
                                                                                                                                                             ^ var388
                                                                                                                                                     );
-                                                                                                                                                    var111.f1337 = (boolean)var229;
+                                                                                                                                                    var111.f1337 = (var229 != 0);
                                                                                                                                                     if (xrwijzytesdfpioq.ziwgrbydnjojekxy(
                                                                                                                                                             var388
                                                                                                                                                         )
@@ -2433,7 +2444,7 @@ public class ChestStealer extends Module {
                                                                                                                                                         62877100
                                                                                                                                                             ^ var388
                                                                                                                                                     );
-                                                                                                                                                    stealing = (boolean)var112;
+                                                                                                                                                    stealing = (var112 != 0);
                                                                                                                                                     if (xrwijzytesdfpioq.ziwgrbydnjojekxy(
                                                                                                                                                             var388
                                                                                                                                                         )
@@ -2576,7 +2587,7 @@ public class ChestStealer extends Module {
                                                                                                                                                     label1603:
                                                                                                                                                     while (true) {
                                                                                                                                                         Iterator var118 = var18;
-                                                                                                                                                        byte var119 = var118.hasNext();
+                                                                                                                                                        byte var119 = (byte)((var118.hasNext()) ? 1 : 0);
                                                                                                                                                         if (var119
                                                                                                                                                             == (
                                                                                                                                                                 578868177
@@ -2643,7 +2654,7 @@ public class ChestStealer extends Module {
                                                                                                                                                                 var388 = 183247615
                                                                                                                                                                     ^ var388;
                                                                                                                                                                 ChestStealer var121 = this;
-                                                                                                                                                                byte var122 = var121.m1107();
+                                                                                                                                                                byte var122 = (byte)((var121.m1107()) ? 1 : 0);
                                                                                                                                                                 if (var122
                                                                                                                                                                     == (
                                                                                                                                                                         1866021190
@@ -2847,7 +2858,7 @@ public class ChestStealer extends Module {
 
                                                                                                                                                             ChestStealer var149 = this;
                                                                                                                                                             BooleanSetting var150 = var149.f1331;
-                                                                                                                                                            byte var151 = var150.isEnabled();
+                                                                                                                                                            byte var151 = (byte)((var150.isEnabled()) ? 1 : 0);
                                                                                                                                                             if (var151
                                                                                                                                                                 == (
                                                                                                                                                                     85203289
@@ -2877,7 +2888,7 @@ public class ChestStealer extends Module {
                                                                                                                                                                 1063900957
                                                                                                                                                                     ^ var388
                                                                                                                                                             );
-                                                                                                                                                            stealing = (boolean)var152;
+                                                                                                                                                            stealing = (var152 != 0);
                                                                                                                                                             if (xrwijzytesdfpioq.ziwgrbydnjojekxy(
                                                                                                                                                                     var388
                                                                                                                                                                 )
@@ -3107,7 +3118,7 @@ public class ChestStealer extends Module {
                                                                                                                                                             );
                                                                                                                                                             ChestStealer var163 = this;
                                                                                                                                                             BooleanSetting var164 = var163.f1332;
-                                                                                                                                                            byte var165 = var164.isEnabled();
+                                                                                                                                                            byte var165 = (byte)((var164.isEnabled()) ? 1 : 0);
                                                                                                                                                             if (var165
                                                                                                                                                                 != (
                                                                                                                                                                     189496210
@@ -3128,9 +3139,11 @@ public class ChestStealer extends Module {
                                                                                                                                                                     ^ var388;
                                                                                                                                                                 ChestStealer var166 = this;
                                                                                                                                                                 ItemStack var242 = var361;
-                                                                                                                                                                byte var167 = var166.m1103(
+                                                                                                                                                                byte var167 = (byte)((var166.m1103(
                                                                                                                                                                     var242
-                                                                                                                                                                );
+                                                                                                                                                                )) ? 1 : 0);
+
+
                                                                                                                                                                 if (var167
                                                                                                                                                                     != (
                                                                                                                                                                         279598825
@@ -5029,7 +5042,7 @@ public class ChestStealer extends Module {
             if (var2 == null) {
                 if (xrwijzytesdfpioq.ziwgrbydnjojekxy(var79) == -1286919640) {
                     var79 = 413412556 ^ var79;
-                    return (boolean)((byte)(248334728 ^ var79));
+                    return (((byte)(248334728 ^ var79)) != 0);
                 }
             } else {
                 label455: {
@@ -5056,7 +5069,7 @@ public class ChestStealer extends Module {
                                                             case 33338226:
                                                                 var79 ^= 466065487;
                                                             case 1748428697:
-                                                                return (boolean)((byte)(1868883879 ^ var79));
+                                                                return (((byte)(1868883879 ^ var79)) != 0);
                                                             case 2016702268:
                                                             default:
                                                                 do {
@@ -5145,7 +5158,7 @@ public class ChestStealer extends Module {
                                                     var79 = 1253844890 ^ var79;
                                                     ItemStack var17 = par0;
                                                     Item var18 = var17.getItem();
-                                                    byte var19 = var18 instanceof ItemArmor;
+                                                    byte var19 = (byte)((var18 instanceof ItemArmor) ? 1 : 0);
                                                     if (var19 != (504703513 ^ var79)) {
                                                         if (xrwijzytesdfpioq.ziwgrbydnjojekxy(var79) != -257339192) {
                                                             break;
@@ -5154,7 +5167,7 @@ public class ChestStealer extends Module {
                                                         var79 = 693128351 ^ var79;
                                                         ItemStack var20 = var6;
                                                         Item var21 = var20.getItem();
-                                                        byte var22 = var21 instanceof ItemArmor;
+                                                        byte var22 = (byte)((var21 instanceof ItemArmor) ? 1 : 0);
                                                         if (var22 != (927295110 ^ var79)) {
                                                             if (xrwijzytesdfpioq.ziwgrbydnjojekxy(var79) != -1171573711
                                                                 )
@@ -5232,7 +5245,7 @@ public class ChestStealer extends Module {
                                                                     if (xrwijzytesdfpioq.ziwgrbydnjojekxy(var79)
                                                                         == 2021207753) {
                                                                         var79 = 710447638 ^ var79;
-                                                                        return (boolean)((byte)(89634766 ^ var79));
+                                                                        return (((byte)(89634766 ^ var79)) != 0);
                                                                     }
                                                                     break;
                                                                 }
@@ -5250,7 +5263,7 @@ public class ChestStealer extends Module {
 
                                                     ItemStack var35 = par0;
                                                     Item var36 = var35.getItem();
-                                                    byte var37 = var36 instanceof ItemSword;
+                                                    byte var37 = (byte)((var36 instanceof ItemSword) ? 1 : 0);
                                                     if (var37 != (1902452340 ^ var79)) {
                                                         if (xrwijzytesdfpioq.ziwgrbydnjojekxy(var79) != -1960250461) {
                                                             break label490;
@@ -5259,7 +5272,7 @@ public class ChestStealer extends Module {
                                                         var79 = 1569537979 ^ var79;
                                                         ItemStack var38 = var6;
                                                         Item var39 = var38.getItem();
-                                                        byte var40 = var39 instanceof ItemSword;
+                                                        byte var40 = (byte)((var39 instanceof ItemSword) ? 1 : 0);
                                                         if (var40 != (753410511 ^ var79)) {
                                                             if (xrwijzytesdfpioq.ziwgrbydnjojekxy(var79) != 1732316793) {
                                                                 do {
@@ -5292,7 +5305,7 @@ public class ChestStealer extends Module {
                                                                 if (xrwijzytesdfpioq.ziwgrbydnjojekxy(var79)
                                                                     == -1496378046) {
                                                                     var79 = 708582565 ^ var79;
-                                                                    return (boolean)((byte)(2129001996 ^ var79));
+                                                                    return (((byte)(2129001996 ^ var79)) != 0);
                                                                 }
 
                                                                 while (true) {
@@ -5354,7 +5367,7 @@ public class ChestStealer extends Module {
 
                                                     ItemStack var45 = par0;
                                                     Item var46 = var45.getItem();
-                                                    byte var47 = var46 instanceof ItemTool;
+                                                    byte var47 = (byte)((var46 instanceof ItemTool) ? 1 : 0);
                                                     if (var47 == (1399216076 ^ var79)) {
                                                         var79 = m1116(var79, 1534736694);
                                                     } else {
@@ -5365,7 +5378,7 @@ public class ChestStealer extends Module {
                                                         var79 ^= 66056305;
                                                         ItemStack var48 = var6;
                                                         Item var49 = var48.getItem();
-                                                        byte var50 = var49 instanceof ItemTool;
+                                                        byte var50 = (byte)((var49 instanceof ItemTool) ? 1 : 0);
                                                         if (var50 == (1351198653 ^ var79)) {
                                                             var79 = m1116(var79, 1486211399);
                                                         } else {
@@ -5403,7 +5416,7 @@ public class ChestStealer extends Module {
                                                                     if (xrwijzytesdfpioq.ziwgrbydnjojekxy(var79)
                                                                         == 758667001) {
                                                                         var79 = 672541094 ^ var79;
-                                                                        return (boolean)((byte)(229712760 ^ var79));
+                                                                        return (((byte)(229712760 ^ var79)) != 0);
                                                                     }
 
                                                                     while (true) {
@@ -5679,7 +5692,7 @@ public class ChestStealer extends Module {
                 var29 = 905385240 ^ var29;
                 ItemStack var5 = par0;
                 Item var6 = var5.getItem();
-                byte var7 = var6 instanceof ItemArmor;
+                byte var7 = (byte)((var6 instanceof ItemArmor) ? 1 : 0);
                 if (var7 != (2106852477 ^ var29)) {
                     if (xrwijzytesdfpioq.ziwgrbydnjojekxy(var29) == -325049365) {
                         var29 = 427804389 ^ var29;
@@ -5713,7 +5726,7 @@ public class ChestStealer extends Module {
                             case 1455385605:
                                 ItemStack var12 = par0;
                                 Item var13 = var12.getItem();
-                                byte var14 = var13 instanceof ItemSword;
+                                byte var14 = (byte)((var13 instanceof ItemSword) ? 1 : 0);
                                 if (var14 != (419805812 ^ var29)) {
                                     if (xrwijzytesdfpioq.ziwgrbydnjojekxy(var29) == -936520800) {
                                         var29 = 61584833 ^ var29;
@@ -5734,7 +5747,7 @@ public class ChestStealer extends Module {
                                 var29 = 1349326677 ^ var29;
                                 ItemStack var15 = par0;
                                 Item var16 = var15.getItem();
-                                byte var17 = var16 instanceof ItemTool;
+                                byte var17 = (byte)((var16 instanceof ItemTool) ? 1 : 0);
                                 if (var17 == (1231596833 ^ var29)) {
                                     var29 = 1526210271 ^ var29;
                                     return 1.0;
@@ -5788,7 +5801,7 @@ public class ChestStealer extends Module {
                 var68 = 554711132 ^ var68;
                 ItemStack var1 = par0;
                 Item var6 = var1.getItem();
-                byte var7 = var6 instanceof ItemArmor;
+                byte var7 = (byte)((var6 instanceof ItemArmor) ? 1 : 0);
                 if (var7 == (258752616 ^ var68)) {
                     if (xrwijzytesdfpioq.ziwgrbydnjojekxy(var68) == 2070020928) {
                         var68 = 1506826671 ^ var68;
@@ -5959,7 +5972,7 @@ public class ChestStealer extends Module {
             var42 = 1041526419 ^ var42;
             ItemStack var1 = par0;
             Item var5 = var1.getItem();
-            byte var6 = var5 instanceof ItemTool;
+            byte var6 = (byte)((var5 instanceof ItemTool) ? 1 : 0);
             if (var6 == (1345346400 ^ var42)) {
                 if (xrwijzytesdfpioq.ziwgrbydnjojekxy(var42) == -2122130686) {
                     var42 = 255775392 ^ var42;
@@ -5990,7 +6003,7 @@ public class ChestStealer extends Module {
                                         label322: {
                                             var42 = 1951960148 ^ var42;
                                             ItemTool var11 = var4;
-                                            byte var12 = var11 instanceof ItemPickaxe;
+                                            byte var12 = (byte)((var11 instanceof ItemPickaxe) ? 1 : 0);
                                             float var39;
                                             if (var12 != (64685480 ^ var42)) {
                                                 if (xrwijzytesdfpioq.ziwgrbydnjojekxy(var42) != 517483840) {
@@ -6083,7 +6096,7 @@ public class ChestStealer extends Module {
                                                 }
 
                                                 ItemTool var13 = var4;
-                                                byte var14 = var13 instanceof ItemSpade;
+                                                byte var14 = (byte)((var13 instanceof ItemSpade) ? 1 : 0);
                                                 if (var14 != (1059869470 ^ var42)) {
                                                     if (xrwijzytesdfpioq.ziwgrbydnjojekxy(var42) != -110978831) {
                                                         break label326;
@@ -6160,7 +6173,7 @@ public class ChestStealer extends Module {
                                                     }
 
                                                     ItemTool var20 = var4;
-                                                    byte var21 = var20 instanceof ItemAxe;
+                                                    byte var21 = (byte)((var20 instanceof ItemAxe) ? 1 : 0);
                                                     if (var21 != (1306050515 ^ var42)) {
                                                         if (xrwijzytesdfpioq.ziwgrbydnjojekxy(var42) != 1858469530) {
                                                             break label323;
@@ -6372,7 +6385,7 @@ public class ChestStealer extends Module {
         }
     }
 
-    @Override
+
     public void onRender2DEvent(LockedResolution par0) {
         int var38;
         label220: {
@@ -6384,7 +6397,7 @@ public class ChestStealer extends Module {
                             if (xrwijzytesdfpioq.ziwgrbydnjojekxy(var38) == 1671004939) {
                                 var38 ^= 851129614;
                                 BooleanSetting var2 = stealingIndicator;
-                                byte var8 = var2.isEnabled();
+                                byte var8 = (byte)((var2.isEnabled()) ? 1 : 0);
                                 if (var8 == (1590166895 ^ var38)) {
                                     while (true) {
                                         switch (xrwijzytesdfpioq.yepwdmrfzvverunt(var38)) {
@@ -6404,7 +6417,7 @@ public class ChestStealer extends Module {
                                 label211:
                                 if (xrwijzytesdfpioq.ziwgrbydnjojekxy(var38) == -163566726) {
                                     var38 = 882045491 ^ var38;
-                                    byte var9 = stealing;
+                                    byte var9 = (byte)((stealing) ? 1 : 0);
                                     if (var9 == (1784346460 ^ var38)) {
                                         var38 = 2046256494 ^ var38;
                                         return;
@@ -6430,7 +6443,7 @@ public class ChestStealer extends Module {
 
                                     var38 ^= 1467440066;
                                     BooleanSetting var11 = HUDMod.customFont;
-                                    byte var12 = var11.isEnabled();
+                                    byte var12 = (byte)((var11.isEnabled()) ? 1 : 0);
                                     AbstractFontRenderer var14;
                                     if (var12 != (953325094 ^ var38)) {
                                         if (xrwijzytesdfpioq.ziwgrbydnjojekxy(var38) != -963333839) {
@@ -6678,7 +6691,7 @@ public class ChestStealer extends Module {
                 var10 ^= 811777478;
                 ChestStealer var4 = this;
                 byte var2 = (byte)(1486756796 ^ var10);
-                var4.f1337 = (boolean)var2;
+                var4.f1337 = (var2 != 0);
                 if (xrwijzytesdfpioq.ziwgrbydnjojekxy(var10) == -990847510) {
                     var10 = 315001345 ^ var10;
                     ChestStealer var5 = this;
@@ -6739,7 +6752,7 @@ public class ChestStealer extends Module {
             var9 ^= 2112018360;
             ChestStealer var1 = this;
             byte var2 = (byte)(1791366284 ^ var9);
-            var1.f1337 = (boolean)var2;
+            var1.f1337 = (var2 != 0);
             if (xrwijzytesdfpioq.ziwgrbydnjojekxy(var9) == 1446028395) {
                 var9 ^= 615067918;
                 ChestStealer var3 = this;
@@ -6748,7 +6761,7 @@ public class ChestStealer extends Module {
                 if (xrwijzytesdfpioq.ziwgrbydnjojekxy(var9) == 1937320986) {
                     var9 ^= 542833889;
                     byte var4 = (byte)(1849022818 ^ var9);
-                    stealing = (boolean)var4;
+                    stealing = (var4 != 0);
                     if (xrwijzytesdfpioq.ziwgrbydnjojekxy(var9) == 1907280659) {
                         var9 ^= 1314451956;
                         ChestStealer var5 = this;
@@ -6804,7 +6817,7 @@ public class ChestStealer extends Module {
                     byte var2 = (byte)(2104904905 ^ var15);
                     if (var4 >= var2) {
                         var15 = 1544337546 ^ var15;
-                        return (boolean)((byte)(561706095 ^ var15));
+                        return (((byte)(561706095 ^ var15)) != 0);
                     }
 
                     if (xrwijzytesdfpioq.ziwgrbydnjojekxy(var15) == -340629725) {
@@ -6875,7 +6888,7 @@ public class ChestStealer extends Module {
 
                         if (xrwijzytesdfpioq.ziwgrbydnjojekxy(var15) == -754174984) {
                             var15 = 829179629 ^ var15;
-                            return (boolean)((byte)(722321554 ^ var15));
+                            return (((byte)(722321554 ^ var15)) != 0);
                         }
                     }
 
@@ -6928,7 +6941,7 @@ public class ChestStealer extends Module {
         var25 = 349702648 ^ var25;
         Client var0 = Client.INSTANCE;
         Class<ChestStealer> var1 = ChestStealer.class;
-        byte var4 = var0.isEnabled(var1);
+        byte var4 = (byte)((var0.isEnabled(var1)) ? 1 : 0);
         if (var4 != (7152683 ^ var25)) {
             if (xrwijzytesdfpioq.ziwgrbydnjojekxy(var25) != 57221464) {
                 while (true) {
@@ -6949,7 +6962,7 @@ public class ChestStealer extends Module {
             var25 = 120685218 ^ var25;
             Minecraft var5 = mc;
             GuiScreen var6 = var5.currentScreen;
-            byte var7 = var6 instanceof GuiChest;
+            byte var7 = (byte)((var6 instanceof GuiChest) ? 1 : 0);
             if (var7 != (123512457 ^ var25)) {
                 label168: {
                     label194: {
@@ -6976,7 +6989,7 @@ public class ChestStealer extends Module {
                             label184: {
                                 var25 ^= 980597719;
                                 BooleanSetting var14 = titleCheck;
-                                byte var15 = var14.isEnabled();
+                                byte var15 = (byte)((var14.isEnabled()) ? 1 : 0);
                                 if (var15 != (373857678 ^ var25)) {
                                     if (xrwijzytesdfpioq.ziwgrbydnjojekxy(var25) != -1304105872) {
                                         break label194;
@@ -6984,7 +6997,7 @@ public class ChestStealer extends Module {
 
                                     var25 = 2070857636 ^ var25;
                                     IInventory var16 = var3;
-                                    byte var17 = var16 instanceof ContainerLocalMenu;
+                                    byte var17 = (byte)((var16 instanceof ContainerLocalMenu) ? 1 : 0);
                                     if (var17 == (1831229994 ^ var25)) {
                                         var25 = 379141137 ^ var25;
                                         break label184;
@@ -6997,7 +7010,7 @@ public class ChestStealer extends Module {
                                     var25 = 1669626108 ^ var25;
                                     IInventory var18 = var3;
                                     ContainerLocalMenu var19 = (ContainerLocalMenu)var18;
-                                    byte var20 = var19.realChest;
+                                    byte var20 = (byte)((var19.realChest) ? 1 : 0);
                                     if (var20 == (245506774 ^ var25)) {
                                         while (true) {
                                             switch (xrwijzytesdfpioq.yepwdmrfzvverunt(var25)) {
@@ -7051,7 +7064,7 @@ public class ChestStealer extends Module {
 
                                 if (xrwijzytesdfpioq.ziwgrbydnjojekxy(var25) == 1588056898) {
                                     var25 = 1595776104 ^ var25;
-                                    return (boolean)var47;
+                                    return (var47 != 0);
                                 }
                                 break label194;
                             }
@@ -7074,7 +7087,7 @@ public class ChestStealer extends Module {
                             }
 
                             var25 = 1870004283 ^ var25;
-                            return (boolean)var21;
+                            return (var21 != 0);
                         }
 
                         do {
@@ -7141,7 +7154,7 @@ public class ChestStealer extends Module {
             var25 = 1497157917 ^ var25;
         }
 
-        return (boolean)((byte)(1498543414 ^ var25));
+        return (((byte)(1498543414 ^ var25)) != 0);
     }
 
     @Override
@@ -7150,7 +7163,7 @@ public class ChestStealer extends Module {
         if (xrwijzytesdfpioq.ziwgrbydnjojekxy(var8) == 1271716369) {
             var8 ^= 200697254;
             WorldEvent var2 = par0;
-            byte var3 = var2 instanceof WorldEvent.Load;
+            byte var3 = (byte)((var2 instanceof WorldEvent.Load) ? 1 : 0);
             if (var3 == (579862244 ^ var8)) {
                 var8 = 1501894107 ^ var8;
                 return;
@@ -7217,7 +7230,7 @@ public class ChestStealer extends Module {
             var17 = 1718594759 ^ var17;
             String var1 = grizgiyaua(m1110(), var17);
             byte var2 = (byte)(1249863069 ^ var17);
-            BooleanSetting var0 = new BooleanSetting(var1, (boolean)var2);
+            BooleanSetting var0 = new BooleanSetting(var1, (var2 != 0));
             silent = var0;
             if (xrwijzytesdfpioq.ziwgrbydnjojekxy(var17) != 1408969962) {
                 do {
@@ -7232,19 +7245,19 @@ public class ChestStealer extends Module {
             var17 = 591225043 ^ var17;
             String var6 = grizgiyaua(m1108(), var17);
             byte var9 = (byte)(1765934414 ^ var17);
-            BooleanSetting var3 = new BooleanSetting(var6, (boolean)var9);
+            BooleanSetting var3 = new BooleanSetting(var6, (var9 != 0));
             stealingIndicator = var3;
             if (xrwijzytesdfpioq.ziwgrbydnjojekxy(var17) == 1242573427) {
                 var17 ^= 2003472392;
                 String var7 = grizgiyaua(m1109(), var17);
                 byte var10 = (byte)(505976135 ^ var17);
-                BooleanSetting var4 = new BooleanSetting(var7, (boolean)var10);
+                BooleanSetting var4 = new BooleanSetting(var7, (var10 != 0));
                 titleCheck = var4;
                 if (xrwijzytesdfpioq.ziwgrbydnjojekxy(var17) == -247158224) {
                     var17 = 554612119 ^ var17;
                     String var8 = grizgiyaua(m1111(), var17);
                     byte var11 = (byte)(1059463376 ^ var17);
-                    BooleanSetting var5 = new BooleanSetting(var8, (boolean)var11);
+                    BooleanSetting var5 = new BooleanSetting(var8, (var11 != 0));
                     freeLook = var5;
                     return;
                 }

@@ -147,7 +147,7 @@ public final class SlotSelector {
 
                             var60 ^= 1106471677;
                             List var14 = f2888;
-                            byte var15 = var14.isEmpty();
+                            byte var15 = (byte)((var14.isEmpty()) ? 1 : 0);
                             if (var15 != (1582918718 ^ var60)) {
                                 if (xrwijzytesdfpioq.ziwgrbydnjojekxy(var60) != -221552142) {
                                     break label317;
@@ -356,7 +356,7 @@ public final class SlotSelector {
                                     Object var34 = var33.get(var47);
                                     SlotSelector.Lease var35 = (SlotSelector.Lease)var34;
                                     byte var48 = (byte)(966462710 ^ var60);
-                                    boolean var36 = SlotSelector.Lease.access$102(var35, (boolean)var48);
+                                    boolean var36 = SlotSelector.Lease.access$102(var35, (var48 != 0));
                                     if (xrwijzytesdfpioq.ziwgrbydnjojekxy(var60) != -858232911) {
                                         break label356;
                                     }
@@ -623,7 +623,7 @@ public final class SlotSelector {
                                 Object var12 = var11.get(var19);
                                 SlotSelector.Lease var13 = (SlotSelector.Lease)var12;
                                 byte var20 = (byte)(1255597366 ^ var26);
-                                boolean var14 = SlotSelector.Lease.access$102(var13, (boolean)var20);
+                                boolean var14 = SlotSelector.Lease.access$102(var13, (var20 != 0));
                                 if (xrwijzytesdfpioq.ziwgrbydnjojekxy(var26) != 1454844338) {
                                     while (true) {
                                         while (xrwijzytesdfpioq.ziwgrbydnjojekxy(var26) != 1825992832) {
@@ -784,7 +784,7 @@ public final class SlotSelector {
                 var11 = 1321304275 ^ var11;
                 SlotSelector.Lease var4 = par0;
                 byte var2 = (byte)(1400479415 ^ var11);
-                boolean var5 = SlotSelector.Lease.access$102(var4, (boolean)var2);
+                boolean var5 = SlotSelector.Lease.access$102(var4, (var2 != 0));
                 if (xrwijzytesdfpioq.ziwgrbydnjojekxy(var11) != -1681066566) {
                     while (true) {
                         while (xrwijzytesdfpioq.ziwgrbydnjojekxy(var11) != -1681066566) {
@@ -856,7 +856,7 @@ public final class SlotSelector {
         if (xrwijzytesdfpioq.ziwgrbydnjojekxy(var8) == 389759985) {
             var8 ^= 870925803;
             Packet var1 = par0;
-            byte var2 = var1 instanceof C09PacketHeldItemChange;
+            byte var2 = (byte)((var1 instanceof C09PacketHeldItemChange) ? 1 : 0);
             if (var2 == (286141845 ^ var8)) {
                 var8 = 1521797789 ^ var8;
                 return;
@@ -1206,7 +1206,7 @@ public final class SlotSelector {
                     label157:
                     while (true) {
                         Iterator var5 = var2;
-                        byte var6 = var5.hasNext();
+                        byte var6 = (byte)((var5.hasNext()) ? 1 : 0);
                         if (var6 == (1360368210 ^ var20)) {
                             while (true) {
                                 switch (xrwijzytesdfpioq.yepwdmrfzvverunt(var20)) {
@@ -1268,7 +1268,7 @@ public final class SlotSelector {
                         var20 ^= 1842961211;
                         SlotSelector.Lease var10 = var3;
                         byte var1 = (byte)(240435245 ^ var20);
-                        boolean var11 = SlotSelector.Lease.access$102(var10, (boolean)var1);
+                        boolean var11 = SlotSelector.Lease.access$102(var10, (var1 != 0));
                         if (xrwijzytesdfpioq.ziwgrbydnjojekxy(var20) != 1923481960) {
                             break label161;
                         }
@@ -1423,7 +1423,7 @@ public final class SlotSelector {
 
                                         while (true) {
                                             Iterator var9 = var3;
-                                            byte var10 = var9.hasNext();
+                                            byte var10 = (byte)((var9.hasNext()) ? 1 : 0);
                                             if (var10 == (846981523 ^ var48)) {
                                                 var48 ^= 845094198;
                                                 SlotSelector.Lease var11 = var2;
@@ -2369,10 +2369,10 @@ public final class SlotSelector {
     }
 
     public static final class Lease {
-        private final Object f2473;
-        private final int f2474;
-        private final SlotSelector.Mode f2475;
-        private final int f2476;
+        private Object f2473;
+        private int f2474;
+        private SlotSelector.Mode f2475;
+        private int f2476;
         private boolean f2477;
         private static int f2478;
         private transient int f2479;

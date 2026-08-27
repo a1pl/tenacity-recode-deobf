@@ -79,8 +79,8 @@ import thpirxhcgbnlbfjy.xrwijzytesdfpioq;
 public class Scaffold extends Module {
     private static final Minecraft f2908;
     private static final double[] f2909;
-    private final ModeSetting f2910;
-    private final Animation f2911;
+    private ModeSetting f2910;
+    private Animation f2911;
     private int f2912;
     private int f2913;
     private int f2914;
@@ -111,21 +111,21 @@ public class Scaffold extends Module {
     private boolean f2939;
     private float f2940;
     private double f2941;
-    public final ModeSetting rotationMode;
-    public final ModeSetting moveFix;
-    public final ModeSetting sprintMode;
-    public final NumberSetting groundMotion;
-    public final NumberSetting airMotion;
-    public final NumberSetting speedMotion;
-    public final ModeSetting tower;
-    public final ModeSetting keepY;
-    public final BooleanSetting keepY2ExtraBlock;
-    public final BooleanSetting keepYonPress;
-    public final BooleanSetting multiplace;
-    public final BooleanSetting safeWalk;
-    public final BooleanSetting swing;
-    public final BooleanSetting itemSpoof;
-    public final BooleanSetting blockCounter;
+    public ModeSetting rotationMode;
+    public ModeSetting moveFix;
+    public ModeSetting sprintMode;
+    public NumberSetting groundMotion;
+    public NumberSetting airMotion;
+    public NumberSetting speedMotion;
+    public ModeSetting tower;
+    public ModeSetting keepY;
+    public BooleanSetting keepY2ExtraBlock;
+    public BooleanSetting keepYonPress;
+    public BooleanSetting multiplace;
+    public BooleanSetting safeWalk;
+    public BooleanSetting swing;
+    public BooleanSetting itemSpoof;
+    public BooleanSetting blockCounter;
     private static int f2942;
     private transient int f2943;
     private static String f2944 = ByteBuffer.wrap(m3113()).asCharBuffer().toString();
@@ -140,11 +140,11 @@ public class Scaffold extends Module {
                 if (xrwijzytesdfpioq.ziwgrbydnjojekxy(var24) == -400425781) {
                     var24 ^= 2045105956;
                     Scaffold var1 = this;
-                    byte var4 = var1.m3051();
+                    byte var4 = (byte)((var1.m3051()) ? 1 : 0);
                     if (var4 != (81914045 ^ var24)) {
                         if (xrwijzytesdfpioq.ziwgrbydnjojekxy(var24) == 655312360) {
                             var24 = 1185509768 ^ var24;
-                            return (boolean)((byte)(1112054069 ^ var24));
+                            return (((byte)(1112054069 ^ var24)) != 0);
                         }
                         break label275;
                     }
@@ -155,7 +155,7 @@ public class Scaffold extends Module {
                         Scaffold var6 = this;
                         ModeSetting var7 = var6.keepY;
                         String var2 = xhjvodkcvn(m3056(), var24);
-                        byte var8 = var7.is(var2);
+                        byte var8 = (byte)((var7.is(var2)) ? 1 : 0);
                         if (var8 == (1396942101 ^ var24)) {
                             if (xrwijzytesdfpioq.ziwgrbydnjojekxy(var24) != -1709365078) {
                                 break label287;
@@ -165,7 +165,7 @@ public class Scaffold extends Module {
                             Scaffold var9 = this;
                             ModeSetting var10 = var9.keepY;
                             String var20 = xhjvodkcvn(m3058(), var24);
-                            byte var11 = var10.is(var20);
+                            byte var11 = (byte)((var10.is(var20)) ? 1 : 0);
                             if (var11 == (662009819 ^ var24)) {
                                 label249:
                                 while (true) {
@@ -297,7 +297,7 @@ public class Scaffold extends Module {
                                 Scaffold var16 = this;
                                 ModeSetting var17 = var16.sprintMode;
                                 String var21 = xhjvodkcvn(m3057(), var24);
-                                byte var18 = var17.is(var21);
+                                byte var18 = (byte)((var17.is(var21)) ? 1 : 0);
                                 if (var18 != (1169918140 ^ var24)) {
                                     if (xrwijzytesdfpioq.ziwgrbydnjojekxy(var24) != 769410530) {
                                         while (true) {
@@ -352,7 +352,7 @@ public class Scaffold extends Module {
 
                                     if (xrwijzytesdfpioq.ziwgrbydnjojekxy(var24) == 222957680) {
                                         var24 = 1334247138 ^ var24;
-                                        return (boolean)var54;
+                                        return (var54 != 0);
                                     }
                                     break label287;
                                 }
@@ -372,7 +372,7 @@ public class Scaffold extends Module {
                             }
 
                             var24 = 1186805582 ^ var24;
-                            return (boolean)var19;
+                            return (var19 != 0);
                         }
 
                         while (true) {
@@ -516,7 +516,7 @@ public class Scaffold extends Module {
 
                     var26 ^= 1627796326;
                     Block var15 = var5;
-                    byte var16 = var15 instanceof BlockAir;
+                    byte var16 = (byte)((var15 instanceof BlockAir) ? 1 : 0);
                     if (var16 == (1405653032 ^ var26)) {
                         if (xrwijzytesdfpioq.ziwgrbydnjojekxy(var26) != -1639677630) {
                             break label203;
@@ -524,7 +524,7 @@ public class Scaffold extends Module {
 
                         var26 ^= 46665914;
                         Block var17 = var5;
-                        byte var18 = var17 instanceof BlockLiquid;
+                        byte var18 = (byte)((var17 instanceof BlockLiquid) ? 1 : 0);
                         if (var18 == (1358987410 ^ var26)) {
                             if (xrwijzytesdfpioq.ziwgrbydnjojekxy(var26) != -2013002606) {
                                 break label203;
@@ -551,7 +551,7 @@ public class Scaffold extends Module {
 
                                 var26 = 783876679 ^ var26;
                                 LongJump var20 = var3;
-                                byte var21 = var20.isEnabled();
+                                byte var21 = (byte)((var20.isEnabled()) ? 1 : 0);
                                 if (var21 != (631418253 ^ var26)) {
                                     var26 = 698622250 ^ var26;
                                     byte var22 = (byte)(201755815 ^ var26);
@@ -566,7 +566,7 @@ public class Scaffold extends Module {
                                     }
 
                                     var26 = 1261925761 ^ var26;
-                                    return (boolean)var22;
+                                    return (var22 != 0);
                                 }
 
                                 if (xrwijzytesdfpioq.ziwgrbydnjojekxy(var26) != 756378729) {
@@ -631,9 +631,9 @@ public class Scaffold extends Module {
                                     break label185;
                                 case 172873255:
                                     var26 = 794544522 ^ var26;
-                                    return (boolean)var47;
+                                    return (var47 != 0);
                                 case 811007151:
-                                    return (boolean)var47;
+                                    return (var47 != 0);
                                 case 1861124777:
                             }
                         }
@@ -720,7 +720,7 @@ public class Scaffold extends Module {
                             Scaffold var7 = this;
                             ModeSetting var8 = var7.sprintMode;
                             String var34 = xhjvodkcvn(m3063(), var115);
-                            byte var9 = var8.is(var34);
+                            byte var9 = (byte)((var8.is(var34)) ? 1 : 0);
                             if (var9 == (1125206832 ^ var115)) {
                                 if (xrwijzytesdfpioq.ziwgrbydnjojekxy(var115) != 411720066) {
                                     do {
@@ -736,7 +736,7 @@ public class Scaffold extends Module {
                                 Scaffold var10 = this;
                                 ModeSetting var11 = var10.sprintMode;
                                 String var35 = xhjvodkcvn(m3059(), var115);
-                                byte var12 = var11.is(var35);
+                                byte var12 = (byte)((var11.is(var35)) ? 1 : 0);
                                 if (var12 == (1649792458 ^ var115)) {
                                     if (xrwijzytesdfpioq.ziwgrbydnjojekxy(var115) != 313437779) {
                                         break label203;
@@ -746,7 +746,7 @@ public class Scaffold extends Module {
                                     Scaffold var13 = this;
                                     ModeSetting var14 = var13.sprintMode;
                                     String var36 = xhjvodkcvn(m3060(), var115);
-                                    byte var15 = var14.is(var36);
+                                    byte var15 = (byte)((var14.is(var36)) ? 1 : 0);
                                     if (var15 == (61901868 ^ var115)) {
                                         var115 = 1398486887 ^ var115;
                                         break label197;
@@ -792,7 +792,7 @@ public class Scaffold extends Module {
                         Scaffold var17 = this;
                         ModeSetting var18 = var17.sprintMode;
                         String var37 = xhjvodkcvn(m3061(), var115);
-                        byte var19 = var18.is(var37);
+                        byte var19 = (byte)((var18.is(var37)) ? 1 : 0);
                         if (var19 != (1357626187 ^ var115)) {
                             if (xrwijzytesdfpioq.ziwgrbydnjojekxy(var115) != -2023892390) {
                                 break label158;
@@ -823,7 +823,7 @@ public class Scaffold extends Module {
                         Scaffold var21 = this;
                         ModeSetting var22 = var21.sprintMode;
                         String var38 = xhjvodkcvn(m3062(), var115);
-                        byte var23 = var22.is(var38);
+                        byte var23 = (byte)((var22.is(var38)) ? 1 : 0);
                         if (var23 != (1053725126 ^ var115)) {
                             if (xrwijzytesdfpioq.ziwgrbydnjojekxy(var115) != -160133583) {
                                 do {
@@ -876,7 +876,7 @@ public class Scaffold extends Module {
                         }
 
                         Scaffold var25 = this;
-                        byte var26 = var25.f2936;
+                        byte var26 = (byte)((var25.f2936) ? 1 : 0);
                         if (var26 != (747053889 ^ var115)) {
                             if (xrwijzytesdfpioq.ziwgrbydnjojekxy(var115) != 1681463817) {
                                 break label186;
@@ -1463,7 +1463,7 @@ public class Scaffold extends Module {
                                                                                             String var2 = xhjvodkcvn(
                                                                                                 m3064(), var162
                                                                                             );
-                                                                                            byte var28 = var27.is(var2);
+                                                                                            byte var28 = (byte)((var27.is(var2)) ? 1 : 0);
                                                                                             if (var28
                                                                                                 != (154734569 ^ var162)
                                                                                                 )
@@ -1535,7 +1535,7 @@ public class Scaffold extends Module {
                                                                                             String var87 = xhjvodkcvn(
                                                                                                 m3065(), var162
                                                                                             );
-                                                                                            byte var32 = var31.is(var87);
+                                                                                            byte var32 = (byte)((var31.is(var87)) ? 1 : 0);
                                                                                             if (var32
                                                                                                 != (1240588523 ^ var162)
                                                                                                 )
@@ -1690,7 +1690,7 @@ public class Scaffold extends Module {
 
                                                                                                     var162 ^= 2007902792;
                                                                                                     Scaffold var122 = this;
-                                                                                                    byte var123 = var122.f2924;
+                                                                                                    byte var123 = (byte)((var122.f2924) ? 1 : 0);
                                                                                                     if (var123
                                                                                                         == (
                                                                                                             1905679418
@@ -1973,7 +1973,7 @@ public class Scaffold extends Module {
                                                                                                     }
 
                                                                                                     ArrayList var40 = var12;
-                                                                                                    byte var41 = var40.isEmpty();
+                                                                                                    byte var41 = (byte)((var40.isEmpty()) ? 1 : 0);
                                                                                                     if (var41
                                                                                                         != (
                                                                                                             2012997579
@@ -2784,7 +2784,7 @@ public class Scaffold extends Module {
                                                                                                                             var162 = 341378888
                                                                                                                                 ^ var162;
                                                                                                                             Scaffold var67 = this;
-                                                                                                                            byte var68 = var67.f2924;
+                                                                                                                            byte var68 = (byte)((var67.f2924) ? 1 : 0);
                                                                                                                             if (var68
                                                                                                                                 == (
                                                                                                                                     1217648707
@@ -3798,7 +3798,7 @@ public class Scaffold extends Module {
                                                 if (xrwijzytesdfpioq.ziwgrbydnjojekxy(var119) == -1039295701) {
                                                     var119 = 1068870161 ^ var119;
                                                     Scaffold var1 = this;
-                                                    byte var4 = var1.f2936;
+                                                    byte var4 = (byte)((var1.f2936) ? 1 : 0);
                                                     if (var4 != (1207179636 ^ var119)) {
                                                         if (xrwijzytesdfpioq.ziwgrbydnjojekxy(var119) != 1067502498) {
                                                             do {
@@ -3820,7 +3820,7 @@ public class Scaffold extends Module {
                                                         Minecraft var5 = f2908;
                                                         GameSettings var6 = var5.gameSettings;
                                                         KeyBinding var7 = var6.keyBindJump;
-                                                        byte var8 = var7.isKeyDown();
+                                                        byte var8 = (byte)((var7.isKeyDown()) ? 1 : 0);
                                                         if (var8 == (663899633 ^ var119)) {
                                                             if (xrwijzytesdfpioq.ziwgrbydnjojekxy(var119) != 1016229769
                                                                 )
@@ -3839,7 +3839,7 @@ public class Scaffold extends Module {
                                                             var119 ^= 823912794;
                                                             Scaffold var11 = this;
                                                             byte var2 = (byte)(1682587624 ^ var119);
-                                                            var11.f2936 = (boolean)var2;
+                                                            var11.f2936 = (var2 != 0);
                                                             if (xrwijzytesdfpioq.ziwgrbydnjojekxy(var119) != 575799107) {
                                                                 break label639;
                                                             }
@@ -3868,7 +3868,7 @@ public class Scaffold extends Module {
                                                     Minecraft var12 = f2908;
                                                     GameSettings var13 = var12.gameSettings;
                                                     KeyBinding var14 = var13.keyBindJump;
-                                                    byte var15 = var14.isKeyDown();
+                                                    byte var15 = (byte)((var14.isKeyDown()) ? 1 : 0);
                                                     if (var15 != (848923674 ^ var119)) {
                                                         if (xrwijzytesdfpioq.ziwgrbydnjojekxy(var119) != -1798545199) {
                                                             break label581;
@@ -3889,7 +3889,7 @@ public class Scaffold extends Module {
                                                         var119 = 1033216968 ^ var119;
                                                     }
 
-                                                    byte var21 = MovementUtils.isMoving();
+                                                    byte var21 = (byte)((MovementUtils.isMoving()) ? 1 : 0);
                                                     if (var21 != (252456914 ^ var119)) {
                                                         if (xrwijzytesdfpioq.ziwgrbydnjojekxy(var119) != 2019655312) {
                                                             break label582;
@@ -3907,7 +3907,7 @@ public class Scaffold extends Module {
 
                                                         var119 = 12804412 ^ var119;
                                                         Scaffold var26 = this;
-                                                        byte var27 = var26.f2930;
+                                                        byte var27 = (byte)((var26.f2930) ? 1 : 0);
                                                         if (var27 != (1957169660 ^ var119)) {
                                                             if (xrwijzytesdfpioq.ziwgrbydnjojekxy(var119)
                                                                 != -1522511901) {
@@ -3917,7 +3917,7 @@ public class Scaffold extends Module {
                                                             var119 ^= 290952596;
                                                             Minecraft var28 = f2908;
                                                             EntityPlayerSP var29 = var28.thePlayer;
-                                                            byte var30 = var29.onGround;
+                                                            byte var30 = (byte)((var29.onGround) ? 1 : 0);
                                                             if (var30 != (1711250536 ^ var119)) {
                                                                 if (xrwijzytesdfpioq.ziwgrbydnjojekxy(var119)
                                                                     == 805102403) {
@@ -3936,7 +3936,7 @@ public class Scaffold extends Module {
                                                                     EntityPlayerSP var34 = var33.thePlayer;
                                                                     MovementInput var35 = var34.movementInput;
                                                                     byte var89 = (byte)(1243550919 ^ var119);
-                                                                    var35.jump = (boolean)var89;
+                                                                    var35.jump = (var89 != 0);
                                                                     if (xrwijzytesdfpioq.ziwgrbydnjojekxy(var119)
                                                                         != 1358472762) {
                                                                         break label640;
@@ -3950,7 +3950,7 @@ public class Scaffold extends Module {
                                                                         var119 = 931561876 ^ var119;
                                                                         Scaffold var38 = this;
                                                                         byte var90 = (byte)(2031190289 ^ var119);
-                                                                        var38.f2930 = (boolean)var90;
+                                                                        var38.f2930 = (var90 != 0);
                                                                         if (xrwijzytesdfpioq.ziwgrbydnjojekxy(var119)
                                                                             == -930346869) {
                                                                             var119 = 1263396528 ^ var119;
@@ -4012,7 +4012,7 @@ public class Scaffold extends Module {
                                                         Minecraft var39 = f2908;
                                                         EntityPlayerSP var40 = var39.thePlayer;
                                                         byte var91 = (byte)(1212039667 ^ var119);
-                                                        var40.setSprinting((boolean)var91);
+                                                        var40.setSprinting((var91 != 0));
                                                         if (xrwijzytesdfpioq.ziwgrbydnjojekxy(var119) != 1106382738) {
                                                             do {
                                                                 while (
@@ -4035,7 +4035,7 @@ public class Scaffold extends Module {
                                                         KeyBinding var43 = var42.keyBindSprint;
                                                         int var44 = var43.getKeyCode();
                                                         byte var92 = (byte)(301817616 ^ var119);
-                                                        KeyBinding.setKeyBindState(var44, (boolean)var92);
+                                                        KeyBinding.setKeyBindState(var44, (var92 != 0));
                                                         if (xrwijzytesdfpioq.ziwgrbydnjojekxy(var119) != -1880426360) {
                                                             do {
                                                                 while (
@@ -4119,7 +4119,7 @@ public class Scaffold extends Module {
                                                         var119 = m3114(var119, 358194135);
                                                         Minecraft var45 = f2908;
                                                         EntityPlayerSP var46 = var45.thePlayer;
-                                                        byte var47 = var46.onGround;
+                                                        byte var47 = (byte)((var46.onGround) ? 1 : 0);
                                                         if (var47 != (105738808 ^ var119)) {
                                                             if (xrwijzytesdfpioq.ziwgrbydnjojekxy(var119) != 845910464) {
                                                                 break label582;
@@ -4129,7 +4129,7 @@ public class Scaffold extends Module {
                                                             Minecraft var48 = f2908;
                                                             GameSettings var49 = var48.gameSettings;
                                                             KeyBinding var50 = var49.keyBindJump;
-                                                            byte var51 = var50.isKeyDown();
+                                                            byte var51 = (byte)((var50.isKeyDown()) ? 1 : 0);
                                                             if (var51 == (818860351 ^ var119)) {
                                                                 if (xrwijzytesdfpioq.ziwgrbydnjojekxy(var119)
                                                                     != -2039051783) {
@@ -4138,7 +4138,7 @@ public class Scaffold extends Module {
 
                                                                 var119 = 644101235 ^ var119;
                                                                 Scaffold var52 = this;
-                                                                byte var53 = var52.f2930;
+                                                                byte var53 = (byte)((var52.f2930) ? 1 : 0);
                                                                 if (var53 == (380298572 ^ var119)) {
                                                                     if (xrwijzytesdfpioq.ziwgrbydnjojekxy(var119)
                                                                         != -1252578720) {
@@ -4157,7 +4157,7 @@ public class Scaffold extends Module {
                                                                         var119 = 354429368 ^ var119;
                                                                         Scaffold var56 = this;
                                                                         byte var93 = (byte)(2095431041 ^ var119);
-                                                                        var56.f2930 = (boolean)var93;
+                                                                        var56.f2930 = (var93 != 0);
                                                                         if (xrwijzytesdfpioq.ziwgrbydnjojekxy(var119)
                                                                             != -416420861) {
                                                                             break label582;
@@ -4193,7 +4193,7 @@ public class Scaffold extends Module {
                                                                     var119 = 1466166858 ^ var119;
                                                                     Scaffold var63 = this;
                                                                     byte var96 = (byte)(691213316 ^ var119);
-                                                                    var63.f2931 = (boolean)var96;
+                                                                    var63.f2931 = (var96 != 0);
                                                                     if (xrwijzytesdfpioq.ziwgrbydnjojekxy(var119)
                                                                         != 1234739241) {
                                                                         break label604;
@@ -4202,7 +4202,7 @@ public class Scaffold extends Module {
                                                                     var119 = 849429663 ^ var119;
                                                                     Scaffold var64 = this;
                                                                     byte var97 = (byte)(462573723 ^ var119);
-                                                                    var64.f2935 = (boolean)var97;
+                                                                    var64.f2935 = (var97 != 0);
                                                                     if (xrwijzytesdfpioq.ziwgrbydnjojekxy(var119)
                                                                         != -594377520) {
                                                                         do {
@@ -4237,7 +4237,7 @@ public class Scaffold extends Module {
                                                                         var119 = 1012230063 ^ var119;
                                                                         Scaffold var69 = this;
                                                                         byte var99 = (byte)(1161538183 ^ var119);
-                                                                        var69.f2921 = (boolean)var99;
+                                                                        var69.f2921 = (var99 != 0);
                                                                         if (xrwijzytesdfpioq.ziwgrbydnjojekxy(var119)
                                                                             != 702370866) {
                                                                             do {
@@ -4308,7 +4308,7 @@ public class Scaffold extends Module {
                                                                         }
 
                                                                         var119 = 1760814531 ^ var119;
-                                                                        byte var76 = var75.isPotionActive(var101);
+                                                                        byte var76 = (byte)((var75.isPotionActive(var101)) ? 1 : 0);
                                                                         double var80;
                                                                         if (var76 != (1845697897 ^ var119)) {
                                                                             if (xrwijzytesdfpioq.ziwgrbydnjojekxy(
@@ -4428,7 +4428,7 @@ public class Scaffold extends Module {
                                                         }
 
                                                         Scaffold var77 = this;
-                                                        byte var78 = var77.f2934;
+                                                        byte var78 = (byte)((var77.f2934) ? 1 : 0);
                                                         if (var78 == (734623196 ^ var119)) {
                                                             var119 = m3114(var119, 619400398);
                                                             return;
@@ -4438,7 +4438,7 @@ public class Scaffold extends Module {
                                                             var119 ^= 1960873689;
                                                             Scaffold var79 = this;
                                                             byte var102 = (byte)(1596586757 ^ var119);
-                                                            var79.f2934 = (boolean)var102;
+                                                            var79.f2934 = (var102 != 0);
                                                             if (xrwijzytesdfpioq.ziwgrbydnjojekxy(var119) == -112207830
                                                                 )
                                                              {
@@ -4452,7 +4452,7 @@ public class Scaffold extends Module {
                                                     var119 = m3114(var119, 386859486);
                                                     Scaffold var22 = this;
                                                     byte var82 = (byte)(402861581 ^ var119);
-                                                    var22.f2930 = (boolean)var82;
+                                                    var22.f2930 = (var82 != 0);
                                                     if (xrwijzytesdfpioq.ziwgrbydnjojekxy(var119) == -1072074656) {
                                                         var119 = 1746598295 ^ var119;
                                                         Scaffold var23 = this;
@@ -4774,7 +4774,7 @@ public class Scaffold extends Module {
                                 }
                             }
 
-                            byte var14 = ItemComponent.isHoldingBlock();
+                            byte var14 = (byte)((ItemComponent.isHoldingBlock()) ? 1 : 0);
                             if (var14 == (840852793 ^ var52)) {
                                 while (true) {
                                     switch (xrwijzytesdfpioq.yepwdmrfzvverunt(var52)) {
@@ -4834,7 +4834,7 @@ public class Scaffold extends Module {
                                 }
 
                                 var52 = 1508322365 ^ var52;
-                                byte var19 = var18.onPlayerRightClick(var35, var43, var47, var8, var9, var10);
+                                byte var19 = (byte)((var18.onPlayerRightClick(var35, var43, var47, var8, var9, var10)) ? 1 : 0);
                                 if (var19 != (1893307052 ^ var52)) {
                                     if (xrwijzytesdfpioq.ziwgrbydnjojekxy(var52) != -2033412765) {
                                         do {
@@ -4907,7 +4907,7 @@ public class Scaffold extends Module {
                                         var52 = 912192290 ^ var52;
                                         Scaffold var26 = this;
                                         BooleanSetting var27 = var26.swing;
-                                        byte var28 = var27.isEnabled();
+                                        byte var28 = (byte)((var27.isEnabled()) ? 1 : 0);
                                         if (var28 == (1865303343 ^ var52)) {
                                             var52 = m3114(var52, 1339053329);
                                             C0APacketAnimation var31 = new C0APacketAnimation();
@@ -5363,7 +5363,7 @@ public class Scaffold extends Module {
                 var27 = 1732106369 ^ var27;
                 Minecraft var1 = f2908;
                 EntityPlayerSP var3 = var1.thePlayer;
-                byte var4 = var3.onGround;
+                byte var4 = (byte)((var3.onGround) ? 1 : 0);
                 if (var4 == (77375342 ^ var27)) {
                     if (xrwijzytesdfpioq.ziwgrbydnjojekxy(var27) == 619002736) {
                         var27 = 770994492 ^ var27;
@@ -5680,14 +5680,14 @@ public class Scaffold extends Module {
                             switch (xrwijzytesdfpioq.yepwdmrfzvverunt(var16)) {
                                 case 163398248:
                                     var16 = 376452578 ^ var16;
-                                    return (boolean)var11;
+                                    return (var11 != 0);
                                 case 1137583901:
                                 default:
                                     break label120;
                                 case 1142457689:
                                     break;
                                 case 1971915899:
-                                    return (boolean)var11;
+                                    return (var11 != 0);
                             }
                         }
                     }
@@ -5714,7 +5714,7 @@ public class Scaffold extends Module {
                 byte var32 = (byte)(1151294169 ^ var16);
                 if (xrwijzytesdfpioq.ziwgrbydnjojekxy(var16) == 620418762) {
                     var16 = 1815742103 ^ var16;
-                    return (boolean)var32;
+                    return (var32 != 0);
                 }
             }
 
@@ -5772,10 +5772,10 @@ public class Scaffold extends Module {
                                 var39 ^= 918289852;
                                 Minecraft var1 = f2908;
                                 EntityPlayerSP var5 = var1.thePlayer;
-                                byte var6 = var5.onGround;
+                                byte var6 = (byte)((var5.onGround) ? 1 : 0);
                                 if (var6 == (1860694518 ^ var39)) {
                                     var39 = 287913157 ^ var39;
-                                    return (boolean)((byte)(2144257331 ^ var39));
+                                    return (((byte)(2144257331 ^ var39)) != 0);
                                 }
 
                                 label284:
@@ -5784,7 +5784,7 @@ public class Scaffold extends Module {
                                     byte var7 = PlayerBinding.isForwardPressed();
                                     if (var7 == (1084064993 ^ var39)) {
                                         var39 = 1062420946 ^ var39;
-                                        return (boolean)((byte)(2144257331 ^ var39));
+                                        return (((byte)(2144257331 ^ var39)) != 0);
                                     }
 
                                     if (xrwijzytesdfpioq.ziwgrbydnjojekxy(var39) != 82585354) {
@@ -5792,10 +5792,10 @@ public class Scaffold extends Module {
                                     }
 
                                     var39 = 450346208 ^ var39;
-                                    byte var8 = PlayerUtils.isAirAbove();
+                                    byte var8 = (byte)((PlayerUtils.isAirAbove()) ? 1 : 0);
                                     if (var8 == (1514813441 ^ var39)) {
                                         var39 = 629472562 ^ var39;
-                                        return (boolean)((byte)(2144257331 ^ var39));
+                                        return (((byte)(2144257331 ^ var39)) != 0);
                                     }
 
                                     if (xrwijzytesdfpioq.ziwgrbydnjojekxy(var39) != -766394358) {
@@ -5808,7 +5808,7 @@ public class Scaffold extends Module {
                                         Scaffold var9 = this;
                                         ModeSetting var10 = var9.keepY;
                                         String var2 = xhjvodkcvn(m3068(), var39);
-                                        byte var11 = var10.is(var2);
+                                        byte var11 = (byte)((var10.is(var2)) ? 1 : 0);
                                         if (var11 == (424059655 ^ var39)) {
                                             if (xrwijzytesdfpioq.ziwgrbydnjojekxy(var39) != -902490056) {
                                                 break label335;
@@ -5818,7 +5818,7 @@ public class Scaffold extends Module {
                                             Scaffold var12 = this;
                                             ModeSetting var13 = var12.keepY;
                                             String var29 = xhjvodkcvn(m3066(), var39);
-                                            byte var14 = var13.is(var29);
+                                            byte var14 = (byte)((var13.is(var29)) ? 1 : 0);
                                             if (var14 == (1274112063 ^ var39)) {
                                                 label316:
                                                 while (true) {
@@ -5922,7 +5922,7 @@ public class Scaffold extends Module {
                                     Scaffold var15 = this;
                                     ModeSetting var16 = var15.tower;
                                     String var30 = xhjvodkcvn(m3067(), var39);
-                                    byte var17 = var16.is(var30);
+                                    byte var17 = (byte)((var16.is(var30)) ? 1 : 0);
                                     byte var4 = var17;
                                     if (xrwijzytesdfpioq.ziwgrbydnjojekxy(var39) != -1621812839) {
                                         do {
@@ -5974,7 +5974,7 @@ public class Scaffold extends Module {
                                             Minecraft var22 = f2908;
                                             GameSettings var23 = var22.gameSettings;
                                             KeyBinding var24 = var23.keyBindJump;
-                                            byte var25 = var24.isKeyDown();
+                                            byte var25 = (byte)((var24.isKeyDown()) ? 1 : 0);
                                             if (var25 == (420400588 ^ var39)) {
                                                 while (true) {
                                                     switch (xrwijzytesdfpioq.yepwdmrfzvverunt(var39)) {
@@ -6032,7 +6032,7 @@ public class Scaffold extends Module {
 
                                             if (xrwijzytesdfpioq.ziwgrbydnjojekxy(var39) == -642298677) {
                                                 var39 = 1784206847 ^ var39;
-                                                return (boolean)var27;
+                                                return (var27 != 0);
                                             }
                                             break label336;
                                         }
@@ -6051,7 +6051,7 @@ public class Scaffold extends Module {
                                     }
 
                                     var39 = 1836006538 ^ var39;
-                                    return (boolean)var67;
+                                    return (var67 != 0);
                                 }
                             }
 
@@ -6619,7 +6619,7 @@ public class Scaffold extends Module {
                                                     Scaffold var1 = this;
                                                     ModeSetting var11 = var1.tower;
                                                     String var2 = xhjvodkcvn(m3069(), var122);
-                                                    byte var12 = var11.is(var2);
+                                                    byte var12 = (byte)((var11.is(var2)) ? 1 : 0);
                                                     if (var12 != (1693890693 ^ var122)) {
                                                         if (xrwijzytesdfpioq.ziwgrbydnjojekxy(var122) != 666223659) {
                                                             break label575;
@@ -6630,7 +6630,7 @@ public class Scaffold extends Module {
                                                         Minecraft var3 = f2908;
                                                         EntityPlayerSP var93 = var3.thePlayer;
                                                         Potion var4 = Potion.moveSpeed;
-                                                        byte var94 = var93.isPotionActive(var4);
+                                                        byte var94 = (byte)((var93.isPotionActive(var4)) ? 1 : 0);
                                                         double var95;
                                                         if (var94 != (865896184 ^ var122)) {
                                                             if (xrwijzytesdfpioq.ziwgrbydnjojekxy(var122)
@@ -6864,7 +6864,7 @@ public class Scaffold extends Module {
                                                             var122 ^= 552515502;
                                                             Minecraft var42 = f2908;
                                                             EntityPlayerSP var43 = var42.thePlayer;
-                                                            byte var44 = var43.onGround;
+                                                            byte var44 = (byte)((var43.onGround) ? 1 : 0);
                                                             label517:
                                                             if (var44 == (2070588566 ^ var122)) {
                                                                 if (xrwijzytesdfpioq.ziwgrbydnjojekxy(var122)
@@ -7216,7 +7216,7 @@ public class Scaffold extends Module {
                                                     }
 
                                                     Scaffold var69 = this;
-                                                    byte var70 = var69.f2931;
+                                                    byte var70 = (byte)((var69.f2931) ? 1 : 0);
                                                     if (var70 != (2030310482 ^ var122)) {
                                                         if (xrwijzytesdfpioq.ziwgrbydnjojekxy(var122) != -937385325) {
                                                             do {
@@ -7241,7 +7241,7 @@ public class Scaffold extends Module {
                                                             var122 = 1096216404 ^ var122;
                                                             Scaffold var73 = this;
                                                             byte var91 = (byte)(2000411868 ^ var122);
-                                                            var73.f2931 = (boolean)var91;
+                                                            var73.f2931 = (var91 != 0);
                                                             if (xrwijzytesdfpioq.ziwgrbydnjojekxy(var122)
                                                                 == -1176574237) {
                                                                 var122 = 281791460 ^ var122;
@@ -7474,7 +7474,7 @@ public class Scaffold extends Module {
         }
     }
 
-    @Override
+
     public void onMotionEvent(Location par0) {
         // $VF: Couldn't be decompiled
         // Please report this to the Vineflower issue tracker, at https://github.com/Vineflower/vineflower/issues with a copy of the class file (if you have the rights to distribute it!)
@@ -22007,7 +22007,7 @@ public class Scaffold extends Module {
         // try (4154 -> 4158): 4171 java/io/IOException
     }
 
-    @Override
+
     public void onStrafeEvent(StrafeEvent par0) {
         int var416;
         label1525: {
@@ -22047,7 +22047,7 @@ public class Scaffold extends Module {
                                                                                                                 var416 = 1162537507
                                                                                                                     ^ var416;
                                                                                                                 Scaffold var2 = this;
-                                                                                                                byte var27 = var2.isEnabled();
+                                                                                                                byte var27 = (byte)((var2.isEnabled()) ? 1 : 0);
                                                                                                                 if (var27
                                                                                                                     == (
                                                                                                                         3411680
@@ -22071,7 +22071,7 @@ public class Scaffold extends Module {
                                                                                                                     ^ var416;
                                                                                                                 Minecraft var28 = f2908;
                                                                                                                 EntityPlayerSP var29 = var28.thePlayer;
-                                                                                                                byte var30 = var29.isCollidedHorizontally;
+                                                                                                                byte var30 = (byte)((var29.isCollidedHorizontally) ? 1 : 0);
                                                                                                                 if (var30
                                                                                                                     != (
                                                                                                                         402628585
@@ -22156,9 +22156,11 @@ public class Scaffold extends Module {
 
                                                                                                                 var416 = 1614572582
                                                                                                                     ^ var416;
-                                                                                                                byte var36 = var35.isPotionActive(
+                                                                                                                byte var36 = (byte)((var35.isPotionActive(
                                                                                                                     var184
-                                                                                                                );
+                                                                                                                )) ? 1 : 0);
+
+
                                                                                                                 if (var36
                                                                                                                     == (
                                                                                                                         978614648
@@ -22245,7 +22247,7 @@ public class Scaffold extends Module {
 
                                                                                                                     var416 = 106086744
                                                                                                                         ^ var416;
-                                                                                                                    byte var40 = var39.isKeyDown();
+                                                                                                                    byte var40 = (byte)((var39.isKeyDown()) ? 1 : 0);
                                                                                                                     if (var40
                                                                                                                         == (
                                                                                                                             2048562876
@@ -22269,7 +22271,7 @@ public class Scaffold extends Module {
 
                                                                                                                     var416 = 541731797
                                                                                                                         ^ var416;
-                                                                                                                    byte var41 = ItemComponent.isHoldingBlock();
+                                                                                                                    byte var41 = (byte)((ItemComponent.isHoldingBlock()) ? 1 : 0);
                                                                                                                     if (var41
                                                                                                                         == (
                                                                                                                             1515240809
@@ -22346,9 +22348,11 @@ public class Scaffold extends Module {
                                                                                                                                             m3086(),
                                                                                                                                             var416
                                                                                                                                         );
-                                                                                                                                        byte var60 = var59.equals(
+                                                                                                                                        byte var60 = (byte)((var59.equals(
                                                                                                                                             var187
-                                                                                                                                        );
+                                                                                                                                        )) ? 1 : 0);
+
+
                                                                                                                                         if (var60
                                                                                                                                             != (
                                                                                                                                                 676998451
@@ -22439,9 +22443,11 @@ public class Scaffold extends Module {
                                                                                                                                 m3085(),
                                                                                                                                 var416
                                                                                                                             );
-                                                                                                                            byte var182 = var181.equals(
+                                                                                                                            byte var182 = (byte)((var181.equals(
                                                                                                                                 var293
-                                                                                                                            );
+                                                                                                                            )) ? 1 : 0);
+
+
                                                                                                                             if (var182
                                                                                                                                 != (
                                                                                                                                     1461673671
@@ -22651,7 +22657,7 @@ public class Scaffold extends Module {
                                                                                                                                         ^ var416;
                                                                                                                                     Minecraft var86 = f2908;
                                                                                                                                     EntityPlayerSP var87 = var86.thePlayer;
-                                                                                                                                    byte var88 = var87.onGround;
+                                                                                                                                    byte var88 = (byte)((var87.onGround) ? 1 : 0);
                                                                                                                                     if (var88
                                                                                                                                         == (
                                                                                                                                             1473912583
@@ -22839,7 +22845,7 @@ public class Scaffold extends Module {
 
                                                                                                                                     var416 = 341273943
                                                                                                                                         ^ var416;
-                                                                                                                                    byte var73 = PlayerUtils.isAirBelow();
+                                                                                                                                    byte var73 = (byte)((PlayerUtils.isAirBelow()) ? 1 : 0);
                                                                                                                                     if (var73
                                                                                                                                         != (
                                                                                                                                             1205935272
@@ -23348,7 +23354,7 @@ public class Scaffold extends Module {
 
                                                                                                                                         var416 = 310097873
                                                                                                                                             ^ var416;
-                                                                                                                                        byte var108 = PlayerUtils.isAirBelow();
+                                                                                                                                        byte var108 = (byte)((PlayerUtils.isAirBelow()) ? 1 : 0);
                                                                                                                                         if (var108
                                                                                                                                             == (
                                                                                                                                                 1207234435
@@ -23767,7 +23773,7 @@ public class Scaffold extends Module {
                                                                                                                                                         ^ var416;
                                                                                                                                                     Minecraft var136 = f2908;
                                                                                                                                                     EntityPlayerSP var137 = var136.thePlayer;
-                                                                                                                                                    byte var138 = var137.onGround;
+                                                                                                                                                    byte var138 = (byte)((var137.onGround) ? 1 : 0);
                                                                                                                                                     if (var138
                                                                                                                                                         == (
                                                                                                                                                             1195228269
@@ -23978,7 +23984,7 @@ public class Scaffold extends Module {
                                                                                                                                                             var264,
                                                                                                                                                             var308
                                                                                                                                                         );
-                                                                                                                                                        byte var157 = var156.isEmpty();
+                                                                                                                                                        byte var157 = (byte)((var156.isEmpty()) ? 1 : 0);
                                                                                                                                                         if (var157
                                                                                                                                                             == (
                                                                                                                                                                 1395829260
@@ -24375,7 +24381,7 @@ public class Scaffold extends Module {
                                                                                                                                     );
                                                                                                                                     Minecraft var165 = f2908;
                                                                                                                                     EntityPlayerSP var166 = var165.thePlayer;
-                                                                                                                                    byte var167 = var166.onGround;
+                                                                                                                                    byte var167 = (byte)((var166.onGround) ? 1 : 0);
                                                                                                                                     if (var167
                                                                                                                                         == (
                                                                                                                                             757629442
@@ -24471,7 +24477,7 @@ public class Scaffold extends Module {
                                                                                                                                         var416,
                                                                                                                                         1302323499
                                                                                                                                     );
-                                                                                                                                    byte var96 = PlayerUtils.isAirBelow();
+                                                                                                                                    byte var96 = (byte)((PlayerUtils.isAirBelow()) ? 1 : 0);
                                                                                                                                     if (var96
                                                                                                                                         != (
                                                                                                                                             2082998779
@@ -26140,7 +26146,7 @@ public class Scaffold extends Module {
         }
     }
 
-    @Override
+
     public void onMoveInputEvent(MoveInputEvent par0) {
         int var34;
         label261: {
@@ -26150,7 +26156,7 @@ public class Scaffold extends Module {
                     if (xrwijzytesdfpioq.ziwgrbydnjojekxy(var34) == 529237865) {
                         var34 ^= 732448586;
                         Scaffold var2 = this;
-                        byte var4 = var2.isEnabled();
+                        byte var4 = (byte)((var2.isEnabled()) ? 1 : 0);
                         if (var4 != (140064679 ^ var34)) {
                             label208:
                             if (xrwijzytesdfpioq.ziwgrbydnjojekxy(var34) == 1120517432) {
@@ -26158,14 +26164,14 @@ public class Scaffold extends Module {
                                 Scaffold var5 = this;
                                 ModeSetting var6 = var5.moveFix;
                                 String var3 = xhjvodkcvn(m3087(), var34);
-                                byte var7 = var6.is(var3);
+                                byte var7 = (byte)((var6.is(var3)) ? 1 : 0);
                                 if (var7 != (519642690 ^ var34)) {
                                     if (xrwijzytesdfpioq.ziwgrbydnjojekxy(var34) != -137825776) {
                                         break label208;
                                     }
 
                                     var34 ^= 323866925;
-                                    byte var8 = FakeRotationUtil.isActived();
+                                    byte var8 = (byte)((FakeRotationUtil.isActived()) ? 1 : 0);
                                     if (var8 != (229953391 ^ var34)) {
                                         if (xrwijzytesdfpioq.ziwgrbydnjojekxy(var34) != 1839627128) {
                                             break label253;
@@ -26237,7 +26243,7 @@ public class Scaffold extends Module {
 
                                 Minecraft var13 = f2908;
                                 EntityPlayerSP var14 = var13.thePlayer;
-                                byte var15 = var14.onGround;
+                                byte var15 = (byte)((var14.onGround) ? 1 : 0);
                                 if (var15 == (1612030764 ^ var34)) {
                                     while (true) {
                                         switch (xrwijzytesdfpioq.yepwdmrfzvverunt(var34)) {
@@ -26307,7 +26313,7 @@ public class Scaffold extends Module {
                                         }
 
                                         var34 ^= 1598309990;
-                                        byte var21 = var20.is(var29);
+                                        byte var21 = (byte)((var20.is(var29)) ? 1 : 0);
                                         if (var21 != (1405560846 ^ var34)) {
                                             while (true) {
                                                 switch (xrwijzytesdfpioq.yepwdmrfzvverunt(var34)) {
@@ -26330,7 +26336,7 @@ public class Scaffold extends Module {
                                             Scaffold var22 = this;
                                             ModeSetting var23 = var22.sprintMode;
                                             String var30 = xhjvodkcvn(m3088(), var34);
-                                            byte var24 = var23.is(var30);
+                                            byte var24 = (byte)((var23.is(var30)) ? 1 : 0);
                                             if (var24 != (1188341098 ^ var34)) {
                                                 while (true) {
                                                     switch (xrwijzytesdfpioq.yepwdmrfzvverunt(var34)) {
@@ -26357,7 +26363,7 @@ public class Scaffold extends Module {
                                             EntityPlayerSP var26 = var25.thePlayer;
                                             MovementInput var27 = var26.movementInput;
                                             byte var31 = (byte)(1682921291 ^ var34);
-                                            var27.jump = (boolean)var31;
+                                            var27.jump = (var31 != 0);
                                             if (xrwijzytesdfpioq.ziwgrbydnjojekxy(var34) == 578468435) {
                                                 var34 = 843175169 ^ var34;
                                                 return;
@@ -26473,7 +26479,7 @@ public class Scaffold extends Module {
         throw new RuntimeException("double");
     }
 
-    @Override
+
     public void onSafeWalkEvent(SafeWalkEvent par0) {
         int var33;
         label116: {
@@ -26481,7 +26487,7 @@ public class Scaffold extends Module {
             if (xrwijzytesdfpioq.ziwgrbydnjojekxy(var33) == -1425493800) {
                 var33 = 250697994 ^ var33;
                 Scaffold var2 = this;
-                byte var8 = var2.isEnabled();
+                byte var8 = (byte)((var2.isEnabled()) ? 1 : 0);
                 if (var8 == (462442257 ^ var33)) {
                     var33 = m3114(var33, 154196553);
                     return;
@@ -26506,7 +26512,7 @@ public class Scaffold extends Module {
                 var33 = 24653339 ^ var33;
                 Scaffold var9 = this;
                 BooleanSetting var10 = var9.safeWalk;
-                byte var11 = var10.isEnabled();
+                byte var11 = (byte)((var10.isEnabled()) ? 1 : 0);
                 if (var11 == (451436810 ^ var33)) {
                     var33 = m3114(var33, 138998866);
                     return;
@@ -26516,7 +26522,7 @@ public class Scaffold extends Module {
                     var33 ^= 2142867597;
                     Minecraft var12 = f2908;
                     EntityPlayerSP var13 = var12.thePlayer;
-                    byte var14 = var13.onGround;
+                    byte var14 = (byte)((var13.onGround) ? 1 : 0);
                     if (var14 == (1699869063 ^ var33)) {
                         var33 = 2012308703 ^ var33;
                         return;
@@ -26547,7 +26553,7 @@ public class Scaffold extends Module {
                         EntityPlayerSP var27 = var26.thePlayer;
                         double var28 = var27.motionZ;
                         double var6 = -1.0;
-                        byte var24 = PlayerUtils.canMove(var22, var28, var6);
+                        byte var24 = (byte)((PlayerUtils.canMove(var22, var28, var6)) ? 1 : 0);
                         if (var24 != (523897229 ^ var33)) {
                             if (xrwijzytesdfpioq.ziwgrbydnjojekxy(var33) != -103789464) {
                                 do {
@@ -26562,7 +26568,7 @@ public class Scaffold extends Module {
                             var33 = 247558155 ^ var33;
                             SafeWalkEvent var25 = par0;
                             byte var3 = (byte)(301693319 ^ var33);
-                            var25.setSafe((boolean)var3);
+                            var25.setSafe((var3 != 0));
                             if (xrwijzytesdfpioq.ziwgrbydnjojekxy(var33) == -1881420752) {
                                 var33 = 56356062 ^ var33;
                                 return;
@@ -26623,7 +26629,7 @@ public class Scaffold extends Module {
         }
     }
 
-    @Override
+
     public void onGroundEvent(Vec3 par0) {
         int var97;
         label187: {
@@ -26635,7 +26641,7 @@ public class Scaffold extends Module {
                     Scaffold var2 = this;
                     ModeSetting var9 = var2.sprintMode;
                     String var3 = xhjvodkcvn(m3090(), var97);
-                    byte var10 = var9.is(var3);
+                    byte var10 = (byte)((var9.is(var3)) ? 1 : 0);
                     if (var10 != (280421929 ^ var97)) {
                         if (xrwijzytesdfpioq.ziwgrbydnjojekxy(var97) != -2051591864) {
                             break label205;
@@ -26643,7 +26649,7 @@ public class Scaffold extends Module {
 
                         var97 = 1639318235 ^ var97;
                         Scaffold var11 = this;
-                        byte var12 = var11.f2921;
+                        byte var12 = (byte)((var11.f2921) ? 1 : 0);
                         if (var12 != (1895884018 ^ var97)) {
                             if (xrwijzytesdfpioq.ziwgrbydnjojekxy(var97) != -2012797037) {
                                 break label187;
@@ -26671,7 +26677,7 @@ public class Scaffold extends Module {
                             var97 = 1937972601 ^ var97;
                             Scaffold var15 = this;
                             byte var45 = (byte)(762480462 ^ var97);
-                            var15.f2921 = (boolean)var45;
+                            var15.f2921 = (var45 != 0);
                             if (xrwijzytesdfpioq.ziwgrbydnjojekxy(var97) != 1804876401) {
                                 break label187;
                             }
@@ -26689,7 +26695,7 @@ public class Scaffold extends Module {
                             Scaffold var16 = this;
                             ModeSetting var17 = var16.sprintMode;
                             String var46 = xhjvodkcvn(m3092(), var97);
-                            byte var18 = var17.is(var46);
+                            byte var18 = (byte)((var17.is(var46)) ? 1 : 0);
                             if (var18 != (708916735 ^ var97)) {
                                 if (xrwijzytesdfpioq.ziwgrbydnjojekxy(var97) != 1376366585) {
                                     break label192;
@@ -26697,7 +26703,7 @@ public class Scaffold extends Module {
 
                                 var97 ^= 127447527;
                                 Scaffold var19 = this;
-                                byte var20 = var19.f2921;
+                                byte var20 = (byte)((var19.f2921) ? 1 : 0);
                                 if (var20 != (769229848 ^ var97)) {
                                     if (xrwijzytesdfpioq.ziwgrbydnjojekxy(var97) != 1858871489) {
                                         break label192;
@@ -26725,7 +26731,7 @@ public class Scaffold extends Module {
                                     var97 = 538236507 ^ var97;
                                     Scaffold var23 = this;
                                     byte var51 = (byte)(922986278 ^ var97);
-                                    var23.f2921 = (boolean)var51;
+                                    var23.f2921 = (var51 != 0);
                                     if (xrwijzytesdfpioq.ziwgrbydnjojekxy(var97) != -1206044367) {
                                         break label182;
                                     }
@@ -26741,7 +26747,7 @@ public class Scaffold extends Module {
                             Scaffold var24 = this;
                             ModeSetting var25 = var24.sprintMode;
                             String var52 = xhjvodkcvn(m3091(), var97);
-                            byte var26 = var25.is(var52);
+                            byte var26 = (byte)((var25.is(var52)) ? 1 : 0);
                             if (var26 == (166397220 ^ var97)) {
                                 var97 = m3114(var97, 1385527820);
                                 return;
@@ -26775,7 +26781,7 @@ public class Scaffold extends Module {
                                 var97 = 81891176 ^ var97;
                                 Minecraft var34 = f2908;
                                 EntityPlayerSP var35 = var34.thePlayer;
-                                byte var36 = var35.onGround;
+                                byte var36 = (byte)((var35.onGround) ? 1 : 0);
                                 if (var36 == (650537365 ^ var97)) {
                                     while (true) {
                                         switch (xrwijzytesdfpioq.yepwdmrfzvverunt(var97)) {
@@ -26917,13 +26923,13 @@ public class Scaffold extends Module {
         }
     }
 
-    @Override
+
     public void onClickEvent(ClickEvent par0) {
         int var7 = 332761818 ^ 664205169 ^ 1567532733;
         if (xrwijzytesdfpioq.ziwgrbydnjojekxy(var7) == 1232001203) {
             var7 ^= 1061810917;
             Scaffold var2 = this;
-            byte var3 = var2.isEnabled();
+            byte var3 = (byte)((var2.isEnabled()) ? 1 : 0);
             if (var3 == (1449404915 ^ var7)) {
                 var7 = m3114(var7, 939077880);
                 return;
@@ -26963,13 +26969,13 @@ public class Scaffold extends Module {
         }
     }
 
-    @Override
+
     public void onClickEventRight(ClickEventRight par0) {
         int var7 = 1874497663 ^ 529719101 ^ 1567532733;
         if (xrwijzytesdfpioq.ziwgrbydnjojekxy(var7) == 1782009849) {
             var7 ^= 1645394427;
             Scaffold var2 = this;
-            byte var3 = var2.isEnabled();
+            byte var3 = (byte)((var2.isEnabled()) ? 1 : 0);
             if (var3 != (1330925572 ^ var7)) {
                 if (xrwijzytesdfpioq.ziwgrbydnjojekxy(var7) == 2057469986) {
                     var7 ^= 89008681;
@@ -27026,13 +27032,13 @@ public class Scaffold extends Module {
         throw new RuntimeException("double");
     }
 
-    @Override
+
     public void onBlockEvent(BlockEvent par0) {
         int var7 = 1757504330 ^ 1767243265 ^ 1567532733;
         if (xrwijzytesdfpioq.ziwgrbydnjojekxy(var7) == -405676110) {
             var7 ^= 1725262137;
             Scaffold var2 = this;
-            byte var3 = var2.isEnabled();
+            byte var3 = (byte)((var2.isEnabled()) ? 1 : 0);
             if (var3 != (976179919 ^ var7)) {
                 if (xrwijzytesdfpioq.ziwgrbydnjojekxy(var7) == -780495239) {
                     var7 ^= 707422173;
@@ -27126,7 +27132,7 @@ public class Scaffold extends Module {
                                                                                                                              {
                                                                                                                                 var309 ^= 534258628;
                                                                                                                                 Scaffold var1 = this;
-                                                                                                                                byte var29 = var1.enabled;
+                                                                                                                                byte var29 = (byte)((var1.enabled) ? 1 : 0);
                                                                                                                                 if (var29
                                                                                                                                     == (
                                                                                                                                         1047323706
@@ -27147,7 +27153,7 @@ public class Scaffold extends Module {
                                                                                                                                         ^ var309;
                                                                                                                                     Scaffold var30 = this;
                                                                                                                                     Animation var31 = var30.f2911;
-                                                                                                                                    byte var32 = var31.isDone();
+                                                                                                                                    byte var32 = (byte)((var31.isDone()) ? 1 : 0);
                                                                                                                                     if (var32
                                                                                                                                         != (
                                                                                                                                             1070244927
@@ -27799,9 +27805,11 @@ public class Scaffold extends Module {
                                                                                                                                                 m3102(),
                                                                                                                                                 var309
                                                                                                                                             );
-                                                                                                                                            byte var142 = var141.equals(
+                                                                                                                                            byte var142 = (byte)((var141.equals(
                                                                                                                                                 var204
-                                                                                                                                            );
+                                                                                                                                            )) ? 1 : 0);
+
+
                                                                                                                                             if (var142
                                                                                                                                                 != (
                                                                                                                                                     2091862434
@@ -27919,9 +27927,11 @@ public class Scaffold extends Module {
                                                                                                                                                 m3093(),
                                                                                                                                                 var309
                                                                                                                                             );
-                                                                                                                                            byte var59 = var58.equals(
+                                                                                                                                            byte var59 = (byte)((var58.equals(
                                                                                                                                                 var155
-                                                                                                                                            );
+                                                                                                                                            )) ? 1 : 0);
+
+
                                                                                                                                             if (var59
                                                                                                                                                 != (
                                                                                                                                                     1700077167
@@ -27996,9 +28006,11 @@ public class Scaffold extends Module {
                                                                                                                                                 m3097(),
                                                                                                                                                 var309
                                                                                                                                             );
-                                                                                                                                            byte var145 = var144.equals(
+                                                                                                                                            byte var145 = (byte)((var144.equals(
                                                                                                                                                 var205
-                                                                                                                                            );
+                                                                                                                                            )) ? 1 : 0);
+
+
                                                                                                                                             if (var145
                                                                                                                                                 != (
                                                                                                                                                     1516330820
@@ -28720,7 +28732,7 @@ public class Scaffold extends Module {
                                                                                                                                                     var242,
                                                                                                                                                     var259,
                                                                                                                                                     var286,
-                                                                                                                                                    (boolean)var297
+                                                                                                                                                    (var297 != 0)
                                                                                                                                                 );
                                                                                                                                                 if (xrwijzytesdfpioq.ziwgrbydnjojekxy(
                                                                                                                                                         var309
@@ -31160,7 +31172,7 @@ public class Scaffold extends Module {
                                                                                                                                                                         Scaffold var1 = this;
                                                                                                                                                                         Animation var31 = var1.f2911;
                                                                                                                                                                         Scaffold var2 = this;
-                                                                                                                                                                        byte var164 = var2.enabled;
+                                                                                                                                                                        byte var164 = (byte)((var2.enabled) ? 1 : 0);
                                                                                                                                                                         Direction var229;
                                                                                                                                                                         if (var164
                                                                                                                                                                             != (
@@ -31349,7 +31361,7 @@ public class Scaffold extends Module {
 
                                                                                                                                                                         var379 ^= 71524961;
                                                                                                                                                                         Scaffold var33 = this;
-                                                                                                                                                                        byte var34 = var33.enabled;
+                                                                                                                                                                        byte var34 = (byte)((var33.enabled) ? 1 : 0);
                                                                                                                                                                         if (var34
                                                                                                                                                                             == (
                                                                                                                                                                                 1678354459
@@ -31370,7 +31382,7 @@ public class Scaffold extends Module {
                                                                                                                                                                                 ^ var379;
                                                                                                                                                                             Scaffold var35 = this;
                                                                                                                                                                             Animation var36 = var35.f2911;
-                                                                                                                                                                            byte var37 = var36.isDone();
+                                                                                                                                                                            byte var37 = (byte)((var36.isDone()) ? 1 : 0);
                                                                                                                                                                             if (var37
                                                                                                                                                                                 != (
                                                                                                                                                                                     785967107
@@ -31973,9 +31985,11 @@ public class Scaffold extends Module {
                                                                                                                                                                                     m3111(),
                                                                                                                                                                                     var379
                                                                                                                                                                                 );
-                                                                                                                                                                                byte var66 = var65.equals(
+                                                                                                                                                                                byte var66 = (byte)((var65.equals(
                                                                                                                                                                                     var171
-                                                                                                                                                                                );
+                                                                                                                                                                                )) ? 1 : 0);
+
+
                                                                                                                                                                                 if (var66
                                                                                                                                                                                     != (
                                                                                                                                                                                         1118053390
@@ -32077,9 +32091,11 @@ public class Scaffold extends Module {
                                                                                                                                                                                     m3109(),
                                                                                                                                                                                     var379
                                                                                                                                                                                 );
-                                                                                                                                                                                byte var157 = var156.equals(
+                                                                                                                                                                                byte var157 = (byte)((var156.equals(
                                                                                                                                                                                     var225
-                                                                                                                                                                                );
+                                                                                                                                                                                )) ? 1 : 0);
+
+
                                                                                                                                                                                 if (var157
                                                                                                                                                                                     != (
                                                                                                                                                                                         1799215450
@@ -32195,9 +32211,11 @@ public class Scaffold extends Module {
                                                                                                                                                                                     m3112(),
                                                                                                                                                                                     var379
                                                                                                                                                                                 );
-                                                                                                                                                                                byte var160 = var159.equals(
+                                                                                                                                                                                byte var160 = (byte)((var159.equals(
                                                                                                                                                                                     var226
-                                                                                                                                                                                );
+                                                                                                                                                                                )) ? 1 : 0);
+
+
                                                                                                                                                                                 if (var160
                                                                                                                                                                                     != (
                                                                                                                                                                                         1697574492
@@ -33487,7 +33505,7 @@ public class Scaffold extends Module {
                                                                                                                                                                                     var242,
                                                                                                                                                                                     var4,
                                                                                                                                                                                     var316,
-                                                                                                                                                                                    (boolean)var340
+                                                                                                                                                                                    (var340 != 0)
                                                                                                                                                                                 );
                                                                                                                                                                                 if (xrwijzytesdfpioq.ziwgrbydnjojekxy(
                                                                                                                                                                                         var379
@@ -36439,7 +36457,7 @@ public class Scaffold extends Module {
                                     var69 = 1908752392 ^ var69;
                                     Scaffold var11 = this;
                                     byte var49 = (byte)(144384110 ^ var69);
-                                    var11.f2918 = (boolean)var49;
+                                    var11.f2918 = (var49 != 0);
                                     if (xrwijzytesdfpioq.ziwgrbydnjojekxy(var69) != 1155072880) {
                                         do {
                                             while (xrwijzytesdfpioq.ziwgrbydnjojekxy(var69) != 1155072880) {
@@ -36469,7 +36487,7 @@ public class Scaffold extends Module {
                                     var69 = 560399978 ^ var69;
                                     Scaffold var14 = this;
                                     byte var52 = (byte)(1781857140 ^ var69);
-                                    var14.f2925 = (boolean)var52;
+                                    var14.f2925 = (var52 != 0);
                                     if (xrwijzytesdfpioq.ziwgrbydnjojekxy(var69) != 1369955235) {
                                         break label428;
                                     }
@@ -36589,7 +36607,7 @@ public class Scaffold extends Module {
                                     var69 = 1994200179 ^ var69;
                                     Scaffold var23 = this;
                                     byte var55 = (byte)(437347556 ^ var69);
-                                    var23.f2930 = (boolean)var55;
+                                    var23.f2930 = (var55 != 0);
                                     if (xrwijzytesdfpioq.ziwgrbydnjojekxy(var69) != -796186840) {
                                         do {
                                             while (xrwijzytesdfpioq.ziwgrbydnjojekxy(var69) != -796186840) {
@@ -36603,7 +36621,7 @@ public class Scaffold extends Module {
                                     var69 = 1785920732 ^ var69;
                                     Scaffold var24 = this;
                                     byte var56 = (byte)(1885575225 ^ var69);
-                                    var24.f2931 = (boolean)var56;
+                                    var24.f2931 = (var56 != 0);
                                     if (xrwijzytesdfpioq.ziwgrbydnjojekxy(var69) != -2095267381) {
                                         break label427;
                                     }
@@ -36631,7 +36649,7 @@ public class Scaffold extends Module {
                                     var69 = 756432821 ^ var69;
                                     Scaffold var26 = this;
                                     byte var58 = (byte)(1245232568 ^ var69);
-                                    var26.f2934 = (boolean)var58;
+                                    var26.f2934 = (var58 != 0);
                                     if (xrwijzytesdfpioq.ziwgrbydnjojekxy(var69) != 1371925954) {
                                         break label430;
                                     }
@@ -36639,7 +36657,7 @@ public class Scaffold extends Module {
                                     var69 = 2034603258 ^ var69;
                                     Scaffold var27 = this;
                                     byte var59 = (byte)(863840578 ^ var69);
-                                    var27.f2935 = (boolean)var59;
+                                    var27.f2935 = (var59 != 0);
                                     if (xrwijzytesdfpioq.ziwgrbydnjojekxy(var69) != -1679209967) {
                                         do {
                                             while (xrwijzytesdfpioq.ziwgrbydnjojekxy(var69) != -1679209967) {
@@ -36653,7 +36671,7 @@ public class Scaffold extends Module {
                                     var69 = 774713660 ^ var69;
                                     Scaffold var28 = this;
                                     byte var60 = (byte)(491788414 ^ var69);
-                                    var28.f2936 = (boolean)var60;
+                                    var28.f2936 = (var60 != 0);
                                     if (xrwijzytesdfpioq.ziwgrbydnjojekxy(var69) != -360659984) {
                                         break label430;
                                     }
@@ -36676,7 +36694,7 @@ public class Scaffold extends Module {
                                                 var69 = 387739583 ^ var69;
                                                 Scaffold var32 = this;
                                                 byte var64 = (byte)(1084402385 ^ var69);
-                                                var32.f2939 = (boolean)var64;
+                                                var32.f2939 = (var64 != 0);
                                                 if (xrwijzytesdfpioq.ziwgrbydnjojekxy(var69) != 85284490) {
                                                     do {
                                                         while (xrwijzytesdfpioq.ziwgrbydnjojekxy(var69) != 85284490) {
@@ -36871,7 +36889,7 @@ public class Scaffold extends Module {
                     var26 = 2072653821 ^ var26;
                     Scaffold var3 = this;
                     byte var2 = (byte)(376199765 ^ var26);
-                    var3.f2930 = (boolean)var2;
+                    var3.f2930 = (var2 != 0);
                     if (xrwijzytesdfpioq.ziwgrbydnjojekxy(var26) == -1285369184) {
                         var26 = 1562919238 ^ var26;
                         Scaffold var4 = this;
@@ -36892,7 +36910,7 @@ public class Scaffold extends Module {
                         var26 = 652793123 ^ var26;
                         Scaffold var6 = this;
                         byte var16 = (byte)(1894282921 ^ var26);
-                        var6.f2934 = (boolean)var16;
+                        var6.f2934 = (var16 != 0);
                         if (xrwijzytesdfpioq.ziwgrbydnjojekxy(var26) != -2025605813) {
                             break label145;
                         }
@@ -36900,7 +36918,7 @@ public class Scaffold extends Module {
                         var26 = 1206896565 ^ var26;
                         Scaffold var7 = this;
                         byte var17 = (byte)(923250972 ^ var26);
-                        var7.f2935 = (boolean)var17;
+                        var7.f2935 = (var17 != 0);
                         if (xrwijzytesdfpioq.ziwgrbydnjojekxy(var26) != -1203926815) {
                             do {
                                 while (xrwijzytesdfpioq.ziwgrbydnjojekxy(var26) != -1203926815) {
@@ -36914,7 +36932,7 @@ public class Scaffold extends Module {
                         var26 = 1122839035 ^ var26;
                         Scaffold var8 = this;
                         byte var18 = (byte)(1978308839 ^ var26);
-                        var8.f2936 = (boolean)var18;
+                        var8.f2936 = (var18 != 0);
                         if (xrwijzytesdfpioq.ziwgrbydnjojekxy(var26) != -1353398469) {
                             do {
                                 while (xrwijzytesdfpioq.ziwgrbydnjojekxy(var26) != -1353398469) {
@@ -36928,7 +36946,7 @@ public class Scaffold extends Module {
                         var26 = 105454613 ^ var26;
                         Scaffold var9 = this;
                         byte var19 = (byte)(1940096242 ^ var26);
-                        var9.f2931 = (boolean)var19;
+                        var9.f2931 = (var19 != 0);
                         if (xrwijzytesdfpioq.ziwgrbydnjojekxy(var26) != -1659099245) {
                             do {
                                 while (xrwijzytesdfpioq.ziwgrbydnjojekxy(var26) != -1659099245) {
@@ -36958,7 +36976,7 @@ public class Scaffold extends Module {
 
                             var26 = 1579128879 ^ var26;
                             byte var11 = (byte)(1124562662 ^ var26);
-                            FakeRotationUtil.setRotateBody((boolean)var11);
+                            FakeRotationUtil.setRotateBody((var11 != 0));
                             if (xrwijzytesdfpioq.ziwgrbydnjojekxy(var26) != 406566714) {
                                 do {
                                     while (xrwijzytesdfpioq.ziwgrbydnjojekxy(var26) != 406566714) {
@@ -36972,7 +36990,7 @@ public class Scaffold extends Module {
                             var26 = 601824329 ^ var26;
                             Scaffold var12 = this;
                             byte var21 = (byte)(1624795822 ^ var26);
-                            var12.f2939 = (boolean)var21;
+                            var12.f2939 = (var21 != 0);
                             if (xrwijzytesdfpioq.ziwgrbydnjojekxy(var26) == 113464691) {
                                 var26 ^= 506895758;
                                 Scaffold var13 = this;
@@ -38113,8 +38131,8 @@ public class Scaffold extends Module {
     }
 
     public static class BlockData {
-        private final BlockPos f2990;
-        private final EnumFacing f2991;
+        private BlockPos f2990;
+        private EnumFacing f2991;
         private static int f2992;
         private transient int f2993;
         private static String[] f2994 = new String[15];

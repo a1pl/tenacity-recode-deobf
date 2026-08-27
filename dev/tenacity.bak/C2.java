@@ -19,9 +19,9 @@ import net.minecraft.potion.Potion;
 import thpirxhcgbnlbfjy.xrwijzytesdfpioq;
 
 public class C2 extends C73 {
-    private final C61 f10;
-    private final C61 f11;
-    private final C313 f12;
+    private C61 f10;
+    private C61 f11;
+    private C313 f12;
     private static int f13;
     private transient int f14;
     private static String[] f15 = new String[18];

@@ -21,7 +21,7 @@ import net.minecraft.util.FoodStats;
 import thpirxhcgbnlbfjy.xrwijzytesdfpioq;
 
 public class Sprint extends Module {
-    private final BooleanSetting f2075;
+    private BooleanSetting f2075;
     private static int f2076;
     private transient int f2077;
     private static byte[] f2078 = m2108();
@@ -70,7 +70,7 @@ public class Sprint extends Module {
         }
     }
 
-    @Override
+
     public void onMotionEvent(Location par0) {
         int var47;
         label350: {
@@ -85,7 +85,7 @@ public class Sprint extends Module {
                                         var47 ^= 267187977;
                                         Sprint var2 = this;
                                         BooleanSetting var5 = var2.f2075;
-                                        byte var6 = var5.isEnabled();
+                                        byte var6 = (byte)((var5.isEnabled()) ? 1 : 0);
                                         if (var6 != (1916308465 ^ var47)) {
                                             if (xrwijzytesdfpioq.ziwgrbydnjojekxy(var47) != -1849401461) {
                                                 break label392;
@@ -95,7 +95,7 @@ public class Sprint extends Module {
                                             Minecraft var38 = mc;
                                             EntityPlayerSP var39 = var38.thePlayer;
                                             byte var44 = (byte)(1408792150 ^ var47);
-                                            var39.setSprinting((boolean)var44);
+                                            var39.setSprinting((var44 != 0));
                                             if (xrwijzytesdfpioq.ziwgrbydnjojekxy(var47) != -1614564678) {
                                                 break label350;
                                             }
@@ -145,7 +145,7 @@ public class Sprint extends Module {
                                         var47 ^= 779125002;
                                         Minecraft var7 = mc;
                                         EntityPlayerSP var8 = var7.thePlayer;
-                                        byte var9 = var8.isUsingItem();
+                                        byte var9 = (byte)((var8.isUsingItem()) ? 1 : 0);
                                         if (var9 != (1548225275 ^ var47)) {
                                             label323:
                                             if (xrwijzytesdfpioq.ziwgrbydnjojekxy(var47) == -499099686) {
@@ -191,7 +191,7 @@ public class Sprint extends Module {
 
                                                         var47 ^= 1649625503;
                                                         NoSlow var22 = var4;
-                                                        byte var23 = var22.isEnabled();
+                                                        byte var23 = (byte)((var22.isEnabled()) ? 1 : 0);
                                                         if (var23 != (755591863 ^ var47)) {
                                                             if (xrwijzytesdfpioq.ziwgrbydnjojekxy(var47) != 1749767609) {
                                                                 break label387;
@@ -199,7 +199,7 @@ public class Sprint extends Module {
 
                                                             var47 ^= 1350902550;
                                                             NoSlow var24 = var4;
-                                                            byte var25 = var24.isUsingAllowedNoSlowItem();
+                                                            byte var25 = (byte)((var24.isUsingAllowedNoSlowItem()) ? 1 : 0);
                                                             if (var25 != (2106345889 ^ var47)) {
                                                                 if (xrwijzytesdfpioq.ziwgrbydnjojekxy(var47)
                                                                     != -329102069) {
@@ -221,7 +221,7 @@ public class Sprint extends Module {
                                                                 var47 ^= 937051618;
                                                                 Minecraft var26 = mc;
                                                                 EntityPlayerSP var27 = var26.thePlayer;
-                                                                byte var28 = var27.isSneaking();
+                                                                byte var28 = (byte)((var27.isSneaking()) ? 1 : 0);
                                                                 if (var28 == (1247153219 ^ var47)) {
                                                                     if (xrwijzytesdfpioq.ziwgrbydnjojekxy(var47)
                                                                         != 1387291162) {
@@ -231,7 +231,7 @@ public class Sprint extends Module {
                                                                     var47 ^= 871394267;
                                                                     Minecraft var29 = mc;
                                                                     EntityPlayerSP var30 = var29.thePlayer;
-                                                                    byte var31 = var30.isCollidedHorizontally;
+                                                                    byte var31 = (byte)((var30.isCollidedHorizontally) ? 1 : 0);
                                                                     if (var31 == (2040948632 ^ var47)) {
                                                                         if (xrwijzytesdfpioq.ziwgrbydnjojekxy(var47)
                                                                             != -852280125) {
@@ -268,7 +268,7 @@ public class Sprint extends Module {
                                                                             Minecraft var36 = mc;
                                                                             EntityPlayerSP var37 = var36.thePlayer;
                                                                             byte var43 = (byte)(1125085254 ^ var47);
-                                                                            var37.setSprinting((boolean)var43);
+                                                                            var37.setSprinting((var43 != 0));
                                                                             if (xrwijzytesdfpioq.ziwgrbydnjojekxy(var47)
                                                                                 != 410747450) {
                                                                                 break label385;
@@ -437,7 +437,7 @@ public class Sprint extends Module {
                                             GameSettings var11 = var10.gameSettings;
                                             KeyBinding var12 = var11.keyBindSprint;
                                             byte var3 = (byte)(274818681 ^ var47);
-                                            var12.pressed = (boolean)var3;
+                                            var12.pressed = (var3 != 0);
                                             if (xrwijzytesdfpioq.ziwgrbydnjojekxy(var47) == -2096417856) {
                                                 var47 = 1116837029 ^ var47;
                                                 return;
@@ -571,14 +571,14 @@ public class Sprint extends Module {
             Minecraft var1 = mc;
             EntityPlayerSP var3 = var1.thePlayer;
             byte var2 = (byte)(202559054 ^ var11);
-            var3.setSprinting((boolean)var2);
+            var3.setSprinting((var2 != 0));
             if (xrwijzytesdfpioq.ziwgrbydnjojekxy(var11) == 1620472432) {
                 var11 = 1166184977 ^ var11;
                 Minecraft var4 = mc;
                 GameSettings var5 = var4.gameSettings;
                 KeyBinding var6 = var5.keyBindSprint;
                 byte var8 = (byte)(1234197599 ^ var11);
-                var6.pressed = (boolean)var8;
+                var6.pressed = (var8 != 0);
                 if (xrwijzytesdfpioq.ziwgrbydnjojekxy(var11) != 1283646202) {
                     do {
                         while (xrwijzytesdfpioq.ziwgrbydnjojekxy(var11) != 1283646202) {

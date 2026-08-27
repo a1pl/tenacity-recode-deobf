@@ -14,13 +14,13 @@ import net.minecraft.util.BlockPos;
 import thpirxhcgbnlbfjy.xrwijzytesdfpioq;
 
 public final class C422 extends C73 {
-    private final C53 f2640;
+    private C53 f2640;
     private double f2641;
     private boolean f2642;
     private double f2643;
     private boolean f2644;
     private boolean f2645;
-    private final C313 f2646;
+    private C313 f2646;
     private static int f2647;
     private transient int f2648;
     private static byte[] f2649 = m2723();

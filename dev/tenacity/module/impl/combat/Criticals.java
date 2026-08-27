@@ -34,10 +34,10 @@ public final class Criticals extends Module {
     private boolean f1494;
     private double f1495;
     private int f1496;
-    private final ModeSetting f1497;
-    private final ModeSetting f1498;
-    private final NumberSetting f1499;
-    private final TimerUtil f1500;
+    private ModeSetting f1497;
+    private ModeSetting f1498;
+    private NumberSetting f1499;
+    private TimerUtil f1500;
     private static int f1501;
     private transient int f1502;
     private static String[] f1503 = new String[18];
@@ -122,7 +122,7 @@ public final class Criticals extends Module {
                                     var15x ^= 2004829968;
                                     ModeSetting var2x = par0;
                                     String var3x = cmjijwezyc(m1281(), m1279(), var15x);
-                                    byte var4x = var2x.is(var3x);
+                                    byte var4x = (byte)((var2x.is(var3x)) ? 1 : 0);
                                     label154:
                                     if (var4x == (52364990 ^ var15x)) {
                                         if (xrwijzytesdfpioq.ziwgrbydnjojekxy(var15x) != 418919920) {
@@ -132,7 +132,7 @@ public final class Criticals extends Module {
                                         var15x ^= 1932402501;
                                         ModeSetting var5x = par0;
                                         String var11x = cmjijwezyc(m1282(), m1279(), var15x);
-                                        byte var6x = var5x.is(var11x);
+                                        byte var6x = (byte)((var5x.is(var11x)) ? 1 : 0);
                                         if (var6x != (1882266107 ^ var15x)) {
                                             if (xrwijzytesdfpioq.ziwgrbydnjojekxy(var15x) != -2121740325) {
                                                 break label159;
@@ -142,7 +142,7 @@ public final class Criticals extends Module {
                                             Criticals var7x = this;
                                             ModeSetting var8x = var7x.f1498;
                                             String var12x = cmjijwezyc(m1283(), m1279(), var15x);
-                                            byte var9x = var8x.is(var12x);
+                                            byte var9x = (byte)((var8x.is(var12x)) ? 1 : 0);
                                             if (var9x != (573808325 ^ var15x)) {
                                                 while (true) {
                                                     switch (xrwijzytesdfpioq.yepwdmrfzvverunt(var15x)) {
@@ -227,14 +227,14 @@ public final class Criticals extends Module {
                                             switch (xrwijzytesdfpioq.yepwdmrfzvverunt(var15x)) {
                                                 case 147384382:
                                                     var15x = 1471562983 ^ var15x;
-                                                    return (boolean)var29x;
+                                                    return (var29x != 0);
                                                 case 1663959750:
                                                 default:
                                                     break label125;
                                                 case 1936628566:
                                                     break;
                                                 case 2122154446:
-                                                    return (boolean)var29x;
+                                                    return (var29x != 0);
                                             }
                                         }
                                     } else {
@@ -256,7 +256,7 @@ public final class Criticals extends Module {
                                     byte var10 = (byte)(1340007103 ^ var15x);
                                     if (xrwijzytesdfpioq.ziwgrbydnjojekxy(var15x) == 2130122234) {
                                         var15x = 1194848316 ^ var15x;
-                                        return (boolean)var10;
+                                        return (var10 != 0);
                                     }
                                     break label159;
                                 }
@@ -375,7 +375,7 @@ public final class Criticals extends Module {
         }
     }
 
-    @Override
+
     public void onPacketSendEvent(SendPacketEvent par0) {
         int var4 = 1083485976 ^ 500528643 ^ 850567904;
         if (xrwijzytesdfpioq.ziwgrbydnjojekxy(var4) == 2140921819) {
@@ -397,7 +397,7 @@ public final class Criticals extends Module {
         }
     }
 
-    @Override
+
     public void onMotionEvent(Location par0) {
         int var309 = 1548712706 ^ 802346266 ^ 850567904;
         if (xrwijzytesdfpioq.ziwgrbydnjojekxy(var309) == 158885826) {
@@ -468,9 +468,11 @@ public final class Criticals extends Module {
                                                                                                                                 m1279(),
                                                                                                                                 var309
                                                                                                                             );
-                                                                                                                            byte var135 = var134.equals(
+                                                                                                                            byte var135 = (byte)((var134.equals(
                                                                                                                                 var195
-                                                                                                                            );
+                                                                                                                            )) ? 1 : 0);
+
+
                                                                                                                             if (var135
                                                                                                                                 != (
                                                                                                                                     168823777
@@ -660,9 +662,11 @@ public final class Criticals extends Module {
                                                                                                                                 m1279(),
                                                                                                                                 var309
                                                                                                                             );
-                                                                                                                            byte var30 = var29.equals(
+                                                                                                                            byte var30 = (byte)((var29.equals(
                                                                                                                                 var139
-                                                                                                                            );
+                                                                                                                            )) ? 1 : 0);
+
+
                                                                                                                             if (var30
                                                                                                                                 != (
                                                                                                                                     961359160
@@ -737,9 +741,11 @@ public final class Criticals extends Module {
                                                                                                                                 m1279(),
                                                                                                                                 var309
                                                                                                                             );
-                                                                                                                            byte var129 = var128.equals(
+                                                                                                                            byte var129 = (byte)((var128.equals(
                                                                                                                                 var193
-                                                                                                                            );
+                                                                                                                            )) ? 1 : 0);
+
+
                                                                                                                             if (var129
                                                                                                                                 != (
                                                                                                                                     803994326
@@ -910,9 +916,11 @@ public final class Criticals extends Module {
                                                                                                                                 m1279(),
                                                                                                                                 var309
                                                                                                                             );
-                                                                                                                            byte var132 = var131.equals(
+                                                                                                                            byte var132 = (byte)((var131.equals(
                                                                                                                                 var194
-                                                                                                                            );
+                                                                                                                            )) ? 1 : 0);
+
+
                                                                                                                             if (var132
                                                                                                                                 != (
                                                                                                                                     747080207
@@ -1174,9 +1182,11 @@ public final class Criticals extends Module {
                                                                                                                                 m1279(),
                                                                                                                                 var309
                                                                                                                             );
-                                                                                                                            byte var35 = var34.is(
+                                                                                                                            byte var35 = (byte)((var34.is(
                                                                                                                                 var140
-                                                                                                                            );
+                                                                                                                            )) ? 1 : 0);
+
+
                                                                                                                             if (var35
                                                                                                                                 == (
                                                                                                                                     2055661211
@@ -1200,7 +1210,7 @@ public final class Criticals extends Module {
 
                                                                                                                                 var309 = 43892742
                                                                                                                                     ^ var309;
-                                                                                                                                byte var36 = KillAura.attacking;
+                                                                                                                                byte var36 = (byte)((KillAura.attacking) ? 1 : 0);
                                                                                                                                 if (var36
                                                                                                                                     == (
                                                                                                                                         2015045277
@@ -1270,7 +1280,7 @@ public final class Criticals extends Module {
                                                                                                                                         }
 
                                                                                                                                         var309 ^= 1871907016;
-                                                                                                                                        byte var39 = Step.isStepping;
+                                                                                                                                        byte var39 = (byte)((Step.isStepping) ? 1 : 0);
                                                                                                                                         if (var39
                                                                                                                                             != (
                                                                                                                                                 388282762
@@ -1483,7 +1493,7 @@ public final class Criticals extends Module {
                                                                                                                                                             var210,
                                                                                                                                                             var257,
                                                                                                                                                             var281,
-                                                                                                                                                            (boolean)var295
+                                                                                                                                                            (var295 != 0)
                                                                                                                                                         );
                                                                                                                                                         var54.addToSendQueue(
                                                                                                                                                             var147
@@ -1633,9 +1643,11 @@ public final class Criticals extends Module {
                                                                                                                                         m1279(),
                                                                                                                                         var309
                                                                                                                                     );
-                                                                                                                                    byte var59 = var58.is(
+                                                                                                                                    byte var59 = (byte)((var58.is(
                                                                                                                                         var148
-                                                                                                                                    );
+                                                                                                                                    )) ? 1 : 0);
+
+
                                                                                                                                     if (var59
                                                                                                                                         == (
                                                                                                                                             453415948
@@ -1662,9 +1674,11 @@ public final class Criticals extends Module {
                                                                                                                                     var309 ^= 1543277704;
                                                                                                                                     Client var60 = Client.INSTANCE;
                                                                                                                                     Class<Flight> var149 = Flight.class;
-                                                                                                                                    byte var61 = var60.isEnabled(
+                                                                                                                                    byte var61 = (byte)((var60.isEnabled(
                                                                                                                                         var149
-                                                                                                                                    );
+                                                                                                                                    )) ? 1 : 0);
+
+
                                                                                                                                     if (var61
                                                                                                                                         == (
                                                                                                                                             1090132100
@@ -1683,7 +1697,7 @@ public final class Criticals extends Module {
 
                                                                                                                                         var309 = 743582198
                                                                                                                                             ^ var309;
-                                                                                                                                        byte var62 = Step.isStepping;
+                                                                                                                                        byte var62 = (byte)((Step.isStepping) ? 1 : 0);
                                                                                                                                         if (var62
                                                                                                                                             != (
                                                                                                                                                 1822962034
@@ -1707,7 +1721,7 @@ public final class Criticals extends Module {
 
                                                                                                                                         var309 = 1355697438
                                                                                                                                             ^ var309;
-                                                                                                                                        byte var63 = KillAura.attacking;
+                                                                                                                                        byte var63 = (byte)((KillAura.attacking) ? 1 : 0);
                                                                                                                                         if (var63
                                                                                                                                             == (
                                                                                                                                                 1013349484
@@ -1823,7 +1837,7 @@ public final class Criticals extends Module {
                                                                                                                                                 ^ var309;
                                                                                                                                             Criticals var69 = this;
                                                                                                                                             Criticals var153 = this;
-                                                                                                                                            byte var154 = var153.f1494;
+                                                                                                                                            byte var154 = (byte)((var153.f1494) ? 1 : 0);
                                                                                                                                             byte var163;
                                                                                                                                             if (var154
                                                                                                                                                 == (
@@ -1957,7 +1971,7 @@ public final class Criticals extends Module {
                                                                                                                                                     ^ var309;
                                                                                                                                             }
 
-                                                                                                                                            var69.f1494 = (boolean)var163;
+                                                                                                                                            var69.f1494 = (var163 != 0);
                                                                                                                                             if (xrwijzytesdfpioq.ziwgrbydnjojekxy(
                                                                                                                                                     var309
                                                                                                                                                 )
@@ -1973,7 +1987,7 @@ public final class Criticals extends Module {
                                                                                                                                             Location var155 = par0;
                                                                                                                                             double var156 = var155.getY();
                                                                                                                                             Criticals var212 = this;
-                                                                                                                                            byte var213 = var212.f1494;
+                                                                                                                                            byte var213 = (byte)((var212.f1494) ? 1 : 0);
                                                                                                                                             double var214;
                                                                                                                                             if (var213
                                                                                                                                                 != (
@@ -2160,7 +2174,7 @@ public final class Criticals extends Module {
                                                                                                                                                     ^ var309
                                                                                                                                             );
                                                                                                                                             var71.setOnGround(
-                                                                                                                                                (boolean)var162
+                                                                                                                                                (var162 != 0)
                                                                                                                                             );
                                                                                                                                             if (xrwijzytesdfpioq.ziwgrbydnjojekxy(
                                                                                                                                                     var309
@@ -2481,7 +2495,7 @@ public final class Criticals extends Module {
                                                                                                                                 ^ var309;
                                                                                                                             Minecraft var76 = mc;
                                                                                                                             EntityPlayerSP var77 = var76.thePlayer;
-                                                                                                                            byte var78 = var77.onGround;
+                                                                                                                            byte var78 = (byte)((var77.onGround) ? 1 : 0);
                                                                                                                             if (var78
                                                                                                                                 == (
                                                                                                                                     836105200
@@ -2757,7 +2771,7 @@ public final class Criticals extends Module {
                                                                                                                                     var228,
                                                                                                                                     var265,
                                                                                                                                     var287,
-                                                                                                                                    (boolean)var296
+                                                                                                                                    (var296 != 0)
                                                                                                                                 );
                                                                                                                                 var94.addToSendQueue(
                                                                                                                                     var171
@@ -2872,7 +2886,7 @@ public final class Criticals extends Module {
                                                                                                                                 var309 ^= 1334889422;
                                                                                                                                 Minecraft var98 = mc;
                                                                                                                                 EntityPlayerSP var99 = var98.thePlayer;
-                                                                                                                                byte var100 = var99.onGround;
+                                                                                                                                byte var100 = (byte)((var99.onGround) ? 1 : 0);
                                                                                                                                 if (var100
                                                                                                                                     == (
                                                                                                                                         1060791
@@ -3230,7 +3244,7 @@ public final class Criticals extends Module {
                                                                                                                                         var240,
                                                                                                                                         var271,
                                                                                                                                         var293,
-                                                                                                                                        (boolean)var297
+                                                                                                                                        (var297 != 0)
                                                                                                                                     );
                                                                                                                                     var116.addToSendQueue(
                                                                                                                                         var178
@@ -3380,7 +3394,7 @@ public final class Criticals extends Module {
                                                                                                                             break;
                                                                                                                         case 89346949:
                                                                                                                             var309 ^= 155167336;
-                                                                                                                            byte var118 = KillAura.attacking;
+                                                                                                                            byte var118 = (byte)((KillAura.attacking) ? 1 : 0);
                                                                                                                             if (var118
                                                                                                                                 == (
                                                                                                                                     720919947
@@ -3540,7 +3554,7 @@ public final class Criticals extends Module {
                                                                                                                                         ^ var309
                                                                                                                                 );
                                                                                                                                 var126.setOnGround(
-                                                                                                                                    (boolean)var185
+                                                                                                                                    (var185 != 0)
                                                                                                                                 );
                                                                                                                                 if (xrwijzytesdfpioq.ziwgrbydnjojekxy(
                                                                                                                                         var309
@@ -3588,7 +3602,7 @@ public final class Criticals extends Module {
                                                                                                                                     ^ var309
                                                                                                                             );
                                                                                                                             var124.setOnGround(
-                                                                                                                                (boolean)var179
+                                                                                                                                (var179 != 0)
                                                                                                                             );
                                                                                                                             if (xrwijzytesdfpioq.ziwgrbydnjojekxy(
                                                                                                                                     var309

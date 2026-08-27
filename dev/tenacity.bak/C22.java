@@ -11,7 +11,7 @@ public enum C22 {
     DOWN,
     UNVOTE;
 
-    private final String f88;
+    private String f88;
     private static String f90 = ByteBuffer.wrap(m88()).asCharBuffer().toString();
 
     public String getActionName() {

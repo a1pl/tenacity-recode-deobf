@@ -22,7 +22,7 @@ import java.util.List;
 
 public class Entity {
 
-    private static final Minecraft mc = Minecraft.getInstance();
+    private static final Minecraft mc = Minecraft.getMinecraft();
     private static final HashMap<Integer, Entity> cache = new HashMap<>();
 
     public net.minecraft.entity.Entity entity;
@@ -41,7 +41,7 @@ public class Entity {
         this.entityId = entity.getEntityID();
         this.isLiving = entity instanceof EntityLivingBase;
         this.isPlayer = entity instanceof EntityPlayer;
-        if (this.isPlayer && mc.player != null && entity.getUniqueID().equals(mc.player.getUniqueID())) {
+        if (this.isPlayer && mc.thePlayer != null && entity.getUniqueID().equals(mc.thePlayer.getUniqueID())) {
             this.isUser = true;
         }
     }
@@ -66,7 +66,7 @@ public class Entity {
     }
 
     private static boolean isPlaceable(BlockPos pos) {
-        return cc.novoline.utils.item.BlockUtil.isReplaceable(pos) || mc.world.getBlockState(pos).getBlock().getMaterial().isLiquid();
+        return cc.novoline.utils.item.BlockUtil.isReplaceable(pos) || mc.theWorld.getBlockState(pos).getBlock().getMaterial().isLiquid();
     }
 
     private static double distanceToGround(net.minecraft.entity.Entity entity) {
@@ -105,7 +105,7 @@ public class Entity {
     }
 
     private static boolean onEdge(net.minecraft.entity.Entity entity) {
-        return mc.world.getCollidingBoundingBoxes(entity, entity.getEntityBoundingBox().offset(entity.motionX / 3.0D, -1.0D, entity.motionZ / 3.0D)).isEmpty();
+        return mc.theWorld.getCollidingBoundingBoxes(entity, entity.getEntityBoundingBox().offset(entity.motionX / 3.0D, -1.0D, entity.motionZ / 3.0D)).isEmpty();
     }
 
     private static double getHorizontalSpeed(net.minecraft.entity.Entity entity) {
@@ -116,7 +116,7 @@ public class Entity {
         if (!(entity instanceof EntityPlayer)) {
             return false;
         }
-        return ((EntityPlayer) entity).abilities.isAllowEdit();
+        return ((EntityPlayer) entity).capabilities.isAllowEdit();
     }
 
     public double distanceTo(Vec3 position) {
@@ -390,12 +390,12 @@ public class Entity {
         if (!(entity instanceof EntityPlayer)) {
             return false;
         }
-        return ((EntityPlayer) entity).abilities.isCreative();
+        return ((EntityPlayer) entity).capabilities.isCreative();
     }
 
     public boolean isCollided() {
         if (!(entity instanceof EntityPlayer)) {
-            return mc.world.checkBlockCollision(this.entity.getEntityBoundingBox().expand(0.05, 0.0, 0.05));
+            return mc.theWorld.checkBlockCollision(this.entity.getEntityBoundingBox().expand(0.05, 0.0, 0.05));
         }
         return entity.isCollided;
     }

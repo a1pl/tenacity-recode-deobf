@@ -12,7 +12,7 @@ import java.util.HashMap;
 
 public class NetworkPlayer {
 
-    private static final Minecraft mc = Minecraft.getInstance();
+    private static final Minecraft mc = Minecraft.getMinecraft();
     private static final HashMap<String, NetworkPlayer> cache = new HashMap<>();
 
     private final NetworkPlayerInfo playerInfo;
@@ -26,8 +26,8 @@ public class NetworkPlayer {
     }
 
     public String getDisplayName() {
-        return this.playerInfo.getGameProfile().equals(mc.player.getGameProfile())
-                ? mc.player.getDisplayName().getUnformattedText()
+        return this.playerInfo.getGameProfile().equals(mc.thePlayer.getGameProfile())
+                ? mc.thePlayer.getDisplayName().getUnformattedText()
                 : ScorePlayerTeam.formatPlayerName(this.playerInfo.getPlayerTeam(), this.getName());
     }
 

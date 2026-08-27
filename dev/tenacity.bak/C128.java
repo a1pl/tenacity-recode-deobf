@@ -52,9 +52,9 @@ import net.minecraft.potion.PotionEffect;
 import thpirxhcgbnlbfjy.xrwijzytesdfpioq;
 
 public class C128 extends C73 {
-    private final C61 f1986;
-    private final C61 f1987;
-    private final C61 f1988;
+    private C61 f1986;
+    private C61 f1987;
+    private C61 f1988;
     private C297 f1989;
     private C297 f1990;
     private C297 f1991;
@@ -63,9 +63,9 @@ public class C128 extends C73 {
     private C297 f1994;
     private C297 f1995;
     private C297 f1996;
-    private final C216 f1997;
-    private final C297 f1998;
-    private final C297 f1999;
+    private C216 f1997;
+    private C297 f1998;
+    private C297 f1999;
     private static final C61 f2000;
     private static final C61 f2001;
     private static final C61 f2002;
@@ -73,11 +73,11 @@ public class C128 extends C73 {
     private static final C61 f2004;
     private static final C61 f2005;
     private static final C61 f2006;
-    private final C61 f2007;
-    private final String[] f2008;
-    private final String[] f2009;
-    private final List<Integer> f2010;
-    private final C313 f2011;
+    private C61 f2007;
+    private String[] f2008;
+    private String[] f2009;
+    private List<Integer> f2010;
+    private C313 f2011;
     private boolean f2012;
     private boolean f2013;
     private static int f2014;
@@ -20296,7 +20296,7 @@ public class C128 extends C73 {
         BOW,
         GAPPLE;
 
-        private final C61 f765;
+        private C61 f765;
         private static byte[] f767 = m553();
 
         public int getDesiredSlot() {

@@ -12,7 +12,7 @@ import java.util.logging.Logger;
 import thpirxhcgbnlbfjy.xrwijzytesdfpioq;
 
 public class JLoggerToLog4j extends Logger {
-    private final org.apache.logging.log4j.Logger f1250;
+    private org.apache.logging.log4j.Logger f1250;
     private static int f1251;
     private transient int f1252;
     private static String f1253 = ByteBuffer.wrap(m1071()).asCharBuffer().toString();

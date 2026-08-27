@@ -43,8 +43,8 @@ public final class Animations extends Module {
     public static final BooleanSetting oldDamage = new BooleanSetting("Old Damage", false);
     public static final BooleanSetting smallSwing = new BooleanSetting("Small Swing", false);
     public static final BooleanSetting alwaysShow = new BooleanSetting("Always Shows", false);
-    public static final NumberSetting x = new NumberSetting("X", 0.0, 50.0, -50.0, 1.0);
-    public static final NumberSetting y = new NumberSetting("Y", 0.0, 50.0, -50.0, 1.0);
+    public static NumberSetting x = new NumberSetting("X", 0.0, 50.0, -50.0, 1.0);
+    public static NumberSetting y = new NumberSetting("Y", 0.0, 50.0, -50.0, 1.0);
     public static final NumberSetting size = new NumberSetting("Size", 0.0, 50.0, -50.0, 1.0);
 
     public Animations() {
@@ -52,7 +52,7 @@ public final class Animations extends Module {
         this.addSettings(x, y, size, smallSwing, alwaysShow, mode, slowdown, oldDamage);
     }
 
-    @Override
+
     public void onMotionEvent(Location par0) {
         this.setSuffix(mode.getMode());
     }

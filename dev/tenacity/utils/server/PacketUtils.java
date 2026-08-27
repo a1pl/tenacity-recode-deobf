@@ -290,7 +290,7 @@ public final class PacketUtils implements Utils {
                     if (xrwijzytesdfpioq.ziwgrbydnjojekxy(var14) == -730999063) {
                         var14 = 655040214 ^ var14;
                         Packet var1 = par0;
-                        byte var2 = var1 instanceof C00PacketLoginStart;
+                        byte var2 = (byte)((var1 instanceof C00PacketLoginStart) ? 1 : 0);
                         if (var2 == (495363083 ^ var14)) {
                             if (xrwijzytesdfpioq.ziwgrbydnjojekxy(var14) != -332062632) {
                                 break label164;
@@ -298,7 +298,7 @@ public final class PacketUtils implements Utils {
 
                             var14 ^= 1562665966;
                             Packet var3 = par0;
-                            byte var4 = var3 instanceof C00Handshake;
+                            byte var4 = (byte)((var3 instanceof C00Handshake) ? 1 : 0);
                             if (var4 == (1084409829 ^ var14)) {
                                 if (xrwijzytesdfpioq.ziwgrbydnjojekxy(var14) != 85344042) {
                                     break label184;
@@ -306,7 +306,7 @@ public final class PacketUtils implements Utils {
 
                                 var14 ^= 1894638337;
                                 Packet var5 = par0;
-                                byte var6 = var5 instanceof C00PacketServerQuery;
+                                byte var6 = (byte)((var5 instanceof C00PacketServerQuery) ? 1 : 0);
                                 if (var6 == (810493156 ^ var14)) {
                                     if (xrwijzytesdfpioq.ziwgrbydnjojekxy(var14) != -2105989343) {
                                         break label184;
@@ -314,7 +314,7 @@ public final class PacketUtils implements Utils {
 
                                     var14 ^= 1626585415;
                                     Packet var7 = par0;
-                                    byte var8 = var7 instanceof C01PacketPing;
+                                    byte var8 = (byte)((var7 instanceof C01PacketPing) ? 1 : 0);
                                     if (var8 == (1354538403 ^ var14)) {
                                         if (xrwijzytesdfpioq.ziwgrbydnjojekxy(var14) != -2048594662) {
                                             break label183;
@@ -369,14 +369,14 @@ public final class PacketUtils implements Utils {
                                             switch (xrwijzytesdfpioq.yepwdmrfzvverunt(var14)) {
                                                 case 241718811:
                                                     var14 = 864484548 ^ var14;
-                                                    return (boolean)var9;
+                                                    return (var9 != 0);
                                                 case 1262254741:
                                                     break;
                                                 case 1277789561:
                                                 default:
                                                     break label138;
                                                 case 1510214690:
-                                                    return (boolean)var9;
+                                                    return (var9 != 0);
                                             }
                                         }
                                     }
@@ -421,7 +421,7 @@ public final class PacketUtils implements Utils {
                         byte var27 = (byte)(1956488399 ^ var14);
                         if (xrwijzytesdfpioq.ziwgrbydnjojekxy(var14) == -1527961989) {
                             var14 = 245057627 ^ var14;
-                            return (boolean)var27;
+                            return (var27 != 0);
                         }
                         break label184;
                     }
@@ -500,7 +500,7 @@ public final class PacketUtils implements Utils {
                 }
             } else {
                 var15 = 650093028 ^ var15;
-                byte var5 = par0;
+                byte var5 = (byte)((par0) ? 1 : 0);
                 if (var5 != (1834344191 ^ var15)) {
                     if (xrwijzytesdfpioq.ziwgrbydnjojekxy(var15) == 1789851643) {
                         var15 = 1338464085 ^ var15;
@@ -632,13 +632,13 @@ public final class PacketUtils implements Utils {
             var11 = 48729315 ^ var11;
             byte var1 = (byte)(1362559027 ^ var11);
             Object var2 = null;
-            PacketUtils.DirectionalBlockage var0 = new PacketUtils.DirectionalBlockage((boolean)var1, var2);
+            PacketUtils.DirectionalBlockage var0 = new PacketUtils.DirectionalBlockage((var1 != 0), var2);
             f2141 = var0;
             if (xrwijzytesdfpioq.ziwgrbydnjojekxy(var11) == -1984429678) {
                 var11 = 1003151330 ^ var11;
                 byte var4 = (byte)(1795022800 ^ var11);
                 Object var5 = null;
-                PacketUtils.DirectionalBlockage var3 = new PacketUtils.DirectionalBlockage((boolean)var4, var5);
+                PacketUtils.DirectionalBlockage var3 = new PacketUtils.DirectionalBlockage((var4 != 0), var5);
                 f2142 = var3;
             } else {
                 do {
@@ -723,10 +723,10 @@ public final class PacketUtils implements Utils {
     }
 
     public static final class BlockHandle {
-        private final PacketUtils.DirectionalBlockage f408;
-        private final Object f409;
-        private final int f410;
-        private final Predicate<Packet<?>> f411;
+        private PacketUtils.DirectionalBlockage f408;
+        private Object f409;
+        private int f410;
+        private Predicate<Packet<?>> f411;
         private boolean f412;
         private static int f413;
         private transient int f414;
@@ -851,7 +851,7 @@ public final class PacketUtils implements Utils {
             if (xrwijzytesdfpioq.ziwgrbydnjojekxy(var9) == -423557152) {
                 var9 ^= 1926134707;
                 PacketUtils.BlockHandle var1 = this;
-                byte var4 = var1.f412;
+                byte var4 = (byte)((var1.f412) ? 1 : 0);
                 if (var4 != (1846958927 ^ var9)) {
                     if (xrwijzytesdfpioq.ziwgrbydnjojekxy(var9) == 1890769531) {
                         var9 ^= 1511682456;
@@ -859,7 +859,7 @@ public final class PacketUtils implements Utils {
                         PacketUtils.DirectionalBlockage var6 = var5.f408;
                         PacketUtils.BlockHandle var2 = this;
                         byte var3 = (byte)(873212631 ^ var9);
-                        PacketUtils.DirectionalBlockage.access$1400(var6, var2, (boolean)var3);
+                        PacketUtils.DirectionalBlockage.access$1400(var6, var2, (var3 != 0));
                         if (xrwijzytesdfpioq.ziwgrbydnjojekxy(var9) == -1604233543) {
                             var9 = 992861655 ^ var9;
                             return;
@@ -912,7 +912,7 @@ public final class PacketUtils implements Utils {
             if (xrwijzytesdfpioq.ziwgrbydnjojekxy(var9) == -1581300112) {
                 var9 = 1985854121 ^ var9;
                 PacketUtils.BlockHandle var1 = this;
-                byte var4 = var1.f412;
+                byte var4 = (byte)((var1.f412) ? 1 : 0);
                 if (var4 != (1651135079 ^ var9)) {
                     if (xrwijzytesdfpioq.ziwgrbydnjojekxy(var9) == 324178747) {
                         var9 ^= 632642311;
@@ -920,7 +920,7 @@ public final class PacketUtils implements Utils {
                         PacketUtils.DirectionalBlockage var6 = var5.f408;
                         PacketUtils.BlockHandle var2 = this;
                         byte var3 = (byte)(1205799265 ^ var9);
-                        PacketUtils.DirectionalBlockage.access$1400(var6, var2, (boolean)var3);
+                        PacketUtils.DirectionalBlockage.access$1400(var6, var2, (var3 != 0));
                         if (xrwijzytesdfpioq.ziwgrbydnjojekxy(var9) == 1056459522) {
                             var9 = 1506887061 ^ var9;
                             return;
@@ -980,7 +980,7 @@ public final class PacketUtils implements Utils {
                 if (xrwijzytesdfpioq.ziwgrbydnjojekxy(var10) == 40687275) {
                     var10 = 584293045 ^ var10;
                     PacketUtils.BlockHandle var1 = this;
-                    byte var3 = var1.f412;
+                    byte var3 = (byte)((var1.f412) ? 1 : 0);
                     if (var3 != (1117651040 ^ var10)) {
                         if (xrwijzytesdfpioq.ziwgrbydnjojekxy(var10) != 351273730) {
                             do {
@@ -1055,11 +1055,11 @@ public final class PacketUtils implements Utils {
                                 switch (xrwijzytesdfpioq.yepwdmrfzvverunt(var10)) {
                                     case 51948100:
                                         var10 = 1740677631 ^ var10;
-                                        return (boolean)var7;
+                                        return (var7 != 0);
                                     case 1586778263:
                                         break;
                                     case 1601822493:
-                                        return (boolean)var7;
+                                        return (var7 != 0);
                                     case 1632182617:
                                     default:
                                         break label156;
@@ -1088,7 +1088,7 @@ public final class PacketUtils implements Utils {
                     byte var23 = (byte)(270158340 ^ var10);
                     if (xrwijzytesdfpioq.ziwgrbydnjojekxy(var10) == -2133700576) {
                         var10 = 733286678 ^ var10;
-                        return (boolean)var23;
+                        return (var23 != 0);
                     }
                     break label156;
                 }
@@ -1299,9 +1299,9 @@ public final class PacketUtils implements Utils {
     }
 
     private static final class DirectionalBlockage {
-        private final boolean f1061;
-        private final List<PacketUtils.BlockHandle> f1062;
-        private final Deque<PacketUtils.QueuedPacket> f1063;
+        private boolean f1061;
+        private List<PacketUtils.BlockHandle> f1062;
+        private Deque<PacketUtils.QueuedPacket> f1063;
         private static int f1064;
         private transient int f1065;
         private static String[] f1066 = new String[13];
@@ -1405,15 +1405,15 @@ public final class PacketUtils implements Utils {
                                     label217:
                                     while (true) {
                                         Iterator var14 = var9;
-                                        byte var15 = var14.hasNext();
+                                        byte var15 = (byte)((var14.hasNext()) ? 1 : 0);
                                         if (var15 == (817092030 ^ var39)) {
                                             var39 ^= 1177750942;
                                             ArrayList var16 = var8;
-                                            byte var17 = var16.isEmpty();
+                                            byte var17 = (byte)((var16.isEmpty()) ? 1 : 0);
                                             if (var17 != (1988155424 ^ var39)) {
                                                 if (xrwijzytesdfpioq.ziwgrbydnjojekxy(var39) == -1274625789) {
                                                     var39 = 1840657443 ^ var39;
-                                                    return (boolean)((byte)(456584195 ^ var39));
+                                                    return (((byte)(456584195 ^ var39)) != 0);
                                                 }
                                                 break label222;
                                             }
@@ -1431,7 +1431,7 @@ public final class PacketUtils implements Utils {
                                             var20.addLast(var34);
                                             if (xrwijzytesdfpioq.ziwgrbydnjojekxy(var39) == -489057421) {
                                                 var39 = 438546902 ^ var39;
-                                                return (boolean)((byte)(1719174073 ^ var39));
+                                                return (((byte)(1719174073 ^ var39)) != 0);
                                             }
                                             break label221;
                                         }
@@ -1470,7 +1470,7 @@ public final class PacketUtils implements Utils {
                                                 PacketUtils.BlockHandle var29 = var10;
                                                 Predicate var30 = PacketUtils.BlockHandle.access$600(var29);
                                                 Packet var35 = par0;
-                                                byte var31 = var30.test(var35);
+                                                byte var31 = (byte)((var30.test(var35)) ? 1 : 0);
                                                 if (var31 == (1734559289 ^ var39)) {
                                                     var39 ^= 517202316;
                                                     break label205;
@@ -1722,7 +1722,7 @@ public final class PacketUtils implements Utils {
 
                         while (true) {
                             Iterator var16 = var10;
-                            byte var17 = var16.hasNext();
+                            byte var17 = (byte)((var16.hasNext()) ? 1 : 0);
                             if (var17 == (1308216577 ^ var49)) {
                                 var49 = 2129022238 ^ var49;
                                 PacketUtils.DirectionalBlockage var34 = this;
@@ -1764,7 +1764,7 @@ public final class PacketUtils implements Utils {
                             PacketUtils.QueuedPacket var21 = var11;
                             List var22 = PacketUtils.QueuedPacket.access$800(var21);
                             PacketUtils.BlockHandle var36 = par0;
-                            byte var23 = var22.contains(var36);
+                            byte var23 = (byte)((var22.contains(var36)) ? 1 : 0);
                             if (var23 != (318142676 ^ var49)) {
                                 if (xrwijzytesdfpioq.ziwgrbydnjojekxy(var49) != -1749825888) {
                                     break label185;
@@ -1931,12 +1931,12 @@ public final class PacketUtils implements Utils {
                                     label194:
                                     while (true) {
                                         Iterator var9 = var5;
-                                        byte var10 = var9.hasNext();
+                                        byte var10 = (byte)((var9.hasNext()) ? 1 : 0);
                                         if (var10 == (951249873 ^ var31)) {
                                             var31 = 1526393828 ^ var31;
                                             PacketUtils.BlockHandle var11 = par0;
                                             byte var4 = (byte)(1648885813 ^ var31);
-                                            boolean var12 = PacketUtils.BlockHandle.access$502(var11, (boolean)var4);
+                                            boolean var12 = PacketUtils.BlockHandle.access$502(var11, (var4 != 0));
                                             if (xrwijzytesdfpioq.ziwgrbydnjojekxy(var31) == 306184619) {
                                                 var31 ^= 210878132;
                                                 PacketUtils.DirectionalBlockage var13 = this;
@@ -1979,14 +1979,14 @@ public final class PacketUtils implements Utils {
                                         PacketUtils.QueuedPacket var20 = var6;
                                         List var21 = PacketUtils.QueuedPacket.access$800(var20);
                                         PacketUtils.BlockHandle var27 = par0;
-                                        byte var22 = var21.remove(var27);
+                                        byte var22 = (byte)((var21.remove(var27)) ? 1 : 0);
                                         if (var22 != (731379921 ^ var31)) {
                                             if (xrwijzytesdfpioq.ziwgrbydnjojekxy(var31) != 1556072073) {
                                                 break label199;
                                             }
 
                                             var31 ^= 454998676;
-                                            byte var23 = par1;
+                                            byte var23 = (byte)((par1) ? 1 : 0);
                                             if (var23 != (814301765 ^ var31)) {
                                                 if (xrwijzytesdfpioq.ziwgrbydnjojekxy(var31) != -2075520471) {
                                                     do {
@@ -2003,7 +2003,7 @@ public final class PacketUtils implements Utils {
                                                 var31 ^= 2022451079;
                                                 PacketUtils.QueuedPacket var24 = var6;
                                                 byte var28 = (byte)(1208313283 ^ var31);
-                                                boolean var25 = PacketUtils.QueuedPacket.access$1102(var24, (boolean)var28);
+                                                boolean var25 = PacketUtils.QueuedPacket.access$1102(var24, (var28 != 0));
                                                 if (xrwijzytesdfpioq.ziwgrbydnjojekxy(var31) != 1076571666) {
                                                     break label197;
                                                 }
@@ -2179,7 +2179,7 @@ public final class PacketUtils implements Utils {
                         while (true) {
                             PacketUtils.DirectionalBlockage var1 = this;
                             Deque var4 = var1.f1063;
-                            byte var5 = var4.isEmpty();
+                            byte var5 = (byte)((var4.isEmpty()) ? 1 : 0);
                             if (var5 == (1601956340 ^ var23)) {
                                 if (xrwijzytesdfpioq.ziwgrbydnjojekxy(var23) != -69251166) {
                                     break label138;
@@ -2198,7 +2198,7 @@ public final class PacketUtils implements Utils {
                                 var23 = 1866575489 ^ var23;
                                 PacketUtils.QueuedPacket var10 = var3;
                                 List var11 = PacketUtils.QueuedPacket.access$800(var10);
-                                byte var12 = var11.isEmpty();
+                                byte var12 = (byte)((var11.isEmpty()) ? 1 : 0);
                                 if (var12 == (165090927 ^ var23)) {
                                     if (xrwijzytesdfpioq.ziwgrbydnjojekxy(var23) == 1320727416) {
                                         var23 = 1111879877 ^ var23;
@@ -2362,15 +2362,15 @@ public final class PacketUtils implements Utils {
 
                         while (true) {
                             Iterator var8 = var4;
-                            byte var9 = var8.hasNext();
+                            byte var9 = (byte)((var8.hasNext()) ? 1 : 0);
                             if (var9 == (1464299580 ^ var22)) {
                                 while (true) {
                                     switch (xrwijzytesdfpioq.yepwdmrfzvverunt(var22)) {
                                         case 152714803:
                                             var22 ^= 139851794;
-                                            return (boolean)((byte)(1595050030 ^ var22));
+                                            return (((byte)(1595050030 ^ var22)) != 0);
                                         case 378081807:
-                                            return (boolean)((byte)(1595050030 ^ var22));
+                                            return (((byte)(1595050030 ^ var22)) != 0);
                                         case 1397484194:
                                         default:
                                             break label140;
@@ -2396,11 +2396,11 @@ public final class PacketUtils implements Utils {
                             PacketUtils.QueuedPacket var13 = var5;
                             List var14 = PacketUtils.QueuedPacket.access$800(var13);
                             PacketUtils.BlockHandle var3 = par0;
-                            byte var15 = var14.contains(var3);
+                            byte var15 = (byte)((var14.contains(var3)) ? 1 : 0);
                             if (var15 != (674109470 ^ var22)) {
                                 if (xrwijzytesdfpioq.ziwgrbydnjojekxy(var22) == 1097908465) {
                                     var22 = 399050621 ^ var22;
-                                    return (boolean)((byte)(1072111458 ^ var22));
+                                    return (((byte)(1072111458 ^ var22)) != 0);
                                 }
                                 break label140;
                             }
@@ -2529,7 +2529,7 @@ public final class PacketUtils implements Utils {
 
                     while (true) {
                         Iterator var7 = var3;
-                        byte var8 = var7.hasNext();
+                        byte var8 = (byte)((var7.hasNext()) ? 1 : 0);
                         if (var8 == (908097841 ^ var20)) {
                             var20 = m941(var20, 577534295);
                             PacketUtils.DirectionalBlockage var14 = this;
@@ -2576,7 +2576,7 @@ public final class PacketUtils implements Utils {
                                     var20 = 1794429633 ^ var20;
                                     PacketUtils.BlockHandle var12 = var4;
                                     byte var2 = (byte)(1835110467 ^ var20);
-                                    boolean var13 = PacketUtils.BlockHandle.access$502(var12, (boolean)var2);
+                                    boolean var13 = PacketUtils.BlockHandle.access$502(var12, (var2 != 0));
                                     if (xrwijzytesdfpioq.ziwgrbydnjojekxy(var20) != 1795981851) {
                                         break label131;
                                     }
@@ -2856,9 +2856,9 @@ public final class PacketUtils implements Utils {
     }
 
     private static final class QueuedPacket {
-        private final Packet<?> f1390;
-        private final long f1391;
-        private final List<PacketUtils.BlockHandle> f1392;
+        private Packet<?> f1390;
+        private long f1391;
+        private List<PacketUtils.BlockHandle> f1392;
         private boolean f1393;
         private static int f1394;
         private transient int f1395;

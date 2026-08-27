@@ -55,7 +55,7 @@ public class Keystrokes extends Module {
         }
     }
 
-    @Override
+
     public void onRender2DEvent(LockedResolution par0) {
         float var2 = this.f882.getValue().floatValue();
         this.f886.setHeight((float)((this.f883.getValue() + var2) * 3.0) - var2);

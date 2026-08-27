@@ -99,7 +99,7 @@ public class Statistics extends Module {
         }
     }
 
-    @Override
+
     public void onRender2DEvent(LockedResolution par0) {
         float var2 = this.f2320.getX();
         float var3 = this.f2320.getY();
@@ -192,7 +192,7 @@ public class Statistics extends Module {
         }
     }
 
-    @Override
+
     public void onMotionEvent(Location par0) {
         if (par0.isPre()) {
             if (this.f2326.size() - 1 >= 100) {

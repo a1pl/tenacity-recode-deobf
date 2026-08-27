@@ -106,7 +106,7 @@ public final class TargetUtils {
                                                         label370:
                                                         while (true) {
                                                             Iterator var24 = var10;
-                                                            byte var25 = var24.hasNext();
+                                                            byte var25 = (byte)((var24.hasNext()) ? 1 : 0);
                                                             if (var25 == (1378138757 ^ var51)) {
                                                                 while (true) {
                                                                     switch (xrwijzytesdfpioq.yepwdmrfzvverunt(var51)) {
@@ -210,7 +210,7 @@ public final class TargetUtils {
                                                                 var51 ^= 1476669306;
                                                                 EntityPlayer var31 = var11;
                                                                 boolean var47 = par1;
-                                                                byte var32 = m2624(var31, var47);
+                                                                byte var32 = (byte)((m2624(var31, var47)) ? 1 : 0);
                                                                 if (var32 == (1905370305 ^ var51)) {
                                                                     if (xrwijzytesdfpioq.ziwgrbydnjojekxy(var51)
                                                                         != -1936906741) {
@@ -838,7 +838,7 @@ public final class TargetUtils {
                     Entity var11 = var10.entityHit;
                     double var14 = par0;
                     byte var4 = (byte)(816585047 ^ var17);
-                    return asValidPlayer(var11, var14, (boolean)var4);
+                    return asValidPlayer(var11, var14, (var4 != 0));
                 }
 
                 if (xrwijzytesdfpioq.ziwgrbydnjojekxy(var17) == 917714515) {
@@ -937,7 +937,7 @@ public final class TargetUtils {
 
                         var35 = 1324398096 ^ var35;
                         Entity var12 = par0;
-                        byte var13 = var12 instanceof EntityPlayer;
+                        byte var13 = (byte)((var12 instanceof EntityPlayer) ? 1 : 0);
                         if (var13 != (1135753347 ^ var35)) {
                             var35 = m2627(var35, 138409088);
                             Entity var15 = par0;
@@ -970,7 +970,7 @@ public final class TargetUtils {
                                 }
 
                                 var35 = 1318546274 ^ var35;
-                                byte var19 = m2624(var18, var26);
+                                byte var19 = (byte)((m2624(var18, var26)) ? 1 : 0);
                                 if (var19 != (912027538 ^ var35)) {
                                     if (xrwijzytesdfpioq.ziwgrbydnjojekxy(var35) != -1293714287) {
                                         break label222;
@@ -1232,7 +1232,7 @@ public final class TargetUtils {
                                                         label440:
                                                         while (true) {
                                                             Iterator var34 = var11;
-                                                            byte var35 = var34.hasNext();
+                                                            byte var35 = (byte)((var34.hasNext()) ? 1 : 0);
                                                             if (var35 == (1136663597 ^ var110)) {
                                                                 var110 = m2627(var110, 782493837);
                                                                 return var8;
@@ -1870,10 +1870,10 @@ public final class TargetUtils {
         if (xrwijzytesdfpioq.ziwgrbydnjojekxy(var24) == 86487387) {
             var24 = 1846231510 ^ var24;
             EntityPlayer var2 = par0;
-            byte var4 = var2.isDead;
+            byte var4 = (byte)((var2.isDead) ? 1 : 0);
             if (var4 != (246396925 ^ var24)) {
                 var24 = 414673694 ^ var24;
-                return (boolean)((byte)(370728163 ^ var24));
+                return (((byte)(370728163 ^ var24)) != 0);
             }
 
             label189: {
@@ -1887,7 +1887,7 @@ public final class TargetUtils {
                                 switch (xrwijzytesdfpioq.yepwdmrfzvverunt(var24)) {
                                     case 185689628:
                                         var24 ^= 1867248652;
-                                        return (boolean)((byte)(370728163 ^ var24));
+                                        return (((byte)(370728163 ^ var24)) != 0);
                                     case 422685779:
                                         break;
                                     case 521558620:
@@ -1900,7 +1900,7 @@ public final class TargetUtils {
                                         int var41 = 1155983896 ^ var24;
                                         throw new RuntimeException("double");
                                     case 1189766043:
-                                        return (boolean)((byte)(370728163 ^ var24));
+                                        return (((byte)(370728163 ^ var24)) != 0);
                                 }
                             }
                         }
@@ -1918,11 +1918,11 @@ public final class TargetUtils {
                         if (var9 > (1802570598 ^ var24)) {
                             var24 = 2093874070 ^ var24;
                             EntityPlayer var11 = par0;
-                            byte var12 = TeamUtils.isFriend(var11);
+                            byte var12 = (byte)((TeamUtils.isFriend(var11)) ? 1 : 0);
                             if (var12 != (398258416 ^ var24)) {
                                 if (xrwijzytesdfpioq.ziwgrbydnjojekxy(var24) == -1108899968) {
                                     var24 = 1049901098 ^ var24;
-                                    return (boolean)((byte)(690538714 ^ var24));
+                                    return (((byte)(690538714 ^ var24)) != 0);
                                 }
                                 break label189;
                             }
@@ -1943,20 +1943,20 @@ public final class TargetUtils {
                             }
 
                             EntityPlayer var13 = par0;
-                            byte var14 = AntiBot.isBot(var13);
+                            byte var14 = (byte)((AntiBot.isBot(var13)) ? 1 : 0);
                             if (var14 != (879773845 ^ var24)) {
                                 if (xrwijzytesdfpioq.ziwgrbydnjojekxy(var24) == -1551743831) {
                                     var24 = 89390405 ^ var24;
-                                    return (boolean)((byte)(824423888 ^ var24));
+                                    return (((byte)(824423888 ^ var24)) != 0);
                                 }
                                 break label189;
                             }
 
                             var24 ^= 611744545;
-                            byte var15 = par1;
+                            byte var15 = (byte)((par1) ? 1 : 0);
                             if (var15 == (268841908 ^ var24)) {
                                 var24 = m2627(var24, 1980914778);
-                                return (boolean)((byte)(1712615407 ^ var24));
+                                return (((byte)(1712615407 ^ var24)) != 0);
                             }
 
                             if (xrwijzytesdfpioq.ziwgrbydnjojekxy(var24) != -2144232032) {
@@ -1965,11 +1965,11 @@ public final class TargetUtils {
 
                             var24 = 35237108 ^ var24;
                             EntityPlayer var16 = par0;
-                            byte var17 = Teams.isSameTeam(var16);
+                            byte var17 = (byte)((Teams.isSameTeam(var16)) ? 1 : 0);
                             if (var17 != (304062272 ^ var24)) {
                                 if (xrwijzytesdfpioq.ziwgrbydnjojekxy(var24) == -1862469120) {
                                     var24 = 789903090 ^ var24;
-                                    return (boolean)((byte)(1024158130 ^ var24));
+                                    return (((byte)(1024158130 ^ var24)) != 0);
                                 }
 
                                 do {
@@ -1987,19 +1987,19 @@ public final class TargetUtils {
                                         break;
                                     case 52254355:
                                         var24 ^= 1946939566;
-                                        return (boolean)((byte)(1712615407 ^ var24));
+                                        return (((byte)(1712615407 ^ var24)) != 0);
                                     case 363606537:
                                     default:
                                         break label161;
                                     case 1707688869:
-                                        return (boolean)((byte)(1712615407 ^ var24));
+                                        return (((byte)(1712615407 ^ var24)) != 0);
                                 }
                             }
                         }
 
                         if (xrwijzytesdfpioq.ziwgrbydnjojekxy(var24) == 1535662899) {
                             var24 = 2104088453 ^ var24;
-                            return (boolean)((byte)(370728163 ^ var24));
+                            return (((byte)(370728163 ^ var24)) != 0);
                         }
                     }
 

@@ -52,14 +52,14 @@ public final class AntiDesync extends Module {
         }
     }
 
-    @Override
+
     public void onPacketSendEvent(SendPacketEvent par0) {
         int var12 = 2026773787 ^ 359093742 ^ 973111565;
         if (xrwijzytesdfpioq.ziwgrbydnjojekxy(var12) == -1118941246) {
             var12 ^= 1514961171;
             SendPacketEvent var2 = par0;
             Packet var4 = var2.getPacket();
-            byte var5 = var4 instanceof C09PacketHeldItemChange;
+            byte var5 = (byte)((var4 instanceof C09PacketHeldItemChange) ? 1 : 0);
             if (var5 != (233156843 ^ var12)) {
                 if (xrwijzytesdfpioq.ziwgrbydnjojekxy(var12) == 1865254744) {
                     var12 ^= 1849392472;
@@ -116,7 +116,7 @@ public final class AntiDesync extends Module {
         }
     }
 
-    @Override
+
     public void onMotionEvent(Location par0) {
         int var20;
         label81: {

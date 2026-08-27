@@ -65,7 +65,7 @@ public final class ActionScheduler {
                 }
 
                 var26 = 1864895805 ^ var26;
-                byte var7 = m2818();
+                byte var7 = (byte)((m2818()) ? 1 : 0);
                 if (var7 != (391325938 ^ var26)) {
                     if (xrwijzytesdfpioq.ziwgrbydnjojekxy(var26) == -1164359792) {
                         var26 ^= 1637495915;
@@ -73,7 +73,7 @@ public final class ActionScheduler {
                         var16.run();
                         if (xrwijzytesdfpioq.ziwgrbydnjojekxy(var26) == -1236736821) {
                             var26 = 974274430 ^ var26;
-                            return (boolean)((byte)(1289429990 ^ var26));
+                            return (((byte)(1289429990 ^ var26)) != 0);
                         }
                     }
                     break label164;
@@ -81,7 +81,7 @@ public final class ActionScheduler {
 
                 var26 = m2822(var26, 473069866);
                 byte var4 = (byte)(190927320 ^ var26);
-                ClickEvent var8 = new ClickEvent((boolean)var4);
+                ClickEvent var8 = new ClickEvent((var4 != 0));
                 ClickEvent var5 = var8;
                 if (xrwijzytesdfpioq.ziwgrbydnjojekxy(var26) != 1527418560) {
                     break label164;
@@ -98,7 +98,7 @@ public final class ActionScheduler {
 
                 var26 = 250225944 ^ var26;
                 ClickEvent var11 = var5;
-                byte var12 = var11.isCancelled();
+                byte var12 = (byte)((var11.isCancelled()) ? 1 : 0);
                 if (var12 == (283846632 ^ var26)) {
                     if (xrwijzytesdfpioq.ziwgrbydnjojekxy(var26) != -2024194240) {
                         do {
@@ -114,7 +114,7 @@ public final class ActionScheduler {
                     MovingObjectPosition var13 = par0;
                     AttackTargetEvent var14 = AttackTargetEvent.click(var13);
                     Runnable var20 = par1;
-                    byte var15 = m2817(var14, var20);
+                    byte var15 = (byte)((m2817(var14, var20)) ? 1 : 0);
                     if (var15 != (1275651722 ^ var26)) {
                         if (xrwijzytesdfpioq.ziwgrbydnjojekxy(var26) == 1615279186) {
                             var26 = 1159248102 ^ var26;
@@ -152,7 +152,7 @@ public final class ActionScheduler {
 
                             if (xrwijzytesdfpioq.ziwgrbydnjojekxy(var26) == 1633897187) {
                                 var26 = 242207206 ^ var26;
-                                return (boolean)var18;
+                                return (var18 != 0);
                             }
                         }
                         break label155;
@@ -166,7 +166,7 @@ public final class ActionScheduler {
                 byte var45 = (byte)(1373608135 ^ var26);
                 if (xrwijzytesdfpioq.ziwgrbydnjojekxy(var26) == -1896036806) {
                     var26 = 865876093 ^ var26;
-                    return (boolean)var45;
+                    return (var45 != 0);
                 }
             }
 
@@ -231,7 +231,7 @@ public final class ActionScheduler {
                     }
 
                     var14 ^= 136860331;
-                    byte var5 = m2818();
+                    byte var5 = (byte)((m2818()) ? 1 : 0);
                     if (var5 == (1548489981 ^ var14)) {
                         while (true) {
                             switch (xrwijzytesdfpioq.yepwdmrfzvverunt(var14)) {
@@ -254,7 +254,7 @@ public final class ActionScheduler {
                         var6.run();
                         if (xrwijzytesdfpioq.ziwgrbydnjojekxy(var14) == -862960743) {
                             var14 = 1007434819 ^ var14;
-                            return (boolean)((byte)(94254129 ^ var14));
+                            return (((byte)(94254129 ^ var14)) != 0);
                         }
                     }
                 }
@@ -313,11 +313,11 @@ public final class ActionScheduler {
                             if (xrwijzytesdfpioq.ziwgrbydnjojekxy(var38) == 1798468698) {
                                 var38 = 1018893567 ^ var38;
                                 AttackTargetEvent var8 = par0;
-                                byte var9 = var8.isCancelled();
+                                byte var9 = (byte)((var8.isCancelled()) ? 1 : 0);
                                 if (var9 != (1910332020 ^ var38)) {
                                     if (xrwijzytesdfpioq.ziwgrbydnjojekxy(var38) == -1897213021) {
                                         var38 = 1672404006 ^ var38;
-                                        return (boolean)((byte)(309560914 ^ var38));
+                                        return (((byte)(309560914 ^ var38)) != 0);
                                     }
                                     break label243;
                                 }
@@ -325,7 +325,7 @@ public final class ActionScheduler {
                                 var38 = m2822(var38, 301295083);
                                 AttackTargetEvent var11 = par0;
                                 Entity var12 = var11.getTargetEntity();
-                                byte var13 = var12 instanceof EntityLivingBase;
+                                byte var13 = (byte)((var12 instanceof EntityLivingBase) ? 1 : 0);
                                 if (var13 != (1613250463 ^ var38)) {
                                     if (xrwijzytesdfpioq.ziwgrbydnjojekxy(var38) != 21101819) {
                                         do {
@@ -358,11 +358,11 @@ public final class ActionScheduler {
 
                                     var38 = 397081109 ^ var38;
                                     AttackEvent var17 = var5;
-                                    byte var18 = var17.isCancelled();
+                                    byte var18 = (byte)((var17.isCancelled()) ? 1 : 0);
                                     if (var18 != (941931915 ^ var38)) {
                                         if (xrwijzytesdfpioq.ziwgrbydnjojekxy(var38) == -1054479271) {
                                             var38 = 639017057 ^ var38;
-                                            return (boolean)((byte)(506600938 ^ var38));
+                                            return (((byte)(506600938 ^ var38)) != 0);
                                         }
 
                                         while (true) {
@@ -408,7 +408,7 @@ public final class ActionScheduler {
 
                                 ThreadLocal var19 = f2797;
                                 byte var31 = (byte)(1578992825 ^ var38);
-                                Boolean var32 = Boolean.valueOf((boolean)var31);
+                                Boolean var32 = Boolean.valueOf((var31 != 0));
                                 var19.set(var32);
                                 if (xrwijzytesdfpioq.ziwgrbydnjojekxy(var38) != -252959294) {
                                     break label274;
@@ -509,7 +509,7 @@ public final class ActionScheduler {
                                 var24.handleEvent(var33);
                                 if (xrwijzytesdfpioq.ziwgrbydnjojekxy(var38) == -1394620477) {
                                     var38 = 479711217 ^ var38;
-                                    return (boolean)((byte)(1762408200 ^ var38));
+                                    return (((byte)(1762408200 ^ var38)) != 0);
                                 }
                                 break label256;
                             }

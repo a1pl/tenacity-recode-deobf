@@ -2005,9 +2005,9 @@ public final class C185 extends C73 {
     }
 
     static final class MotionValues {
-        final double x;
-        final double y;
-        final double z;
+        double x;
+        double y;
+        double z;
         private static int f1264;
         private transient int f1265;
         private static String[] f1266 = new String[19];
@@ -2062,10 +2062,10 @@ public final class C185 extends C73 {
     }
 
     static final class PhaseStep {
-        final int phase;
-        final int tickCounter;
-        final boolean restoreMotion;
-        final boolean saveMotion;
+        int phase;
+        int tickCounter;
+        boolean restoreMotion;
+        boolean saveMotion;
         private static int f1247;
         private transient int f1248;
         private static String[] f1249 = new String[19];

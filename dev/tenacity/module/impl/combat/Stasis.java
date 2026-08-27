@@ -207,7 +207,7 @@ public final class Stasis extends Module {
                             if (xrwijzytesdfpioq.ziwgrbydnjojekxy(var40) == -764434782) {
                                 var40 = 375581625 ^ var40;
                                 Stasis var2 = this;
-                                byte var6 = var2.isInGame();
+                                byte var6 = (byte)((var2.isInGame()) ? 1 : 0);
                                 if (var6 == (1278156653 ^ var40)) {
                                     if (xrwijzytesdfpioq.ziwgrbydnjojekxy(var40) != 1635318634) {
                                         break label243;
@@ -216,7 +216,7 @@ public final class Stasis extends Module {
                                     var40 = 1280622286 ^ var40;
                                     Stasis var7 = this;
                                     byte var3 = (byte)(8102307 ^ var40);
-                                    var7.toggleSilent((boolean)var3);
+                                    var7.toggleSilent((var3 != 0));
                                     if (xrwijzytesdfpioq.ziwgrbydnjojekxy(var40) == 64818456) {
                                         var40 = 1446531239 ^ var40;
                                         return;
@@ -275,7 +275,7 @@ public final class Stasis extends Module {
                                 if (xrwijzytesdfpioq.ziwgrbydnjojekxy(var40) == 333306923) {
                                     var40 = 597180989 ^ var40;
                                     Stasis.PhaseStep var14 = var5;
-                                    byte var15 = var14.restoreMotion;
+                                    byte var15 = (byte)((var14.restoreMotion) ? 1 : 0);
                                     if (var15 != (1105459640 ^ var40)) {
                                         if (xrwijzytesdfpioq.ziwgrbydnjojekxy(var40) != 253742530) {
                                             break label238;
@@ -332,7 +332,7 @@ public final class Stasis extends Module {
                                         }
 
                                         Stasis.PhaseStep var16 = var5;
-                                        byte var17 = var16.saveMotion;
+                                        byte var17 = (byte)((var16.saveMotion) ? 1 : 0);
                                         if (var17 != (1880831633 ^ var40)) {
                                             if (xrwijzytesdfpioq.ziwgrbydnjojekxy(var40) != -2133216117) {
                                                 do {
@@ -360,7 +360,7 @@ public final class Stasis extends Module {
                                     }
 
                                     Stasis var19 = this;
-                                    byte var20 = var19.m949();
+                                    byte var20 = (byte)((var19.m949()) ? 1 : 0);
                                     if (var20 == (1465058347 ^ var40)) {
                                         var40 = 1103766393 ^ var40;
                                         break label240;
@@ -465,7 +465,7 @@ public final class Stasis extends Module {
 
             Minecraft var22 = mc;
             EntityPlayerSP var23 = var22.thePlayer;
-            byte var24 = var23.onGround;
+            byte var24 = (byte)((var23.onGround) ? 1 : 0);
             if (var24 != (379135826 ^ var40)) {
                 if (xrwijzytesdfpioq.ziwgrbydnjojekxy(var40) != -1261880688) {
                     do {
@@ -480,7 +480,7 @@ public final class Stasis extends Module {
                 var40 = 523973962 ^ var40;
                 Stasis var25 = this;
                 byte var35 = (byte)(161616408 ^ var40);
-                var25.toggleSilent((boolean)var35);
+                var25.toggleSilent((var35 != 0));
                 if (xrwijzytesdfpioq.ziwgrbydnjojekxy(var40) != 1292931264) {
                     do {
                         while (xrwijzytesdfpioq.ziwgrbydnjojekxy(var40) != 1292931264) {
@@ -514,18 +514,18 @@ public final class Stasis extends Module {
         }
     }
 
-    @Override
+
     public void onMoveInputEvent(MoveInputEvent par0) {
         int var11 = 559494437 ^ 381907967 ^ 1910077491;
         if (xrwijzytesdfpioq.ziwgrbydnjojekxy(var11) == 840562506) {
             var11 = 789235746 ^ var11;
             Stasis var2 = this;
-            byte var3 = var2.isInGame();
+            byte var3 = (byte)((var2.isInGame()) ? 1 : 0);
             if (var3 != (1766454987 ^ var11)) {
                 if (xrwijzytesdfpioq.ziwgrbydnjojekxy(var11) == 1246738011) {
                     var11 = 1799869180 ^ var11;
                     Stasis var4 = this;
-                    byte var5 = var4.m949();
+                    byte var5 = (byte)((var4.m949()) ? 1 : 0);
                     if (var5 == (34481207 ^ var11)) {
                         if (xrwijzytesdfpioq.ziwgrbydnjojekxy(var11) != 275849656) {
                             do {
@@ -601,13 +601,13 @@ public final class Stasis extends Module {
         }
     }
 
-    @Override
+
     public void onStrafeEvent(StrafeEvent par0) {
         int var9 = 905356811 ^ 561082070 ^ 1910077491;
         if (xrwijzytesdfpioq.ziwgrbydnjojekxy(var9) == 720734067) {
             var9 ^= 1909535627;
             Stasis var2 = this;
-            byte var3 = var2.isInGame();
+            byte var3 = (byte)((var2.isInGame()) ? 1 : 0);
             if (var3 == (344949605 ^ var9)) {
                 var9 = m956(var9, 1682996701);
                 return;
@@ -616,7 +616,7 @@ public final class Stasis extends Module {
             if (xrwijzytesdfpioq.ziwgrbydnjojekxy(var9) == -1535370456) {
                 var9 = 919774230 ^ var9;
                 Stasis var4 = this;
-                byte var5 = var4.m949();
+                byte var5 = (byte)((var4.m949()) ? 1 : 0);
                 if (var5 == (576530291 ^ var9)) {
                     if (xrwijzytesdfpioq.ziwgrbydnjojekxy(var9) == 317275033) {
                         var9 = 1384307147 ^ var9;
@@ -667,13 +667,13 @@ public final class Stasis extends Module {
         }
     }
 
-    @Override
+
     public void onMoveEvent(SmoothVector3f par0) {
         int var9 = 100972179 ^ 1873614000 ^ 1910077491;
         if (xrwijzytesdfpioq.ziwgrbydnjojekxy(var9) == -1014574976) {
             var9 = 2116666103 ^ var9;
             Stasis var2 = this;
-            byte var3 = var2.isInGame();
+            byte var3 = (byte)((var2.isInGame()) ? 1 : 0);
             if (var3 == (1717115111 ^ var9)) {
                 var9 = m956(var9, 951044246);
                 return;
@@ -697,7 +697,7 @@ public final class Stasis extends Module {
 
             var9 = 1916868400 ^ var9;
             Stasis var4 = this;
-            byte var5 = var4.m949();
+            byte var5 = (byte)((var4.m949()) ? 1 : 0);
             if (var5 == (337121239 ^ var9)) {
                 if (xrwijzytesdfpioq.ziwgrbydnjojekxy(var9) == -1597997384) {
                     var9 = 1257168806 ^ var9;
@@ -733,13 +733,13 @@ public final class Stasis extends Module {
         }
     }
 
-    @Override
+
     public void onPacketSendEvent(SendPacketEvent par0) {
         int var15 = 1109031610 ^ 1589554384 ^ 1910077491;
         if (xrwijzytesdfpioq.ziwgrbydnjojekxy(var15) == 1810723531) {
             var15 = 829784460 ^ var15;
             Stasis var2 = this;
-            byte var5 = var2.isInGame();
+            byte var5 = (byte)((var2.isInGame()) ? 1 : 0);
             if (var5 == (1544040405 ^ var15)) {
                 if (xrwijzytesdfpioq.ziwgrbydnjojekxy(var15) == -532578646) {
                     var15 = 300922570 ^ var15;
@@ -754,7 +754,7 @@ public final class Stasis extends Module {
                 Minecraft var4 = mc;
                 EntityPlayerSP var11 = var4.thePlayer;
                 int var12 = var11.hurtTime;
-                byte var8 = shouldCancelPacket(var7, var10, var12);
+                byte var8 = (byte)((shouldCancelPacket(var7, var10, var12)) ? 1 : 0);
                 if (var8 != (1703118556 ^ var15)) {
                     if (xrwijzytesdfpioq.ziwgrbydnjojekxy(var15) == 740046563) {
                         var15 = 1426683596 ^ var15;
@@ -825,7 +825,7 @@ public final class Stasis extends Module {
         if (xrwijzytesdfpioq.ziwgrbydnjojekxy(var6) == 652798203) {
             var6 ^= 615582301;
             Stasis var1 = this;
-            byte var2 = var1.m949();
+            byte var2 = (byte)((var1.m949()) ? 1 : 0);
             if (var2 == (1080825666 ^ var6)) {
                 var6 = m956(var6, 120288622);
                 String var18 = vwyujwrbyw(m954(), m953(), var6);
@@ -980,9 +980,9 @@ public final class Stasis extends Module {
                                     throw new IllegalAccessException("double");
                                 case 246925003:
                                     var6 = 2040850651 ^ var6;
-                                    return (boolean)var3;
+                                    return (var3 != 0);
                                 case 399618605:
-                                    return (boolean)var3;
+                                    return (var3 != 0);
                                 case 791402914:
                             }
                         }
@@ -993,7 +993,7 @@ public final class Stasis extends Module {
                 byte var20 = (byte)(1138204322 ^ var6);
                 if (xrwijzytesdfpioq.ziwgrbydnjojekxy(var6) == 515699986) {
                     var6 = 1943692874 ^ var6;
-                    return (boolean)var20;
+                    return (var20 != 0);
                 }
             }
 
@@ -1308,7 +1308,7 @@ public final class Stasis extends Module {
                             byte var5 = (byte)(240810900 ^ var26);
                             byte var6 = (byte)(240810901 ^ var26);
                             byte var7 = (byte)(240810900 ^ var26);
-                            return new Stasis.PhaseStep(var4, var5, (boolean)var6, (boolean)var7);
+                            return new Stasis.PhaseStep(var4, var5, (var6 != 0), (var7 != 0));
                         }
                     }
                 } else {
@@ -1373,7 +1373,7 @@ public final class Stasis extends Module {
                         byte var18 = (byte)(535687220 ^ var26);
                         byte var20 = (byte)(535687220 ^ var26);
                         byte var22 = (byte)(535687221 ^ var26);
-                        return new Stasis.PhaseStep(var16, var18, (boolean)var20, (boolean)var22);
+                        return new Stasis.PhaseStep(var16, var18, (var20 != 0), (var22 != 0));
                     }
 
                     do {
@@ -1413,7 +1413,7 @@ public final class Stasis extends Module {
             int var19 = par1;
             byte var21 = (byte)(1868696056 ^ var26);
             byte var23 = (byte)(1868696056 ^ var26);
-            return new Stasis.PhaseStep(var17, var19, (boolean)var21, (boolean)var23);
+            return new Stasis.PhaseStep(var17, var19, (var21 != 0), (var23 != 0));
         } else {
             do {
                 while (xrwijzytesdfpioq.ziwgrbydnjojekxy(var26) != -2106274853) {
@@ -1434,7 +1434,7 @@ public final class Stasis extends Module {
             if (var3 == var4) {
                 if (xrwijzytesdfpioq.ziwgrbydnjojekxy(var16) == -489191998) {
                     var16 = 264431433 ^ var16;
-                    return (boolean)((byte)(1402476529 ^ var16));
+                    return (((byte)(1402476529 ^ var16)) != 0);
                 }
 
                 do {
@@ -1450,7 +1450,7 @@ public final class Stasis extends Module {
                 if (var6 != (1939441256 ^ var16)) {
                     if (xrwijzytesdfpioq.ziwgrbydnjojekxy(var16) == -1664339133) {
                         var16 = 1089656629 ^ var16;
-                        return (boolean)((byte)(862671197 ^ var16));
+                        return (((byte)(862671197 ^ var16)) != 0);
                     }
 
                     do {
@@ -1468,16 +1468,16 @@ public final class Stasis extends Module {
                             case 287205392:
                                 label185: {
                                     Packet var7 = par0;
-                                    byte var8 = var7 instanceof C03PacketPlayer;
+                                    byte var8 = (byte)((var7 instanceof C03PacketPlayer) ? 1 : 0);
                                     if (var8 == (2035827005 ^ var16)) {
                                         if (xrwijzytesdfpioq.ziwgrbydnjojekxy(var16) == -893253141) {
                                             var16 = 2055379103 ^ var16;
-                                            return (boolean)((byte)(64674210 ^ var16));
+                                            return (((byte)(64674210 ^ var16)) != 0);
                                         }
                                     } else {
                                         var16 = m956(var16, 1193924710);
                                         Packet var10 = par0;
-                                        byte var11 = var10 instanceof C03PacketPlayer.C05PacketPlayerLook;
+                                        byte var11 = (byte)((var10 instanceof C03PacketPlayer.C05PacketPlayerLook) ? 1 : 0);
                                         if (var11 == (1047632219 ^ var16)) {
                                             if (xrwijzytesdfpioq.ziwgrbydnjojekxy(var16) != -208876839) {
                                                 break label185;
@@ -1509,7 +1509,7 @@ public final class Stasis extends Module {
 
                                                 if (xrwijzytesdfpioq.ziwgrbydnjojekxy(var16) == -2027563920) {
                                                     var16 = m956(var16, 1243386997);
-                                                    return (boolean)var37;
+                                                    return (var37 != 0);
                                                 }
                                                 break label185;
                                             }
@@ -1544,7 +1544,7 @@ public final class Stasis extends Module {
                                                 }
 
                                                 var16 = 945577566 ^ var16;
-                                                return (boolean)var12;
+                                                return (var12 != 0);
                                             }
                                         }
                                     }
@@ -1657,12 +1657,12 @@ public final class Stasis extends Module {
                     var13 ^= 1363839128;
                     MovementInput var5 = par0;
                     byte var8 = (byte)(854227800 ^ var13);
-                    var5.jump = (boolean)var8;
+                    var5.jump = (var8 != 0);
                     if (xrwijzytesdfpioq.ziwgrbydnjojekxy(var13) == -1756112191) {
                         var13 = 1706770428 ^ var13;
                         MovementInput var6 = par0;
                         byte var9 = (byte)(1464943780 ^ var13);
-                        var6.sneak = (boolean)var9;
+                        var6.sneak = (var9 != 0);
                         if (xrwijzytesdfpioq.ziwgrbydnjojekxy(var13) == -1165351646) {
                             var13 = 974524372 ^ var13;
                             return;
@@ -2013,9 +2013,9 @@ public final class Stasis extends Module {
     }
 
     static final class MotionValues {
-        final double x;
-        final double y;
-        final double z;
+        double x;
+        double y;
+        double z;
         private static int f1264;
         private transient int f1265;
         private static String[] f1266 = new String[19];
@@ -2070,10 +2070,10 @@ public final class Stasis extends Module {
     }
 
     static final class PhaseStep {
-        final int phase;
-        final int tickCounter;
-        final boolean restoreMotion;
-        final boolean saveMotion;
+        int phase;
+        int tickCounter;
+        boolean restoreMotion;
+        boolean saveMotion;
         private static int f1247;
         private transient int f1248;
         private static String[] f1249 = new String[19];

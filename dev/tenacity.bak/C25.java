@@ -19,11 +19,11 @@ import java.util.function.Consumer;
 import thpirxhcgbnlbfjy.xrwijzytesdfpioq;
 
 public class C25 {
-    private final List<C463> f102;
-    private final List<C119> f103;
+    private List<C463> f102;
+    private List<C119> f103;
     private boolean f104;
-    private final Map<String, C409> f105;
-    private final Map<String, Boolean> f106;
+    private Map<String, C409> f105;
+    private Map<String, Boolean> f106;
     private boolean f107;
     private static int f108;
     private transient int f109;

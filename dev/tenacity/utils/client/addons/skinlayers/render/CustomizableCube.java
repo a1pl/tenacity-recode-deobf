@@ -127,7 +127,7 @@ public class CustomizableCube {
     }
 
     private static class Vertex {
-        public final Vector3f pos;
+        public Vector3f pos;
         public final float u;
         public final float v;
         public final float o,p,q;

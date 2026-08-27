@@ -7,7 +7,7 @@ import net.minecraft.world.World;
 
 public class BlockWorldState {
     private final World world;
-    private final BlockPos pos;
+    private BlockPos pos;
     private final boolean field_181628_c;
     private IBlockState state;
     private TileEntity tileEntity;

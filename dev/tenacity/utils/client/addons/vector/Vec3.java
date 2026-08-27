@@ -3,9 +3,9 @@ package dev.tenacity.utils.client.addons.vector;
 import net.minecraft.util.Vec3i;
 
 public class Vec3 extends net.minecraft.util.Vec3 {
-    private final double x;
-    private final double y;
-    private final double z;
+    private double x;
+    private double y;
+    private double z;
 
     public Vec3(double x, double y, double z) {
         super(x, y, z);

@@ -211,7 +211,7 @@ public abstract class BlockRailBase extends Block {
 
     public class Rail {
         private final World world;
-        private final BlockPos pos;
+        private BlockPos pos;
         private final BlockRailBase block;
         private IBlockState state;
         private final boolean isPowered;

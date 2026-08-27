@@ -47,16 +47,16 @@ import thpirxhcgbnlbfjy.xrwijzytesdfpioq;
 
 public class BackTrack extends Module {
     private static final Vec3 f1726;
-    private final NumberSetting f1727;
-    private final NumberSetting f1728;
-    private final NumberSetting f1729;
-    private final NumberSetting f1730;
-    private final NumberSetting f1731;
-    private final NumberSetting f1732;
-    private final BooleanSetting f1733;
-    private final Queue<BackTrack.TimedPacket> f1734;
-    private final Object f1735;
-    private final BaseTracker f1736;
+    private NumberSetting f1727;
+    private NumberSetting f1728;
+    private NumberSetting f1729;
+    private NumberSetting f1730;
+    private NumberSetting f1731;
+    private NumberSetting f1732;
+    private BooleanSetting f1733;
+    private Queue<BackTrack.TimedPacket> f1734;
+    private Object f1735;
+    private BaseTracker f1736;
     private volatile EntityPlayer f1737;
     private volatile long f1738;
     private static int f1739;
@@ -295,13 +295,13 @@ public class BackTrack extends Module {
         }
     }
 
-    @Override
+
     public void onAttackEvent(AttackEvent par0) {
         int var51 = 2114125561 ^ 922850036 ^ 877242741;
         if (xrwijzytesdfpioq.ziwgrbydnjojekxy(var51) == -363451453) {
             var51 = 2054027476 ^ var51;
             BackTrack var2 = this;
-            byte var8 = var2.isEnabled();
+            byte var8 = (byte)((var2.isEnabled()) ? 1 : 0);
             if (var8 == (120012204 ^ var51)) {
                 var51 = m1550(var51, 15792844);
             } else {
@@ -310,7 +310,7 @@ public class BackTrack extends Module {
                         if (xrwijzytesdfpioq.ziwgrbydnjojekxy(var51) == 960097632) {
                             var51 = 442018811 ^ var51;
                             BackTrack var9 = this;
-                            byte var10 = var9.isInGame();
+                            byte var10 = (byte)((var9.isInGame()) ? 1 : 0);
                             if (var10 == (494900823 ^ var51)) {
                                 var51 = 447238455 ^ var51;
                                 return;
@@ -329,7 +329,7 @@ public class BackTrack extends Module {
                             var51 = 761278389 ^ var51;
                             AttackEvent var11 = par0;
                             EntityLivingBase var12 = var11.getTargetEntity();
-                            byte var13 = var12 instanceof EntityPlayer;
+                            byte var13 = (byte)((var12 instanceof EntityPlayer) ? 1 : 0);
                             if (var13 == (807385570 ^ var51)) {
                                 if (xrwijzytesdfpioq.ziwgrbydnjojekxy(var51) == -2130850031) {
                                     var51 = 935886466 ^ var51;
@@ -563,7 +563,7 @@ public class BackTrack extends Module {
                             if (xrwijzytesdfpioq.ziwgrbydnjojekxy(var54) == -524627677) {
                                 var54 = 2043396113 ^ var54;
                                 BackTrack var13 = this;
-                                byte var14 = var13.isInGame();
+                                byte var14 = (byte)((var13.isInGame()) ? 1 : 0);
                                 if (var14 != (98343477 ^ var54)) {
                                     if (xrwijzytesdfpioq.ziwgrbydnjojekxy(var54) != 786747816) {
                                         break label166;
@@ -773,7 +773,7 @@ public class BackTrack extends Module {
         if (xrwijzytesdfpioq.ziwgrbydnjojekxy(var15) == 2139113738) {
             var15 ^= 1454101094;
             TickEvent var2 = par0;
-            byte var4 = var2.isPre();
+            byte var4 = (byte)((var2.isPre()) ? 1 : 0);
             if (var4 == (425450311 ^ var15)) {
                 if (xrwijzytesdfpioq.ziwgrbydnjojekxy(var15) == -891364808) {
                     var15 = 1567065953 ^ var15;
@@ -795,7 +795,7 @@ public class BackTrack extends Module {
 
                 var15 = 1562693789 ^ var15;
                 BackTrack var6 = this;
-                byte var7 = var6.m1545();
+                byte var7 = (byte)((var6.m1545()) ? 1 : 0);
                 if (var7 == (1183324300 ^ var15)) {
                     var15 = 860192845 ^ var15;
                     return;
@@ -874,13 +874,13 @@ public class BackTrack extends Module {
         }
     }
 
-    @Override
+
     public void onPacketReceiveEvent(ReceivePacketEvent par0) {
         int var61 = 2076899195 ^ 907105270 ^ 877242741;
         if (xrwijzytesdfpioq.ziwgrbydnjojekxy(var61) == -862949437) {
             var61 = 302887009 ^ var61;
             BackTrack var2 = this;
-            byte var8 = var2.isEnabled();
+            byte var8 = (byte)((var2.isEnabled()) ? 1 : 0);
             if (var8 == (1805630873 ^ var61)) {
                 var61 = m1550(var61, 2057044893);
             } else {
@@ -894,7 +894,7 @@ public class BackTrack extends Module {
                                             if (xrwijzytesdfpioq.ziwgrbydnjojekxy(var61) == 1560145099) {
                                                 var61 ^= 93170915;
                                                 BackTrack var9 = this;
-                                                byte var10 = var9.isInGame();
+                                                byte var10 = (byte)((var9.isInGame()) ? 1 : 0);
                                                 if (var10 == (1846677882 ^ var61)) {
                                                     if (xrwijzytesdfpioq.ziwgrbydnjojekxy(var61) == 1888521171) {
                                                         var61 = 2131865470 ^ var61;
@@ -961,7 +961,7 @@ public class BackTrack extends Module {
                                                     var61 = 2127800368 ^ var61;
                                                     BackTrack var17 = this;
                                                     EntityPlayer var3 = var7;
-                                                    byte var18 = var17.m1534(var3);
+                                                    byte var18 = (byte)((var17.m1534(var3)) ? 1 : 0);
                                                     if (var18 != (369826122 ^ var61)) {
                                                         if (xrwijzytesdfpioq.ziwgrbydnjojekxy(var61) != -1336358320) {
                                                             do {
@@ -1067,7 +1067,7 @@ public class BackTrack extends Module {
                                                     label475: {
                                                         var61 = 851649810 ^ var61;
                                                         Packet var25 = var6;
-                                                        byte var26 = var25 instanceof S08PacketPlayerPosLook;
+                                                        byte var26 = (byte)((var25 instanceof S08PacketPlayerPosLook) ? 1 : 0);
                                                         if (var26 == (1684656835 ^ var61)) {
                                                             if (xrwijzytesdfpioq.ziwgrbydnjojekxy(var61) != 592352795) {
                                                                 do {
@@ -1087,11 +1087,11 @@ public class BackTrack extends Module {
 
                                                             var61 = 1858057830 ^ var61;
                                                             Packet var27 = var6;
-                                                            byte var28 = var27 instanceof S40PacketDisconnect;
+                                                            byte var28 = (byte)((var27 instanceof S40PacketDisconnect) ? 1 : 0);
                                                             if (var28 == (181822629 ^ var61)) {
                                                                 var61 = m1550(var61, 690746806);
                                                                 Packet var29 = var6;
-                                                                byte var30 = var29 instanceof S13PacketDestroyEntities;
+                                                                byte var30 = (byte)((var29 instanceof S13PacketDestroyEntities) ? 1 : 0);
                                                                 if (var30 != (603820307 ^ var61)) {
                                                                     if (xrwijzytesdfpioq.ziwgrbydnjojekxy(var61)
                                                                         != 535595161) {
@@ -1109,7 +1109,7 @@ public class BackTrack extends Module {
                                                                     }
 
                                                                     var61 ^= 1954978552;
-                                                                    byte var32 = var31.m1535(var53, var4);
+                                                                    byte var32 = (byte)((var31.m1535(var53, var4)) ? 1 : 0);
                                                                     if (var32 != (444629433 ^ var61)) {
                                                                         if (xrwijzytesdfpioq.ziwgrbydnjojekxy(var61)
                                                                             != -737931832) {
@@ -1154,7 +1154,7 @@ public class BackTrack extends Module {
 
                                                                 label471: {
                                                                     Packet var35 = var6;
-                                                                    byte var36 = var35 instanceof S14PacketEntity;
+                                                                    byte var36 = (byte)((var35 instanceof S14PacketEntity) ? 1 : 0);
                                                                     if (var36 == (365368765 ^ var61)) {
                                                                         if (xrwijzytesdfpioq.ziwgrbydnjojekxy(var61)
                                                                             != -1372017176) {
@@ -1163,7 +1163,7 @@ public class BackTrack extends Module {
 
                                                                         var61 ^= 1814943467;
                                                                         Packet var37 = var6;
-                                                                        byte var38 = var37 instanceof S18PacketEntityTeleport;
+                                                                        byte var38 = (byte)((var37 instanceof S18PacketEntityTeleport) ? 1 : 0);
                                                                         if (var38 == (2045428566 ^ var61)) {
                                                                             var61 = m1550(var61, 67490572);
                                                                             break label471;
@@ -1222,7 +1222,7 @@ public class BackTrack extends Module {
                                                                 }
 
                                                                 ReceivePacketEvent var42 = par0;
-                                                                byte var43 = var42.isCancelled();
+                                                                byte var43 = (byte)((var42.isCancelled()) ? 1 : 0);
                                                                 if (var43 != (2112819290 ^ var61)) {
                                                                     var61 = 1523461317 ^ var61;
                                                                     return;
@@ -1236,7 +1236,7 @@ public class BackTrack extends Module {
                                                                 var61 ^= 1202410822;
                                                                 BackTrack var44 = this;
                                                                 Packet var55 = var6;
-                                                                byte var45 = var44.m1536(var55);
+                                                                byte var45 = (byte)((var44.m1536(var55)) ? 1 : 0);
                                                                 if (var45 != (977552668 ^ var61)) {
                                                                     if (xrwijzytesdfpioq.ziwgrbydnjojekxy(var61)
                                                                         != -769513247) {
@@ -1513,7 +1513,7 @@ public class BackTrack extends Module {
         if (xrwijzytesdfpioq.ziwgrbydnjojekxy(var8) == -830465623) {
             var8 ^= 1539137307;
             WorldEvent var2 = par0;
-            byte var3 = var2 instanceof WorldEvent.Unload;
+            byte var3 = (byte)((var2 instanceof WorldEvent.Unload) ? 1 : 0);
             if (var3 == (1651334190 ^ var8)) {
                 var8 = m1550(var8, 71225690);
                 return;
@@ -1562,7 +1562,7 @@ public class BackTrack extends Module {
         }
     }
 
-    @Override
+
     public void onRender3DEvent(Render3DEvent par0) {
         int var128 = 1858193739 ^ 2090459446 ^ 877242741;
         if (xrwijzytesdfpioq.ziwgrbydnjojekxy(var128) == 814483521) {
@@ -1572,7 +1572,7 @@ public class BackTrack extends Module {
                         var128 = 1805155730 ^ var128;
                         BackTrack var2 = this;
                         BooleanSetting var26 = var2.f1733;
-                        byte var27 = var26.isEnabled();
+                        byte var27 = (byte)((var26.isEnabled()) ? 1 : 0);
                         if (var27 == (1300888730 ^ var128)) {
                             if (xrwijzytesdfpioq.ziwgrbydnjojekxy(var128) == 1817175250) {
                                 var128 = 491067716 ^ var128;
@@ -1598,7 +1598,7 @@ public class BackTrack extends Module {
 
                                 var128 = 2074189800 ^ var128;
                                 EntityPlayer var31 = var17;
-                                byte var32 = var31.isDead;
+                                byte var32 = (byte)((var31.isDead) ? 1 : 0);
                                 if (var32 != (1970474554 ^ var128)) {
                                     if (xrwijzytesdfpioq.ziwgrbydnjojekxy(var128) != -1416072749) {
                                         do {
@@ -2046,7 +2046,7 @@ public class BackTrack extends Module {
                 var17 = 124887267 ^ var17;
             }
 
-            return (boolean)var13;
+            return (var13 != 0);
         } else {
             do {
                 while (xrwijzytesdfpioq.ziwgrbydnjojekxy(var17) != -929578765) {
@@ -2216,7 +2216,7 @@ public class BackTrack extends Module {
                                         }
 
                                         var26 = 725714452 ^ var26;
-                                        return (boolean)var20;
+                                        return (var20 != 0);
                                     }
                                 case 982640054:
                                 default:
@@ -2275,7 +2275,7 @@ public class BackTrack extends Module {
             }
 
             var26 = 2079345892 ^ var26;
-            return (boolean)var46;
+            return (var46 != 0);
         }
 
         while (true) {
@@ -2314,7 +2314,7 @@ public class BackTrack extends Module {
                     int var4 = var6;
                     if (var13 >= var4) {
                         var24 = 1136689628 ^ var24;
-                        return (boolean)((byte)(1473287591 ^ var24));
+                        return (((byte)(1473287591 ^ var24)) != 0);
                     }
 
                     if (xrwijzytesdfpioq.ziwgrbydnjojekxy(var24) != -1602182184) {
@@ -2343,7 +2343,7 @@ public class BackTrack extends Module {
                     if (var17 == var21) {
                         if (xrwijzytesdfpioq.ziwgrbydnjojekxy(var24) == 1203750888) {
                             var24 = 68475689 ^ var24;
-                            return (boolean)((byte)(216212437 ^ var24));
+                            return (((byte)(216212437 ^ var24)) != 0);
                         }
 
                         while (true) {
@@ -2458,7 +2458,7 @@ public class BackTrack extends Module {
             if (xrwijzytesdfpioq.ziwgrbydnjojekxy(var15) == -1257945568) {
                 var15 ^= 961924835;
                 Packet var2 = par0;
-                byte var3 = var2 instanceof S19PacketEntityStatus;
+                byte var3 = (byte)((var2 instanceof S19PacketEntityStatus) ? 1 : 0);
                 if (var3 == (804611623 ^ var15)) {
                     if (xrwijzytesdfpioq.ziwgrbydnjojekxy(var15) != 2141925689) {
                         break label125;
@@ -2466,7 +2466,7 @@ public class BackTrack extends Module {
 
                     var15 ^= 196028357;
                     Packet var4 = par0;
-                    byte var5 = var4 instanceof S02PacketChat;
+                    byte var5 = (byte)((var4 instanceof S02PacketChat) ? 1 : 0);
                     if (var5 == (609894882 ^ var15)) {
                         if (xrwijzytesdfpioq.ziwgrbydnjojekxy(var15) != 584191761) {
                             break label125;
@@ -2474,7 +2474,7 @@ public class BackTrack extends Module {
 
                         var15 ^= 505805828;
                         Packet var6 = par0;
-                        byte var7 = var6 instanceof S0BPacketAnimation;
+                        byte var7 = (byte)((var6 instanceof S0BPacketAnimation) ? 1 : 0);
                         if (var7 == (981450214 ^ var15)) {
                             if (xrwijzytesdfpioq.ziwgrbydnjojekxy(var15) != -738332879) {
                                 break label125;
@@ -2482,13 +2482,13 @@ public class BackTrack extends Module {
 
                             var15 = 1510209933 ^ var15;
                             Packet var8 = par0;
-                            byte var9 = var8 instanceof S06PacketUpdateHealth;
+                            byte var9 = (byte)((var8 instanceof S06PacketUpdateHealth) ? 1 : 0);
                             if (var9 == (1618756715 ^ var15)) {
                                 var15 ^= 1356518332;
                                 byte var10 = (byte)(816224215 ^ var15);
                                 if (xrwijzytesdfpioq.ziwgrbydnjojekxy(var15) == -2060140871) {
                                     var15 = 1704988862 ^ var15;
-                                    return (boolean)var10;
+                                    return (var10 != 0);
                                 }
                                 break label134;
                             }
@@ -2541,7 +2541,7 @@ public class BackTrack extends Module {
                         }
 
                         var15 = 1231044757 ^ var15;
-                        return (boolean)var29;
+                        return (var29 != 0);
                     }
                 }
             }
@@ -3317,9 +3317,11 @@ public class BackTrack extends Module {
                                                                                     long var2 = var6;
                                                                                     BackTrack var4 = this;
                                                                                     long var31 = var4.f1738;
-                                                                                    byte var20 = isExpired(
+                                                                                    byte var20 = (byte)((isExpired(
                                                                                         var18, var2, var31
-                                                                                    );
+                                                                                    )) ? 1 : 0);
+
+
                                                                                     if (var20 != (302021711 ^ var34)) {
                                                                                         if (xrwijzytesdfpioq.ziwgrbydnjojekxy(
                                                                                                 var34
@@ -4800,8 +4802,8 @@ public class BackTrack extends Module {
     }
 
     private static final class TimedPacket {
-        private final Packet<?> f2850;
-        private final long f2851;
+        private Packet<?> f2850;
+        private long f2851;
         private static int f2852;
         private transient int f2853;
         private static byte[] f2854 = m3002();

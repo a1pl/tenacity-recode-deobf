@@ -43,8 +43,8 @@ public enum C315 {
     R1_7_6,
     R1_7;
 
-    private final ProtocolVersion f1912;
-    private final C164 f1913;
+    private ProtocolVersion f1912;
+    private C164 f1913;
 
     C315(ProtocolVersion par2, C164 par3) {
         super(par0, par1);

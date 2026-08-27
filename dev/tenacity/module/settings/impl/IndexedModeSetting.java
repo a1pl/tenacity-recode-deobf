@@ -10,7 +10,7 @@ import java.util.Random;
 import thpirxhcgbnlbfjy.xrwijzytesdfpioq;
 
 public class IndexedModeSetting extends Setting {
-    private final String[] f1751;
+    private String[] f1751;
     private int f1752;
     private static int f1753;
     private transient int f1754;

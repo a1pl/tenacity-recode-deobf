@@ -13,7 +13,7 @@ public enum CloudAction {
     RETRIEVE,
     UPDATE;
 
-    private final String f2303;
+    private String f2303;
     private static String f2305 = ByteBuffer.wrap(m2298()).asCharBuffer().toString();
 
     public String getExtension() {
